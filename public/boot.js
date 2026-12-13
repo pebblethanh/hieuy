@@ -6,6 +6,11 @@
     var t = localStorage.getItem("hieuy-theme");
     if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) d.dataset.theme = "dark";
   } catch (e) {}
+  // browser toolbar colour matches the page (updated again on every switch, in core.js)
+  if (d.dataset.theme === "dark") {
+    var m = document.querySelector("meta[name=theme-color]");
+    if (m) m.setAttribute("content", "#0b0c10");
+  }
   // Coming back from an entry page: give its row the same transition name as the entry's
   // headword, so the browser animates one into the other.
   addEventListener("pagereveal", function (e) {

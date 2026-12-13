@@ -135,22 +135,53 @@ function setAcctOpen(open, focusBtn) {
   else if (open) document.querySelector("#acct-menu .acct-item")?.focus();
 }
 
-/* ---------- theme ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- theme ----------
+   Follows the device setting until the visitor picks one with the toggle; the pick is saved and
+   shared across tabs. Switching grows a circle of the new theme out of the toggle button
+   (View Transitions; an instant switch where unsupported or with reduced motion). */
+const THEME_KEY = "hieuy-theme";
+const PAPER = { light: "#F5F2EA", dark: "#0b0c10" };
+const osDark = matchMedia("(prefers-color-scheme: dark)");
 const curTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+const savedTheme = () => { try { const t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "light" ? t : null; } catch { return null; } };
+
 export function paintThemeBtn() {
   const b = document.getElementById("themeBtn");
   if (!b) return;
-  const dark = curTheme() === "dark";
-  b.setAttribute("aria-pressed", String(dark));
-  b.innerHTML = dark
-    ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'
-    : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+  const next = curTheme() === "dark" ? "sáng" : "tối";
+  b.setAttribute("aria-label", `Chuyển sang giao diện ${next}`);
+  b.title = `Giao diện ${next}`;
 }
-function applyTheme(t) {
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem("hieuy-theme", t); } catch { /* ignore */ }
+function setThemeNow(t) {
+  const root = document.documentElement;
+  if (t === "dark") root.dataset.theme = "dark"; else delete root.dataset.theme;
+  document.querySelector("meta[name=theme-color]")?.setAttribute("content", PAPER[t]);
   paintThemeBtn();
 }
+function switchTheme(t, from) {
+  const root = document.documentElement;
+  if (t === curTheme()) return;
+  root.classList.add("theme-switch");          // no colour transitions mid-switch
+  const done = () => requestAnimationFrame(() => root.classList.remove("theme-switch"));
+  if (!document.startViewTransition || reduce || !from) { setThemeNow(t); done(); return; }
+  const r = from.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(() => setThemeNow(t));
+  vt.ready.then(() => root.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+    { duration: 560, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+  )).catch(() => {});
+  vt.finished.finally(done);
+}
+function pickTheme(t, from) {
+  try { localStorage.setItem(THEME_KEY, t); } catch { /* ignore */ }
+  switchTheme(t, from);
+}
+osDark.addEventListener?.("change", (e) => { if (!savedTheme()) switchTheme(e.matches ? "dark" : "light"); });
+addEventListener("storage", (e) => { if (e.key === THEME_KEY) switchTheme(savedTheme() || (osDark.matches ? "dark" : "light")); });
 
 /* ---------- toast ---------- */
 let tt = null;
@@ -212,7 +243,6 @@ export function renderInto(el, html) {
   reveal(el);
 }
 
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let io = null;
 export function reveal(root = document) {
   const els = root.querySelectorAll("[data-reveal]:not(.show)");
@@ -268,7 +298,7 @@ export function initCore() {
     const b = t.closest("button");
     if (!b) return;
     const d = b.dataset;
-    if (b.id === "themeBtn") return applyTheme(curTheme() === "dark" ? "light" : "dark");
+    if (b.id === "themeBtn") return pickTheme(curTheme() === "dark" ? "light" : "dark", b);
     if (d.accttoggle != null) return setAcctOpen(!acctOpen);
     if (d.signin != null) return signIn();
     if (d.signout != null) { setAcctOpen(false); return signOut(); }

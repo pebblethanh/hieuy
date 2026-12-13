@@ -32,7 +32,19 @@ export function rowToEntry(r) {
   return e;
 }
 
+/** For working offline: HIEUY_CONTENT_FILE=tests/fixtures/phrases.json npm run dev */
+async function fromFile(path) {
+  const { readFile } = await import("node:fs/promises");
+  return JSON.parse(await readFile(path, "utf8"));
+}
+
 export async function loadContent({ url = process.env.SUPABASE_URL || SUPABASE.url, key = process.env.SUPABASE_ANON_KEY || SUPABASE.anonKey } = {}) {
+  if (process.env.HIEUY_CONTENT_FILE) {
+    const data = await fromFile(process.env.HIEUY_CONTENT_FILE);
+    const problems = validatePhrases(data);
+    if (problems.length) throw new Error(problems.join("\n"));
+    return data;
+  }
   const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const [cats, ents] = await Promise.all([
     all(sb, "categories", "id,name,sort", [["sort", { ascending: true }], ["id", { ascending: true }]]),

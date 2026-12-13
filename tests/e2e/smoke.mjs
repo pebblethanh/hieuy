@@ -102,11 +102,19 @@ await page.waitForSelector("#book .er");
 ok("upgrade: old notebook carried over", (await page.textContent("#book .er .hw")) === "How's it going?");
 ok("upgrade: old key removed", (await page.evaluate(() => localStorage.getItem("hieuy-v1"))) === null);
 
-// --- dark mode header
+// --- theme toggle
 await page.goto(BASE + "/");
+const label0 = await page.getAttribute("#themeBtn", "aria-label");
+ok("theme: toggle names its action", label0 === "Chuyển sang giao diện tối", label0);
 await page.click("#themeBtn");
+await page.waitForFunction(() => !document.documentElement.classList.contains("theme-switch"));
 const hdr = await page.$eval(".site-h", (el) => getComputedStyle(el).backgroundColor);
-ok("dark mode: header is dark", /rgba?\((1\d|2\d|[0-9]),/.test(hdr) || hdr.includes("color(srgb 0.0"), hdr);
+ok("theme: header is dark", /rgba?\((1\d|2\d|[0-9]),/.test(hdr) || hdr.includes("color(srgb 0.0"), hdr);
+ok("theme: label flips", (await page.getAttribute("#themeBtn", "aria-label")) === "Chuyển sang giao diện sáng");
+ok("theme: browser bar follows", (await page.getAttribute("meta[name=theme-color]", "content")) === "#0b0c10");
+await page.goto(BASE + "/chu-de");
+ok("theme: choice kept across pages", (await page.evaluate(() => document.documentElement.dataset.theme)) === "dark");
+await page.goto(BASE + "/");
 if (SHOTS) {
   await page.screenshot({ path: `${SHOTS}/home-dark.png` });
   await page.click("#themeBtn");

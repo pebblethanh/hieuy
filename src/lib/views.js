@@ -20,12 +20,12 @@ export function hoi(mood, label) {
     ? '<path d="M64 33h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'
     : '<path d="M62 31q5.5 5 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
   const arm = mood === "wave"
-    ? `<path d="M74 92q14-6 20-22" fill="none" stroke="${G}" stroke-width="7" stroke-linecap="round"/><path d="M96 62l4-6M100 70l7-2" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>`
+    ? `<path d="M74 92q14-6 20-22" fill="none" stroke="${G}" class="hs" stroke-width="7" stroke-linecap="round"/><path d="M96 62l4-6M100 70l7-2" class="hk" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>`
     : mood === "think"
-      ? `<path d="M48 96q-12-4-12-18" fill="none" stroke="${G}" stroke-width="7" stroke-linecap="round"/><text x="96" y="18" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" fill="${Y}">?</text>`
+      ? `<path d="M48 96q-12-4-12-18" fill="none" stroke="${G}" class="hs" stroke-width="7" stroke-linecap="round"/><text x="96" y="18" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" fill="${Y}">?</text>`
       : "";
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
-  return `<svg viewBox="0 0 130 140" ${a11y}><ellipse cx="62" cy="132" rx="30" ry="4" fill="${K}" opacity=".12"/><path d="M34 52C34 28 52 16 67 16c18 0 30 13 30 29 0 18-15 24-27 30-6 3-8 8-8 16v10" fill="none" stroke="${G}" stroke-width="30" stroke-linecap="round"/>${arm}<path d="M45 88q17 9 34 0v8q-17 9-34 0z" fill="${Y}"/><path d="M71 96l9 16-10-2z" fill="${Y}"/><ellipse cx="53" cy="127" rx="11" ry="5" fill="${G}"/><ellipse cx="72" cy="127" rx="11" ry="5" fill="${G}"/>${eyes}${mouth}<circle cx="49" cy="33" r="3.4" fill="${Y}" opacity=".8"/><circle cx="87" cy="33" r="3.4" fill="${Y}" opacity=".8"/></svg>`;
+  return `<svg viewBox="0 0 130 140" ${a11y}><ellipse cx="62" cy="132" rx="30" ry="4" fill="${K}" opacity=".12"/><path d="M34 52C34 28 52 16 67 16c18 0 30 13 30 29 0 18-15 24-27 30-6 3-8 8-8 16v10" fill="none" stroke="${G}" class="hs" stroke-width="30" stroke-linecap="round"/>${arm}<path d="M45 88q17 9 34 0v8q-17 9-34 0z" fill="${Y}"/><path d="M71 96l9 16-10-2z" fill="${Y}"/><ellipse cx="53" cy="127" rx="11" ry="5" fill="${G}" class="hf"/><ellipse cx="72" cy="127" rx="11" ry="5" fill="${G}" class="hf"/>${eyes}${mouth}<circle cx="49" cy="33" r="3.4" fill="${Y}" opacity=".8"/><circle cx="87" cy="33" r="3.4" fill="${Y}" opacity=".8"/></svg>`;
 }
 
 export function tags(p) {
