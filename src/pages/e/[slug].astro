@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { PH, CATS, catOf, byCat, catUrl } from "../../lib/content.js";
-import { SPK, HEART, tags, entryUrl, paginate } from "../../lib/views.js";
+import { SPK, HEART, tags, entryUrl, paginate, breadcrumbLd } from "../../lib/views.js";
 import { num } from "../../lib/text.js";
 
 export function getStaticPaths() {
@@ -21,14 +21,17 @@ const first = paginate(list.length, 1);
 const topicPage = Math.floor(k / (first.end - first.start)) + 1;
 const topicHref = topicPage > 1 ? `${catUrl(c)}/${topicPage}` : catUrl(c);
 const site = Astro.site.href.replace(/\/$/, "");
-const jsonLd = {
-  "@context": "https://schema.org",
+const term = {
   "@type": "DefinedTerm",
   name: p.en,
   description: `${p.vi.replace(/[.!?…]+$/, "")}. ${p.use}`,
   inLanguage: "en",
   url: site + entryUrl(p),
   inDefinedTermSet: { "@type": "DefinedTermSet", name: `HieuY · ${c.name}`, url: site + catUrl(c) },
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [term, breadcrumbLd(site, [["HieuY", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)], [p.en, entryUrl(p)]])],
 };
 ---
 <Base page="entry" title={`${p.en.replace(/[.!?…]+$/, "")} nghĩa là gì?`} ogType="article" jsonLd={jsonLd}

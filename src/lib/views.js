@@ -34,7 +34,7 @@ export function tags(p) {
 
 /** One dictionary row. The saved dot is filled in by the browser (it depends on the notebook). */
 export function row(p, saved = false) {
-  return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}">${esc(p.en)}</span><span class="mn">${esc(p.vi)}</span><span class="tg">${saved ? '<span class="saved-dot" title="Đã lưu"></span>' : ""}<span class="pill">${p.t === "w" ? "Từ" : "Cụm"}</span></span></a>`;
+  return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}" lang="en">${esc(p.en)}</span><span class="mn">${esc(p.vi)}</span><span class="tg">${saved ? '<span class="saved-dot" title="Đã lưu"></span>' : ""}<span class="pill">${p.t === "w" ? "Từ" : "Cụm"}</span></span></a>`;
 }
 
 /* ---------- pagination ----------
@@ -80,4 +80,12 @@ export function suggestions(list, d = new Date()) {
   const t = todayIdx(list.length, d), out = [];
   for (let k = 1; out.length < Math.min(5, list.length); k++) out.push(list[(t + k * 7) % list.length]);
   return out;
+}
+
+/** schema.org BreadcrumbList for search results: items are [name, path] from the home page down. */
+export function breadcrumbLd(site, items) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: site + path })),
+  };
 }

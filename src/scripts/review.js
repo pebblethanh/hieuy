@@ -64,9 +64,9 @@ export async function init() {
     }
     const r = s.review[p.id];
     h += `<div class="deckwrap"><div class="stage">
-      <button type="button" class="card${flipped ? " on" : ""}" id="card" aria-label="${flipped ? "Thẻ đã lật. Bấm để lật lại" : "Lật thẻ để xem câu tiếng Anh"}">
+      <button type="button" class="card${flipped ? " on" : ""}" id="card">
         <span class="face f" aria-hidden="${flipped}"><span class="eyebrow">${p.t === "w" ? "Từ" : "Cụm từ"} · ${REGN[p.r]}${r ? "" : " · Mới"}</span><span class="q">${esc(p.vi)}</span><span class="eyebrow">Chạm để lật</span></span>
-        <span class="face b" aria-hidden="${!flipped}"><span class="eyebrow">Tiếng Anh</span><span class="h" lang="en">${esc(p.en)}</span><span class="x">${esc(p.ex[0][0])}<span>${esc(p.ex[0][1])}</span></span></span>
+        <span class="face b" aria-hidden="${!flipped}"><span class="eyebrow">Tiếng Anh</span><span class="h" lang="en">${esc(p.en)}</span><span class="x"><span lang="en">${esc(p.ex[0][0])}</span><span lang="vi">${esc(p.ex[0][1])}</span></span></span>
       </button></div>
       <div class="ctrl">
         <span class="prog">${num(pos)} / ${session.length < 10 ? "0" : ""}${session.length}</span>

@@ -43,7 +43,7 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
     <aside class="today" id="today" aria-label="Câu hôm nay">
       <div class="perch" set:html={hoi("wave")} />
       <p class="eyebrow">Câu hôm nay<span data-today-date></span></p>
-      <a class="hw" href={entryUrl(today)} data-hw={today.id} data-hwid={today.id}>{today.en}</a>
+      <a class="hw" href={entryUrl(today)} data-hw={today.id} data-hwid={today.id} lang="en">{today.en}</a>
       <p class="mean">{today.vi}</p>
       <blockquote>{today.ex[0][0]}<span>{today.ex[0][1]}</span></blockquote>
       <div class="today-acts"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button><button type="button" class="play" data-today-fav aria-pressed="false"><Fragment set:html={HEART} /><span>Lưu</span></button></div>

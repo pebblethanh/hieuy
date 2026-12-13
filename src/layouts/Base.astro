@@ -10,7 +10,10 @@ interface Props {
   jsonLd?: object;
   ogType?: string;
 }
-const { title, description = "Tra câu tiếng Anh tự nhiên bằng tiếng Việt, kể cả không dấu. Mỗi câu có nghĩa, lúc dùng, ví dụ và phát âm.", page, noindex = false, jsonLd, ogType = "website" } = Astro.props;
+const { title, description: rawDesc = "Tra câu tiếng Anh tự nhiên bằng tiếng Việt, kể cả không dấu. Mỗi câu có nghĩa, lúc dùng, ví dụ và phát âm.", page, noindex = false, jsonLd, ogType = "website" } = Astro.props;
+// Search results show about 160 characters; cut longer ones at a word.
+const clip = (t: string, n = 160) => { t = t.replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const cut = t.slice(0, n - 1); return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,.;:–—-]+$/, "") + "…"; };
+const description = clip(rawDesc);
 const fullTitle = title ? `${title} · HieuY` : "HieuY: từ điển câu nói tiếng Anh tự nhiên";
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site).href;
 const ogImage = new URL("/icons/og-image.png", Astro.site).href;
@@ -49,7 +52,7 @@ const onVercel = !!process.env.VERCEL;
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script is:inline src="/boot.js"></script>
 <slot name="head" />
-{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
 {onVercel && <script is:inline defer src="/_vercel/insights/script.js"></script>}
 </head>
 <body data-page={page}>

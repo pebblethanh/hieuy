@@ -36,6 +36,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .lede{font-size:18px;color:var(--muted);max-width:520px;margin:18px 0 0}
 .search{display:flex;align-items:center;gap:12px;margin-top:28px;max-width:560px;height:60px;padding:0 8px 0 18px;background:var(--sheet);border:2px solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--drop-pop)}
 .search input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;outline:none}
+.search:has(input:focus-visible){outline:3px solid var(--ochre);outline-offset:3px}
 .search kbd{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
 .try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--muted)}
 .try button{font-size:14px;font-weight:600;background:transparent;border:1px dashed var(--muted);border-radius:99px;padding:3px 12px;cursor:pointer;color:var(--ink)}
@@ -139,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .mini{list-style:none;margin:0;padding:0}
 .mini a{display:block;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
 .mini a:hover{color:var(--green-2)}
-.mini-more{display:inline-block;margin-top:12px;font-weight:700;font-size:14.5px;color:var(--green-2);text-decoration:none}
+.mini-more{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-weight:700;font-size:14.5px;color:var(--green-2);text-decoration:none}
 .mini-more:hover{text-decoration:underline;text-underline-offset:3px}
 .pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:24px}
 .pg-a{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
@@ -180,7 +181,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .face .q{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.25;text-wrap:balance}
 .face .h{font-family:var(--disp);font-weight:800;font-stretch:82%;letter-spacing:-.03em;font-size:clamp(36px,4.6vw,58px);line-height:1;color:var(--ochre)}
 .face .x{font-size:17px}
-.face .x span{display:block;opacity:.75;font-size:15px}
+.face .x span[lang="vi"]{display:block;opacity:.75;font-size:15px}
 .face .eyebrow{color:inherit;opacity:.7}
 .ctrl{display:flex;flex-direction:column;gap:10px}
 .prog{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--muted)}
@@ -225,6 +226,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .js [data-reveal]{opacity:0;transform:translateY(12px)}
 .js [data-reveal].show{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
 .skel{padding:56px 0}
+/* Sổ tay and Ôn tập fill in after load: keep their height so the footer does not jump. */
+#book,#review{min-height:440px}
 .skel-h{height:54px;max-width:560px;border-radius:8px;margin-bottom:18px}
 .skel-ln{height:16px;border-radius:6px;margin-bottom:12px}
 .skel-ln.w60{max-width:60%}
@@ -377,9 +380,10 @@ a.btn{text-decoration:none}
 .foot-brand svg{width:54px;flex:none}
 .foot-brand p{margin:0;max-width:300px}
 .foot-brand b{color:var(--ink);font-family:var(--disp);font-size:20px;font-weight:800}
-.foot nav{display:flex;flex-direction:column;gap:8px}
+.foot nav{display:flex;flex-direction:column;gap:2px}
 .foot-h{margin:0 0 2px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.foot nav a{text-decoration:none;width:fit-content}
+.foot nav a{text-decoration:none;width:fit-content;padding:4px 0;min-height:30px;display:inline-flex;align-items:center}
+@media (max-width:720px){.foot nav a{min-height:40px}}
 .foot nav a:hover{color:var(--ink);text-decoration:underline}
 .foot-bottom{grid-column:1 / -1;margin:8px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
 @media (max-width:860px){.foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot-brand{grid-column:1 / -1}}

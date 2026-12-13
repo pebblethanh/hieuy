@@ -238,7 +238,6 @@ function initScene() {
     const sc = sceneById(id);
     box.querySelector("[data-scene-name]").textContent = sc ? sc.name : "Chọn phong cảnh";
     box.querySelector("[data-scene-place]").textContent = sc ? sc.place : "";
-    btn.setAttribute("aria-label", sc ? `Phong cảnh: ${sc.name}, ${sc.place}. Đổi cảnh` : "Chọn phong cảnh");
     menu.querySelectorAll("[data-scene]").forEach((b) => b.hasAttribute("aria-pressed") && b.setAttribute("aria-pressed", String(b.dataset.scene === id)));
   }
   async function show(id) {

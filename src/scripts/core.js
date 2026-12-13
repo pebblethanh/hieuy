@@ -73,7 +73,24 @@ function setUser(u) {
   paintAcct();
   authSubs.forEach((fn) => fn(u));
 }
+/* Supabase is about 60 KB of script that a guest never uses. Load it at start only when there may be a
+   session: one saved by an earlier sign-in, a return from Google, or the sign-in page itself. A guest
+   gets it later, when they press sign in or another tab signs in. */
+const SB_KEY = SUPABASE.url ? `sb-${new URL(SUPABASE.url).hostname.split(".")[0]}-auth-token` : "";
+function maySignedIn() {
+  if (document.body.dataset.page === "login") return true;
+  if (/[#?&](access_token|code|error|error_code|error_description)=/.test(location.search + location.hash)) return true;
+  try { return Object.keys(localStorage).some((k) => k.startsWith(SB_KEY)); } catch { return true; }
+}
+let authStarted = false;
 export function initAuth() {
+  if (!SUPABASE.url || !SUPABASE.anonKey || maySignedIn()) return startAuth();
+  setUser(null);
+  addEventListener("storage", (e) => { if (e.key && e.key.startsWith(SB_KEY) && e.newValue) startAuth(); });
+}
+function startAuth() {
+  if (authStarted) return;
+  authStarted = true;
   supabase().then((sb) => {
     if (!sb) { setUser(null); return; }
     // Supabase fires INITIAL_SESSION right away, then SIGNED_IN / SIGNED_OUT / TOKEN_REFRESHED.

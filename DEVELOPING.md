@@ -20,7 +20,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/store.js` | Notebook storage and sync (favourites, lists, "Câu của tôi", review progress). Read the comment at the top. |
 | `src/lib/remote.js` | The Supabase calls the store makes. |
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. |
-| `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). |
+| `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
 | `src/lib/audio.js`, `scripts/tts/` | Recorded audio: clips in `public/audio`, made with Kokoro. See `scripts/tts/README.md`. |
 | `src/lib/scenes/` | Welcome-page scenes (Hà Nội, Hội An, Paris, New York, London): `meta.js` lists them, `art.js` draws them, served as `/scenes/<id>.svg`. Each has a day and a night (dark theme) look. |
 | `src/config.js` | Supabase URL + publishable key, contact email. |
