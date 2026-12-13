@@ -1,0 +1,12 @@
+import { initCore } from "./core.js";
+
+initCore();
+const page = document.body.dataset.page;
+const load = {
+  home: () => import("./home.js"),
+  entry: () => import("./entry.js"),
+  book: () => import("./book.js"),
+  review: () => import("./review.js"),
+  legal: () => import("./legal.js"),
+}[page];
+if (load) load().then((m) => m.init()).catch((e) => console.error(e));

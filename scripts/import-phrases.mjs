@@ -1,17 +1,31 @@
-// Seeds Supabase `categories` + `entries` from data/phrases.json via the PostgREST API directly
-// (no npm install needed — just Node's built-in fetch). Safe to re-run: upserts by primary key.
+// Copies data/phrases.json into Supabase `categories` + `entries` (upsert by id; safe to re-run).
+// Saved favourites and lists point at these rows, so new entries must reach Supabase before
+// anyone can save them.
 //
-// Usage:
-//   SUPABASE_URL=https://xxxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=ey... node scripts/import-phrases.mjs
+// By hand:  SUPABASE_URL=https://xxxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=... npm run push-content
+// On Vercel: add SUPABASE_SERVICE_ROLE_KEY (and SUPABASE_URL) as environment variables for
+//            Production only; every production deploy then runs this automatically.
 //
-// The service role key is only used here, from your machine. Never put it in assets/supabase-config.js.
-
+// The service-role key bypasses all security rules. Keep it in Vercel's environment settings
+// or your shell, never in the code or in src/config.js.
 import { readFile } from "node:fs/promises";
 
-const URL_ = process.env.SUPABASE_URL;
+const onlyIfConfigured = process.argv.includes("--if-configured");
+const URL_ = process.env.SUPABASE_URL || "https://uknyjzkintfmsbncbbga.supabase.co";
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!URL_ || !KEY) {
-  console.error("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY env vars first.");
+
+if (onlyIfConfigured) {
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+    console.log("push-content: preview deploy, not touching Supabase.");
+    process.exit(0);
+  }
+  if (!KEY) {
+    console.log("push-content: SUPABASE_SERVICE_ROLE_KEY not set, skipping (run `npm run push-content` by hand after adding entries).");
+    process.exit(0);
+  }
+}
+if (!KEY) {
+  console.error("Set SUPABASE_SERVICE_ROLE_KEY (and SUPABASE_URL if not the default) first.");
   process.exit(1);
 }
 
@@ -24,29 +38,26 @@ async function upsert(table, rows) {
       "Content-Type": "application/json",
       apikey: KEY,
       Authorization: `Bearer ${KEY}`,
-      Prefer: "resolution=merge-duplicates,return=minimal"
+      Prefer: "resolution=merge-duplicates,return=minimal",
     },
-    body: JSON.stringify(rows)
+    body: JSON.stringify(rows),
   });
   if (!res.ok) throw new Error(`${table}: ${res.status} ${await res.text()}`);
 }
 
 const categories = data.categories.map((c, i) => ({ id: c.id, name: c.name, sort: i }));
 const entries = data.entries.map((e) => ({
-  id: e.id,
-  category_id: e.c,
-  kind: e.t,
-  register: e.r,
-  advanced: !!e.adv,
-  en: e.en,
-  ipa: e.ipa || null,
-  vi: e.vi,
-  use_note: e.use,
-  examples: e.ex,
-  similar_phrases: e.sim
+  id: e.id, category_id: e.c, kind: e.t, register: e.r, advanced: !!e.adv,
+  en: e.en, ipa: e.ipa || null, vi: e.vi, use_note: e.use, examples: e.ex, similar_phrases: e.sim,
+  updated_at: new Date().toISOString(),
 }));
 
-await upsert("categories", categories);
-console.log(`categories: ${categories.length} upserted`);
-await upsert("entries", entries);
-console.log(`entries: ${entries.length} upserted`);
+try {
+  await upsert("categories", categories);
+  await upsert("entries", entries);
+  console.log(`push-content: ${categories.length} categories, ${entries.length} entries upserted to Supabase.`);
+} catch (err) {
+  // Fail the deploy: shipping entries the database doesn't know would make saving them fail.
+  console.error("push-content failed: " + err.message);
+  process.exit(1);
+}

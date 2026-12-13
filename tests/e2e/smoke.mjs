@@ -1,0 +1,143 @@
+// Browser smoke test against a built site: `npm run build && npx astro preview` then
+//   BASE=http://localhost:4321 node tests/e2e/smoke.mjs [screenshot-dir]
+// Exercises the guest flows end to end (sign-in needs a real Google account, so the sync
+// engine is covered by tests/store.test.js instead).
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright"); // the globally installed copy
+
+const BASE = process.env.BASE || "http://localhost:4321";
+const SHOTS = process.argv[2];
+let failed = 0;
+const ok = (name, cond, extra = "") => { console.log(`${cond ? "ok  " : "FAIL"} ${name}${extra ? " — " + extra : ""}`); if (!cond) failed++; };
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const page = await ctx.newPage();
+const errors = [];
+page.on("console", (m) => { if (m.type() === "error" && !/fonts\.g|supabase\.co|_vercel/.test(m.text())) errors.push(m.text()); });
+page.on("pageerror", (e) => errors.push(String(e)));
+
+// --- home + search
+await page.goto(BASE + "/");
+ok("home: today's date filled in", /\d+\/\d+/.test(await page.textContent("[data-today-date]")));
+await page.fill("#q", "khong gap");
+await page.waitForSelector("#results .er");
+ok("search: accent-free Vietnamese finds 'No rush.' first", (await page.textContent("#results .er .hw")) === "No rush.");
+await page.waitForFunction(() => location.search.includes("q="));
+ok("search: query kept in the address bar", page.url().includes("q=khong+gap"));
+await page.goto(BASE + "/?q=got%20it");
+await page.waitForSelector("#results .er");
+ok("search: ?q= link opens with results", (await page.textContent("#results .er .hw")) === "Got it.");
+await page.fill("#q", "zzzqqq");
+await page.waitForSelector("#results .empty");
+ok("search: no result offers to save to notebook", (await page.getAttribute("#results .empty a", "href")).startsWith("/so-tay?add="));
+
+// --- old #hash links
+await page.goto(BASE + "/#e-nhan-03");
+await page.waitForURL("**/e/no-rush");
+ok("legacy: /#e-nhan-03 → /e/no-rush", page.url().endsWith("/e/no-rush"));
+await page.goto(BASE + "/#chu-de");
+await page.waitForURL("**/chu-de");
+ok("legacy: /#chu-de → /chu-de", page.url().endsWith("/chu-de"));
+
+// --- entry page
+await page.goto(BASE + "/e/no-rush");
+ok("entry: has IPA", (await page.textContent(".ipa")).startsWith("/"));
+ok("entry: title", (await page.title()) === "No rush nghĩa là gì? · HieuY");
+const fav = page.locator("[data-fav]");
+await fav.focus();
+await page.keyboard.press("Enter");
+ok("entry: favourite toggles", (await fav.getAttribute("aria-pressed")) === "true");
+ok("entry: keyboard focus stays on the button", await fav.evaluate((el) => el === document.activeElement));
+await page.click("[data-sheet]");
+await page.fill("#sheet input[name=nl]", "Đi làm");
+await page.press("#sheet input[name=nl]", "Enter");
+await page.waitForSelector("#sheet input[type=checkbox]");
+ok("entry: new list created and ticked", await page.isChecked("#sheet input[type=checkbox]"));
+await page.reload();
+ok("entry: favourite survives reload", (await fav.getAttribute("aria-pressed")) === "true");
+
+// --- notebook
+await page.goto(BASE + "/so-tay");
+await page.waitForSelector("#book .tabs");
+ok("notebook: favourite listed", (await page.textContent("#book .er .hw")) === "No rush.");
+ok("notebook: signed-out notice shown", await page.isVisible("#book .notice"));
+await page.click("#book [data-bt]:has-text('Đi làm')");
+ok("notebook: list tab shows its entry", (await page.textContent("#book .er .hw")) === "No rush.");
+await page.goto(BASE + "/so-tay?add=" + encodeURIComponent("trễ hẹn rồi"));
+await page.waitForSelector("#addf");
+ok("notebook: ?add= opens the form prefilled", (await page.inputValue("#addf [name=vi]")) === "trễ hẹn rồi");
+await page.click("#addf button[type=submit]");
+await page.waitForSelector("#book .mine");
+ok("notebook: phrase saved", (await page.textContent("#book .mine .vi")) === "trễ hẹn rồi");
+await page.click("#book [data-edit]");
+await page.fill("#addf [name=en]", "I'm running late.");
+await page.click("#addf button[type=submit]");
+await page.waitForSelector("#book .mine .en");
+ok("notebook: phrase edited", (await page.textContent("#book .mine .en")) === "I'm running late.");
+ok("notebook: only one copy after edit", (await page.locator("#book .mine").count()) === 1);
+
+// --- review
+await page.goto(BASE + "/on-tap");
+await page.waitForSelector("#card");
+const stats0 = await page.textContent(".rv-stats");
+await page.keyboard.press("Space");
+await page.waitForSelector("[data-grade]");
+ok("review: Space flips the card", await page.isVisible("[data-grade='1']"));
+await page.keyboard.press("2");
+await page.waitForFunction(() => document.querySelector(".prog") && document.querySelector(".prog").textContent.startsWith("02"));
+const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:guest")).review);
+ok("review: answer saved with a due date", Object.values(stored).some((r) => r.b === 1 && /^\d{4}-\d\d-\d\d$/.test(r.d)));
+await page.keyboard.press("Space");
+await page.keyboard.press("1");
+ok("review: stats line present", stats0.includes("đến hạn"));
+
+// --- upgrade from the old storage format
+await page.evaluate(() => {
+  localStorage.clear();
+  localStorage.setItem("hieuy-v1", JSON.stringify({ fav: ["chao-01"], lists: [{ id: "l1", name: "Cũ", items: ["chao-02"] }], mine: [] }));
+});
+await page.goto(BASE + "/so-tay");
+await page.waitForSelector("#book .er");
+ok("upgrade: old notebook carried over", (await page.textContent("#book .er .hw")) === "How's it going?");
+ok("upgrade: old key removed", (await page.evaluate(() => localStorage.getItem("hieuy-v1"))) === null);
+
+// --- dark mode header
+await page.goto(BASE + "/");
+await page.click("#themeBtn");
+const hdr = await page.$eval(".site-h", (el) => getComputedStyle(el).backgroundColor);
+ok("dark mode: header is dark", /rgba?\((1\d|2\d|[0-9]),/.test(hdr) || hdr.includes("color(srgb 0.0"), hdr);
+if (SHOTS) {
+  await page.screenshot({ path: `${SHOTS}/home-dark.png` });
+  await page.click("#themeBtn");
+  await page.screenshot({ path: `${SHOTS}/home.png` });
+  await page.goto(BASE + "/e/no-rush"); await page.waitForTimeout(600);
+  await page.screenshot({ path: `${SHOTS}/entry.png`, fullPage: true });
+  await page.goto(BASE + "/on-tap"); await page.waitForSelector("#card");
+  await page.screenshot({ path: `${SHOTS}/review.png` });
+  await page.click("#card"); await page.waitForTimeout(700);
+  await page.screenshot({ path: `${SHOTS}/review-back.png` });
+  await page.goto(BASE + "/so-tay"); await page.waitForTimeout(400);
+  await page.screenshot({ path: `${SHOTS}/notebook.png` });
+}
+
+// --- works without JavaScript (search engines, slow phones)
+const nojs = await browser.newContext({ javaScriptEnabled: false });
+const p2 = await nojs.newPage();
+await p2.goto(BASE + "/e/no-rush");
+ok("no-JS: entry readable (examples visible)", (await p2.$eval(".exs li", (el) => getComputedStyle(el).opacity)) === "1");
+await p2.goto(BASE + "/chu-de/cafe");
+ok("no-JS: category lists entries", (await p2.locator(".er").count()) >= 10);
+
+// --- mobile layout
+const mob = await browser.newContext({ viewport: { width: 375, height: 760 } });
+const p3 = await mob.newPage();
+await p3.goto(BASE + "/e/thats-a-deal-breaker-for-me");
+const overflow = await p3.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+ok("mobile: no sideways scrolling", overflow <= 0, `overflow ${overflow}px`);
+if (SHOTS) await p3.screenshot({ path: `${SHOTS}/entry-mobile.png` });
+
+ok("no JavaScript errors in the console", errors.length === 0, errors.slice(0, 3).join(" | "));
+await browser.close();
+console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed");
+process.exit(failed ? 1 : 0);

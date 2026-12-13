@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import { PH, CATS, catOf, byCat, catUrl } from "../../lib/content.js";
+import { SPK, HEART, tags, entryUrl } from "../../lib/views.js";
+import { num } from "../../lib/text.js";
+
+export function getStaticPaths() {
+  return PH.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const c = catOf(p.c);
+const list = byCat(p.c);
+const k = list.indexOf(p);
+const prev = list[(k - 1 + list.length) % list.length];
+const next = list[(k + 1) % list.length];
+const site = Astro.site.href.replace(/\/$/, "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  name: p.en,
+  description: `${p.vi.replace(/[.!?…]+$/, "")}. ${p.use}`,
+  inLanguage: "en",
+  url: site + entryUrl(p),
+  inDefinedTermSet: { "@type": "DefinedTermSet", name: `HieuY · ${c.name}`, url: site + catUrl(c) },
+};
+---
+<Base page="entry" title={`${p.en.replace(/[.!?…]+$/, "")} nghĩa là gì?`} ogType="article" jsonLd={jsonLd}
+  description={`“${p.en}” nghĩa là “${p.vi}”. ${p.use} Ví dụ: ${p.ex[0][0]}`}>
+  <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / <a href={catUrl(c)}>{c.name}</a></nav>
+  <article class="entry" data-id={p.id}>
+    <div class="top">
+      <div class="tags" set:html={tags(p)} />
+      <h1 class="hw" lang="en">{p.en}</h1>
+      <div class="ipa-row">
+        {p.ipa && <span class="ipa" lang="en-fonipa">{p.ipa}</span>}
+        <button type="button" class="play" data-say={p.en}><Fragment set:html={SPK} />Nghe phát âm</button>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="meaning">{p.vi}</p>
+        <div class="note"><span class="seal">Dùng khi</span><span>{p.use}</span></div>
+        <h2 class="lab">Ví dụ</h2>
+        <ol class="exs">
+          {p.ex.map((e, i) => (
+            <li data-reveal>
+              <span class="n">{num(i)}</span>
+              <div><p class="e" lang="en">{e[0]}</p><p class="v">{e[1]}</p></div>
+              <button type="button" class="play sm" data-say={e[0]} aria-label={`Nghe câu ví dụ ${i + 1}`}><Fragment set:html={SPK} /></button>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <aside class="side" aria-label="Lưu và liên quan">
+        <button type="button" class="btn" data-fav={p.id} aria-pressed="false"><Fragment set:html={HEART} /><span>Lưu vào yêu thích</span></button>
+        <button type="button" class="btn pri" data-sheet aria-expanded="false" aria-controls="sheet">Thêm vào danh sách</button>
+        <div class="sheet" id="sheet" hidden></div>
+        {p.sim.length > 0 && <>
+          <h3 class="lab" style="margin-top:22px">Cách nói tương tự</h3>
+          <div class="chips">
+            {p.sim.map((s) => <button type="button" class="chip" data-say={s} lang="en"><Fragment set:html={SPK} />{s}</button>)}
+          </div>
+        </>}
+        <h3 class="lab" style="margin-top:22px">Cùng chủ đề</h3>
+        <ul class="mini">
+          {list.filter((x) => x !== p).map((x) => <li><a href={entryUrl(x)} data-hw={x.id} lang="en">{x.en}</a></li>)}
+        </ul>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Mục trước và sau">
+      <a href={entryUrl(prev)} data-hw={prev.id}><span>← Trước</span><b lang="en">{prev.en}</b></a>
+      <a href={entryUrl(next)} data-hw={next.id}><span>Tiếp →</span><b lang="en">{next.en}</b></a>
+    </nav>
+  </article>
+</Base>

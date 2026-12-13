@@ -1,0 +1,286 @@
+/* Shared browser code: the notebook store, sign-in, account menu, theme, speech, toasts. */
+import { createStore } from "../lib/store.js";
+import { createRemote } from "../lib/remote.js";
+import { SUPABASE } from "../config.js";
+import { esc } from "../lib/text.js";
+import { hoi } from "../lib/views.js";
+
+/* ---------- Supabase (loaded lazily so pages paint without it) ---------- */
+let sbPromise = null;
+export function supabase() {
+  if (!SUPABASE.url || !SUPABASE.anonKey) return Promise.resolve(null);
+  sbPromise ||= import("@supabase/supabase-js")
+    .then(({ createClient }) => createClient(SUPABASE.url, SUPABASE.anonKey))
+    .catch(() => null);
+  return sbPromise;
+}
+const lazyRemote = {
+  async pull(uid) { const sb = await supabase(); if (!sb) throw new Error("no backend"); return createRemote(sb).pull(uid); },
+  async send(uid, op) { const sb = await supabase(); if (!sb) throw new Error("no backend"); return createRemote(sb).send(uid, op); },
+};
+
+/* ---------- store ---------- */
+const subs = new Set();
+export function onState(fn) { subs.add(fn); return () => subs.delete(fn); }
+export const store = createStore({
+  storage: window.localStorage,
+  remote: lazyRemote,
+  locks: navigator.locks || null,
+  onChange: (s) => subs.forEach((fn) => { try { fn(s); } catch (e) { console.error(e); } }),
+  onNotice: (kind, info) => {
+    if (kind === "drop") { console.warn("HieuY: server refused a change", info); toast("Một thay đổi không lưu lên máy chủ được"); }
+    if (kind === "merged") toast("Đã gộp sổ tay trên máy này vào tài khoản");
+    if (kind === "offline") toast("Đang ngoại tuyến. Thay đổi sẽ đồng bộ khi có mạng");
+    paintAcct();
+  },
+});
+addEventListener("online", () => { store.flush(); store.pull(); });
+addEventListener("storage", (e) => store.onStorage(e.key));
+let lastPull = Date.now();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && store.uid && Date.now() - lastPull > 60000) { lastPull = Date.now(); store.pull(); }
+});
+
+/* ---------- auth ---------- */
+let user = null, authKnown = false, acctOpen = false;
+export const currentUser = () => user;
+const authSubs = new Set();
+export function onAuth(fn) { authSubs.add(fn); if (authKnown) fn(user); }
+
+function setUser(u) {
+  user = u;
+  authKnown = true;
+  if (!u) store.migrateGuestV1();
+  store.setUser(u).finally(paintAcct);
+  paintAcct();
+  authSubs.forEach((fn) => fn(u));
+}
+export function initAuth() {
+  supabase().then((sb) => {
+    if (!sb) { setUser(null); return; }
+    // Supabase fires INITIAL_SESSION right away, then SIGNED_IN / SIGNED_OUT / TOKEN_REFRESHED.
+    // Supabase calls must not run inside this callback, hence setTimeout.
+    sb.auth.onAuthStateChange((_evt, session) => {
+      const u = (session && session.user) || null;
+      setTimeout(() => { if ((u && u.id) !== (user && user.id) || !authKnown) setUser(u); else { user = u; paintAcct(); } }, 0);
+    });
+  });
+}
+export async function signIn() {
+  const sb = await supabase();
+  if (!sb) return toast("Chưa kết nối được máy chủ đăng nhập");
+  const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
+  if (error) toast("Không mở được trang đăng nhập Google");
+}
+export async function signOut() {
+  const sb = await supabase();
+  if (!sb || !user) return;
+  const uid = user.id;
+  const left = await store.settle();
+  if (left && !confirm(`Còn ${left} thay đổi chưa đồng bộ được (có thể do mất mạng). Đăng xuất bây giờ sẽ mất các thay đổi này. Vẫn đăng xuất?`)) return;
+  await sb.auth.signOut().catch(() => {});
+  store.forget(uid);
+  setUser(null);
+  toast("Đã đăng xuất");
+}
+export async function deleteAccount() {
+  const sb = await supabase();
+  if (!sb || !user) return false;
+  const uid = user.id;
+  const { error } = await sb.rpc("delete_my_account");
+  if (error) {
+    console.error(error);
+    toast("Chưa xóa được tài khoản. Hãy thử lại sau");
+    return false;
+  }
+  await sb.auth.signOut({ scope: "local" }).catch(() => {});
+  store.forget(uid);
+  setUser(null);
+  return true;
+}
+
+/* ---------- account menu (a disclosure: button + panel) ---------- */
+export function paintAcct() {
+  const el = document.getElementById("acct");
+  if (!el) return;
+  if (!SUPABASE.url) { el.innerHTML = ""; return; }
+  if (!authKnown) { el.innerHTML = ""; return; }
+  if (!user) {
+    el.innerHTML = '<button type="button" class="btn sm" data-signin>Đăng nhập Google</button>';
+    return;
+  }
+  const md = user.user_metadata || {};
+  const name = md.full_name || md.name || user.email || "Bạn";
+  const pic = md.avatar_url && /^https:\/\//.test(md.avatar_url) ? md.avatar_url : "";
+  const avatar = pic ? `<img src="${esc(pic)}" alt="" width="26" height="26" referrerpolicy="no-referrer">` : `<span class="av">${esc(name.charAt(0).toUpperCase())}</span>`;
+  const pending = store.pending;
+  const status = pending ? `Đang chờ đồng bộ ${pending} thay đổi` : store.synced ? "Sổ tay đã đồng bộ" : "Đang đồng bộ…";
+  const focusedInside = el.contains(document.activeElement) && document.activeElement.dataset.accttoggle != null;
+  el.innerHTML = `<div class="acct-wrap">
+    <button type="button" class="acct-btn" data-accttoggle aria-expanded="${acctOpen}" aria-controls="acct-menu" aria-label="Tài khoản: ${esc(name)}" title="${esc(name)}">${avatar}</button>
+    <div class="acct-menu" id="acct-menu"${acctOpen ? "" : " hidden"}>
+      <div class="acct-who"><span class="acct-avatar-lg">${avatar}</span><span><b>${esc(name)}</b>${user.email ? `<small>${esc(user.email)}</small>` : ""}</span></div>
+      <p class="acct-note">${status}</p>
+      <a class="acct-item" href="/so-tay">Sổ tay của bạn</a>
+      <a class="acct-item" href="/rieng-tu#xoa-tai-khoan">Quyền riêng tư và tài khoản</a>
+      <button type="button" class="acct-item" data-signout>Đăng xuất</button>
+    </div></div>`;
+  if (focusedInside) el.querySelector("[data-accttoggle]").focus();
+}
+onState(() => { if (acctOpen) paintAcct(); });
+function setAcctOpen(open, focusBtn) {
+  acctOpen = open;
+  paintAcct();
+  if (focusBtn) document.querySelector("[data-accttoggle]")?.focus();
+  else if (open) document.querySelector("#acct-menu .acct-item")?.focus();
+}
+
+/* ---------- theme ---------- */
+const curTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+export function paintThemeBtn() {
+  const b = document.getElementById("themeBtn");
+  if (!b) return;
+  const dark = curTheme() === "dark";
+  b.setAttribute("aria-pressed", String(dark));
+  b.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+}
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("hieuy-theme", t); } catch { /* ignore */ }
+  paintThemeBtn();
+}
+
+/* ---------- toast ---------- */
+let tt = null;
+export function toast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.innerHTML = hoi("happy") + "<span>" + esc(msg) + "</span>";
+  t.classList.add("show");
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------- speech: pick the best English voice the device has ---------- */
+let voice = null, voicesLoaded = false, warned = false;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const all = speechSynthesis.getVoices();
+  if (!all.length) return;
+  voicesLoaded = true;
+  const en = all.filter((v) => /^en([-_]|$)/i.test(v.lang));
+  const score = (v) => (/^en[-_]US/i.test(v.lang) ? 4 : /^en[-_](GB|AU|CA)/i.test(v.lang) ? 2 : 0)
+    + (/natural|neural|premium|enhanced|google us english|samantha|aria|jenny|ava|allison/i.test(v.name) ? 5 : 0)
+    + (v.localService ? 1 : 0);
+  voice = en.sort((a, b) => score(b) - score(a))[0] || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
+let playing = null;
+export function speak(text, btn) {
+  if (!("speechSynthesis" in window)) return toast("Trình duyệt này chưa hỗ trợ đọc to");
+  if (voicesLoaded && !voice && !warned) { warned = true; toast("Máy chưa có giọng đọc tiếng Anh. Hãy thêm trong Cài đặt › Ngôn ngữ"); }
+  const u = new SpeechSynthesisUtterance(String(text).replace(/…/g, "").replace(/\s—\s/g, ". "));
+  u.lang = voice ? voice.lang : "en-US";
+  if (voice) u.voice = voice;
+  u.rate = 0.92;
+  if (playing) playing.classList.remove("ing");
+  if (btn) {
+    btn.classList.add("ing");
+    playing = btn;
+    u.onend = u.onerror = () => btn.classList.remove("ing");
+  }
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+/* ---------- DOM helpers ---------- */
+/** Replace an element's content without losing keyboard focus on the control you were using. */
+export function renderInto(el, html) {
+  const a = document.activeElement;
+  let sel = null;
+  if (a && a !== document.body && el.contains(a)) {
+    if (a.id) sel = "#" + CSS.escape(a.id);
+    else {
+      const attrs = [...a.attributes].filter((x) => x.name.startsWith("data-") || x.name === "name");
+      if (attrs.length) sel = a.tagName.toLowerCase() + attrs.map((x) => `[${x.name}="${CSS.escape(x.value)}"]`).join("");
+    }
+  }
+  el.innerHTML = html;
+  if (sel) el.querySelector(sel)?.focus({ preventScroll: true });
+  reveal(el);
+}
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let io = null;
+export function reveal(root = document) {
+  const els = root.querySelectorAll("[data-reveal]:not(.show)");
+  if (!els.length) return;
+  if (reduce || !("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("show")); return; }
+  io ||= new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+  els.forEach((el) => io.observe(el));
+}
+
+/** Red dot on rows the visitor has saved. */
+export function markSaved(root = document) {
+  const fav = new Set(store.state.fav);
+  root.querySelectorAll("a.er[data-hw]").forEach((a) => {
+    const tg = a.querySelector(".tg");
+    const dot = tg && tg.querySelector(".saved-dot");
+    const want = fav.has(a.dataset.hw);
+    if (want && !dot) tg.insertAdjacentHTML("afterbegin", '<span class="saved-dot" title="Đã lưu"></span>');
+    if (!want && dot) dot.remove();
+  });
+}
+
+let phrasesP = null;
+export function loadPhrases() {
+  phrasesP ||= fetch("/phrases.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => ({ ...d, byId: new Map(d.entries.map((p) => [p.id, p])) }))
+    .catch((e) => { phrasesP = null; throw e; });
+  return phrasesP;
+}
+
+/* ---------- global wiring ---------- */
+export function initCore() {
+  paintThemeBtn();
+  reveal();
+  markSaved();
+  onState(() => markSaved());
+  initAuth();
+
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (acctOpen && !t.closest("#acct")) setAcctOpen(false);
+    const a = t.closest("a[data-hw]");
+    if (a) {
+      // Name the headword so the browser morphs it into the next page's title.
+      if (!document.querySelector(".entry")) {
+        document.querySelectorAll("[data-hwid]").forEach((x) => (x.style.viewTransitionName = ""));
+        const hw = a.querySelector("[data-hwid]") || (a.hasAttribute("data-hwid") ? a : null);
+        if (hw) hw.style.viewTransitionName = "hw";
+      }
+      return;
+    }
+    const b = t.closest("button");
+    if (!b) return;
+    const d = b.dataset;
+    if (b.id === "themeBtn") return applyTheme(curTheme() === "dark" ? "light" : "dark");
+    if (d.accttoggle != null) return setAcctOpen(!acctOpen);
+    if (d.signin != null) return signIn();
+    if (d.signout != null) { setAcctOpen(false); return signOut(); }
+    if (d.say) return speak(d.say, b);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && acctOpen) setAcctOpen(false, true);
+  });
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) document.querySelectorAll("[data-hwid]").forEach((x) => (x.style.viewTransitionName = ""));
+  });
+  if ("serviceWorker" in navigator && location.hostname !== "localhost") {
+    addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  }
+}

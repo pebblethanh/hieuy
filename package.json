@@ -1,0 +1,27 @@
+{
+  "name": "hieuy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-data.mjs && node scripts/import-phrases.mjs --if-configured && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "check-data": "node scripts/check-data.mjs",
+    "export-csv": "node scripts/phrases-csv.mjs export",
+    "import-csv": "node scripts/phrases-csv.mjs import",
+    "push-content": "node scripts/import-phrases.mjs",
+    "test:sql": "tests/sql/run.sh"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@supabase/supabase-js": "^2.120.0",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

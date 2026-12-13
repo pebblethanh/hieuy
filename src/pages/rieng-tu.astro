@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../config.js";
+const updated = "13/12/2026";
+---
+<Base page="legal" title="Quyền riêng tư" description="HieuY lưu gì, lưu ở đâu, và cách bạn xóa dữ liệu của mình.">
+  <div class="pagehead"><p class="eyebrow">Cập nhật {updated}</p><h1 class="display">Quyền riêng tư</h1><p>HieuY lưu ít nhất có thể, chỉ để sổ tay của bạn đi theo bạn.</p></div>
+  <div class="prose">
+    <h2>Khi bạn không đăng nhập</h2>
+    <p>Mục yêu thích, danh sách, “Câu của tôi” và tiến độ ôn tập chỉ nằm trong trình duyệt trên máy bạn. Chúng không được gửi đi đâu cả.</p>
+
+    <h2>Khi bạn đăng nhập bằng Google</h2>
+    <ul>
+      <li>Google cho HieuY biết <b>tên, email và ảnh đại diện</b> của bạn. HieuY không nhận mật khẩu Google của bạn.</li>
+      <li>Sổ tay của bạn được lưu trên <b>Supabase</b> (dịch vụ đăng nhập và cơ sở dữ liệu mà HieuY dùng) để đồng bộ giữa các máy. Chỉ tài khoản của bạn đọc và sửa được dữ liệu này.</li>
+      <li>Những gì bạn lưu trước khi đăng nhập trên máy đó sẽ được gộp vào tài khoản.</li>
+      <li>Khi bạn đăng xuất, bản sao sổ tay trên máy đó bị xóa. Người dùng chung máy sau bạn sẽ không thấy.</li>
+    </ul>
+
+    <h2>Những dịch vụ khác trang dùng</h2>
+    <ul>
+      <li><b>Vercel</b> phục vụ trang web và đếm lượt xem trang ẩn danh (Vercel Web Analytics, không dùng cookie, không nhận diện từng người).</li>
+      <li><b>Google Fonts</b> cung cấp phông chữ; Google nhận địa chỉ IP của bạn khi tải phông.</li>
+      <li>Nút “Nghe” dùng giọng đọc có sẵn trong trình duyệt. Một số trình duyệt (ví dụ Chrome) dùng giọng đọc trực tuyến của nhà sản xuất trình duyệt, khi đó câu được đọc sẽ gửi tới họ.</li>
+    </ul>
+    <p>HieuY không bán dữ liệu, không chạy quảng cáo, và không chia sẻ dữ liệu của bạn với ai ngoài các dịch vụ trên.</p>
+
+    <h2 id="xoa-tai-khoan">Xóa dữ liệu và tài khoản</h2>
+    <p>Bạn có thể xóa từng mục trong Sổ tay bất cứ lúc nào. Xóa tài khoản sẽ xóa vĩnh viễn tài khoản cùng toàn bộ sổ tay và tiến độ ôn tập trên máy chủ. Không khôi phục được.</p>
+    <div id="delete-area"><p class="hint">Đăng nhập để xóa tài khoản của bạn.</p></div>
+
+    <h2>Liên hệ</h2>
+    {CONTACT_EMAIL
+      ? <p>Câu hỏi về quyền riêng tư, hoặc muốn xóa dữ liệu mà không đăng nhập được: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      : <p>Câu hỏi về quyền riêng tư: hãy dùng nút xóa tài khoản ở trên, hoặc liên hệ người vận hành HieuY.</p>}
+  </div>
+</Base>
