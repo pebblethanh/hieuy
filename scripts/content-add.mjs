@@ -97,7 +97,13 @@ problems.push(...validatePhrases(after));
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 
 // ---- SQL
-const q = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+// Text with a semicolon is written as a U&'' string with the semicolon escaped (\003B): the
+// Supabase SQL Editor splits scripts at every semicolon, even inside quotes. Postgres reads it
+// back as the same text.
+const q = (s) => {
+  s = String(s).replace(/'/g, "''");
+  return s.includes(";") ? "U&'" + s.replace(/\\/g, "\\\\").replace(/;/g, "\\003B") + "'" : "'" + s + "'";
+};
 const arr = (a) => (a && a.length ? `array[${a.map(q).join(",")}]::text[]` : "'{}'::text[]");
 const rows = (list) => list.join(",\n  ");
 const counts = Object.entries(add).map(([c, l]) => `${c} +${l.length}`).join(", ");
@@ -129,6 +135,9 @@ update entries set sort = sort where false;
 
 commit;
 `;
+// Every semicolon must end a statement (end of line), or the SQL Editor will cut the script there.
+const stray = sql.split("\n").filter((l) => !l.startsWith("--") && /;./.test(l));
+if (stray.length) { console.error(`Semicolon inside a statement:\n${stray[0].slice(0, 120)}`); process.exit(1); }
 await writeFile(path.resolve(outArg), sql);
 await writeFile(FIXTURE, JSON.stringify(after, null, 1) + "\n");
 console.log(`OK: ${after.categories.length} topics, ${after.entries.length} entries (${fresh.length} in this batch: ${counts}). Wrote ${outArg} and the test fixture.`);
