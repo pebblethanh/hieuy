@@ -20,7 +20,7 @@ page.on("pageerror", (e) => errors.push(String(e)));
 // --- welcome page
 await page.goto(BASE + "/");
 ok("welcome: today's date filled in", /\d+\/\d+/.test(await page.textContent("[data-today-date]")));
-ok("welcome: how-it-works, topics and sign-in invitation", (await page.locator(".steps li").count()) === 3 && (await page.locator(".index li").count()) >= 10 && await page.isVisible(".band a[href='/dang-nhap']"));
+ok("welcome: how-it-works, topics and sign-in invitation", (await page.locator(".steps li").count()) === 3 && (await page.locator(".index li").count()) === 8 && /Xem cả \d+ chủ đề/.test(await page.textContent(".sec-h a[href='/chu-de']")) && await page.isVisible(".band a[href='/dang-nhap']"));
 ok("welcome: footer has link columns", (await page.locator(".foot nav").count()) === 3 && await page.isVisible(".foot a[href='/gioi-thieu']"));
 await page.fill("#hq", "cam on");
 await page.press("#hq", "Enter");

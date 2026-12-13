@@ -26,6 +26,7 @@ export function rowToEntry(r) {
   e.en = r.en;
   if (r.ipa) e.ipa = r.ipa;
   e.vi = r.vi;
+  if (Array.isArray(r.vi_alts) && r.vi_alts.length) e.alts = r.vi_alts;
   e.use = r.use_note;
   e.ex = r.examples || [];
   e.sim = r.similar_phrases || [];
@@ -46,10 +47,16 @@ export async function loadContent({ url = process.env.SUPABASE_URL || SUPABASE.u
     return data;
   }
   const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const cols = "id,slug,category_id,kind,register,advanced,en,ipa,vi,use_note,examples,similar_phrases,sort";
+  const entOrder = [["sort", { ascending: true, nullsFirst: false }], ["id", { ascending: true }]];
   const [cats, ents] = await Promise.all([
     all(sb, "categories", "id,name,sort", [["sort", { ascending: true }], ["id", { ascending: true }]]),
-    all(sb, "entries", "id,slug,category_id,kind,register,advanced,en,ipa,vi,use_note,examples,similar_phrases,sort",
-      [["sort", { ascending: true, nullsFirst: false }], ["id", { ascending: true }]]),
+    // vi_alts (other Vietnamese ways to say it) arrived later: build without it until the
+    // migration that adds it has been run.
+    all(sb, "entries", cols + ",vi_alts", entOrder).catch((e) => {
+      if (/vi_alts/.test(e.message)) return all(sb, "entries", cols, entOrder);
+      throw e;
+    }),
   ]);
   const order = new Map(cats.map((c, i) => [c.id, i]));
   const data = {

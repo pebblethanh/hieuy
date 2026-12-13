@@ -97,6 +97,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:28px}
 @media (max-width:900px){.cols{grid-template-columns:1fr;gap:28px}}
 .meaning{font-size:clamp(21px,2.2vw,26px);font-weight:600;margin:0;line-height:1.35}
+.alts{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin:12px 0 0;font-size:15px}
+.alts-h{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.alt{padding:2px 9px;border:1px dashed var(--line);border-radius:999px;color:var(--ink);background:var(--sheet)}
 .note{display:flex;gap:14px;align-items:flex-start;margin:22px 0 0;padding:14px 16px;background:var(--sheet);border:1px solid var(--line);border-radius:4px}
 .seal{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);background:var(--red);padding:4px 7px;border-radius:3px;transform:rotate(-3deg);margin-top:2px}
 .lab{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:36px 0 12px}

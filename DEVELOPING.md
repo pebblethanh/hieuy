@@ -35,6 +35,12 @@ save, so a change is live about a minute later.
   `register` (1 thân mật, 2 trung tính, 3 trang trọng), `en`, `vi`, `use_note`, `examples`
   (`[["English", "Tiếng Việt"], ...]`) and `similar_phrases`. Leave `slug` empty: it is made
   from the English text. `sort` sets the order within a topic (empty = last).
+- **`vi_alts`: the other ways Vietnamese people say it.** This is what makes search work for
+  real queries: someone types “bận quá”, “toang” or “seen không rep”, not the textbook meaning.
+  Add the everyday, spoken and social-media wordings (3–6 is plenty). They show on the entry
+  page as “Người Việt cũng nói”. Teen-code spellings (khum, ko, j, z, đc, ny…) are understood by
+  search already (`src/lib/search.js`), so there's no need to list those.
+- **Write the Vietnamese the way people talk.** Casual phrases use “mình”, not “tôi”.
 - **Don't change a `slug`** once an entry is live: it is the page address.
 - **Don't delete entries** people may have saved; their favourites and list items go with them.
 - If an edit has a problem (an example without a translation, say), the rebuild stops and the
@@ -45,7 +51,14 @@ Automatic rebuilds need a Vercel deploy hook stored in the database once; see
 `supabase/migrations/20261214b_rebuild_on_content_change.sql`. Without it, redeploy from
 Vercel by hand after editing.
 
-`tests/fixtures/phrases.json` is a snapshot used by the tests only; the site never reads it.
+`tests/fixtures/phrases.json` is a snapshot used by the tests and offline builds
+(`HIEUY_CONTENT_FILE=tests/fixtures/phrases.json npm run build`); the live site never reads it.
+
+**Big batches** are easier to write and review as files than in the Table Editor:
+`supabase/content/*.mjs` hold the everyday-Vietnamese topics added in December 2026 and the
+fixes to the first 100 entries. `npm run content-sql` checks them and writes
+`supabase/migrations/20261215_everyday_content.sql` (run that in the SQL Editor) and the
+fixture. Fixes only apply where the text is still the original, so your own edits are kept.
 
 ## Database changes
 

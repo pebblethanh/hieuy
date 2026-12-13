@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "check-content": "node scripts/check-content.mjs",
+    "content-sql": "node scripts/content-sql.mjs",
     "test:sql": "tests/sql/run.sh"
   },
   "dependencies": {

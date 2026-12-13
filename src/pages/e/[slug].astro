@@ -25,7 +25,7 @@ const jsonLd = {
 };
 ---
 <Base page="entry" title={`${p.en.replace(/[.!?…]+$/, "")} nghĩa là gì?`} ogType="article" jsonLd={jsonLd}
-  description={`“${p.en}” nghĩa là “${p.vi}”. ${p.use} Ví dụ: ${p.ex[0][0]}`}>
+  description={`“${p.en}” nghĩa là “${p.vi}”${p.alts && p.alts.length ? ` (${p.alts.slice(0, 3).join(", ")})` : ""}. ${p.use} Ví dụ: ${p.ex[0][0]}`}>
   <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / <a href={catUrl(c)}>{c.name}</a></nav>
   <article class="entry" data-id={p.id}>
     <div class="top">
@@ -39,6 +39,9 @@ const jsonLd = {
     <div class="cols">
       <div>
         <p class="meaning">{p.vi}</p>
+        {p.alts && p.alts.length > 0 && (
+          <p class="alts"><span class="alts-h">Người Việt cũng nói</span>{p.alts.map((a) => <span class="alt">{a}</span>)}</p>
+        )}
         <div class="note"><span class="seal">Dùng khi</span><span>{p.use}</span></div>
         <h2 class="lab">Ví dụ</h2>
         <ol class="exs">

@@ -38,6 +38,8 @@ export function validatePhrases(data) {
       if (!Array.isArray(x) || x.length !== 2 || !x[0] || !x[1]) errs.push(`${at}: example ${j + 1} must be [English, Tiếng Việt].`);
     });
     if (!Array.isArray(e.sim)) errs.push(`${at}: sim must be a list (can be empty).`);
+    if (e.alts != null && (!Array.isArray(e.alts) || e.alts.some((a) => typeof a !== "string" || !a.trim())))
+      errs.push(`${at}: alts must be a list of Vietnamese phrases.`);
   });
   return errs;
 }

@@ -17,7 +17,7 @@ const jsonLd = {
   inLanguage: "vi",
   potentialAction: { "@type": "SearchAction", target: site + "/tu-dien?q={search_term_string}", "query-input": "required name=search_term_string" },
 };
-const tries = [["khong gap", "không gấp"], ["cam on", "cảm ơn"], ["dong y", "đồng ý"], ["bat ngo", "bất ngờ"]];
+const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong gap", "không gấp"], ["het tien", "hết tiền"]];
 ---
 <Base page="welcome" jsonLd={jsonLd}>
   <script is:inline slot="head" src="/legacy.js"></script>
@@ -69,9 +69,9 @@ const tries = [["khong gap", "không gấp"], ["cam on", "cảm ơn"], ["dong y"
 
   <div class="split">
     <section class="sec">
-      <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem tất cả</a></div>
+      <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem cả {CATS.length} chủ đề</a></div>
       <ol class="index one">
-        {CATS.map((c, i) => (
+        {CATS.slice(0, 8).map((c, i) => (
           <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
         ))}
       </ol>
