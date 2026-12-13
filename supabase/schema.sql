@@ -1,5 +1,6 @@
--- HieuY: Supabase schema for the next step (not used by the static site yet).
--- Run in Supabase SQL Editor. Content tables are public-read; user tables are owner-only via RLS.
+-- HieuY: Supabase schema. For a NEW project: run this file, then every file in
+-- supabase/migrations/ in name order. For the existing project, run only the new migrations.
+-- Content tables are public-read; user tables are owner-only via RLS.
 
 create table if not exists categories (
   id text primary key,
