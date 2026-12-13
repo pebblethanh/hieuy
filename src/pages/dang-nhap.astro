@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+---
+<Base page="login" title="Đăng nhập" noindex description="Đăng nhập HieuY bằng Google để giữ sổ tay và tiến độ ôn tập trên mọi máy.">
+  <PageHead eyebrow="Tài khoản" title="Đăng nhập để sổ tay đi theo bạn" lede="Không bắt buộc: HieuY dùng được ngay. Đăng nhập chỉ để giữ những gì bạn lưu trên mọi máy." />
+  <div class="login">
+    <div>
+      <ol class="benefits">
+        <li><span class="no">01</span><div><h2>Sổ tay trên mọi máy</h2><p>Câu yêu thích, danh sách và “Câu của tôi” có mặt trên điện thoại lẫn máy tính.</p></div></li>
+        <li><span class="no">02</span><div><h2>Giữ tiến độ ôn tập</h2><p>Thẻ nào đã nhớ, thẻ nào đến hạn hôm nay, đều được nhớ giúp bạn.</p></div></li>
+        <li><span class="no">03</span><div><h2>Không mất gì khi đổi máy</h2><p>Xóa trình duyệt hay đổi máy, sổ tay vẫn còn. Những gì bạn đã lưu trước khi đăng nhập được gộp vào tài khoản.</p></div></li>
+      </ol>
+      <p class="hint">HieuY chỉ nhận tên, email và ảnh đại diện từ Google, không bao giờ nhận mật khẩu. Đọc <a href="/rieng-tu">Quyền riêng tư</a>.</p>
+    </div>
+    <div class="login-card" id="login-card" aria-live="polite">
+      <div class="skel"><div class="skel-ln w60"></div><div class="skel-ln w80"></div></div>
+      <noscript><p class="notice">Đăng nhập cần bật JavaScript.</p></noscript>
+    </div>
+  </div>
+</Base>

@@ -1,8 +1,9 @@
 ---
+import PageHead from "../components/PageHead.astro";
 import Base from "../layouts/Base.astro";
 ---
 <Base page="review" title="Ôn tập" noindex>
-  <div class="pagehead"><p class="eyebrow">Thẻ ghi nhớ</p><h1 class="display">Ôn tập</h1><p>Mặt trước là nghĩa tiếng Việt. Nghĩ xem tiếng Anh nói thế nào, lật thẻ, rồi chọn “Nhớ rồi” hoặc “Chưa nhớ”. Câu nào nhớ rồi sẽ quay lại sau vài ngày, câu chưa nhớ quay lại ngay.</p></div>
+  <PageHead eyebrow="Thẻ ghi nhớ" title="Ôn tập" lede="Mặt trước là nghĩa tiếng Việt. Nghĩ xem tiếng Anh nói thế nào, lật thẻ, rồi chọn “Nhớ rồi” hoặc “Chưa nhớ”. Câu nhớ rồi quay lại sau vài ngày, câu chưa nhớ quay lại ngay." />
   <div id="review"><div class="skel"><div class="skel-ln w60"></div><div class="skel-box"></div></div></div>
   <noscript><p class="notice">Ôn tập cần bật JavaScript.</p></noscript>
 </Base>

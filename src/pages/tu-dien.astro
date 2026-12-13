@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { CATS, PH, byCat, catUrl } from "../lib/content.js";
+import { row, suggestions } from "../lib/views.js";
+import { num } from "../lib/text.js";
+---
+<Base page="dict" title="Từ điển" description={`Tra ${PH.length} câu nói tiếng Anh tự nhiên bằng tiếng Việt, kể cả không dấu.`}>
+  <PageHead eyebrow="Từ điển câu nói · Anh – Việt" title="Tra câu nói" lede={`Gõ điều bạn muốn nói bằng tiếng Việt, có dấu hay không dấu đều được. ${PH.length} câu trong ${CATS.length} chủ đề.`}>
+    <form class="search" role="search" action="/tu-dien" method="get">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bạn muốn nói gì? Ví dụ: không gấp đâu" aria-label="Tìm câu hoặc từ" aria-controls="results">
+    </form>
+    <div class="try">Thử: <button type="button" data-q="khong gap">không gấp</button><button type="button" data-q="cam on">cảm ơn</button><button type="button" data-q="dong y">đồng ý</button><button type="button" data-q="bat ngo">bất ngờ</button></div>
+  </PageHead>
+  <div id="results" aria-live="polite">
+    <div class="split" id="browse">
+      <section class="sec">
+        <div class="sec-h"><h2>Gợi ý hôm nay</h2></div>
+        <div class="rows" id="picks" set:html={suggestions(PH).map((p) => row(p)).join("")} />
+      </section>
+      <section class="sec">
+        <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem tất cả</a></div>
+        <ol class="index one">
+          {CATS.map((c, i) => (
+            <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  </div>
+</Base>

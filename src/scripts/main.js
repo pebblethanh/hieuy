@@ -3,7 +3,9 @@ import { initCore } from "./core.js";
 initCore();
 const page = document.body.dataset.page;
 const load = {
-  home: () => import("./home.js"),
+  welcome: () => import("./home.js"),
+  dict: () => import("./home.js"),
+  login: () => import("./login.js"),
   entry: () => import("./entry.js"),
   book: () => import("./book.js"),
   review: () => import("./review.js"),

@@ -1,10 +1,11 @@
 ---
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { CATS, byCat, catUrl } from "../../lib/content.js";
 import { num } from "../../lib/text.js";
 ---
 <Base page="cats" title="Chủ đề" description={`${CATS.length} chủ đề câu nói tiếng Anh hằng ngày: ${CATS.map((c) => c.name).join(", ")}.`}>
-  <div class="pagehead"><p class="eyebrow">Mục lục</p><h1 class="display">{CATS.length} chủ đề</h1><p>Mỗi chủ đề gom những câu bạn hay cần trong một hoàn cảnh cụ thể.</p></div>
+  <PageHead eyebrow="Mục lục" title={`${CATS.length} chủ đề`} lede="Mỗi chủ đề gom những câu bạn hay cần trong một hoàn cảnh cụ thể." />
   <ol class="index">
     {CATS.map((c, i) => (
       <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>

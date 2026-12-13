@@ -15,7 +15,8 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | Path | What |
 | --- | --- |
 | `src/lib/load-content.js` | Reads the dictionary from Supabase at build time and checks it. |
-| `src/pages/` | One file per page. `e/[slug].astro` makes a page for every entry, `chu-de/[id].astro` one per topic. |
+| `src/pages/` | One file per page: `index.astro` (welcome), `tu-dien.astro` (dictionary search), `gioi-thieu.astro` (about), `dang-nhap.astro` (sign-in). `e/[slug].astro` makes a page for every entry, `chu-de/[id].astro` one per topic. |
+| `src/components/PageHead.astro` | The header every page starts with: label or breadcrumbs, big title, one line. |
 | `src/lib/store.js` | Notebook storage and sync (favourites, lists, "Câu của tôi", review progress). Read the comment at the top. |
 | `src/lib/remote.js` | The Supabase calls the store makes. |
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. |

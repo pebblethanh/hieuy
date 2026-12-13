@@ -48,8 +48,25 @@ const authSubs = new Set();
 export function onAuth(fn) { authSubs.add(fn); if (authKnown) fn(user); }
 
 function setUser(u) {
+  const fresh = u && (!user || user.id !== u.id) && authKnown;
   user = u;
   authKnown = true;
+  if (u) {
+    // A friendly hello after coming back from Google (set by the sign-in page).
+    let justIn = false;
+    try {
+      // On the sign-in page, which is about to send the visitor on, keep it for the next page.
+      const leaving = document.body.dataset.page === "login" && sessionStorage.getItem("hieuy-next") !== null;
+      justIn = !leaving && sessionStorage.getItem("hieuy-hello") === "1";
+      if (justIn) sessionStorage.removeItem("hieuy-hello");
+      if (document.body.dataset.page !== "login") sessionStorage.removeItem("hieuy-next");
+    } catch { /* ignore */ }
+    if (justIn || fresh) {
+      const md = u.user_metadata || {};
+      const first = String(md.full_name || md.name || "").trim().split(/\s+/).pop();
+      setTimeout(() => toast(first ? `Chào ${first}! Sổ tay của bạn đã được đồng bộ` : "Đã đăng nhập. Sổ tay của bạn đã được đồng bộ"), 300);
+    }
+  }
   if (!u) store.migrateGuestV1();
   store.setUser(u).finally(paintAcct);
   paintAcct();
@@ -67,6 +84,7 @@ export function initAuth() {
   });
 }
 export async function signIn() {
+  try { sessionStorage.setItem("hieuy-hello", "1"); } catch { /* ignore */ }
   const sb = await supabase();
   if (!sb) return toast("Chưa kết nối được máy chủ đăng nhập");
   const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
@@ -106,7 +124,9 @@ export function paintAcct() {
   if (!SUPABASE.url) { el.innerHTML = ""; return; }
   if (!authKnown) { el.innerHTML = ""; return; }
   if (!user) {
-    el.innerHTML = '<button type="button" class="btn sm" data-signin>Đăng nhập Google</button>';
+    // The sign-in page explains what an account is for; it comes back here afterwards.
+    el.innerHTML = document.body.dataset.page === "login" ? ""
+      : `<a class="btn sm" href="/dang-nhap?next=${encodeURIComponent(location.pathname + location.search)}">Đăng nhập</a>`;
     return;
   }
   const md = user.user_metadata || {};
@@ -182,6 +202,8 @@ function pickTheme(t, from) {
 }
 osDark.addEventListener?.("change", (e) => { if (!savedTheme()) switchTheme(e.matches ? "dark" : "light"); });
 addEventListener("storage", (e) => { if (e.key === THEME_KEY) switchTheme(savedTheme() || (osDark.matches ? "dark" : "light")); });
+
+export const hoiHtml = hoi;
 
 /* ---------- toast ---------- */
 let tt = null;

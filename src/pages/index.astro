@@ -1,4 +1,6 @@
 ---
+/* Welcome page: what HieuY is, today's phrase, how it works, the topics, and an invitation to
+   sign in. The dictionary itself lives at /tu-dien. */
 import Base from "../layouts/Base.astro";
 import { CATS, PH, byCat, catUrl } from "../lib/content.js";
 import { hoi, row, SPK, entryUrl, todayIdx, suggestions } from "../lib/views.js";
@@ -13,21 +15,23 @@ const jsonLd = {
   name: "HieuY",
   url: site + "/",
   inLanguage: "vi",
-  potentialAction: { "@type": "SearchAction", target: site + "/?q={search_term_string}", "query-input": "required name=search_term_string" },
+  potentialAction: { "@type": "SearchAction", target: site + "/tu-dien?q={search_term_string}", "query-input": "required name=search_term_string" },
 };
+const tries = [["khong gap", "không gấp"], ["cam on", "cảm ơn"], ["dong y", "đồng ý"], ["bat ngo", "bất ngờ"]];
 ---
-<Base page="home" jsonLd={jsonLd}>
+<Base page="welcome" jsonLd={jsonLd}>
   <script is:inline slot="head" src="/legacy.js"></script>
   <section class="hero">
     <div>
       <p class="eyebrow">Từ điển câu nói · Anh – Việt</p>
       <h1 class="display">Nói điều bạn muốn, theo cách <mark>người ta vẫn nói.</mark></h1>
       <p class="lede">Tra bằng tiếng Việt, kể cả không dấu. Mỗi câu có nghĩa, lúc dùng và ví dụ thật để bạn nói ngay.</p>
-      <form class="search" role="search" action="/" method="get">
+      <form class="search" role="search" action="/tu-dien" method="get">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bạn muốn nói gì? Ví dụ: không gấp đâu" aria-label="Tìm câu hoặc từ" aria-controls="results">
+        <input id="hq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bạn muốn nói gì? Ví dụ: không gấp đâu" aria-label="Tìm câu hoặc từ">
+        <button type="submit">Tra</button>
       </form>
-      <div class="try">Thử: <button type="button" data-q="khong gap">không gấp</button><button type="button" data-q="cam on">cảm ơn</button><button type="button" data-q="dong y">đồng ý</button><button type="button" data-q="bat ngo">bất ngờ</button></div>
+      <div class="try">Thử: {tries.map(([q, label]) => <a href={`/tu-dien?q=${encodeURIComponent(q)}`}>{label}</a>)}</div>
     </div>
     <aside class="today" id="today" aria-label="Câu hôm nay">
       <div class="perch" set:html={hoi("wave")} />
@@ -38,20 +42,52 @@ const jsonLd = {
       <div style="margin-top:16px"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button></div>
     </aside>
   </section>
-  <div id="results" aria-live="polite">
-    <div class="split" id="browse">
-      <section class="sec">
-        <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem tất cả</a></div>
-        <ol class="index one">
-          {CATS.map((c, i) => (
-            <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
-          ))}
-        </ol>
-      </section>
-      <section class="sec">
-        <div class="sec-h"><h2>Gợi ý hôm nay</h2></div>
-        <div class="rows" id="picks" set:html={suggestions(PH).map((p) => row(p)).join("")} />
-      </section>
-    </div>
+
+  <section class="sec" aria-labelledby="how">
+    <div class="sec-h"><h2 id="how">Học với HieuY</h2><a href="/gioi-thieu">Tìm hiểu thêm</a></div>
+    <ol class="steps">
+      <li>
+        <span class="no">01</span>
+        <h3>Tra theo ý</h3>
+        <p>Gõ điều bạn muốn nói bằng tiếng Việt, có dấu hay không đều được. HieuY tìm câu tiếng Anh người ta thật sự dùng.</p>
+        <a href="/tu-dien">Mở từ điển →</a>
+      </li>
+      <li>
+        <span class="no">02</span>
+        <h3>Lưu vào sổ tay</h3>
+        <p>Giữ những câu bạn cần, xếp vào danh sách của riêng bạn, và ghi lại câu tiếng Việt bạn còn đang tìm cách nói.</p>
+        <a href="/so-tay">Xem sổ tay →</a>
+      </li>
+      <li>
+        <span class="no">03</span>
+        <h3>Ôn mỗi ngày</h3>
+        <p>Vài phút thẻ ghi nhớ mỗi ngày. Câu bạn đã nhớ quay lại thưa dần, câu chưa nhớ quay lại sớm.</p>
+        <a href="/on-tap">Bắt đầu ôn →</a>
+      </li>
+    </ol>
+  </section>
+
+  <div class="split">
+    <section class="sec">
+      <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem tất cả</a></div>
+      <ol class="index one">
+        {CATS.map((c, i) => (
+          <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
+        ))}
+      </ol>
+    </section>
+    <section class="sec">
+      <div class="sec-h"><h2>Gợi ý hôm nay</h2><a href="/tu-dien">Tra thêm</a></div>
+      <div class="rows" id="picks" set:html={suggestions(PH).map((p) => row(p)).join("")} />
+    </section>
   </div>
+
+  <section class="band" aria-labelledby="band-h">
+    <div>
+      <h2 id="band-h">Sổ tay đi theo bạn</h2>
+      <p>Không cần tài khoản để dùng HieuY. Đăng nhập bằng Google khi bạn muốn giữ sổ tay và tiến độ ôn tập trên mọi máy.</p>
+      <div class="band-acts"><a class="btn pri" href="/dang-nhap">Đăng nhập bằng Google</a><a class="btn" href="/tu-dien">Dùng ngay, không cần đăng nhập</a></div>
+    </div>
+    <div class="band-art" set:html={hoi("happy")} />
+  </section>
 </Base>

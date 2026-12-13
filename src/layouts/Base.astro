@@ -5,7 +5,7 @@ import { hoi } from "../lib/views.js";
 interface Props {
   title?: string;          // page title; " · HieuY" is added
   description?: string;
-  page: "home" | "cats" | "book" | "review" | "entry" | "legal" | "404";
+  page: "welcome" | "dict" | "cats" | "book" | "review" | "entry" | "legal" | "about" | "login" | "404";
   noindex?: boolean;
   jsonLd?: object;
   ogType?: string;
@@ -14,7 +14,8 @@ const { title, description = "Tra câu tiếng Anh tự nhiên bằng tiếng Vi
 const fullTitle = title ? `${title} · HieuY` : "HieuY: từ điển câu nói tiếng Anh tự nhiên";
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site).href;
 const ogImage = new URL("/icons/og-image.png", Astro.site).href;
-const nav = { home: "home", entry: "home", cats: "cats", book: "book", review: "review" }[page];
+const nav = { dict: "dict", entry: "dict", cats: "cats", book: "book", review: "review" }[page];
+const year = new Date().getFullYear();
 const onVercel = !!process.env.VERCEL;
 ---
 <!DOCTYPE html>
@@ -60,7 +61,7 @@ const onVercel = !!process.env.VERCEL;
       <span class="word">Hieu<span class="y">Y</span></span>
     </a>
     <nav class="nav" aria-label="Mục chính">
-      <a href="/" aria-current={nav === "home" ? "page" : undefined}>Từ điển</a>
+      <a href="/tu-dien" aria-current={nav === "dict" ? "page" : undefined}>Từ điển</a>
       <a href="/chu-de" aria-current={nav === "cats" ? "page" : undefined}>Chủ đề</a>
       <a href="/so-tay" aria-current={nav === "book" ? "page" : undefined}>Sổ tay</a>
       <a href="/on-tap" aria-current={nav === "review" ? "page" : undefined}>Ôn tập</a>
@@ -77,12 +78,28 @@ const onVercel = !!process.env.VERCEL;
 <main class="wrap" id="main" tabindex="-1">
   <slot />
   <footer class="foot">
-    <Fragment set:html={hoi("happy")} />
-    <span><b style="color:var(--ink)">HieuY</b>: hiểu ý trước, rồi mới học chữ.</span>
+    <div class="foot-brand">
+      <Fragment set:html={hoi("happy")} />
+      <p><b>HieuY</b><br>Từ điển câu nói tiếng Anh tự nhiên, tra bằng tiếng Việt. Hiểu ý trước, rồi mới học chữ.</p>
+    </div>
+    <nav aria-label="Học">
+      <p class="foot-h">Học</p>
+      <a href="/tu-dien">Từ điển</a>
+      <a href="/chu-de">Chủ đề</a>
+      <a href="/on-tap">Ôn tập</a>
+    </nav>
+    <nav aria-label="Của bạn">
+      <p class="foot-h">Của bạn</p>
+      <a href="/so-tay">Sổ tay</a>
+      <a href="/dang-nhap">Đăng nhập</a>
+    </nav>
     <nav aria-label="Thông tin">
+      <p class="foot-h">Thông tin</p>
+      <a href="/gioi-thieu">Giới thiệu</a>
       <a href="/rieng-tu">Quyền riêng tư</a>
       <a href="/dieu-khoan">Điều khoản</a>
     </nav>
+    <p class="foot-bottom">© {year} HieuY · Miễn phí, không quảng cáo.</p>
   </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

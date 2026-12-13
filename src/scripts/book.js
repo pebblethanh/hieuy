@@ -28,7 +28,7 @@ export async function init() {
       .concat(s.lists.map((l) => [l.id, `${l.name} · ${l.items.length}`]))
       .concat([["mine", `Câu của tôi · ${s.mine.length}`]]);
     let h = "";
-    if (!currentUser() && !isEmpty(s)) h += '<p class="notice">Sổ tay này đang lưu trên máy này. <button type="button" class="del" data-signin style="padding:0">Đăng nhập</button> để giữ nó trên mọi máy.</p>';
+    if (!currentUser() && !isEmpty(s)) h += '<p class="notice">Sổ tay này đang lưu trên máy này. <a href="/dang-nhap?next=%2Fso-tay">Đăng nhập</a> để giữ nó trên mọi máy.</p>';
     h += `<div class="tabs" role="group" aria-label="Chọn phần sổ tay">${tabs.map(([k, label]) => `<button type="button" class="tab" data-bt="${esc(k)}" aria-pressed="${tab === k}">${esc(label)}</button>`).join("")}</div>`;
 
     if (tab === "mine") {

@@ -1,8 +1,9 @@
 ---
+import PageHead from "../components/PageHead.astro";
 import Base from "../layouts/Base.astro";
 import { empty } from "../lib/views.js";
 ---
 <Base page="404" title="Không tìm thấy trang" noindex>
-  <div class="pagehead"><p class="eyebrow">404</p><h1 class="display">Không có trang này</h1></div>
+  <PageHead eyebrow="Lỗi 404" title="Không có trang này" lede="Có thể đường dẫn đã cũ hoặc gõ nhầm." />
   <Fragment set:html={empty('Có thể đường dẫn đã cũ. Thử <a href="/">tra từ điển</a> hoặc xem <a href="/chu-de">các chủ đề</a>.')} />
 </Base>

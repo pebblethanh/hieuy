@@ -17,15 +17,29 @@ const errors = [];
 page.on("console", (m) => { if (m.type() === "error" && !/fonts\.g|supabase\.co|_vercel/.test(m.text())) errors.push(m.text()); });
 page.on("pageerror", (e) => errors.push(String(e)));
 
-// --- home + search
+// --- welcome page
 await page.goto(BASE + "/");
-ok("home: today's date filled in", /\d+\/\d+/.test(await page.textContent("[data-today-date]")));
+ok("welcome: today's date filled in", /\d+\/\d+/.test(await page.textContent("[data-today-date]")));
+ok("welcome: how-it-works, topics and sign-in invitation", (await page.locator(".steps li").count()) === 3 && (await page.locator(".index li").count()) >= 10 && await page.isVisible(".band a[href='/dang-nhap']"));
+ok("welcome: footer has link columns", (await page.locator(".foot nav").count()) === 3 && await page.isVisible(".foot a[href='/gioi-thieu']"));
+await page.fill("#hq", "cam on");
+await page.press("#hq", "Enter");
+await page.waitForURL("**/tu-dien?q=cam+on");
+await page.waitForSelector("#results .er");
+ok("welcome: hero search opens the dictionary with results", page.url().endsWith("/tu-dien?q=cam+on"));
+await page.goto(BASE + "/?q=got%20it");
+await page.waitForURL("**/tu-dien?q=got%20it");
+ok("old /?q= links go to the dictionary", true);
+
+// --- dictionary + search
+await page.goto(BASE + "/tu-dien");
+ok("dictionary: nav marks Từ điển", (await page.getAttribute(".nav a[aria-current=page]", "href")) === "/tu-dien");
 await page.fill("#q", "khong gap");
 await page.waitForSelector("#results .er");
 ok("search: accent-free Vietnamese finds 'No rush.' first", (await page.textContent("#results .er .hw")) === "No rush.");
 await page.waitForFunction(() => location.search.includes("q="));
 ok("search: query kept in the address bar", page.url().includes("q=khong+gap"));
-await page.goto(BASE + "/?q=got%20it");
+await page.goto(BASE + "/tu-dien?q=got%20it");
 await page.waitForSelector("#results .er");
 ok("search: ?q= link opens with results", (await page.textContent("#results .er .hw")) === "Got it.");
 await page.fill("#q", "zzzqqq");
@@ -56,6 +70,25 @@ await page.waitForSelector("#sheet input[type=checkbox]");
 ok("entry: new list created and ticked", await page.isChecked("#sheet input[type=checkbox]"));
 await page.reload();
 ok("entry: favourite survives reload", (await fav.getAttribute("aria-pressed")) === "true");
+
+// --- sign-in page and about page
+await page.waitForSelector("#acct a.btn");
+const signLink = await page.getAttribute("#acct a.btn", "href");
+ok("header: sign-in goes to the sign-in page and remembers this page", signLink === "/dang-nhap?next=%2Fe%2Fno-rush", String(signLink));
+await page.goto(BASE + signLink);
+await page.waitForSelector("#login-card [data-google]");
+ok("sign-in page: explains benefits and offers Google", (await page.locator(".benefits li").count()) === 3);
+ok("sign-in page: 'continue without' returns to the page", (await page.getAttribute("#login-card a.btn", "href")) === "/e/no-rush");
+await page.goto(BASE + "/gioi-thieu");
+ok("about page: sample entry with 5 labelled parts", (await page.locator(".specimen .part").count()) === 5 && (await page.locator(".legend li").count()) === 5);
+
+// --- every page starts the same way
+const heads = [];
+for (const u of ["/tu-dien", "/chu-de", "/chu-de/cafe", "/so-tay", "/on-tap", "/gioi-thieu", "/dang-nhap", "/rieng-tu", "/dieu-khoan"]) {
+  await page.goto(BASE + u);
+  if (!(await page.locator("header.pagehead h1.display").count())) heads.push(u);
+}
+ok("every page opens with the shared page header", !heads.length, heads.join(", "));
 
 // --- notebook
 await page.goto(BASE + "/so-tay");

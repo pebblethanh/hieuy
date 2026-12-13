@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { CATS, PH } from "../lib/content.js";
+import { hoi, tags, SPK, entryUrl } from "../lib/views.js";
+import { CONTACT_EMAIL } from "../config.js";
+
+// A real entry, shown with labels for each part.
+const p = PH.find((x) => x.slug === "no-rush") || PH[0];
+---
+<Base page="about" title="Giới thiệu" description="HieuY là từ điển câu nói tiếng Anh tự nhiên, tra bằng tiếng Việt. Mỗi câu có nghĩa, lúc dùng, ví dụ và phát âm.">
+  <PageHead eyebrow="Giới thiệu" title="HieuY là gì?" lede="Một cuốn sổ tay câu nói tiếng Anh, xếp theo điều bạn muốn nói chứ không theo bảng chữ cái." />
+
+  <div class="about">
+    <section class="about-intro">
+      <div class="prose">
+        <h2>Hiểu ý trước, rồi mới học chữ</h2>
+        <p>Thuộc nhiều từ vựng chưa chắc đã nói được một câu tự nhiên. Khi cần nói “không gấp đâu” hay “để mình lo”, điều bạn cần là cả câu mà người bản xứ vẫn dùng, cùng với lúc nào nên dùng nó.</p>
+        <p>HieuY bắt đầu từ ý của bạn bằng tiếng Việt. Gõ có dấu hay không dấu đều được, rồi HieuY chỉ cho bạn câu tiếng Anh phù hợp, kèm ví dụ thật và cách nói tương tự.</p>
+        <p>Hiện có <b>{PH.length} câu</b> trong <b>{CATS.length} chủ đề</b> hằng ngày, từ chào hỏi, công sở đến phỏng vấn, và còn tiếp tục được bổ sung.</p>
+      </div>
+      <figure class="mascot-note">
+        <Fragment set:html={hoi("think", "Hỏi, linh vật của HieuY")} />
+        <figcaption><b>Đây là Hỏi.</b> Hỏi có hình dấu hỏi trong tiếng Việt, vì mọi câu tra đều bắt đầu bằng một câu hỏi: “cái này nói thế nào nhỉ?”</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" aria-labelledby="anatomy-h">
+      <div class="sec-h"><h2 id="anatomy-h">Một mục có gì?</h2><a href={entryUrl(p)}>Xem mục này</a></div>
+      <div class="anatomy">
+        <div class="specimen" lang="en">
+          <div class="part"><span class="mk" aria-hidden="true">1</span><div class="tags" set:html={tags(p)} /></div>
+          <div class="part"><span class="mk" aria-hidden="true">2</span><div><p class="s-hw">{p.en}</p><div class="s-ipa">{p.ipa && <span class="ipa">{p.ipa}</span>}<span class="play"><Fragment set:html={SPK} />Nghe</span></div></div></div>
+          <div class="part"><span class="mk" aria-hidden="true">3</span><p class="s-mean" lang="vi">{p.vi}</p></div>
+          <div class="part"><span class="mk" aria-hidden="true">4</span><div class="note" lang="vi"><span class="seal">Dùng khi</span><span>{p.use}</span></div></div>
+          <div class="part"><span class="mk" aria-hidden="true">5</span><p class="s-ex">{p.ex[0][0]}<span lang="vi">{p.ex[0][1]}</span></p></div>
+        </div>
+        <ol class="legend">
+          <li><span><b>Nhãn</b> cho biết đây là từ hay cụm từ, và mức độ: thân mật, trung tính hay trang trọng. Mục “Nâng cao” dành cho khi bạn đã quen.</span></li>
+          <li><span><b>Câu tiếng Anh và phát âm.</b> Phiên âm IPA, và nút Nghe đọc to bằng giọng tiếng Anh có sẵn trên máy bạn.</span></li>
+          <li><span><b>Nghĩa tiếng Việt</b>, viết như cách người Việt thật sự nói, không dịch từng chữ.</span></li>
+          <li><span><b>Dùng khi</b>: hoàn cảnh nên dùng câu này. Đây là phần giúp bạn không nói sai chỗ.</span></li>
+          <li><span><b>Ví dụ</b> trong một đoạn hội thoại ngắn, kèm bản dịch, và <b>cách nói tương tự</b> để bạn có thêm lựa chọn.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="who-h">
+      <div class="sec-h"><h2 id="who-h">Dành cho ai</h2></div>
+      <ul class="who">
+        <li><b>Người đi làm</b> cần viết tin nhắn, email, nói trong cuộc họp mà không nghe như sách giáo khoa.</li>
+        <li><b>Người học giao tiếp</b> muốn có sẵn câu để dùng ngay, thay vì ghép từng từ.</li>
+        <li><b>Người hay xem phim, nghe podcast</b> muốn ghi lại câu đã nghe và nhớ được nó.</li>
+      </ul>
+    </section>
+
+    <section class="sec prose" aria-labelledby="content-h">
+      <h2 id="content-h">Nội dung được viết thế nào</h2>
+      <p>Mỗi mục được biên soạn và kiểm tra bằng tay: nghĩa, hoàn cảnh dùng và ví dụ. Dù vậy vẫn có thể còn sai sót. Nếu bạn thấy một câu chưa đúng hoặc thiếu một câu bạn cần, hãy ghi nó vào <a href="/so-tay">Câu của tôi</a> để nhớ, {CONTACT_EMAIL ? <>và báo cho HieuY qua <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : "và báo cho người vận hành HieuY."}</p>
+      <p>HieuY miễn phí, không quảng cáo và không bán dữ liệu. Xem <a href="/rieng-tu">Quyền riêng tư</a> để biết HieuY lưu gì.</p>
+    </section>
+
+    <section class="band" aria-labelledby="band-h">
+      <div>
+        <h2 id="band-h">Thử tra một câu</h2>
+        <p>Bạn đang muốn nói gì bằng tiếng Anh? Bắt đầu từ tiếng Việt.</p>
+        <div class="band-acts"><a class="btn pri" href="/tu-dien">Mở từ điển</a><a class="btn" href="/chu-de">Xem chủ đề</a></div>
+      </div>
+      <div class="band-art" set:html={hoi("wave")} />
+    </section>
+  </div>
+</Base>

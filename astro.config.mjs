@@ -13,6 +13,6 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file", inlineStylesheets: "never" },
   integrations: [
-    sitemap({ filter: (page) => !/\/(so-tay|on-tap|404)$/.test(page.replace(/\/$/, "")) }),
+    sitemap({ filter: (page) => !/\/(so-tay|on-tap|dang-nhap|404)$/.test(page.replace(/\/$/, "")) }),
   ],
 });

@@ -6,7 +6,7 @@ const BUILD = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) || String(Date.now
 
 export function GET() {
   const js = `const CACHE="hieuy-${BUILD}";
-const PRECACHE=["/","/chu-de","/so-tay","/on-tap","/phrases.json","/boot.js","/favicon.svg","/manifest.webmanifest"];
+const PRECACHE=["/","/tu-dien","/chu-de","/so-tay","/on-tap","/phrases.json","/boot.js","/favicon.svg","/manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
