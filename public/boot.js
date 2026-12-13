@@ -5,6 +5,9 @@
   try {
     var t = localStorage.getItem("hieuy-theme");
     if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) d.dataset.theme = "dark";
+    // Welcome-page scene (see src/lib/scenes): known names only.
+    var s = localStorage.getItem("hieuy-scene");
+    if (/^(hanoi|hoian|paris|newyork|london|none)$/.test(s || "")) d.dataset.scene = s;
   } catch (e) {}
   // browser toolbar colour matches the page (updated again on every switch, in core.js)
   if (d.dataset.theme === "dark") {

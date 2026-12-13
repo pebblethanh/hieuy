@@ -4,6 +4,7 @@
 import { loadPhrases, renderInto, markSaved, toast, store, onState, onAuth, currentUser } from "./core.js";
 import { isEmpty } from "../lib/store.js";
 import { stats } from "../lib/srs.js";
+import { SCENES, DEFAULT_SCENE, SCENE_KEY, sceneById } from "../lib/scenes/meta.js";
 import { search } from "../lib/search.js";
 import { esc } from "../lib/text.js";
 import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager } from "../lib/views.js";
@@ -129,6 +130,7 @@ function initWelcome() {
   onState(paintTodayFav);
 
   initSuggest();
+  initScene();
 
   // For people who have used HieuY before: their review and notebook first, no "how it works".
   const me = document.getElementById("me"), how = document.getElementById("how-sec");
@@ -219,4 +221,72 @@ function initSuggest() {
     input.focus();
     update();
   });
+}
+
+/* The scene strip under the hero: Hà Nội is built into the page; any other scene is fetched as
+   /scenes/<id>.svg and put in its place. The choice is kept on this device (public/boot.js
+   applies it before the page paints). */
+function initScene() {
+  const box = document.getElementById("scene");
+  if (!box) return;
+  const art = box.querySelector(".scene-art"), btn = box.querySelector(".scene-pick"), menu = document.getElementById("scene-menu");
+  const root = document.documentElement;
+  const cache = new Map([[DEFAULT_SCENE, art.innerHTML]]);
+  let want = "";
+
+  function label(id) {
+    const sc = sceneById(id);
+    box.querySelector("[data-scene-name]").textContent = sc ? sc.name : "Chọn phong cảnh";
+    box.querySelector("[data-scene-place]").textContent = sc ? sc.place : "";
+    btn.setAttribute("aria-label", sc ? `Phong cảnh: ${sc.name}, ${sc.place}. Đổi cảnh` : "Chọn phong cảnh");
+    menu.querySelectorAll("[data-scene]").forEach((b) => b.hasAttribute("aria-pressed") && b.setAttribute("aria-pressed", String(b.dataset.scene === id)));
+  }
+  async function show(id) {
+    want = id;
+    label(id);
+    if (id === "none" || art.dataset.art === id) return;
+    let html = cache.get(id);
+    if (!html) {
+      art.classList.add("loading");
+      try {
+        const r = await fetch(`/scenes/${id}.svg`);
+        if (!r.ok) throw new Error(r.status);
+        html = await r.text();
+        cache.set(id, html);
+      } catch {
+        art.classList.remove("loading");
+        toast("Chưa tải được phong cảnh này. Kiểm tra kết nối mạng");
+        return;
+      }
+    }
+    if (want !== id) return;
+    art.innerHTML = html;
+    art.dataset.art = id;
+    requestAnimationFrame(() => art.classList.remove("loading"));
+  }
+  function choose(id) {
+    try { localStorage.setItem(SCENE_KEY, id); } catch { /* ignore */ }
+    root.dataset.scene = id;
+    show(id);
+  }
+  function open(on) {
+    menu.hidden = !on;
+    btn.setAttribute("aria-expanded", String(on));
+    if (on) (menu.querySelector('[aria-pressed="true"]') || menu.querySelector("button"))?.focus();
+  }
+
+  const saved = root.dataset.scene;
+  show(SCENES.some((x) => x.id === saved) || saved === "none" ? saved : DEFAULT_SCENE);
+
+  btn.addEventListener("click", () => open(menu.hidden));
+  menu.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-scene]");
+    if (!b) return;
+    choose(b.dataset.scene);
+    open(false);
+    btn.focus();
+    if (b.dataset.scene === "none") toast("Đã ẩn phong cảnh. Bấm “Chọn phong cảnh” để bật lại");
+  });
+  menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { open(false); btn.focus(); } });
+  document.addEventListener("click", (e) => { if (!menu.hidden && !box.querySelector(".scene-ui").contains(e.target)) open(false); });
 }

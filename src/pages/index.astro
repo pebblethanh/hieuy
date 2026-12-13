@@ -5,6 +5,8 @@ import Base from "../layouts/Base.astro";
 import { CATS, PH, byCat, catUrl } from "../lib/content.js";
 import { hoi, row, SPK, HEART, entryUrl, todayIdx, suggestions } from "../lib/views.js";
 import { num } from "../lib/text.js";
+import { SCENES, DEFAULT_SCENE, sceneById } from "../lib/scenes/meta.js";
+import { sceneSvg } from "../lib/scenes/art.js";
 
 // Built once; the browser swaps in the right "today" if the day has changed since the build.
 const today = PH[todayIdx(PH.length)];
@@ -17,6 +19,8 @@ const jsonLd = {
   inLanguage: "vi",
   potentialAction: { "@type": "SearchAction", target: site + "/tu-dien?q={search_term_string}", "query-input": "required name=search_term_string" },
 };
+const scene0 = sceneById(DEFAULT_SCENE);
+const PIN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--sheet)"/></svg>';
 const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong gap", "không gấp"], ["het tien", "hết tiền"]];
 ---
 <Base page="welcome" jsonLd={jsonLd}>
@@ -44,6 +48,26 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
       <blockquote>{today.ex[0][0]}<span>{today.ex[0][1]}</span></blockquote>
       <div class="today-acts"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button><button type="button" class="play" data-today-fav aria-pressed="false"><Fragment set:html={HEART} /><span>Lưu</span></button></div>
     </aside>
+    <div class="scene" id="scene">
+      <div class="scene-art" data-art={scene0.id} set:html={sceneSvg(scene0.id)} />
+      <div class="scene-ui">
+        <button type="button" class="scene-pick" aria-expanded="false" aria-controls="scene-menu">
+          <Fragment set:html={PIN} /><span class="scene-name" data-scene-name>{scene0.name}</span><span class="scene-place" data-scene-place>{scene0.place}</span><span class="scene-change">Đổi cảnh</span>
+        </button>
+        <div class="scene-menu" id="scene-menu" role="group" aria-label="Chọn phong cảnh" hidden>
+          <p class="eyebrow">Chọn phong cảnh</p>
+          <div class="scene-opts">
+            {SCENES.map((s) => (
+              <button type="button" class="scene-opt" data-scene={s.id} aria-pressed={String(s.id === DEFAULT_SCENE)}>
+                <img src={`/scenes/${s.id}.svg`} alt="" width="160" height="64" loading="lazy" decoding="async" />
+                <span><b>{s.name}</b>{s.place}</span>
+              </button>
+            ))}
+          </div>
+          <button type="button" class="scene-off" data-scene="none">Ẩn phong cảnh</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="me" id="me" aria-labelledby="me-h" hidden>

@@ -22,6 +22,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). |
 | `src/lib/audio.js`, `scripts/tts/` | Recorded audio: clips in `public/audio`, made with Kokoro. See `scripts/tts/README.md`. |
+| `src/lib/scenes/` | Welcome-page scenes (Hà Nội, Hội An, Paris, New York, London): `meta.js` lists them, `art.js` draws them, served as `/scenes/<id>.svg`. Each has a day and a night (dark theme) look. |
 | `src/config.js` | Supabase URL + publishable key, contact email. |
 | `supabase/` | Database schema and migrations. |
 
