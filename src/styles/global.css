@@ -286,7 +286,6 @@ a.acct-item{text-decoration:none}
 .prose p,.prose li{font-size:16.5px}
 .prose a{color:var(--green-2);font-weight:600}
 .prose .btn{width:auto;margin-top:8px}
-.prose .btn.danger{border-color:var(--red);color:var(--red)}
 a.btn{text-decoration:none}
 .grade .btn{padding:13px 8px;white-space:nowrap}
 
