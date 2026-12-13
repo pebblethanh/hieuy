@@ -6,7 +6,7 @@ import { PV_CAT } from "./phrasal.js";
 export const REGN = ["", "Thân mật", "Trung tính", "Trang trọng"];
 export const entryUrl = (p) => `/e/${p.slug}`;
 
-export const SPK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9H8L13 5V19L8 15H4Z"/><path d="M16.5 9Q18.5 12 16.5 15M19 6.5Q23 12 19 17.5"/></svg>';
+export const SPK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="w1" d="M16.5 9Q18.5 12 16.5 15"/><path class="w2" d="M19 6.5Q23 12 19 17.5"/></svg>';
 export const HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
 
 /** Hỏi, the hook-shaped mascot (the Vietnamese dấu hỏi). Decorative unless `label` is given. */

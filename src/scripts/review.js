@@ -22,6 +22,11 @@ export async function init() {
 
   let src = sessionStorage.getItem("hieuy-deck") || "all";
   let session = [], pos = 0, flipped = false, done = 0, mode = "due";
+  // Motion: the graded card leaves (left for "Chưa nhớ", right for "Nhớ rồi"), the next one comes
+  // in, the bar fills from where it was. paint() redraws everything, so each of these starts from
+  // the old state by hand. No motion when the visitor asks for less.
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let busy = false, barFrom = null, enter = false;
 
   function sourceIds() {
     const s = store.state;
@@ -37,7 +42,7 @@ export async function init() {
     if (m === "due") session = queue(ids, rev, dayStr(), Math.max(0, NEW_PER_DAY - newToday()));
     else if (m === "new") session = ids.filter((id) => !rev[id]).slice(0, NEW_PER_DAY);
     else session = ids.filter((id) => rev[id]).sort((a, b) => (rev[a].d < rev[b].d ? -1 : 1)).slice(0, 20);
-    pos = 0; flipped = false; done = 0;
+    pos = 0; flipped = false; done = 0; barFrom = null;
     paint();
   }
 
@@ -54,7 +59,7 @@ export async function init() {
     }
     const p = byId.get(session[pos]);
     if (!p) {
-      h += `<div class="done">${hoi("happy")}<h2>${done ? "Xong phần hôm nay" : "Hôm nay không có thẻ đến hạn"}</h2>
+      h += `<div class="done${done && barFrom != null ? " fresh" : ""}">${hoi("happy")}<h2>${done ? "Xong phần hôm nay" : "Hôm nay không có thẻ đến hạn"}</h2>
         <p>${done ? `Bạn vừa ôn ${done} thẻ. ` : ""}${st.due ? `Còn ${st.due} thẻ đến hạn.` : "Những thẻ đã nhớ sẽ tự quay lại khi đến hạn."}</p>
         <div class="row">
           ${st.unseen ? `<button type="button" class="btn pri" data-more="new">Học thêm ${Math.min(NEW_PER_DAY, st.unseen)} câu mới</button>` : ""}
@@ -64,13 +69,13 @@ export async function init() {
     }
     const r = s.review[p.id];
     h += `<div class="deckwrap"><div class="stage">
-      <button type="button" class="card${flipped ? " on" : ""}" id="card">
+      <button type="button" class="card${flipped ? " on" : ""}${enter ? " in" : ""}" id="card">
         <span class="face f" aria-hidden="${flipped}"><span class="eyebrow">${kindLabel(p)} · ${REGN[p.r]}${r ? "" : " · Mới"}</span><span class="q">${esc(p.vi)}</span><span class="eyebrow">Chạm để lật</span></span>
         <span class="face b" aria-hidden="${!flipped}"><span class="eyebrow">Tiếng Anh</span><span class="h" lang="en">${esc(p.en)}</span><span class="x"><span lang="en">${esc(p.ex[0][0])}</span><span lang="vi">${esc(p.ex[0][1])}</span></span></span>
       </button></div>
       <div class="ctrl">
         <span class="prog">${num(pos)} / ${session.length < 10 ? "0" : ""}${session.length}</span>
-        <div class="bar"><i style="width:${Math.round((pos / session.length) * 100)}%"></i></div>
+        <div class="bar"><i style="width:${pct()}%"></i></div>
         ${flipped
           ? `<div class="grade"><button type="button" class="btn no" data-grade="0">Chưa nhớ<kbd>1</kbd></button><button type="button" class="btn pri" data-grade="1">Nhớ rồi<kbd>2</kbd></button></div>`
           : '<button type="button" class="btn pri" data-flip>Lật thẻ</button>'}
@@ -78,19 +83,49 @@ export async function init() {
         <a class="btn ghost" href="${entryUrl(p)}">Mở mục này</a>
       </div></div>`;
     renderInto(root, h);
+    enter = false;
+    const bar = root.querySelector(".bar i");
+    if (bar && barFrom != null && barFrom !== pct() && !calm()) {
+      bar.style.width = barFrom + "%";
+      void bar.offsetWidth;
+      bar.style.width = pct() + "%";
+    }
+    barFrom = null;
   }
+  function pct() { return session.length ? Math.round((pos / session.length) * 100) : 0; }
 
-  function flip() { flipped = !flipped; paint(); root.querySelector(flipped ? "[data-grade='1']" : "#card")?.focus(); }
+  function flip() {
+    if (busy) return;
+    flipped = !flipped;
+    paint();
+    const card = root.querySelector("#card");
+    if (card && !calm()) { // turn it from the side it was on
+      card.classList.toggle("on", !flipped);
+      void card.offsetWidth;
+      card.classList.toggle("on", flipped);
+    }
+    root.querySelector(flipped ? "[data-grade='1']" : "#card")?.focus();
+  }
   function answer(knew) {
+    if (busy) return;
     const id = session[pos];
     const cur = store.state.review[id];
     if (!cur) countNew();
     const next = grade(cur, knew);
     store.apply({ t: "rev", e: id, b: next.b, d: next.d });
     if (!knew && mode === "due" && session.indexOf(id, pos + 1) < 0) session.push(id); // see it again this session
-    done++; pos++; flipped = false;
-    paint();
-    (root.querySelector("#card") || root.querySelector(".done .btn"))?.focus();
+    const advance = () => {
+      busy = false;
+      barFrom = pct();
+      done++; pos++; flipped = false; enter = !!session[pos] && !calm();
+      paint();
+      (root.querySelector("#card") || root.querySelector(".done .btn"))?.focus();
+    };
+    const stage = root.querySelector(".stage");
+    if (!stage || calm()) return advance();
+    busy = true;
+    stage.classList.add(knew ? "out-r" : "out-l");
+    setTimeout(advance, 260);
   }
 
   root.addEventListener("click", (e) => {
@@ -111,6 +146,6 @@ export async function init() {
 
   // Lists and favourites can change in another tab or after sync; keep the deck tabs current,
   // but don't reshuffle the session under the visitor's hands.
-  onState(() => paint());
+  onState(() => { if (!busy) paint(); });
   start();
 }
