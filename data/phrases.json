@@ -44,10 +44,12 @@
  "entries": [
   {
    "id": "chao-01",
+   "slug": "hows-it-going",
    "c": "chao",
    "t": "c",
    "r": 1,
    "en": "How's it going?",
+   "ipa": "/ˌhaʊz ɪt ˈɡoʊ.ɪŋ/",
    "vi": "Dạo này thế nào?",
    "use": "Lời chào hỏi thăm chung. Người nghe thường chỉ đáp ngắn: Good, you?",
    "ex": [
@@ -67,10 +69,12 @@
   },
   {
    "id": "chao-02",
+   "slug": "long-time-no-see",
    "c": "chao",
    "t": "c",
    "r": 1,
    "en": "Long time no see!",
+   "ipa": "/ˌlɑːŋ ˌtaɪm noʊ ˈsiː/",
    "vi": "Lâu rồi không gặp!",
    "use": "Gặp lại người quen sau một thời gian dài.",
    "ex": [
@@ -90,10 +94,12 @@
   },
   {
    "id": "chao-03",
+   "slug": "nice-to-finally-meet-you",
    "c": "chao",
    "t": "c",
    "r": 2,
    "en": "Nice to finally meet you.",
+   "ipa": "/ˈnaɪs tə ˈfaɪ.nəl.i ˈmiːt juː/",
    "vi": "Rất vui cuối cùng cũng được gặp bạn.",
    "use": "Khi đã nghe tên hoặc nói chuyện online trước khi gặp mặt.",
    "ex": [
@@ -113,10 +119,12 @@
   },
   {
    "id": "chao-04",
+   "slug": "what-do-you-do",
    "c": "chao",
    "t": "c",
    "r": 2,
    "en": "What do you do?",
+   "ipa": "/ˌwʌt də jə ˈduː/",
    "vi": "Bạn làm nghề gì?",
    "use": "Hỏi công việc khi mới quen. Tránh hỏi quá sớm trong buổi gặp trang trọng, dễ bị coi là sỗ sàng.",
    "ex": [
@@ -136,10 +144,12 @@
   },
   {
    "id": "chao-05",
+   "slug": "i-dont-think-weve-met",
    "c": "chao",
    "t": "c",
    "r": 2,
    "en": "I don't think we've met.",
+   "ipa": "/aɪ ˈdoʊnt θɪŋk wiːv ˈmet/",
    "vi": "Hình như mình chưa gặp nhau.",
    "use": "Tự giới thiệu lịch sự với người lạ trong một nhóm.",
    "ex": [
@@ -159,10 +169,12 @@
   },
   {
    "id": "chao-06",
+   "slug": "small-world",
    "c": "chao",
    "t": "c",
    "r": 1,
    "en": "Small world!",
+   "ipa": "/ˌsmɑːl ˈwɝːld/",
    "vi": "Đúng là trái đất tròn!",
    "use": "Ngạc nhiên khi phát hiện một điểm chung bất ngờ với người mới quen.",
    "ex": [
@@ -182,10 +194,12 @@
   },
   {
    "id": "chao-07",
+   "slug": "catch-you-later",
    "c": "chao",
    "t": "c",
    "r": 1,
    "en": "Catch you later.",
+   "ipa": "/ˈkætʃ juː ˈleɪ.t̬ɚ/",
    "vi": "Lát gặp lại nhé.",
    "use": "Chào tạm biệt thân mật, ngụ ý sẽ sớm gặp lại.",
    "ex": [
@@ -205,10 +219,12 @@
   },
   {
    "id": "chao-08",
+   "slug": "how-do-you-two-know-each-other",
    "c": "chao",
    "t": "c",
    "r": 2,
    "en": "How do you two know each other?",
+   "ipa": "/ˈhaʊ də jə ˈtuː ˈnoʊ iːtʃ ˈʌð.ɚ/",
    "vi": "Hai bạn quen nhau thế nào vậy?",
    "use": "Hỏi khi thấy hai người quen biết nhau mà bạn chưa rõ mối liên hệ.",
    "ex": [
@@ -228,10 +244,12 @@
   },
   {
    "id": "chao-09",
+   "slug": "take-care",
    "c": "chao",
    "t": "c",
    "r": 1,
    "en": "Take care!",
+   "ipa": "/ˌteɪk ˈker/",
    "vi": "Giữ gìn sức khỏe nhé!",
    "use": "Lời chào tạm biệt ấm áp, dùng được với hầu hết mọi người.",
    "ex": [
@@ -251,11 +269,13 @@
   },
   {
    "id": "chao-10",
+   "slug": "ive-heard-so-much-about-you",
    "c": "chao",
    "t": "c",
    "r": 2,
    "adv": 1,
    "en": "I've heard so much about you.",
+   "ipa": "/aɪv ˈhɝːd soʊ ˈmʌtʃ əˈbaʊt juː/",
    "vi": "Tôi nghe kể về bạn nhiều lắm rồi.",
    "use": "Nói khi gặp ai mà bạn bè chung đã nhắc tới trước đó.",
    "ex": [
@@ -275,10 +295,12 @@
   },
   {
    "id": "camon-01",
+   "slug": "youre-a-lifesaver",
    "c": "camon",
    "t": "c",
    "r": 1,
    "en": "You're a lifesaver.",
+   "ipa": "/jʊr ə ˈlaɪfˌseɪ.vɚ/",
    "vi": "Bạn đúng là cứu tinh.",
    "use": "Cảm ơn ai vừa giúp bạn một việc gấp.",
    "ex": [
@@ -298,10 +320,12 @@
   },
   {
    "id": "camon-02",
+   "slug": "no-worries",
    "c": "camon",
    "t": "c",
    "r": 1,
    "en": "No worries.",
+   "ipa": "/ˌnoʊ ˈwɝː.iz/",
    "vi": "Không sao đâu.",
    "use": "Đáp lại lời cảm ơn hoặc một lời xin lỗi nhỏ.",
    "ex": [
@@ -321,10 +345,12 @@
   },
   {
    "id": "camon-03",
+   "slug": "my-bad",
    "c": "camon",
    "t": "c",
    "r": 1,
    "en": "My bad.",
+   "ipa": "/ˌmaɪ ˈbæd/",
    "vi": "Lỗi của tôi.",
    "use": "Nhận một lỗi nhỏ với bạn bè, đồng nghiệp. Lỗi lớn hoặc với sếp thì nói I'm sorry.",
    "ex": [
@@ -344,10 +370,12 @@
   },
   {
    "id": "camon-04",
+   "slug": "i-really-appreciate-it",
    "c": "camon",
    "t": "c",
    "r": 2,
    "en": "I really appreciate it.",
+   "ipa": "/aɪ ˈriː.li əˈpriː.ʃi.eɪt ɪt/",
    "vi": "Tôi thực sự rất biết ơn.",
    "use": "Cảm ơn chân thành, trang trọng hơn thanks một chút.",
    "ex": [
@@ -367,10 +395,12 @@
   },
   {
    "id": "camon-05",
+   "slug": "im-so-sorry-about-that",
    "c": "camon",
    "t": "c",
    "r": 3,
    "en": "I'm so sorry about that.",
+   "ipa": "/aɪm ˈsoʊ ˈsɑːr.i əˈbaʊt ðæt/",
    "vi": "Tôi thành thật xin lỗi về chuyện đó.",
    "use": "Xin lỗi trang trọng cho một lỗi rõ ràng, thường kèm cách khắc phục.",
    "ex": [
@@ -390,10 +420,12 @@
   },
   {
    "id": "camon-06",
+   "slug": "thanks-a-bunch",
    "c": "camon",
    "t": "c",
    "r": 1,
    "en": "Thanks a bunch.",
+   "ipa": "/ˈθæŋks ə ˈbʌntʃ/",
    "vi": "Cảm ơn nhiều nha.",
    "use": "Cảm ơn thân mật, thường dùng với bạn bè.",
    "ex": [
@@ -413,11 +445,13 @@
   },
   {
    "id": "camon-07",
+   "slug": "i-cant-thank-you-enough",
    "c": "camon",
    "t": "c",
    "r": 2,
    "adv": 1,
    "en": "I can't thank you enough.",
+   "ipa": "/aɪ ˈkænt ˈθæŋk juː ɪˈnʌf/",
    "vi": "Tôi không biết cảm ơn bạn thế nào cho đủ.",
    "use": "Cảm ơn sâu sắc cho một việc giúp đỡ lớn.",
    "ex": [
@@ -437,10 +471,12 @@
   },
   {
    "id": "camon-08",
+   "slug": "it-wont-happen-again",
    "c": "camon",
    "t": "c",
    "r": 2,
    "en": "It won't happen again.",
+   "ipa": "/ɪt ˈwoʊnt ˈhæp.ən əˈɡen/",
    "vi": "Việc này sẽ không lặp lại nữa.",
    "use": "Nhận lỗi và cam kết sửa, thường dùng ở công sở.",
    "ex": [
@@ -460,10 +496,12 @@
   },
   {
    "id": "camon-09",
+   "slug": "no-harm-done",
    "c": "camon",
    "t": "c",
    "r": 1,
    "en": "No harm done.",
+   "ipa": "/ˌnoʊ ˌhɑːrm ˈdʌn/",
    "vi": "Không sao, chẳng ảnh hưởng gì đâu.",
    "use": "Trấn an ai đó sau một lỗi nhỏ không gây hậu quả.",
    "ex": [
@@ -483,10 +521,12 @@
   },
   {
    "id": "camon-10",
+   "slug": "i-appreciate-you-taking-the-time",
    "c": "camon",
    "t": "c",
    "r": 3,
    "en": "I appreciate you taking the time.",
+   "ipa": "/aɪ əˈpriː.ʃi.eɪt juː ˈteɪ.kɪŋ ðə ˈtaɪm/",
    "vi": "Cảm ơn bạn đã dành thời gian.",
    "use": "Cảm ơn trang trọng khi kết thúc một cuộc gặp, phỏng vấn, hay cuộc gọi.",
    "ex": [
@@ -506,10 +546,12 @@
   },
   {
    "id": "dongy-01",
+   "slug": "works-for-me",
    "c": "dongy",
    "t": "c",
    "r": 1,
    "en": "Works for me.",
+   "ipa": "/ˈwɝːks fɚ ˈmiː/",
    "vi": "Với tôi thì được.",
    "use": "Đồng ý với một đề xuất về giờ giấc hay kế hoạch.",
    "ex": [
@@ -529,10 +571,12 @@
   },
   {
    "id": "dongy-02",
+   "slug": "ill-pass",
    "c": "dongy",
    "t": "c",
    "r": 1,
    "en": "I'll pass.",
+   "ipa": "/aɪl ˈpæs/",
    "vi": "Thôi, tôi không tham gia đâu.",
    "use": "Từ chối một lời mời hay đề nghị một cách nhẹ nhàng.",
    "ex": [
@@ -552,10 +596,12 @@
   },
   {
    "id": "dongy-03",
+   "slug": "fair-point",
    "c": "dongy",
    "t": "c",
    "r": 2,
    "en": "Fair point.",
+   "ipa": "/ˌfer ˈpɔɪnt/",
    "vi": "Cũng có lý.",
    "use": "Công nhận ý của người khác, kể cả khi đang tranh luận.",
    "ex": [
@@ -575,10 +621,12 @@
   },
   {
    "id": "dongy-04",
+   "slug": "im-in",
    "c": "dongy",
    "t": "c",
    "r": 1,
    "en": "I'm in.",
+   "ipa": "/aɪm ˈɪn/",
    "vi": "Mình tham gia.",
    "use": "Đồng ý tham gia một kế hoạch hay lời mời.",
    "ex": [
@@ -598,10 +646,12 @@
   },
   {
    "id": "dongy-05",
+   "slug": "count-me-out",
    "c": "dongy",
    "t": "c",
    "r": 1,
    "en": "Count me out.",
+   "ipa": "/ˈkaʊnt miː ˈaʊt/",
    "vi": "Đừng tính mình vào nhé.",
    "use": "Từ chối không tham gia một kế hoạch, rõ ràng nhưng không gay gắt.",
    "ex": [
@@ -621,11 +671,13 @@
   },
   {
    "id": "dongy-06",
+   "slug": "thats-a-deal-breaker-for-me",
    "c": "dongy",
    "t": "c",
    "r": 2,
    "adv": 1,
    "en": "That's a deal-breaker for me.",
+   "ipa": "/ðæts ə ˈdiːlˌbreɪ.kɚ fɚ miː/",
    "vi": "Cái đó thì mình chịu, không thỏa thuận được.",
    "use": "Nói khi một điều kiện khiến bạn không thể đồng ý, dù phần còn lại ổn.",
    "ex": [
@@ -645,10 +697,12 @@
   },
   {
    "id": "dongy-07",
+   "slug": "id-rather-not",
    "c": "dongy",
    "t": "c",
    "r": 2,
    "en": "I'd rather not.",
+   "ipa": "/aɪd ˈræð.ɚ ˈnɑːt/",
    "vi": "Mình không muốn lắm.",
    "use": "Từ chối lịch sự, thường khi được hỏi trực tiếp có muốn làm gì không.",
    "ex": [
@@ -668,10 +722,12 @@
   },
   {
    "id": "dongy-08",
+   "slug": "deal",
    "c": "dongy",
    "t": "c",
    "r": 1,
    "en": "Deal.",
+   "ipa": "/diːl/",
    "vi": "Đồng ý, chốt vậy nhé.",
    "use": "Chốt một thỏa thuận hay trao đổi ngắn gọn.",
    "ex": [
@@ -691,11 +747,13 @@
   },
   {
    "id": "dongy-09",
+   "slug": "im-on-the-fence-about-it",
    "c": "dongy",
    "t": "c",
    "r": 2,
    "adv": 1,
    "en": "I'm on the fence about it.",
+   "ipa": "/aɪm ɑːn ðə ˈfens əˈbaʊt ɪt/",
    "vi": "Mình vẫn còn phân vân chưa quyết được.",
    "use": "Chưa nghiêng hẳn về bên nào, đang cân nhắc.",
    "ex": [
@@ -715,10 +773,12 @@
   },
   {
    "id": "dongy-10",
+   "slug": "lets-agree-to-disagree",
    "c": "dongy",
    "t": "c",
    "r": 2,
    "en": "Let's agree to disagree.",
+   "ipa": "/ˌlets əˈɡriː tə ˌdɪs.əˈɡriː/",
    "vi": "Thôi mình mỗi người giữ ý kiến riêng vậy.",
    "use": "Kết thúc một cuộc tranh luận không đi đến thống nhất, giữ hòa khí.",
    "ex": [
@@ -738,10 +798,12 @@
   },
   {
    "id": "cafe-01",
+   "slug": "could-i-get",
    "c": "cafe",
    "t": "c",
    "r": 2,
    "en": "Could I get…?",
+   "ipa": "/kʊd aɪ ˈɡet/",
    "vi": "Cho tôi…",
    "use": "Gọi món lịch sự ở quầy.",
    "ex": [
@@ -761,10 +823,12 @@
   },
   {
    "id": "cafe-02",
+   "slug": "for-here-or-to-go",
    "c": "cafe",
    "t": "c",
    "r": 2,
    "en": "For here or to go?",
+   "ipa": "/fɚ ˈhɪr ɔːr tə ˈɡoʊ/",
    "vi": "Dùng ở đây hay mang đi?",
    "use": "Nhân viên hay hỏi câu này. Bạn đáp For here hoặc To go.",
    "ex": [
@@ -784,10 +848,12 @@
   },
   {
    "id": "cafe-03",
+   "slug": "could-we-get-the-check",
    "c": "cafe",
    "t": "c",
    "r": 2,
    "en": "Could we get the check?",
+   "ipa": "/kʊd wiː ɡet ðə ˈtʃek/",
    "vi": "Cho chúng tôi thanh toán.",
    "use": "Gọi tính tiền ở nhà hàng. Người Anh thường nói the bill.",
    "ex": [
@@ -807,10 +873,12 @@
   },
   {
    "id": "cafe-04",
+   "slug": "is-it-very-spicy",
    "c": "cafe",
    "t": "c",
    "r": 2,
    "en": "Is it very spicy?",
+   "ipa": "/ɪz ɪt ˈver.i ˈspaɪ.si/",
    "vi": "Món này có cay lắm không?",
    "use": "Hỏi trước khi gọi món lạ.",
    "ex": [
@@ -830,10 +898,12 @@
   },
   {
    "id": "cafe-05",
+   "slug": "could-i-get-a-refill",
    "c": "cafe",
    "t": "c",
    "r": 2,
    "en": "Could I get a refill?",
+   "ipa": "/kʊd aɪ ˈɡet ə ˈriː.fɪl/",
    "vi": "Cho tôi thêm nước được không?",
    "use": "Xin rót thêm nước lọc hay cà phê ở quán.",
    "ex": [
@@ -853,10 +923,12 @@
   },
   {
    "id": "cafe-06",
+   "slug": "im-starving",
    "c": "cafe",
    "t": "c",
    "r": 1,
    "en": "I'm starving.",
+   "ipa": "/aɪm ˈstɑːr.vɪŋ/",
    "vi": "Mình đói meo rồi.",
    "use": "Nói rất đói, thân mật, hơi phóng đại.",
    "ex": [
@@ -876,10 +948,12 @@
   },
   {
    "id": "cafe-07",
+   "slug": "this-ones-on-me",
    "c": "cafe",
    "t": "c",
    "r": 1,
    "en": "This one's on me.",
+   "ipa": "/ˈðɪs wʌnz ɑːn ˈmiː/",
    "vi": "Lần này để mình trả.",
    "use": "Chủ động mời trả tiền cho cả nhóm hay một người.",
    "ex": [
@@ -899,10 +973,12 @@
   },
   {
    "id": "cafe-08",
+   "slug": "lets-split-it",
    "c": "cafe",
    "t": "c",
    "r": 1,
    "en": "Let's split it.",
+   "ipa": "/ˌlets ˈsplɪt ɪt/",
    "vi": "Mình chia đôi đi.",
    "use": "Đề nghị chia tiền hoặc chia món ăn.",
    "ex": [
@@ -922,10 +998,12 @@
   },
   {
    "id": "cafe-09",
+   "slug": "table-for-two-please",
    "c": "cafe",
    "t": "c",
    "r": 2,
    "en": "Table for two, please.",
+   "ipa": "/ˈteɪ.bəl fɚ ˈtuː ˈpliːz/",
    "vi": "Cho tôi bàn hai người.",
    "use": "Xin bàn khi vừa bước vào nhà hàng.",
    "ex": [
@@ -945,6 +1023,7 @@
   },
   {
    "id": "cafe-10",
+   "slug": "to-go",
    "c": "cafe",
    "t": "w",
    "r": 2,
@@ -969,10 +1048,12 @@
   },
   {
    "id": "congso-01",
+   "slug": "got-a-sec",
    "c": "congso",
    "t": "c",
    "r": 1,
    "en": "Got a sec?",
+   "ipa": "/ˈɡɑːt̬ ə ˈsek/",
    "vi": "Rảnh chút không?",
    "use": "Mở lời trước khi hỏi hay nhờ đồng nghiệp.",
    "ex": [
@@ -992,10 +1073,12 @@
   },
   {
    "id": "congso-02",
+   "slug": "let-me-get-back-to-you",
    "c": "congso",
    "t": "c",
    "r": 2,
    "en": "Let me get back to you.",
+   "ipa": "/ˈlet miː ˌɡet ˈbæk tə juː/",
    "vi": "Để tôi xem lại rồi báo bạn sau.",
    "use": "Khi chưa có câu trả lời ngay. Nói xong thì nhớ báo lại.",
    "ex": [
@@ -1015,10 +1098,12 @@
   },
   {
    "id": "congso-03",
+   "slug": "im-heading-out",
    "c": "congso",
    "t": "c",
    "r": 1,
    "en": "I'm heading out.",
+   "ipa": "/aɪm ˈhed.ɪŋ ˈaʊt/",
    "vi": "Tôi về trước đây.",
    "use": "Báo mình rời văn phòng hay một buổi gặp.",
    "ex": [
@@ -1038,10 +1123,12 @@
   },
   {
    "id": "congso-04",
+   "slug": "ill-ping-you",
    "c": "congso",
    "t": "c",
    "r": 1,
    "en": "I'll ping you.",
+   "ipa": "/aɪl ˈpɪŋ juː/",
    "vi": "Lát mình nhắn bạn nhé.",
    "use": "Hứa sẽ nhắn tin nội bộ (Slack, Teams) sau.",
    "ex": [
@@ -1061,10 +1148,12 @@
   },
   {
    "id": "congso-05",
+   "slug": "lets-touch-base-tomorrow",
    "c": "congso",
    "t": "c",
    "r": 2,
    "en": "Let's touch base tomorrow.",
+   "ipa": "/ˌlets ˌtʌtʃ ˈbeɪs təˈmɑːr.oʊ/",
    "vi": "Mai mình trao đổi nhanh nhé.",
    "use": "Hẹn cập nhật tiến độ ngắn gọn, không nhất thiết là họp chính thức.",
    "ex": [
@@ -1084,10 +1173,12 @@
   },
   {
    "id": "congso-06",
+   "slug": "im-swamped-today",
    "c": "congso",
    "t": "c",
    "r": 1,
    "en": "I'm swamped today.",
+   "ipa": "/aɪm ˈswɑːmpt təˈdeɪ/",
    "vi": "Hôm nay mình ngập đầu việc.",
    "use": "Nói rất bận, nhiều việc dồn lại.",
    "ex": [
@@ -1107,10 +1198,12 @@
   },
   {
    "id": "congso-07",
+   "slug": "can-you-loop-me-in",
    "c": "congso",
    "t": "c",
    "r": 2,
    "en": "Can you loop me in?",
+   "ipa": "/kən juː ˈluːp miː ˈɪn/",
    "vi": "Cho mình tham gia cùng với nhé?",
    "use": "Xin được thêm vào một email, cuộc họp hay nhóm chat.",
    "ex": [
@@ -1130,10 +1223,12 @@
   },
   {
    "id": "congso-08",
+   "slug": "im-running-a-bit-behind",
    "c": "congso",
    "t": "c",
    "r": 2,
    "en": "I'm running a bit behind.",
+   "ipa": "/aɪm ˈrʌn.ɪŋ ə ˈbɪt bɪˈhaɪnd/",
    "vi": "Mình đang hơi trễ tiến độ.",
    "use": "Báo trước khi trễ hẹn hoặc trễ deadline một chút.",
    "ex": [
@@ -1153,10 +1248,12 @@
   },
   {
    "id": "congso-09",
+   "slug": "lets-table-this-for-now",
    "c": "congso",
    "t": "c",
    "r": 3,
    "en": "Let's table this for now.",
+   "ipa": "/ˌlets ˈteɪ.bəl ðɪs fɚ ˈnaʊ/",
    "vi": "Việc này mình gác lại đã.",
    "use": "Tạm hoãn một vấn đề để bàn sau, dùng trong tiếng Anh Mỹ (ở Anh, 'to table' lại có nghĩa ngược là đưa ra bàn ngay).",
    "ex": [
@@ -1176,10 +1273,12 @@
   },
   {
    "id": "congso-10",
+   "slug": "im-on-it",
    "c": "congso",
    "t": "c",
    "r": 1,
    "en": "I'm on it.",
+   "ipa": "/aɪm ˈɑːn ɪt/",
    "vi": "Để mình lo.",
    "use": "Nhận một việc và xác nhận sẽ làm ngay.",
    "ex": [
@@ -1199,10 +1298,12 @@
   },
   {
    "id": "hop-01",
+   "slug": "let-me-back-up-a-bit",
    "c": "hop",
    "t": "c",
    "r": 2,
    "en": "Let me back up a bit.",
+   "ipa": "/ˈlet miː ˌbæk ˈʌp ə ˈbɪt/",
    "vi": "Để tôi nói lại từ đầu một chút.",
    "use": "Quay lại giải thích phần bối cảnh bị bỏ qua.",
    "ex": [
@@ -1222,10 +1323,12 @@
   },
   {
    "id": "hop-02",
+   "slug": "i-couldnt-agree-more",
    "c": "hop",
    "t": "c",
    "r": 2,
    "en": "I couldn't agree more.",
+   "ipa": "/aɪ ˈkʊd.ənt əˈɡriː ˈmɔːr/",
    "vi": "Tôi hoàn toàn đồng ý.",
    "use": "Đồng ý mạnh mẽ, nghe ấm áp.",
    "ex": [
@@ -1245,10 +1348,12 @@
   },
   {
    "id": "hop-03",
+   "slug": "lets-circle-back-to-that",
    "c": "hop",
    "t": "c",
    "r": 3,
    "en": "Let's circle back to that.",
+   "ipa": "/ˌlets ˈsɝː.kəl ˈbæk tə ðæt/",
    "vi": "Lát nữa mình quay lại chuyện này.",
    "use": "Gác một ý để bàn sau trong cuộc họp.",
    "ex": [
@@ -1268,10 +1373,12 @@
   },
   {
    "id": "hop-04",
+   "slug": "lets-take-it-offline",
    "c": "hop",
    "t": "c",
    "r": 3,
    "en": "Let's take it offline.",
+   "ipa": "/ˌlets ˈteɪk ɪt ˌɑːfˈlaɪn/",
    "vi": "Chuyện này mình bàn riêng sau nhé.",
    "use": "Gợi ý bàn một chủ đề riêng ngoài cuộc họp để tiết kiệm thời gian chung.",
    "ex": [
@@ -1291,10 +1398,12 @@
   },
   {
    "id": "hop-05",
+   "slug": "to-summarize",
    "c": "hop",
    "t": "c",
    "r": 2,
    "en": "To summarize…",
+   "ipa": "/tə ˈsʌm.ə.raɪz/",
    "vi": "Tóm lại là…",
    "use": "Mở đầu phần tóm tắt ở cuối cuộc họp.",
    "ex": [
@@ -1314,11 +1423,13 @@
   },
   {
    "id": "hop-06",
+   "slug": "ill-defer-to-you-on-this",
    "c": "hop",
    "t": "c",
    "r": 3,
    "adv": 1,
    "en": "I'll defer to you on this.",
+   "ipa": "/aɪl dɪˈfɝː tə juː ɑːn ˈðɪs/",
    "vi": "Việc này mình để bạn quyết định.",
    "use": "Nhường quyền quyết định cho người hiểu rõ chuyên môn hơn.",
    "ex": [
@@ -1338,10 +1449,12 @@
   },
   {
    "id": "hop-07",
+   "slug": "can-everyone-see-my-screen",
    "c": "hop",
    "t": "c",
    "r": 1,
    "en": "Can everyone see my screen?",
+   "ipa": "/kən ˈev.ri.wʌn ˈsiː maɪ ˈskriːn/",
    "vi": "Mọi người thấy màn hình mình chưa?",
    "use": "Câu hỏi quen thuộc khi chia sẻ màn hình trong họp online.",
    "ex": [
@@ -1361,10 +1474,12 @@
   },
   {
    "id": "hop-08",
+   "slug": "lets-wrap-it-up",
    "c": "hop",
    "t": "c",
    "r": 2,
    "en": "Let's wrap it up.",
+   "ipa": "/ˌlets ˈræp ɪt ˈʌp/",
    "vi": "Mình kết thúc ở đây nhé.",
    "use": "Báo hiệu cuộc họp sắp kết thúc.",
    "ex": [
@@ -1384,11 +1499,13 @@
   },
   {
    "id": "hop-09",
+   "slug": "i-want-to-push-back-on-that",
    "c": "hop",
    "t": "c",
    "r": 2,
    "adv": 1,
    "en": "I want to push back on that.",
+   "ipa": "/aɪ ˈwɑːnt tə ˌpʊʃ ˈbæk ɑːn ðæt/",
    "vi": "Mình muốn phản biện ý đó một chút.",
    "use": "Không đồng ý một cách xây dựng, thường dùng khi tranh luận chuyên môn.",
    "ex": [
@@ -1408,11 +1525,13 @@
   },
   {
    "id": "hop-10",
+   "slug": "just-to-play-devils-advocate",
    "c": "hop",
    "t": "c",
    "r": 3,
    "adv": 1,
    "en": "Just to play devil's advocate…",
+   "ipa": "/ˈdʒʌst tə ˈpleɪ ˈdev.əlz ˈæd.və.kət/",
    "vi": "Để mình thử phản biện theo chiều ngược lại…",
    "use": "Nêu ý kiến trái chiều có chủ đích để kiểm tra lập luận, không phải ý kiến thật của bạn.",
    "ex": [
@@ -1432,10 +1551,12 @@
   },
   {
    "id": "nhan-01",
+   "slug": "got-it",
    "c": "nhan",
    "t": "c",
    "r": 1,
    "en": "Got it.",
+   "ipa": "/ˈɡɑːt̬ ɪt/",
    "vi": "Rõ rồi.",
    "use": "Báo đã nắm ý, ngắn gọn.",
    "ex": [
@@ -1455,10 +1576,12 @@
   },
   {
    "id": "nhan-02",
+   "slug": "sorry-for-the-late-reply",
    "c": "nhan",
    "t": "c",
    "r": 2,
    "en": "Sorry for the late reply.",
+   "ipa": "/ˈsɑːr.i fɚ ðə ˈleɪt rɪˈplaɪ/",
    "vi": "Xin lỗi vì trả lời muộn.",
    "use": "Mở đầu tin nhắn khi bạn phản hồi chậm.",
    "ex": [
@@ -1478,10 +1601,12 @@
   },
   {
    "id": "nhan-03",
+   "slug": "no-rush",
    "c": "nhan",
    "t": "c",
    "r": 1,
    "en": "No rush.",
+   "ipa": "/ˌnoʊ ˈrʌʃ/",
    "vi": "Không gấp đâu.",
    "use": "Cho người kia thêm thời gian.",
    "ex": [
@@ -1501,10 +1626,12 @@
   },
   {
    "id": "nhan-04",
+   "slug": "on-my-way",
    "c": "nhan",
    "t": "c",
    "r": 1,
    "en": "On my way!",
+   "ipa": "/ˌɑːn maɪ ˈweɪ/",
    "vi": "Mình đang tới!",
    "use": "Báo đã xuất phát, đang trên đường đến.",
    "ex": [
@@ -1524,10 +1651,12 @@
   },
   {
    "id": "nhan-05",
+   "slug": "can-you-send-that-over",
    "c": "nhan",
    "t": "c",
    "r": 2,
    "en": "Can you send that over?",
+   "ipa": "/kən juː ˈsend ðæt ˈoʊ.vɚ/",
    "vi": "Gửi cái đó qua cho mình được không?",
    "use": "Xin ai đó gửi một file hay thông tin.",
    "ex": [
@@ -1547,10 +1676,12 @@
   },
   {
    "id": "nhan-06",
+   "slug": "lets-hop-on-a-call",
    "c": "nhan",
    "t": "c",
    "r": 1,
    "en": "Let's hop on a call.",
+   "ipa": "/ˌlets ˈhɑːp ɑːn ə ˈkɑːl/",
    "vi": "Hay là gọi điện nói cho nhanh.",
    "use": "Đề nghị chuyển từ nhắn tin sang gọi điện khi vấn đề phức tạp.",
    "ex": [
@@ -1570,10 +1701,12 @@
   },
   {
    "id": "nhan-07",
+   "slug": "just-checking-in",
    "c": "nhan",
    "t": "c",
    "r": 2,
    "en": "Just checking in.",
+   "ipa": "/ˈdʒʌst ˈtʃek.ɪŋ ˈɪn/",
    "vi": "Mình hỏi thăm chút thôi.",
    "use": "Mở đầu tin nhắn hỏi thăm nhẹ nhàng, không có gì gấp.",
    "ex": [
@@ -1593,10 +1726,12 @@
   },
   {
    "id": "nhan-08",
+   "slug": "oops-wrong-chat",
    "c": "nhan",
    "t": "c",
    "r": 1,
    "en": "Oops, wrong chat.",
+   "ipa": "/ˈuːps ˈrɑːŋ ˈtʃæt/",
    "vi": "Á, nhắn nhầm nhóm rồi.",
    "use": "Nói khi lỡ gửi tin nhắn sai nhóm hay sai người.",
    "ex": [
@@ -1616,10 +1751,12 @@
   },
   {
    "id": "nhan-09",
+   "slug": "brb",
    "c": "nhan",
    "t": "c",
    "r": 1,
    "en": "Brb.",
+   "ipa": "/ˌbiː ˌɑːr ˈbiː/",
    "vi": "Quay lại ngay.",
    "use": "Viết tắt của \"be right back\", báo tạm rời khỏi cuộc trò chuyện một lát.",
    "ex": [
@@ -1639,10 +1776,12 @@
   },
   {
    "id": "nhan-10",
+   "slug": "keep-me-posted",
    "c": "nhan",
    "t": "c",
    "r": 2,
    "en": "Keep me posted.",
+   "ipa": "/ˈkiːp miː ˈpoʊ.stɪd/",
    "vi": "Có gì thì báo mình nhé.",
    "use": "Xin được cập nhật tình hình sau.",
    "ex": [
@@ -1662,6 +1801,7 @@
   },
   {
    "id": "khen-01",
+   "slug": "mesmerizing",
    "c": "khen",
    "t": "w",
    "r": 2,
@@ -1687,10 +1827,12 @@
   },
   {
    "id": "khen-02",
+   "slug": "you-nailed-it",
    "c": "khen",
    "t": "c",
    "r": 1,
    "en": "You nailed it.",
+   "ipa": "/juː ˈneɪld ɪt/",
    "vi": "Bạn làm xuất sắc quá.",
    "use": "Khen ai làm rất tốt một việc.",
    "ex": [
@@ -1710,10 +1852,12 @@
   },
   {
    "id": "khen-03",
+   "slug": "that-means-a-lot",
    "c": "khen",
    "t": "c",
    "r": 2,
    "en": "That means a lot.",
+   "ipa": "/ðæt ˈmiːnz ə ˈlɑːt/",
    "vi": "Điều đó rất có ý nghĩa với tôi.",
    "use": "Đáp lại một lời khen hay lời động viên chân thành.",
    "ex": [
@@ -1733,6 +1877,7 @@
   },
   {
    "id": "khen-04",
+   "slug": "impeccable",
    "c": "khen",
    "t": "w",
    "r": 3,
@@ -1758,10 +1903,12 @@
   },
   {
    "id": "khen-05",
+   "slug": "youve-got-a-great-eye-for-this",
    "c": "khen",
    "t": "c",
    "r": 2,
    "en": "You've got a great eye for this.",
+   "ipa": "/juːv ˈɡɑːt̬ ə ˈɡreɪt ˈaɪ fɚ ðɪs/",
    "vi": "Bạn có con mắt thẩm mỹ tốt thật đấy.",
    "use": "Khen khả năng nhìn nhận, chọn lựa tốt (thiết kế, màu sắc, chi tiết).",
    "ex": [
@@ -1781,10 +1928,12 @@
   },
   {
    "id": "khen-06",
+   "slug": "hats-off-to-you",
    "c": "khen",
    "t": "c",
    "r": 3,
    "en": "Hats off to you.",
+   "ipa": "/ˈhæts ˈɑːf tə juː/",
    "vi": "Thật sự nể phục bạn.",
    "use": "Khen trang trọng, thể hiện sự nể phục rõ ràng.",
    "ex": [
@@ -1804,10 +1953,12 @@
   },
   {
    "id": "khen-07",
+   "slug": "im-impressed",
    "c": "khen",
    "t": "c",
    "r": 2,
    "en": "I'm impressed.",
+   "ipa": "/aɪm ɪmˈprest/",
    "vi": "Mình thực sự ấn tượng.",
    "use": "Khen ngắn gọn, chân thành, dùng được trong nhiều tình huống.",
    "ex": [
@@ -1827,11 +1978,13 @@
   },
   {
    "id": "khen-08",
+   "slug": "thats-no-small-feat",
    "c": "khen",
    "t": "c",
    "r": 3,
    "adv": 1,
    "en": "That's no small feat.",
+   "ipa": "/ðæts noʊ ˈsmɑːl ˈfiːt/",
    "vi": "Đó không phải chuyện dễ làm đâu.",
    "use": "Công nhận một thành tích khó đạt được, trang trọng.",
    "ex": [
@@ -1851,10 +2004,12 @@
   },
   {
    "id": "khen-09",
+   "slug": "you-make-it-look-easy",
    "c": "khen",
    "t": "c",
    "r": 2,
    "en": "You make it look easy.",
+   "ipa": "/juː ˈmeɪk ɪt ˈlʊk ˈiː.zi/",
    "vi": "Bạn làm cứ như dễ lắm vậy.",
    "use": "Khen ai làm việc khó một cách trôi chảy, tự nhiên.",
    "ex": [
@@ -1874,10 +2029,12 @@
   },
   {
    "id": "khen-10",
+   "slug": "kudos-to-the-whole-team",
    "c": "khen",
    "t": "c",
    "r": 2,
    "en": "Kudos to the whole team.",
+   "ipa": "/ˈkuː.doʊz tə ðə ˈhoʊl ˈtiːm/",
    "vi": "Chúc mừng cả đội nhé.",
    "use": "Khen chung cả một nhóm vì thành quả tập thể.",
    "ex": [
@@ -1897,6 +2054,7 @@
   },
   {
    "id": "camxuc-01",
+   "slug": "exhausted",
    "c": "camxuc",
    "t": "w",
    "r": 2,
@@ -1921,11 +2079,13 @@
   },
   {
    "id": "camxuc-02",
+   "slug": "im-blown-away",
    "c": "camxuc",
    "t": "c",
    "r": 1,
    "adv": 1,
    "en": "I'm blown away.",
+   "ipa": "/aɪm ˈbloʊn əˈweɪ/",
    "vi": "Tôi thực sự choáng ngợp.",
    "use": "Rất ấn tượng vì điều gì đó tuyệt vời.",
    "ex": [
@@ -1945,11 +2105,13 @@
   },
   {
    "id": "camxuc-03",
+   "slug": "that-caught-me-off-guard",
    "c": "camxuc",
    "t": "c",
    "r": 2,
    "adv": 1,
    "en": "That caught me off guard.",
+   "ipa": "/ðæt ˈkɑːt miː ˌɑːf ˈɡɑːrd/",
    "vi": "Chuyện đó làm tôi bất ngờ.",
    "use": "Khi bị hỏi hay gặp chuyện không lường trước.",
    "ex": [
@@ -1969,6 +2131,7 @@
   },
   {
    "id": "camxuc-04",
+   "slug": "overwhelmed",
    "c": "camxuc",
    "t": "w",
    "r": 2,
@@ -1993,11 +2156,13 @@
   },
   {
    "id": "camxuc-05",
+   "slug": "im-over-the-moon",
    "c": "camxuc",
    "t": "c",
    "r": 1,
    "adv": 1,
    "en": "I'm over the moon.",
+   "ipa": "/aɪm ˈoʊ.vɚ ðə ˈmuːn/",
    "vi": "Mình vui muốn bay lên mây luôn.",
    "use": "Rất vui mừng về một tin tốt.",
    "ex": [
@@ -2017,11 +2182,13 @@
   },
   {
    "id": "camxuc-06",
+   "slug": "im-on-edge",
    "c": "camxuc",
    "t": "c",
    "r": 2,
    "adv": 1,
    "en": "I'm on edge.",
+   "ipa": "/aɪm ɑːn ˈedʒ/",
    "vi": "Mình đang căng thẳng, hồi hộp lắm.",
    "use": "Cảm giác lo lắng, dễ giật mình, thường trước một sự kiện quan trọng.",
    "ex": [
@@ -2041,10 +2208,12 @@
   },
   {
    "id": "camxuc-07",
+   "slug": "that-hit-me-hard",
    "c": "camxuc",
    "t": "c",
    "r": 2,
    "en": "That hit me hard.",
+   "ipa": "/ðæt ˈhɪt miː ˈhɑːrd/",
    "vi": "Chuyện đó khiến mình rất suy nghĩ.",
    "use": "Một điều gì đó ảnh hưởng mạnh đến cảm xúc của bạn, thường là tin buồn.",
    "ex": [
@@ -2064,10 +2233,12 @@
   },
   {
    "id": "camxuc-08",
+   "slug": "im-relieved",
    "c": "camxuc",
    "t": "c",
    "r": 2,
    "en": "I'm relieved.",
+   "ipa": "/aɪm rɪˈliːvd/",
    "vi": "Mình thấy nhẹ cả người.",
    "use": "Cảm giác bớt lo sau khi một chuyện căng thẳng được giải quyết.",
    "ex": [
@@ -2087,6 +2258,7 @@
   },
   {
    "id": "camxuc-09",
+   "slug": "bittersweet",
    "c": "camxuc",
    "t": "w",
    "r": 2,
@@ -2112,11 +2284,13 @@
   },
   {
    "id": "camxuc-10",
+   "slug": "im-not-gonna-lie-that-stung",
    "c": "camxuc",
    "t": "c",
    "r": 1,
    "adv": 1,
    "en": "I'm not gonna lie, that stung.",
+   "ipa": "/aɪm ˈnɑːt ˈɡʌn.ə ˈlaɪ ðæt ˈstʌŋ/",
    "vi": "Nói thật là chuyện đó làm mình đau lòng.",
    "use": "Thừa nhận một lời nói hay hành động nào đó khiến bạn tổn thương, dù không muốn lộ ra.",
    "ex": [
@@ -2136,10 +2310,12 @@
   },
   {
    "id": "phongvan-01",
+   "slug": "thanks-for-having-me",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "Thanks for having me.",
+   "ipa": "/ˈθæŋks fɚ ˈhæv.ɪŋ miː/",
    "vi": "Cảm ơn đã mời tôi.",
    "use": "Câu cố định khi làm khách: podcast, sự kiện, bữa tối.",
    "ex": [
@@ -2159,10 +2335,12 @@
   },
   {
    "id": "phongvan-02",
+   "slug": "fire-away",
    "c": "phongvan",
    "t": "c",
    "r": 1,
    "en": "Fire away.",
+   "ipa": "/ˈfaɪr əˈweɪ/",
    "vi": "Cứ hỏi đi.",
    "use": "Mời người kia đặt câu hỏi, bạn đã sẵn sàng.",
    "ex": [
@@ -2182,10 +2360,12 @@
   },
   {
    "id": "phongvan-03",
+   "slug": "thats-a-great-question",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "That's a great question.",
+   "ipa": "/ðæts ə ˈɡreɪt ˈkwes.tʃən/",
    "vi": "Câu hỏi hay đấy.",
    "use": "Mua thêm vài giây suy nghĩ. Đừng nói câu này với mọi câu hỏi.",
    "ex": [
@@ -2205,10 +2385,12 @@
   },
   {
    "id": "phongvan-04",
+   "slug": "lets-dive-right-in",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "Let's dive right in.",
+   "ipa": "/ˌlets ˈdaɪv ˈraɪt ˈɪn/",
    "vi": "Mình vào chuyện luôn nhé.",
    "use": "Mở đầu phỏng vấn hay podcast, bỏ qua phần dạo đầu.",
    "ex": [
@@ -2228,10 +2410,12 @@
   },
   {
    "id": "phongvan-05",
+   "slug": "walk-me-through-your-process",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "Walk me through your process.",
+   "ipa": "/ˈwɑːk miː θruː jʊr ˈprɑː.ses/",
    "vi": "Kể cho tôi nghe quy trình bạn làm thế nào.",
    "use": "Xin giải thích từng bước một cách chi tiết, hay dùng trong phỏng vấn kỹ thuật.",
    "ex": [
@@ -2251,10 +2435,12 @@
   },
   {
    "id": "phongvan-06",
+   "slug": "thats-a-wrap",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "That's a wrap.",
+   "ipa": "/ðæts ə ˈræp/",
    "vi": "Vậy là xong buổi ghi hình/ghi âm rồi.",
    "use": "Báo hiệu kết thúc một buổi quay hoặc thu âm.",
    "ex": [
@@ -2274,10 +2460,12 @@
   },
   {
    "id": "phongvan-07",
+   "slug": "ill-let-you-take-it-from-here",
    "c": "phongvan",
    "t": "c",
    "r": 3,
    "en": "I'll let you take it from here.",
+   "ipa": "/aɪl ˈlet juː ˈteɪk ɪt frəm ˈhɪr/",
    "vi": "Tôi xin nhường lời cho bạn.",
    "use": "Nhường phần trình bày tiếp theo cho người khác, trang trọng.",
    "ex": [
@@ -2297,10 +2485,12 @@
   },
   {
    "id": "phongvan-08",
+   "slug": "to-wrap-things-up",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "To wrap things up…",
+   "ipa": "/tə ˈræp θɪŋz ˈʌp/",
    "vi": "Để kết lại thì…",
    "use": "Mở đầu câu nói tóm tắt trước khi kết thúc buổi phỏng vấn.",
    "ex": [
@@ -2320,10 +2510,12 @@
   },
   {
    "id": "phongvan-09",
+   "slug": "whats-next-for-you",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "What's next for you?",
+   "ipa": "/ˌwʌts ˈnekst fɚ juː/",
    "vi": "Sắp tới bạn có dự định gì?",
    "use": "Hỏi về kế hoạch tương lai của khách mời, thường ở cuối buổi.",
    "ex": [
@@ -2343,10 +2535,12 @@
   },
   {
    "id": "phongvan-10",
+   "slug": "thanks-again-for-tuning-in",
    "c": "phongvan",
    "t": "c",
    "r": 2,
    "en": "Thanks again for tuning in.",
+   "ipa": "/ˈθæŋks əˈɡen fɚ ˈtuː.nɪŋ ˈɪn/",
    "vi": "Một lần nữa cảm ơn mọi người đã theo dõi.",
    "use": "Lời kết quen thuộc cuối podcast hay video, cảm ơn người xem/nghe.",
    "ex": [
