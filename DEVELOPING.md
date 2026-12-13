@@ -105,6 +105,14 @@ jump links (`#<sub>`); there are no numbered pages any more (`vercel.json` redir
 
     node scripts/content-add.mjs supabase/content/batch-5.mjs supabase/migrations/20261219_subtopics_and_more.sql
 
+Batch 6 (December 2026) added 10 groups (weather and small talk, group chats, parties, home
+cooking, groceries, neighbours and landlords, banking, exercise, learning English, work email),
+232 topic phrases and 35 phrasal verbs. It is split over `batch-6a.mjs` to `batch-6e.mjs`;
+`batch-6.mjs` merges them. A phrasal verb whose past tense is irregular needs its forms in
+`IRREG` in `src/lib/phrasal.js`, or its examples won't be found:
+
+    node scripts/content-add.mjs supabase/content/batch-6.mjs supabase/migrations/20261220_more_everyday.sql
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 

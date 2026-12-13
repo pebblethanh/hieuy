@@ -48,13 +48,13 @@ export const shortMeaning = (vi) => String(vi).split(/;\s*/)[0].replace(/[.!…]
 /* ---------- verb forms, to find a phrasal verb inside other sentences ---------- */
 const IRREG = {
   be: ["am", "is", "are", "was", "were", "been", "being"], blow: ["blew", "blown"], break: ["broke", "broken"],
-  bring: ["brought"], catch: ["caught"], come: ["came"], cut: [], deal: ["dealt"], do: ["did", "done", "does"],
+  bring: ["brought"], burn: ["burned", "burnt"], catch: ["caught"], come: ["came"], cut: [], deal: ["dealt"], do: ["did", "done", "does"],
   drive: ["drove", "driven"], eat: ["ate", "eaten"], fall: ["fell", "fallen"], find: ["found"], fit: [],
   get: ["got", "gotten"], give: ["gave", "given"], go: ["went", "gone", "goes"], grow: ["grew", "grown"],
-  hang: ["hung"], hit: [], hold: ["held"], keep: ["kept"], lay: ["laid"], let: [], make: ["made"],
+  hang: ["hung"], hit: [], hold: ["held"], keep: ["kept"], lay: ["laid"], leave: ["left"], let: [], make: ["made"],
   pay: ["paid"], put: [], run: ["ran"], sell: ["sold"], set: [], show: ["showed", "shown"], shut: [], sit: ["sat"],
-  sleep: ["slept"], speak: ["spoke", "spoken"], stand: ["stood"], stick: ["stuck"], take: ["took", "taken"],
-  think: ["thought"], throw: ["threw", "thrown"], wake: ["woke", "woken"], write: ["wrote", "written"],
+  sleep: ["slept"], speak: ["spoke", "spoken"], split: ["splitting"], stand: ["stood"], stick: ["stuck"], take: ["took", "taken"],
+  tell: ["told"], think: ["thought"], throw: ["threw", "thrown"], wake: ["woke", "woken"], wear: ["wore", "worn"], wind: ["wound"], write: ["wrote", "written"],
 };
 /** All forms of a verb: base, -s, past, past participle, -ing. */
 export function verbForms(v) {
