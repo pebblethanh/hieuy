@@ -82,12 +82,20 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
     </section>
   </div>
 
-  <section class="band" aria-labelledby="band-h">
+  <section class="band" aria-labelledby="band-h" data-guest-only>
     <div>
       <h2 id="band-h">Sổ tay đi theo bạn</h2>
       <p>Không cần tài khoản để dùng HieuY. Đăng nhập bằng Google khi bạn muốn giữ sổ tay và tiến độ ôn tập trên mọi máy.</p>
       <div class="band-acts"><a class="btn pri" href="/dang-nhap">Đăng nhập bằng Google</a><a class="btn" href="/tu-dien">Dùng ngay, không cần đăng nhập</a></div>
     </div>
     <div class="band-art" set:html={hoi("happy")} />
+  </section>
+  <section class="band" aria-labelledby="band-u" data-user-only hidden>
+    <div>
+      <h2 id="band-u">Sổ tay của bạn đã đồng bộ</h2>
+      <p>Những câu bạn lưu và tiến độ ôn tập được giữ trên mọi máy bạn đăng nhập. Ôn vài câu mỗi ngày để nhớ lâu hơn.</p>
+      <div class="band-acts"><a class="btn pri" href="/on-tap">Ôn tập ngay</a><a class="btn" href="/so-tay">Mở sổ tay</a></div>
+    </div>
+    <div class="band-art" set:html={hoi("wave")} />
   </section>
 </Base>

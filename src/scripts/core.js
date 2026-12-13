@@ -121,6 +121,7 @@ export async function deleteAccount() {
 export function paintAcct() {
   // Links that only make sense signed out (e.g. "Đăng nhập" in the footer).
   document.querySelectorAll("[data-guest-only]").forEach((a) => { a.hidden = !!user; });
+  document.querySelectorAll("[data-user-only]").forEach((a) => { a.hidden = !user; });
   const el = document.getElementById("acct");
   if (!el) return;
   if (!SUPABASE.url) { el.innerHTML = ""; return; }

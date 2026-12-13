@@ -349,6 +349,7 @@ a.btn{text-decoration:none}
 .band .btn.pri:hover{box-shadow:3px 3px 0 var(--accent-ink)}
 .band .btn:not(.pri){background:transparent;color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent-ink) 55%,transparent)}
 .band .btn:not(.pri):hover{box-shadow:3px 3px 0 var(--ochre)}
+.band[hidden]{display:none}
 .band-art{width:130px}
 .band-art .hs{stroke:var(--ochre-s)}
 .band-art .hf{fill:var(--ochre-s)}
