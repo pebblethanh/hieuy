@@ -1,4 +1,5 @@
-/* The welcome-page scenes, drawn as flat cartoon SVG (1200 × 300). Each scene has a day look and a
+/* The welcome-page scenes, drawn like a coloured-pencil picture: bold ink outlines, bright crayon
+   colours, a pencil texture on top (public/scenes/pencil.webp, added by the page's CSS). 1200 × 300. Each scene has a day look and a
    night look: the night one shows when the page is dark (:root[data-theme="dark"]). Inside an
    <img> (the picker's previews) there is no theme, so the day look shows.
    The landmark sits in the middle third: on a phone only the middle of the scene is visible. */
@@ -35,7 +36,39 @@ const BASE = `
 .sc .sway{transform-box:fill-box;transform-origin:50% 0;animation:sc-sway 3.6s ease-in-out infinite alternate}
 .sc .bob{animation:sc-bob 2.6s ease-in-out infinite alternate}
 .sc .shim{animation:sc-shim 7s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){.sc *{animation:none!important}}`;
+@media (prefers-reduced-motion:reduce){.sc *{animation:none!important}}
+:where(.sc .ink :is(path,rect,circle,ellipse):not([opacity],[data-thin],[fill^="url"],[stroke-width],[stroke-width] *,.star,[class$="-far"])){stroke:#26211F;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+:where(:root[data-theme="dark"] .sc .ink :is(path,rect,circle,ellipse):not([opacity],[data-thin],[fill^="url"],[stroke-width],[stroke-width] *,.star,[class$="-far"])){stroke:#0E0C1E}
+.sc .ink [class$="-win"],.sc .ink [class$="-wino"]{stroke-width:1.5}`;
+
+/* Shapes too small for an outline (it would swallow them) are marked data-thin. */
+function markThin(svg) {
+  return svg.replace(/<(rect|circle|ellipse)\b([^>]*?)(\/?)>/g, (m, tag, attrs, close) => {
+    const a = (k) => { const v = attrs.match(new RegExp(`\\b${k}="([\\d.]+)"`)); return v ? Number(v[1]) : Infinity; };
+    const thin = tag === "rect" ? Math.min(a("width"), a("height")) <= 4.5 : tag === "circle" ? a("r") <= 6 : Math.min(a("rx"), a("ry")) <= 4;
+    return thin ? `<${tag}${attrs} data-thin=""${close}>` : m;
+  });
+}
+
+/** A puffy closed shape (tree canopy, bush): bumps all round an ellipse. */
+function blob(cx, cy, rx, ry, n = 9, seed = 1) {
+  const r = rng(seed);
+  const pts = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2 + r() * 0.25;
+    return [cx + Math.cos(a) * rx * (0.9 + r() * 0.12), cy + Math.sin(a) * ry * (0.9 + r() * 0.12)];
+  });
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const [x1, y1] = pts[(i + 1) % n], [x0, y0] = pts[i];
+    const rr = f(Math.hypot(x1 - x0, y1 - y0) * 0.58);
+    d += `A${rr} ${rr} 0 0 1 ${f(x1)} ${f(y1)}`;
+  }
+  return d + "Z";
+}
+/** A cartoon tree: trunk, puffy canopy, a darker patch for depth. Colours: p-trunk, p-tree, p-tree2. */
+function ctree(p, x, y, s = 1, seed = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path class="${p}-trunk" d="M-5 44V2h10v42z"/><path class="${p}-tree" d="${blob(0, -10, 36, 30, 9, seed)}"/><path class="${p}-tree2" d="${blob(10, -2, 16, 12, 6, seed + 9)}" opacity=".55"/></g>`;
+}
 
 function palette(p, colors) {
   // colors: { name: [day, night] } → .p-name{fill:day} and the dark version. Names ending in "-s" are strokes.
@@ -47,12 +80,17 @@ function palette(p, colors) {
 
 function skyDefs(p, top, bottom) {
   return `<linearGradient id="${p}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="${p}-sk1"/><stop offset="1" class="${p}-sk2"/></linearGradient>
+<filter id="${p}-ol" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood flood-color="#26211F"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="${p}-glow"><stop offset="0" stop-color="#FFD66B" stop-opacity=".75"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>`;
 }
 const SKY = (p) => `<rect width="${W}" height="${H}" fill="url(#${p}-sky)"/>`;
 
 function sun(x, y) {
-  return `<g class="dy"><circle cx="${x}" cy="${y}" r="34" fill="#FBE7A1" opacity=".55"/><circle cx="${x}" cy="${y}" r="22" fill="#F7CF55"/></g>`;
+  let rays = "";
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; rays += `M${f(x + Math.cos(a) * 30)} ${f(y + Math.sin(a) * 30)}L${f(x + Math.cos(a) * 42)} ${f(y + Math.sin(a) * 42)}`; }
+  return `<g class="dy"><path d="${rays}" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="24" fill="#FFD23F"/>
+<circle cx="${x - 8}" cy="${y - 4}" r="2.6" fill="#26211F"/><circle cx="${x + 8}" cy="${y - 4}" r="2.6" fill="#26211F"/><path d="M${x - 9} ${y + 5}q9 9 18 0" fill="none" stroke="#26211F" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="${x - 14}" cy="${y + 4}" r="3.4" fill="#FF7A59" opacity=".6"/><circle cx="${x + 14}" cy="${y + 4}" r="3.4" fill="#FF7A59" opacity=".6"/></g>`;
 }
 function moon(x, y, seed, n = 46, yMax = 150) {
   const r = rng(seed);
@@ -62,10 +100,13 @@ function moon(x, y, seed, n = 46, yMax = 150) {
     if (Math.hypot(sx - x, sy - y) < 40) continue;
     s += `<circle class="star" cx="${sx}" cy="${sy}" r="${sr}" fill="#FFF7DA" style="animation-delay:${f(r() * 3.4)}s"/>`;
   }
-  return `<g class="nt">${s}<circle cx="${x}" cy="${y}" r="36" fill="#F4EDCF" opacity=".12"/><circle cx="${x}" cy="${y}" r="17" fill="#F4EDCF"/><circle cx="${x - 5}" cy="${y - 4}" r="3.5" fill="#E2D9B6"/><circle cx="${x + 6}" cy="${y + 5}" r="2.5" fill="#E2D9B6"/></g>`;
+  // a sleepy crescent moon
+  return `<g class="nt">${s}<circle cx="${x}" cy="${y}" r="38" fill="#FFF3B0" opacity=".14"/><path d="M${x + 6} ${y - 24}A24 24 0 1 0 ${x + 20} ${y + 14}A19 19 0 0 1 ${x + 6} ${y - 24}Z" fill="#FFE680"/>
+<path d="M${x - 12} ${y - 2}q4 3 8 0" fill="none" stroke="#26211F" stroke-width="2" stroke-linecap="round"/><path d="M${x - 9} ${y + 8}q3 2 6 0" fill="none" stroke="#26211F" stroke-width="2" stroke-linecap="round"/>
+<path d="M${x + 22} ${y - 26}h8l-8 9h8M${x + 34} ${y - 40}h6l-6 7h6" fill="none" stroke="#FFE680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
 function cloud(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})" fill="#FFFFFF" opacity=".92"><circle cx="0" cy="0" r="16"/><circle cx="20" cy="-8" r="20"/><circle cx="42" cy="0" r="15"/><rect x="0" y="0" width="42" height="15" rx="7"/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 16A13 13 0 0 1 -2 -6A20 20 0 0 1 34 -16A16 16 0 0 1 58 -2A12 12 0 0 1 60 16Z" fill="#FFFFFF"/><path d="M-4 16Q26 6 58 16Z" fill="#C9D4E2" opacity=".8"/></g>`;
 }
 function clouds(list) {
   return `<g class="dy"><g class="drift">${list.map((c) => cloud(...c)).join("")}</g></g>`;
@@ -96,33 +137,33 @@ function water(p, y, x0 = 0, x1 = W, seed = 1) {
 }
 
 /** The mascot standing at (x, y) in scene units, wearing the scene's hat. */
-function mascot(id, x, y, w = 72) {
+function mascot(p, id, x, y, w = 72) {
   const h = (w * 176) / 130;
-  return hoiInScene(id).replace("<svg ", `<svg x="${f(x - w * 0.48)}" y="${f(y - h * 0.955)}" width="${w}" height="${f(h)}" `);
+  return `<g filter="url(#${p}-ol)">${hoiInScene(id).replace("<svg ", `<svg x="${f(x - w * 0.48)}" y="${f(y - h * 0.955)}" width="${w}" height="${f(h)}" `)}</g>`;
 }
 
-function svg(p, colors, body) {
-  return `<svg class="sc ${p}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><style>${BASE}${palette(p, colors)}</style><defs>${skyDefs(p)}</defs>${body}</svg>`;
+function svg(p, colors, body, extra = "") {
+  return `<svg class="sc ${p}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><style>${BASE}${palette(p, colors)}</style><defs>${skyDefs(p)}</defs><g class="ink">${markThin(body)}</g>${extra}</svg>`;
 }
 
 /* ============ Hà Nội: St. Joseph's Cathedral, Hoàn Kiếm Lake with Tháp Rùa and the red Thê Húc bridge ============ */
 function hanoi() {
   const p = "hn";
   const colors = {
-    sk1: ["#9FD8EE", "#0B1230"], sk2: ["#F7EFD8", "#2C3567"],
-    far: ["#C7DADB", "#1D2647"], road: ["#D8CCB2", "#2B3043"], plaza: ["#E9E0CB", "#373D52"],
-    water: ["#78BDBD", "#132E44"], shim: ["#B3E2DE", "#3A6C8C"],
-    tree: ["#4E9A62", "#1D3B33"], tree2: ["#3E8653", "#16302A"], trunk: ["#7A5A3E", "#2A2522"],
-    stone: ["#B2ACA1", "#545A6C"], stone2: ["#958F84", "#444859"], streak: ["#6E685F", "#2E3140"],
-    open: ["#4C4741", "#F2BA4F"], rose: ["#6E83AC", "#F7C653"],
-    tr: ["#E4CC8D", "#E6B755"], tr2: ["#C9AE6E", "#B98C34"], tropen: ["#5A503E", "#8A5A1E"], trroof: ["#7D6A4C", "#5A4426"], isle: ["#5E9E5E", "#1F3A2F"],
-    red: ["#D3432F", "#B8392B"], "redl-s": ["#D3432F", "#B8392B"], bulb: ["#D3432F", "#FFD46B"],
-    h1: ["#F1C85F", "#6B5A32"], h2: ["#EAA6A2", "#674A4E"], h3: ["#9FD3C1", "#3D5D56"], h4: ["#9CB9DF", "#3E4E6D"], h5: ["#EFE2C4", "#5D564A"],
-    trim: ["#FFFFFF", "#8A8DA0"], tank: ["#D7DDE2", "#6F7686"],
-    win: ["#8FB7CB", "#FFD46B"], wino: ["#8FB7CB", "#262C46"],
-    "wire-s": ["#3C3C3C", "#0A0C14"], dark: ["#3B3631", "#15161D"],
+    sk1: ["#3F8FE0", "#1B1E5C"], sk2: ["#A9DBF8", "#5A3F92"],
+    far: ["#9DC4EC", "#2E3278"], road: ["#F0CC94", "#3D3566"], plaza: ["#F8DFB0", "#4B4377"],
+    water: ["#27B9CF", "#1E3F86"], shim: ["#E8FBFF", "#8FB0FF"],
+    tree: ["#52C24A", "#226345"], tree2: ["#2E9A3E", "#164A33"], trunk: ["#8E5A2B", "#3B2A2A"],
+    stone: ["#BDB4D2", "#6A6294"], stone2: ["#A097BC", "#564E80"], streak: ["#6E6488", "#2E2A50"],
+    open: ["#7A4A2E", "#FFD23F"], rose: ["#FF4F8B", "#FFD23F"],
+    tr: ["#FFD45E", "#FFC93C"], tr2: ["#F0A93A", "#E2952A"], tropen: ["#8E5A2B", "#A8601E"], trroof: ["#D9532F", "#8A3A22"], isle: ["#52C24A", "#226345"],
+    red: ["#FF4630", "#E03A2C"], "redl-s": ["#FF4630", "#E03A2C"], bulb: ["#FF4630", "#FFE45C"],
+    h1: ["#FFD23F", "#8A7430"], h2: ["#FF8FB1", "#8A4A6A"], h3: ["#4FD8B4", "#2E7266"], h4: ["#6FA8FF", "#3A5596"], h5: ["#FFF0C2", "#746A58"],
+    trim: ["#FFFFFF", "#C2BCE6"], tank: ["#E6ECF2", "#9098C0"],
+    win: ["#7FD3FA", "#FFD23F"], wino: ["#7FD3FA", "#2E3168"],
+    "wire-s": ["#26211F", "#0E0C1E"], dark: ["#4A3B30", "#1C1834"],
   };
-  const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect class="${p}-trunk" x="-4" y="0" width="8" height="44"/><circle class="${p}-tree2" cx="-20" cy="2" r="24"/><circle class="${p}-tree" cx="4" cy="-14" r="30"/><circle class="${p}-tree2" cx="24" cy="4" r="22"/><circle class="${p}-tree" cx="-8" cy="10" r="20"/></g>`;
+  const tree = (x, y, sc = 1) => ctree(p, x, y, sc, x);
 
   // tube houses (nhà ống) on the left, with balconies, water tanks and a tangle of wires
   const houses = [[0, 58, 112, "h1"], [58, 52, 148, "h3"], [110, 60, 126, "h2"], [170, 50, 160, "h5"], [220, 58, 136, "h4"], [278, 54, 118, "h1"]];
@@ -191,7 +232,7 @@ function hanoi() {
 ${tree(700, 206, 0.9)}${tree(780, 214, 0.7)}${tree(1000, 210, 0.8)}${tree(1170, 208, 0.9)}
 <rect class="${p}-road" x="0" y="244" width="660" height="56"/><rect class="${p}-plaza" x="0" y="244" width="660" height="7"/>
 ${hs}${wires}${tree(352, 200, 1)}${cath}${tree(640, 206, 0.95)}${lake}${shimmer}${bridge}${tr}${bike}`;
-  return svg(p, colors, body + mascot("hanoi", 376, 296));
+  return svg(p, colors, body, mascot(p, "hanoi", 376, 296));
 }
 
 
@@ -199,13 +240,13 @@ ${hs}${wires}${tree(352, 200, 1)}${cath}${tree(640, 206, 0.95)}${lake}${shimmer}
 function hoian() {
   const p = "ha";
   const colors = {
-    sk1: ["#A7DCEB", "#0D1030"], sk2: ["#FBEFD2", "#3A2E5A"],
-    far: ["#CFE0D6", "#1E2346"], wall: ["#F2C94C", "#7A5F2A"], wall2: ["#E5B53A", "#69501F"], roof: ["#9A4E31", "#4A2A22"], roof2: ["#7E3D26", "#3A211B"],
-    shut: ["#3F7F7C", "#25403F"], door: ["#7A4A2A", "#3B271B"], street: ["#E4D3AE", "#3A3346"],
-    water: ["#5FAAA2", "#122840"], shim: ["#9FD6CC", "#F2C35A"],
-    br: ["#C7826A", "#5B3A33"], br2: ["#A9634D", "#47302B"], brroof: ["#7E3D26", "#3A211B"], plant: ["#5C9E58", "#203A2C"], pink: ["#E9579A", "#8E3A64"],
-    boat: ["#6B4A30", "#2E221B"], boat2: ["#8D6440", "#3E2E22"],
-    win: ["#3F7F7C", "#FFCF66"], wino: ["#3F7F7C", "#2E2A3A"], "string-s": ["#5A4A3A", "#1A1720"],
+    sk1: ["#3F8FE0", "#1B1E5C"], sk2: ["#A9DBF8", "#5A3F92"],
+    far: ["#B8E6CF", "#2E3278"], wall: ["#FFCF3A", "#957326"], wall2: ["#FFB224", "#7F5E1C"], roof: ["#E0582F", "#7A3324"], roof2: ["#B4402A", "#56251C"],
+    shut: ["#1FBFAE", "#1F6A62"], door: ["#9A4E22", "#45281A"], street: ["#FFE2A6", "#4E4372"],
+    water: ["#20B8C4", "#1B3A84"], shim: ["#E8FBFF", "#FFD23F"],
+    br: ["#FF8C6E", "#8A4440"], br2: ["#E0654A", "#6A3434"], brroof: ["#B4402A", "#56251C"], plant: ["#4FC44A", "#226345"], pink: ["#FF3FA0", "#C2408A"],
+    boat: ["#94592A", "#3E2C26"], boat2: ["#C4813E", "#56402E"],
+    win: ["#1FBFAE", "#FFD23F"], wino: ["#1FBFAE", "#3E3270"], "string-s": ["#26211F", "#0E0C1E"],
   };
   const LC = ["#E8443A", "#F2A93B", "#F6D34F", "#C2468B", "#E8443A", "#2FA39A", "#F2A93B"];
   const lantern = (x, y, c, s = 1) => `<g class="sway" style="animation-delay:${f((x % 7) / 3)}s"><rect x="${f(x - 0.6)}" y="${f(y)}" width="1.2" height="${f(6 * s)}" fill="#5A4A3A"/>
@@ -254,26 +295,26 @@ function hoian() {
   // paper lanterns floating on the river at night
   const floaters = `<g class="nt">${[[300, 282, "#F6D34F"], [380, 270, "#E8443A"], [460, 288, "#F2A93B"], [700, 276, "#F6D34F"], [1000, 286, "#E8443A"], [1080, 272, "#F2A93B"], [180, 290, "#F6D34F"]].map(([x, y, c]) => `<g class="bob"><circle cx="${x}" cy="${y}" r="12" fill="${c}" opacity=".3"/><path d="M${x - 6} ${y + 3}h12l-2 -7h-8z" fill="${c}"/></g>`).join("")}</g>`;
 
-  const body = `${SKY(p)}${sun(150, 64)}${moon(150, 58, 21)}${clouds([[360, 54, 0.9], [760, 40, 0.75], [1010, 64, 1]])}
+  const body = `${SKY(p)}${sun(470, 52)}${moon(470, 46, 21)}${clouds([[360, 54, 0.9], [860, 46, 0.75], [1010, 64, 1]])}
 <path class="${p}-far" d="M0 140h80v-12h60v20h80v-8h70v22h90v-14h60v30h80v-10h120v-16h70v18h90v-12h80v24h90v-10h120v40H0z" opacity=".7"/>
 ${left}${right}${flowers(250, 150, 4)}${flowers(980, 160, 8)}
 <rect class="${p}-street" x="0" y="232" width="1200" height="10"/>${water(p, 240, 0, W, 5)}${br}${boat}${floaters}
 ${garland(-20, 96, 420, 112, 48, 9, 3)}${garland(780, 104, 1220, 92, 52, 9, 7)}${garland(100, 76, 430, 70, 36, 6, 12)}${garland(800, 70, 1130, 78, 36, 6, 15)}`;
-  return svg(p, colors, body + mascot("hoian", 450, 240));
+  return svg(p, colors, body, mascot(p, "hoian", 450, 240));
 }
 
 /* ============ Paris: the Eiffel Tower over the Champ de Mars, Haussmann buildings and a café ============ */
 function paris() {
   const p = "pa";
   const colors = {
-    sk1: ["#A9D6F0", "#0B1029"], sk2: ["#FBEADF", "#2E2A5C"],
-    far: ["#D3DDE6", "#1D2344"], stone: ["#EEE3CC", "#4B4858"], stone2: ["#DCCDAE", "#3E3B4B"], roof: ["#7D8DA2", "#2A3044"], roof2: ["#66768C", "#222838"],
-    chim: ["#C9A585", "#4A3D3A"], iron: ["#2E2C33", "#15151C"],
-    tower: ["#9C7650", "#E9B43F"], tower2: ["#7B5A39", "#B57F20"], "lat-s": ["#6F5034", "#C08A26"],
-    lawn: ["#8DC47A", "#1F3B2E"], lawn2: ["#7DB46B", "#1A3328"], path: ["#E6D7B4", "#3A3848"], street: ["#D9CDB8", "#2D2E3E"],
-    tree: ["#6FA857", "#1E3A2C"], tree2: ["#5E9749", "#183126"], trunk: ["#7A5A3E", "#2A2522"],
-    awn: ["#D8433A", "#8E2C28"], lamp: ["#2E2C33", "#FFD66B"],
-    win: ["#9CBCD3", "#FFD46B"], wino: ["#9CBCD3", "#262B45"],
+    sk1: ["#3F8FE0", "#1B1E5C"], sk2: ["#A9DBF8", "#5A3F92"],
+    far: ["#B4CCF4", "#2E3278"], stone: ["#FFF1D2", "#6A6492"], stone2: ["#F5D9A6", "#57507E"], roof: ["#5F8BE0", "#34408A"], roof2: ["#476FC4", "#2A3478"],
+    chim: ["#FF7E5F", "#7A4256"], iron: ["#26211F", "#100E22"],
+    tower: ["#D98A3D", "#FFC93C"], tower2: ["#B5662A", "#E89E1C"], "lat-s": ["#7A3F18", "#B8720E"],
+    lawn: ["#5ACB48", "#226345"], lawn2: ["#40B33A", "#164A33"], path: ["#FFE3A6", "#4E4372"], street: ["#F3D19E", "#3D3566"],
+    tree: ["#52C24A", "#226345"], tree2: ["#2E9A3E", "#164A33"], trunk: ["#8E5A2B", "#3B2A2A"],
+    awn: ["#FF4630", "#B83028"], lamp: ["#26211F", "#FFE45C"],
+    win: ["#7FD3FA", "#FFD23F"], wino: ["#7FD3FA", "#2E3168"],
   };
   // a Haussmann building: stone facade, iron balconies, slate mansard with dormers and chimneys
   const hauss = (x, w, top, seed) => {
@@ -287,7 +328,7 @@ function paris() {
     s += `<rect class="${p}-stone2" x="${x}" y="216" width="${w}" height="28"/>`;
     return s;
   };
-  const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect class="${p}-trunk" x="-3" y="0" width="6" height="40"/><circle class="${p}-tree2" cx="-14" cy="0" r="18"/><circle class="${p}-tree" cx="4" cy="-10" r="22"/><circle class="${p}-tree2" cx="18" cy="4" r="16"/></g>`;
+  const tree = (x, y, sc = 1) => ctree(p, x, y, sc * 0.75, x);
   const lamp = (x) => `<rect class="${p}-iron" x="${x - 1.5}" y="206" width="3" height="40"/><rect class="${p}-iron" x="${x - 5}" y="244" width="10" height="3"/><circle class="nt" cx="${x}" cy="203" r="16" fill="url(#${p}-glow)"/><path class="${p}-lamp" d="M${x - 5} 198h10l-2 10h-6z"/><rect class="${p}-iron" x="${x - 6}" y="196" width="12" height="3"/>`;
 
   let left = "", right = "";
@@ -319,20 +360,20 @@ function paris() {
   const body = `${SKY(p)}${sun(1040, 66)}${moon(1040, 58, 31)}${clouds([[180, 58, 0.9], [760, 44, 0.8], [960, 104, 0.7]])}
 <path class="${p}-far" d="M380 244V190h40v-14h50v24h40v-10h30v54zM690 244v-44h40v-12h50v56z"/>
 ${left}${right}${cafe}${ground}${tree(450, 206, 1)}${tree(760, 208, 0.95)}${t}${lamp(500)}${lamp(700)}${lamp(80)}${lamp(1150)}`;
-  return svg(p, colors, body + mascot("paris", 384, 296));
+  return svg(p, colors, body, mascot(p, "paris", 384, 296));
 }
 
 /* ============ New York: the Statue of Liberty in the harbour, Manhattan and the Brooklyn Bridge behind ============ */
 function newyork() {
   const p = "ny";
   const colors = {
-    sk1: ["#9FD0F0", "#090F2A"], sk2: ["#FCEBD6", "#2A2F62"],
-    far: ["#C3D3E2", "#1A2244"], b1: ["#9FB4C9", "#222A4C"], b2: ["#8AA2BA", "#1D2443"], b3: ["#B4C4D4", "#283157"],
-    water: ["#5C9CC6", "#0E2238"], shim: ["#A9D3EE", "#F2C35A"],
-    isle: ["#7DB16A", "#1E3A2E"], fort: ["#C9B892", "#4D4740"], ped: ["#D9C79F", "#6A6152"], ped2: ["#BFAD86", "#575043"],
-    cu: ["#6DB4A0", "#86CDB8"], cu2: ["#4F9584", "#5FA693"], "fold-s": ["#4F9584", "#5FA693"], flame: ["#F2B93B", "#FFD34D"],
-    "cable-s": ["#7F93A8", "#3A4570"], bridge: ["#8C9AAA", "#2F3756"], ferry: ["#F08A24", "#C66A16"], white: ["#FFFFFF", "#C9CCD8"],
-    win: ["#C9D9E6", "#FFD46B"], wino: ["#C9D9E6", "#283055"],
+    sk1: ["#3F8FE0", "#1B1E5C"], sk2: ["#A9DBF8", "#5A3F92"],
+    far: ["#A6C6F2", "#2E3278"], b1: ["#7FA9F0", "#36418E"], b2: ["#6492E0", "#2E3882"], b3: ["#A8C4FA", "#4450A0"],
+    water: ["#1E90E8", "#183A86"], shim: ["#E8FBFF", "#FFD23F"],
+    isle: ["#52C24A", "#226345"], fort: ["#F2CB82", "#6A5A86"], ped: ["#FFDA96", "#857398"], ped2: ["#E8B466", "#6A5A86"],
+    cu: ["#3FE0B8", "#6FF0D0"], cu2: ["#1FB894", "#3FD0AE"], "fold-s": ["#1FB894", "#3FD0AE"], flame: ["#FFB224", "#FFE45C"],
+    "cable-s": ["#4A5A90", "#7A88D8"], bridge: ["#8F9EC8", "#4450A0"], ferry: ["#FF8A1F", "#F07018"], white: ["#FFFFFF", "#D6D4F0"],
+    win: ["#DDEEFF", "#FFD23F"], wino: ["#DDEEFF", "#3A4290"],
   };
   const C = 560;
   // Manhattan: towers with lit windows; a stepped one, an arched crown and a tapered one
@@ -373,20 +414,21 @@ function newyork() {
   const body = `${SKY(p)}${sun(1080, 62)}${moon(1080, 56, 41)}${clouds([[220, 50, 0.85], [470, 86, 0.7], [900, 40, 0.8]])}${gulls}
 <path class="${p}-far" d="M640 236V160h26v-20h30v30h20v-40h24v60h30v-24h20v70zM1040 236v-50h30v-20h24v70z"/>
 ${city}${bb}${water(p, 236, 0, W, 9)}${st}${ferry}`;
-  return svg(p, colors, body + mascot("newyork", 664, 240));
+  return svg(p, colors, body, mascot(p, "newyork", 664, 240));
 }
 
 /* ============ London: Big Ben and the Houses of Parliament on the Thames, a red bus, the London Eye ============ */
 function london() {
   const p = "ld";
   const colors = {
-    sk1: ["#B5D7EC", "#0B0F28"], sk2: ["#F6EEE2", "#2D2B58"],
-    far: ["#CCD8E0", "#1C2244"], eye: ["#B9C8D4", "#3A4677"], "eye-s": ["#B9C8D4", "#46528A"], pod: ["#DDE6EC", "#A9BCFF"],
-    stone: ["#DCC58F", "#C29A4E"], stone2: ["#C4AA70", "#9C7738"], slate: ["#45525E", "#1F2633"], gold: ["#C9A23A", "#E8BE4A"],
-    face: ["#F7F0DA", "#FFF0B0"], hand: ["#2B2B30", "#3A2A10"],
-    water: ["#6A9DB4", "#10253A"], shim: ["#ABD3E3", "#F2C35A"], deck: ["#5E8F6A", "#2A4436"], arch: ["#A9A08E", "#3A3A48"],
-    bus: ["#D93A2C", "#B5302A"], tyre: ["#222226", "#0E0E12"], lamp: ["#2E2C33", "#FFD66B"],
-    win: ["#9FC2D6", "#FFD46B"], wino: ["#9FC2D6", "#3B3B52"],
+    sk1: ["#3F8FE0", "#1B1E5C"], sk2: ["#A9DBF8", "#5A3F92"],
+    far: ["#B4CCF4", "#2E3278"], eye: ["#EAF2FF", "#6A74C8"], "eye-s": ["#8FAEE0", "#9AA6F0"], pod: ["#FFFFFF", "#FF8FD6"],
+    stone: ["#F6BE34", "#F0AE2C"], stone2: ["#D8961E", "#C0801A"], slate: ["#8C8C96", "#4A4A66"], gold: ["#FFD23F", "#FFE45C"],
+    face: ["#FFFFFF", "#FFF6C8"], hand: ["#26211F", "#2A1A08"],
+    water: ["#2D9AE6", "#183A86"], shim: ["#E8FBFF", "#FFD23F"], deck: ["#3FBF5E", "#226345"], arch: ["#D8C6A6", "#57507E"],
+    bus: ["#FF3B2F", "#D8302A"], tyre: ["#26211F", "#100E22"], lamp: ["#26211F", "#FFE45C"],
+    "bus-win": ["#BFE8FF", "#FFD23F"], "bus-wino": ["#BFE8FF", "#FFD23F"],
+    win: ["#9A5A2E", "#FFD23F"], wino: ["#9A5A2E", "#5A4478"],
   };
   // the London Eye, far left
   let eye = `<g><path class="${p}-eye" d="M150 246L180 140L210 246h-8L180 160L158 246z"/><circle cx="180" cy="140" r="92" fill="none" class="${p}-eye-s" stroke-width="3"/><circle cx="180" cy="140" r="86" fill="none" class="${p}-eye-s" stroke-width="1.2"/>`;
@@ -400,7 +442,7 @@ function london() {
   for (let x = 0; x < 550; x += 6) bridge += `<rect class="${p}-deck" x="${x}" y="220" width="2" height="8"/>`;
   bridge += `<rect class="${p}-deck" x="-10" y="218" width="560" height="3"/>`;
   for (const x of [40, 180, 320, 460]) bridge += `<rect class="${p}-lamp" x="${x - 1}" y="196" width="2" height="24" style="fill:#2E2C33"/><circle class="nt" cx="${x}" cy="194" r="12" fill="url(#${p}-glow)"/><circle class="${p}-lamp" cx="${x}" cy="194" r="3.5"/>`;
-  const bus = `<g class="${p}-drive"><g transform="translate(240 0)"><rect class="${p}-bus" x="0" y="180" width="92" height="44" rx="6"/>${windows(p, 6, 186, 6, 1, 11, 10, 14, 0, 51, 1, 2)}${windows(p, 20, 202, 5, 1, 11, 10, 14, 0, 52, 1, 2)}<rect class="${p}-tyre" x="4" y="202" width="11" height="22" rx="1"/><rect x="0" y="198" width="92" height="2.5" fill="#F3E3B0" opacity=".9"/><circle class="${p}-tyre" cx="20" cy="225" r="6.5"/><circle class="${p}-tyre" cx="74" cy="225" r="6.5"/></g></g>`;
+  const bus = `<g class="${p}-drive"><g transform="translate(240 0)"><rect class="${p}-bus" x="0" y="180" width="92" height="44" rx="6"/>${windows(`${p}-bus`, 6, 186, 6, 1, 11, 10, 14, 0, 51, 1, 2)}${windows(`${p}-bus`, 20, 202, 5, 1, 11, 10, 14, 0, 52, 1, 2)}<rect class="${p}-tyre" x="4" y="202" width="11" height="22" rx="1"/><rect x="0" y="198" width="92" height="2.5" fill="#F3E3B0" opacity=".9"/><circle class="${p}-tyre" cx="20" cy="225" r="6.5"/><circle class="${p}-tyre" cx="74" cy="225" r="6.5"/></g></g>`;
 
   // Elizabeth Tower at x = 620
   const C = 620;
@@ -429,7 +471,7 @@ function london() {
   const drive = `<style>@keyframes ld-drive{0%{transform:translateX(-380px);opacity:0}8%{opacity:1}86%{opacity:1}100%{transform:translateX(240px);opacity:0}}.sc .ld-drive{animation:ld-drive 24s linear infinite}</style>`;
   const body = `${drive}${SKY(p)}${sun(1000, 60)}${moon(1000, 54, 51)}${clouds([[300, 56, 0.85], [760, 36, 0.75], [1150, 90, 0.7]])}
 <path class="${p}-far" d="M280 246V196h30v-18h40v26h36v-12h30v54zM1150 246v-60h30v60z"/>${eye}${water(p, 244, 0, W, 13)}${pal}${bb}${bridge}${bus}`;
-  return svg(p, colors, body + mascot("london", 516, 229));
+  return svg(p, colors, body, mascot(p, "london", 516, 229));
 }
 
 export const ART = { hanoi, hoian, paris, newyork, london };

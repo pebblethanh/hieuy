@@ -16,6 +16,7 @@ describe("welcome-page scenes", () => {
       expect(s).toMatch(/:root\[data-theme="dark"\]/);
       expect((s.match(/<svg /g) || []).length).toBe(2); // the scene and the mascot inside it
       expect((s.match(/<g[\s>]/g) || []).length).toBe((s.match(/<\/g>/g) || []).length);
+      for (const [, ref] of s.matchAll(/url\(#([\w-]+)\)/g)) expect(s, `#${ref}`).toContain(`id="${ref}"`);
     });
   }
   it("knows the boot script's list of names", async () => {
