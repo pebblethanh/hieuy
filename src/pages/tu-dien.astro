@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import { CATS, PH, byCat, catUrl } from "../lib/content.js";
 import { row, suggestions } from "../lib/views.js";
-import { num } from "../lib/text.js";
 ---
 <Base page="dict" title="Từ điển" description={`Tra ${PH.length} câu nói tiếng Anh tự nhiên bằng tiếng Việt, kể cả không dấu.`}>
   <PageHead eyebrow="Từ điển câu nói · Anh – Việt" title="Tra câu nói" lede={`Gõ điều bạn muốn nói bằng tiếng Việt, có dấu hay không dấu đều được. ${PH.length} câu trong ${CATS.length} chủ đề.`}>
@@ -20,12 +19,12 @@ import { num } from "../lib/text.js";
         <div class="rows" id="picks" set:html={suggestions(PH).map((p) => row(p)).join("")} />
       </section>
       <section class="sec">
-        <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem tất cả</a></div>
-        <ol class="index one">
-          {CATS.map((c, i) => (
-            <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
+        <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem dạng danh sách</a></div>
+        <ul class="tchips">
+          {CATS.map((c) => (
+            <li><a class="chip" href={catUrl(c)}>{c.name}<span class="ct">{byCat(c.id).length}</span></a></li>
           ))}
-        </ol>
+        </ul>
       </section>
     </div>
   </div>
