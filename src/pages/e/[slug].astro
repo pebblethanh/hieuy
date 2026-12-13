@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { PH, PV, PHRASES, catOf, byCat, catUrl, groupOf, verbUrl, PV_URL, PV_PAGE_MIN } from "../../lib/content.js";
 import { SPK, HEART, tags, entryUrl, breadcrumbLd } from "../../lib/views.js";
 import { PV_CAT, pvParts, pvHtml, seenIn, SPLIT_NOTE, splitExample } from "../../lib/phrasal.js";
-import { num } from "../../lib/text.js";
+import { num, turns } from "../../lib/text.js";
 import { groupBySub } from "../../lib/subs.js";
 
 export function getStaticPaths() {
@@ -80,7 +80,11 @@ const jsonLd = {
           {p.ex.map((e, i) => (
             <li data-reveal>
               <span class="n">{num(i)}</span>
-              <div><p class="e" lang="en">{e[0]}</p><p class="v">{e[1]}</p></div>
+              {turns(e[0], e[1])
+                ? <div class="chat">{turns(e[0], e[1]).map(([en, vi], j) => (
+                    <p class={`bub ${j % 2 ? "b" : "a"}`}><span class="e" lang="en">{en}</span><span class="v">{vi}</span></p>
+                  ))}</div>
+                : <div><p class="e" lang="en">{e[0]}</p><p class="v">{e[1]}</p></div>}
               <button type="button" class="play sm" data-say={e[0]} aria-label={`Nghe câu ví dụ ${i + 1}`}><Fragment set:html={SPK} /></button>
             </li>
           ))}

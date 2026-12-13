@@ -9,10 +9,13 @@ interface Props {
   lede?: string;
   /** Language of the title when it isn't Vietnamese (an English verb, say). */
   titleLang?: string;
+  /** A decorative drawing (inline svg) shown beside the title. */
+  icon?: string;
 }
-const { title, eyebrow, crumbs, lede, titleLang } = Astro.props;
+const { title, eyebrow, crumbs, lede, titleLang, icon } = Astro.props;
 ---
-<header class="pagehead">
+<header class:list={["pagehead", { "has-ic": icon }]}>
+  {icon && <span class="ph-ic" set:html={icon} />}
   {crumbs
     ? <nav class="crumb" aria-label="Vị trí">{crumbs.map((c, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>)}</nav>
     : eyebrow && <p class="eyebrow">{eyebrow}</p>}

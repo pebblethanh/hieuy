@@ -621,3 +621,20 @@ html[data-scene="none"] .scene-off{display:none}
 .sub-h .ct{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
 /* the phone header is two rows (~111px): land jump targets below it */
 @media (max-width:820px){.subsec,.pvcard,.pvlist li{scroll-margin-top:128px}}
+/* topic drawings: in the topics list, and as a tile beside a topic's title */
+.index .ic{display:inline-flex;align-self:center;flex:none;color:var(--green);transition:transform .2s}
+.index a:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.pagehead.has-ic{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px}
+.pagehead.has-ic > *{grid-column:1}
+.pagehead.has-ic > .ph-ic{grid-column:2;grid-row:1 / span 4;align-self:center}
+.ph-ic{display:grid;place-items:center;width:88px;height:88px;border:2px solid var(--edge);border-radius:22px;background:var(--ochre-s);color:var(--green);box-shadow:4px 4px 0 var(--drop-pop);transform:rotate(-4deg)}
+.ph-ic svg{width:46px;height:46px}
+@media (max-width:640px){.pagehead.has-ic{column-gap:16px}.pagehead.has-ic > .ph-ic{align-self:start;margin-top:4px}.ph-ic{width:58px;height:58px;border-radius:16px;box-shadow:3px 3px 0 var(--drop-pop)}.ph-ic svg{width:30px;height:30px}}
+/* examples that are a dialogue: chat bubbles, the reply on the right */
+.exs .chat{display:flex;flex-direction:column;gap:8px;min-width:0}
+.exs .bub{margin:0;max-width:88%;padding:9px 14px 10px;border:1.5px solid var(--line);border-radius:18px;background:var(--sheet)}
+.exs .bub.a{align-self:flex-start;border-bottom-left-radius:5px}
+.exs .bub.b{align-self:flex-end;border-bottom-right-radius:5px;background:var(--green);border-color:var(--green);color:var(--accent-ink)}
+.exs .bub .e{display:block;font-size:17.5px;line-height:1.4}
+.exs .bub .v{display:block;margin:3px 0 0;font-size:14.5px}
+.exs .bub.b .v{color:color-mix(in srgb,var(--accent-ink) 80%,transparent)}

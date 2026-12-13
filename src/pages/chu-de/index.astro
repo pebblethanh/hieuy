@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import { CATS, byCat, catUrl } from "../../lib/content.js";
 import { num } from "../../lib/text.js";
 import { breadcrumbLd } from "../../lib/views.js";
+import { topicIcon } from "../../lib/icons.js";
 import PvFeature from "../../components/PvFeature.astro";
 const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
@@ -19,7 +20,7 @@ const jsonLd = {
   <PvFeature />
   <ol class="index">
     {CATS.map((c, i) => (
-      <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
+      <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="ic" set:html={topicIcon(c.id, 22)} /><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
     ))}
   </ol>
 </Base>

@@ -30,3 +30,20 @@ describe("subtopics", () => {
     for (const c of fx.categories) if (c.id !== "dongtu") expect(SUBS[c.id], c.id).toBeTruthy();
   });
 });
+
+import { turns } from "../src/lib/text.js";
+import { topicIcon, ICON_IDS } from "../src/lib/icons.js";
+
+describe("decorations", () => {
+  it("splits a dialogue example into lines, but not a dash inside one sentence", () => {
+    expect(turns("Thanks! — Anytime.", "Cảm ơn! — Có gì đâu.")).toEqual([["Thanks!", "Cảm ơn!"], ["Anytime.", "Có gì đâu."]]);
+    expect(turns("Quick question — is this due Friday?", "Hỏi nhanh — cái này hạn thứ Sáu hả?")).toBe(null);
+    expect(turns("Let's dive in — tell us more.", "Vào chuyện luôn, kể thêm đi.")).toBe(null);
+    expect(turns("Hello.", "Chào.")).toBe(null);
+  });
+  it("has a drawing for every topic", () => {
+    for (const c of fx.categories) if (c.id !== "dongtu") expect(ICON_IDS, c.id).toContain(c.id);
+    expect(topicIcon("cafe")).toMatch(/^<svg [^>]*aria-hidden="true"/);
+    expect(topicIcon("nope")).toBe("");
+  });
+});
