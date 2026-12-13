@@ -1,6 +1,7 @@
 /* HTML pieces used both at build time (Astro pages, via set:html) and in the browser
    (search results, notebook, review), so both always look the same. */
 import { esc } from "./text.js";
+import { PV_CAT } from "./phrasal.js";
 
 export const REGN = ["", "Thân mật", "Trung tính", "Trang trọng"];
 export const entryUrl = (p) => `/e/${p.slug}`;
@@ -28,13 +29,19 @@ export function hoi(mood, label) {
   return `<svg viewBox="0 0 130 140" ${a11y}><ellipse cx="62" cy="132" rx="30" ry="4" fill="${K}" opacity=".12"/><path d="M34 52C34 28 52 16 67 16c18 0 30 13 30 29 0 18-15 24-27 30-6 3-8 8-8 16v10" fill="none" stroke="${G}" class="hs" stroke-width="30" stroke-linecap="round"/>${arm}<path d="M45 88q17 9 34 0v8q-17 9-34 0z" fill="${Y}"/><path d="M71 96l9 16-10-2z" fill="${Y}"/><ellipse cx="53" cy="127" rx="11" ry="5" fill="${G}" class="hf"/><ellipse cx="72" cy="127" rx="11" ry="5" fill="${G}" class="hf"/>${eyes}${mouth}<circle cx="49" cy="33" r="3.4" fill="${Y}" opacity=".8"/><circle cx="87" cy="33" r="3.4" fill="${Y}" opacity=".8"/></svg>`;
 }
 
+/** What kind of entry: "Từ", "Cụm từ" or "Cụm động từ" (`short` for list rows). */
+export function kindLabel(p, short = false) {
+  if (p.c === PV_CAT) return short ? "Cụm ĐT" : "Cụm động từ";
+  return p.t === "w" ? "Từ" : short ? "Cụm" : "Cụm từ";
+}
+
 export function tags(p) {
-  return `<span class="pill">${p.t === "w" ? "Từ" : "Cụm từ"}</span><span class="pill">${REGN[p.r]}</span>${p.adv ? '<span class="pill adv">Nâng cao</span>' : ""}`;
+  return `<span class="pill">${kindLabel(p)}</span><span class="pill">${REGN[p.r]}</span>${p.adv ? '<span class="pill adv">Nâng cao</span>' : ""}`;
 }
 
 /** One dictionary row. The saved dot is filled in by the browser (it depends on the notebook). */
 export function row(p, saved = false) {
-  return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}" lang="en">${esc(p.en)}</span><span class="mn">${esc(p.vi)}</span><span class="tg">${saved ? '<span class="saved-dot" title="Đã lưu"></span>' : ""}<span class="pill">${p.t === "w" ? "Từ" : "Cụm"}</span></span></a>`;
+  return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}" lang="en">${esc(p.en)}</span><span class="mn">${esc(p.vi)}</span><span class="tg">${saved ? '<span class="saved-dot" title="Đã lưu"></span>' : ""}<span class="pill">${kindLabel(p, true)}</span></span></a>`;
 }
 
 /* ---------- pagination ----------

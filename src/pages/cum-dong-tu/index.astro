@@ -1,0 +1,59 @@
+---
+/* Phrasal verbs, grouped by verb: one card per verb listing all its phrasal verbs. */
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { PV, PV_GROUPS, PV_PAGE_MIN, PV_URL, entryUrl, verbUrl } from "../../lib/content.js";
+import { pvHtml, shortMeaning } from "../../lib/phrasal.js";
+import { breadcrumbLd } from "../../lib/views.js";
+const site = Astro.site.href.replace(/\/$/, "");
+const main = PV_GROUPS.filter((g) => g.items.length >= PV_PAGE_MIN);
+// Verbs with only one or two phrasal verbs: one compact A–Z list instead of a card each.
+const rest = PV_GROUPS.filter((g) => g.items.length < PV_PAGE_MIN);
+const restCount = rest.reduce((n, g) => n + g.items.length, 0);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", name: "Cụm động từ", inLanguage: "vi", url: site + PV_URL,
+      hasPart: main.map((g) => ({ "@type": "CollectionPage", name: `Cụm động từ với “${g.verb}”`, url: site + verbUrl(g) })) },
+    breadcrumbLd(site, [["HieuY", "/"], ["Cụm động từ", PV_URL]]),
+  ],
+};
+---
+<Base page="pv" jsonLd={jsonLd} title="Cụm động từ tiếng Anh hay dùng"
+  description={`${PV.length} cụm động từ (phrasal verbs) người bản xứ nói hằng ngày, gom theo ${PV_GROUPS.length} động từ: ${main.slice(0, 6).map((g) => g.verb).join(", ")}… Có nghĩa tiếng Việt, cách dùng và ví dụ.`}>
+  <PageHead eyebrow="Phrasal verbs" title="Cụm động từ" lede={`${PV.length} cụm động từ người bản xứ nói hằng ngày, gom theo ${PV_GROUPS.length} động từ. Bấm vào một cụm để xem nghĩa, lúc dùng và ví dụ.`}>
+    <p class="pvkey"><i class="obj">someone</i> / <i class="obj">something</i> là chỗ đặt tân ngữ: <span lang="en">pick <i class="obj">someone</i> up</span> → <span lang="en">pick her up</span>.</p>
+  </PageHead>
+  <nav class="pvjump" aria-label="Động từ hay gặp">
+    <span class="pvjump-h">Hay gặp</span>
+    <ul class="tchips">
+      {main.slice().sort((a, b) => b.items.length - a.items.length || a.verb.localeCompare(b.verb)).map((g) => (
+        <li><a class="chip" href={`#${g.verb}`} lang="en">{g.verb}<span class="ct">{g.items.length}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="pvgrid">
+    {main.map((g) => (
+      <section class="pvcard" id={g.verb} aria-labelledby={`v-${g.verb}`}>
+        <h2 id={`v-${g.verb}`}>
+          <a href={verbUrl(g)} lang="en">{g.verb}</a>
+          <span class="ct">{g.items.length}</span>
+        </h2>
+        <ul>
+          {g.items.map((p) => (
+            <li><a href={entryUrl(p)} data-hw={p.id}><span class="pv" lang="en" set:html={pvHtml(p.en)} /><span class="mn">{shortMeaning(p.vi)}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <section class="sec pvrest" aria-labelledby="v-rest">
+    <div class="sec-h"><h2 id="v-rest">Động từ khác</h2></div>
+    <p class="pvrest-d">{restCount} cụm với {rest.length} động từ khác, xếp theo A–Z.</p>
+    <ul class="pvlist">
+      {rest.flatMap((g) => g.items.map((p, i) => (
+        <li id={i === 0 ? g.verb : undefined}><a href={entryUrl(p)} data-hw={p.id}><span class="pv" lang="en" set:html={pvHtml(p.en)} /><span class="mn">{shortMeaning(p.vi)}</span></a></li>
+      )))}
+    </ul>
+  </section>
+</Base>

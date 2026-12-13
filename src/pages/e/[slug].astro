@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { PH, CATS, catOf, byCat, catUrl } from "../../lib/content.js";
+import { PH, PV, PHRASES, catOf, byCat, catUrl, groupOf, verbUrl, PV_URL, PV_PAGE_MIN } from "../../lib/content.js";
 import { SPK, HEART, tags, entryUrl, paginate, breadcrumbLd } from "../../lib/views.js";
+import { PV_CAT, pvParts, pvHtml, seenIn, SPLIT_NOTE, splitExample } from "../../lib/phrasal.js";
 import { num } from "../../lib/text.js";
 
 export function getStaticPaths() {
@@ -9,17 +10,32 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props;
 const c = catOf(p.c);
-const list = byCat(p.c);
+const isPv = p.c === PV_CAT;
+// A phrasal verb belongs to its verb's group; prev/next run through all phrasal verbs by verb.
+const g = isPv ? groupOf(p) : null;
+const list = isPv ? PV.slice().sort((a, b) => pvParts(a.en).verb.localeCompare(pvParts(b.en).verb) || PV.indexOf(a) - PV.indexOf(b)) : byCat(p.c);
 const k = list.indexOf(p);
 const prev = list[(k - 1 + list.length) % list.length];
 const next = list[(k + 1) % list.length];
 // "Cùng chủ đề": the next few phrases of the topic (not the whole topic), then a link to it.
+// "Cùng động từ": the whole verb family.
 const RELATED = 6;
-const related = Array.from({ length: Math.min(RELATED, list.length - 1) }, (_, j) => list[(k + 1 + j) % list.length]);
+const related = isPv
+  ? g.items.filter((x) => x !== p)
+  : Array.from({ length: Math.min(RELATED, list.length - 1) }, (_, j) => list[(k + 1 + j) % list.length]);
 // Link to the topic page this phrase is on.
 const first = paginate(list.length, 1);
 const topicPage = Math.floor(k / (first.end - first.start)) + 1;
-const topicHref = topicPage > 1 ? `${catUrl(c)}/${topicPage}` : catUrl(c);
+const topicHref = isPv ? verbUrl(g) : topicPage > 1 ? `${catUrl(c)}/${topicPage}` : catUrl(c);
+// Phrasal verbs: can the object split it, and where else the dictionary uses it.
+const split = isPv ? pvParts(p.en).split : "";
+const splitEx = isPv ? splitExample(p.en) : null;
+const seen = isPv ? seenIn(p.en, PHRASES, 4) : [];
+const setName = isPv ? `HieuY · Cụm động từ với “${g.verb}”` : `HieuY · ${c.name}`;
+const setUrl = isPv ? verbUrl(g).replace(/#.*$/, "") : catUrl(c);
+const crumbs = isPv
+  ? [["HieuY", "/"], ["Cụm động từ", PV_URL], ...(verbUrl(g).includes("#") ? [] : [[g.verb, verbUrl(g)]]), [p.en, entryUrl(p)]]
+  : [["HieuY", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)], [p.en, entryUrl(p)]];
 const site = Astro.site.href.replace(/\/$/, "");
 const term = {
   "@type": "DefinedTerm",
@@ -27,20 +43,22 @@ const term = {
   description: `${p.vi.replace(/[.!?…]+$/, "")}. ${p.use}`,
   inLanguage: "en",
   url: site + entryUrl(p),
-  inDefinedTermSet: { "@type": "DefinedTermSet", name: `HieuY · ${c.name}`, url: site + catUrl(c) },
+  inDefinedTermSet: { "@type": "DefinedTermSet", name: setName, url: site + setUrl },
 };
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [term, breadcrumbLd(site, [["HieuY", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)], [p.en, entryUrl(p)]])],
+  "@graph": [term, breadcrumbLd(site, crumbs)],
 };
 ---
 <Base page="entry" title={`${p.en.replace(/[.!?…]+$/, "")} nghĩa là gì?`} ogType="article" jsonLd={jsonLd}
   description={`“${p.en}” nghĩa là “${p.vi}”${p.alts && p.alts.length ? ` (${p.alts.slice(0, 3).join(", ")})` : ""}. ${p.use} Ví dụ: ${p.ex[0][0]}`}>
-  <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / <a href={catUrl(c)}>{c.name}</a></nav>
+  {isPv
+    ? <nav class="crumb" aria-label="Vị trí"><a href={PV_URL}>Cụm động từ</a> / <a href={verbUrl(g)} lang="en">{g.verb}</a></nav>
+    : <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / <a href={catUrl(c)}>{c.name}</a></nav>}
   <article class="entry" data-id={p.id}>
     <div class="top">
       <div class="tags" set:html={tags(p)} />
-      <h1 class="hw" lang="en">{p.en}</h1>
+      {isPv ? <h1 class="hw" lang="en" set:html={pvHtml(p.en)} /> : <h1 class="hw" lang="en">{p.en}</h1>}
       <div class="ipa-row">
         {p.ipa && <span class="ipa" lang="en-fonipa">{p.ipa}</span>}
         <button type="button" class="play" data-say={p.en}><Fragment set:html={SPK} />Nghe phát âm</button>
@@ -53,6 +71,9 @@ const jsonLd = {
           <p class="alts"><span class="alts-h">Người Việt cũng nói</span>{p.alts.map((a) => <span class="alt">{a}</span>)}</p>
         )}
         <div class="note"><span class="seal">Dùng khi</span><span>{p.use}</span></div>
+        {split && (
+          <p class="pvsplit"><span class={`sp sp-${split}`}>{SPLIT_NOTE[split].label}</span><span>{SPLIT_NOTE[split].text}{splitEx && <> Nói <b lang="en">{splitEx[0]}</b>, không nói <s lang="en">{splitEx[1]}</s>.</>}</span></p>
+        )}
         <h2 class="lab">Ví dụ</h2>
         <ol class="exs">
           {p.ex.map((e, i) => (
@@ -63,6 +84,12 @@ const jsonLd = {
             </li>
           ))}
         </ol>
+        {seen.length > 0 && <>
+          <h2 class="lab">Gặp trong câu khác</h2>
+          <ul class="seen">
+            {seen.map((x) => <li><a href={entryUrl(x.entry)} data-hw={x.entry.id} lang="en" set:html={x.html} /></li>)}
+          </ul>
+        </>}
       </div>
       <aside class="side" aria-label="Lưu và liên quan">
         <button type="button" class="btn" data-fav={p.id} aria-pressed="false"><Fragment set:html={HEART} /><span>Lưu vào yêu thích</span></button>
@@ -74,11 +101,15 @@ const jsonLd = {
             {p.sim.map((s) => <button type="button" class="chip" data-say={s} lang="en"><Fragment set:html={SPK} />{s}</button>)}
           </div>
         </>}
-        <h3 class="lab" style="margin-top:22px">Cùng chủ đề</h3>
-        <ul class="mini">
-          {related.map((x) => <li><a href={entryUrl(x)} data-hw={x.id} lang="en">{x.en}</a></li>)}
-        </ul>
-        <a class="mini-more" href={topicHref}>Xem cả {list.length} câu trong “{c.name}” →</a>
+        {related.length > 0 && <>
+          <h3 class="lab" style="margin-top:22px">{isPv ? <>Cùng động từ “<span lang="en">{g.verb}</span>”</> : "Cùng chủ đề"}</h3>
+          <ul class="mini">
+            {related.map((x) => <li><a href={entryUrl(x)} data-hw={x.id} lang="en">{x.en}</a></li>)}
+          </ul>
+        </>}
+        {isPv
+          ? <a class="mini-more" href={g.items.length >= PV_PAGE_MIN ? topicHref : PV_URL}>{g.items.length >= PV_PAGE_MIN ? <>Xem cả {g.items.length} cụm với “<span lang="en">{g.verb}</span>” →</> : <>Xem tất cả {PV.length} cụm động từ →</>}</a>
+          : <a class="mini-more" href={topicHref}>Xem cả {list.length} câu trong “{c.name}” →</a>}
       </aside>
     </div>
     <nav class="pager" aria-label="Mục trước và sau">

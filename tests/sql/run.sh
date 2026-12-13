@@ -20,7 +20,8 @@ check "identical phrases deduped, different ones kept" "$(q -c "select count(*) 
 check "content: existing entry text kept, not overwritten" "$(q -c "select en from entries where id='chao-01'")" "Hi"
 check "content: existing entry gets slug from the old file" "$(q -c "select slug from entries where id='chao-01'")" "hows-it-going"
 check "content: existing entry gets IPA" "$(q -c "select ipa is not null from entries where id='chao-01'")" "t"
-check "content: all entries present with slugs" "$(q -c "select count(*) from entries where slug ~ '^[a-z0-9-]+\$'")" "235"
+# Every entry in the test fixture (what Supabase should hold after all migrations), each with a slug.
+check "content: all entries present with slugs" "$(q -c "select count(*) from entries where slug ~ '^[a-z0-9-]+\$'")" "$(node -p 'require("./tests/fixtures/phrases.json").entries.length')"
 check "everyday: new topics added, everyday life first" "$(q -c "select string_agg(id, ',' order by sort) from (select * from categories order by sort limit 3) c")" "doithuong,phanung,mxh"
 check "everyday: new entry has its Vietnamese alternatives" "$(q -c "select 'toang' = any(vi_alts) from entries where id='mxh-02'")" "t"
 check "everyday: existing entry gets alternatives" "$(q -c "select 'bận quá' = any(vi_alts) from entries where id='congso-06'")" "t"

@@ -73,6 +73,18 @@ English phrase already in the dictionary, and writes one migration plus the fixt
 Re-running it after editing the batch is safe: it recognises its own entries by the ids in the
 migration it wrote. `tests/sql/run.sh` applies every migration to a scratch Postgres twice.
 
+**Phrasal verbs** (Cụm động từ, batch 3) are the category `dongtu`, but the site shows them as
+their own section, not as a topic: `/cum-dong-tu` lists them grouped by verb, verbs with 3 or
+more get a page (`/cum-dong-tu/get`), and topic lists and counts leave them out
+(`src/lib/content.js`: `CATS` is topics only, `PV` the phrasal verbs). To add one, put a new
+entry in category `dongtu` whose English is the bare phrasal verb, lowercase, with `someone` or
+`something` where the object goes: `pick someone up` (it can split), `look after someone` (it
+can't), `get up` (no object). The verb is the first word; the entry page works out the
+"Tách được / Không tách" note and finds other sentences in the dictionary that use it
+(`src/lib/phrasal.js`). Make sure the examples use the phrasal verb (a test checks).
+
+    node scripts/content-add.mjs supabase/content/batch-3.mjs supabase/migrations/20261217_phrasal_verbs.sql
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 

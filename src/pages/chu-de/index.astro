@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import { CATS, byCat, catUrl } from "../../lib/content.js";
 import { num } from "../../lib/text.js";
 import { breadcrumbLd } from "../../lib/views.js";
+import PvFeature from "../../components/PvFeature.astro";
 const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
   "@context": "https://schema.org",
@@ -15,6 +16,7 @@ const jsonLd = {
 ---
 <Base page="cats" jsonLd={jsonLd} title="Chủ đề" description={`${CATS.length} chủ đề câu nói tiếng Anh hằng ngày: ${CATS.map((c) => c.name.split(",")[0]).join(", ")}.`}>
   <PageHead eyebrow="Mục lục" title={`${CATS.length} chủ đề`} lede="Mỗi chủ đề gom những câu bạn hay cần trong một hoàn cảnh cụ thể." />
+  <PvFeature />
   <ol class="index">
     {CATS.map((c, i) => (
       <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>

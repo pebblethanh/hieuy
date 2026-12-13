@@ -3,7 +3,7 @@
 import { store, onState, loadPhrases, renderInto } from "./core.js";
 import { queue, grade, stats, dayStr, NEW_PER_DAY } from "../lib/srs.js";
 import { esc, num } from "../lib/text.js";
-import { REGN, SPK, hoi, empty, entryUrl } from "../lib/views.js";
+import { REGN, SPK, hoi, empty, entryUrl, kindLabel } from "../lib/views.js";
 
 const NEW_KEY = "hieuy:new-today";
 function newToday() {
@@ -65,7 +65,7 @@ export async function init() {
     const r = s.review[p.id];
     h += `<div class="deckwrap"><div class="stage">
       <button type="button" class="card${flipped ? " on" : ""}" id="card">
-        <span class="face f" aria-hidden="${flipped}"><span class="eyebrow">${p.t === "w" ? "Từ" : "Cụm từ"} · ${REGN[p.r]}${r ? "" : " · Mới"}</span><span class="q">${esc(p.vi)}</span><span class="eyebrow">Chạm để lật</span></span>
+        <span class="face f" aria-hidden="${flipped}"><span class="eyebrow">${kindLabel(p)} · ${REGN[p.r]}${r ? "" : " · Mới"}</span><span class="q">${esc(p.vi)}</span><span class="eyebrow">Chạm để lật</span></span>
         <span class="face b" aria-hidden="${!flipped}"><span class="eyebrow">Tiếng Anh</span><span class="h" lang="en">${esc(p.en)}</span><span class="x"><span lang="en">${esc(p.ex[0][0])}</span><span lang="vi">${esc(p.ex[0][1])}</span></span></span>
       </button></div>
       <div class="ctrl">

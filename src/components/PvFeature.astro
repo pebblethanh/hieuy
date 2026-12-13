@@ -1,0 +1,10 @@
+---
+/* A card that leads to the phrasal verbs section, shown next to topic lists. */
+import { PV, PV_GROUPS, PV_URL } from "../lib/content.js";
+const top = PV_GROUPS.slice().sort((a, b) => b.items.length - a.items.length).slice(0, 5).map((g) => g.verb);
+---
+<a class="pvfeat" href={PV_URL}>
+  <span class="pvfeat-t">Cụm động từ</span>
+  <span class="pvfeat-d">{PV.length} cụm như <span lang="en">get up, pick someone up, figure out</span>… gom theo {PV_GROUPS.length} động từ: <span lang="en">{top.join(", ")}</span>…</span>
+  <span class="pvfeat-go" aria-hidden="true">→</span>
+</a>

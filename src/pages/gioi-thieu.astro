@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import { CATS, PH } from "../lib/content.js";
+import { CATS, PH, PHRASES, PV } from "../lib/content.js";
 import { hoi, tags, SPK, entryUrl } from "../lib/views.js";
 import { CONTACT_EMAIL } from "../config.js";
 
@@ -17,7 +17,7 @@ const p = PH.find((x) => x.slug === "no-rush") || PH[0];
         <h2>Hiểu ý trước, rồi mới học chữ</h2>
         <p>Thuộc nhiều từ vựng chưa chắc đã nói được một câu tự nhiên. Khi cần nói “không gấp đâu” hay “để mình lo”, điều bạn cần là cả câu mà người bản xứ vẫn dùng, cùng với lúc nào nên dùng nó.</p>
         <p>HieuY bắt đầu từ ý của bạn bằng tiếng Việt. Gõ có dấu hay không dấu đều được, rồi HieuY chỉ cho bạn câu tiếng Anh phù hợp, kèm ví dụ thật và cách nói tương tự.</p>
-        <p>Hiện có <b>{PH.length} câu</b> trong <b>{CATS.length} chủ đề</b> hằng ngày, từ chào hỏi, công sở đến phỏng vấn, và còn tiếp tục được bổ sung.</p>
+        <p>Hiện có <b>{PHRASES.length} câu</b> trong <b>{CATS.length} chủ đề</b>, cùng <b>{PV.length} cụm động từ</b> hằng ngày, từ chào hỏi, công sở đến phỏng vấn, và còn tiếp tục được bổ sung.</p>
       </div>
       <figure class="mascot-note">
         <Fragment set:html={hoi("think", "Hỏi, linh vật của HieuY")} />

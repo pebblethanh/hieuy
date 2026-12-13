@@ -17,7 +17,7 @@ const description = clip(rawDesc);
 const fullTitle = title ? `${title} · HieuY` : "HieuY: từ điển câu nói tiếng Anh tự nhiên";
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site).href;
 const ogImage = new URL("/icons/og-image.png", Astro.site).href;
-const nav = { dict: "dict", entry: "dict", cats: "cats", book: "book", review: "review" }[page];
+const nav = { dict: "dict", entry: "dict", cats: "cats", pv: "cats", book: "book", review: "review" }[page];
 const year = new Date().getFullYear();
 const onVercel = !!process.env.VERCEL;
 ---
@@ -89,6 +89,7 @@ const onVercel = !!process.env.VERCEL;
       <p class="foot-h">Học</p>
       <a href="/tu-dien">Từ điển</a>
       <a href="/chu-de">Chủ đề</a>
+      <a href="/cum-dong-tu">Cụm động từ</a>
       <a href="/on-tap">Ôn tập</a>
     </nav>
     <nav aria-label="Của bạn">

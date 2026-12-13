@@ -8,6 +8,7 @@ import { SCENES, DEFAULT_SCENE, SCENE_KEY, sceneById } from "../lib/scenes/meta.
 import { search } from "../lib/search.js";
 import { esc } from "../lib/text.js";
 import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager } from "../lib/views.js";
+import { PV_CAT } from "../lib/phrasal.js";
 
 export function init() {
   const d = new Date();
@@ -79,7 +80,9 @@ export function init() {
 
   // The page was built on some earlier day; show today's phrase and suggestions for today.
   loadPhrases().then(({ entries }) => {
-    const p = entries[todayIdx(entries.length)];
+    // Today's phrase is a sentence, never a bare phrasal verb (the build picks the same way).
+    const phrases = entries.filter((x) => x.c !== PV_CAT);
+    const p = phrases[todayIdx(phrases.length)];
     const card = document.getElementById("today");
     const link = card && card.querySelector("a.hw");
     if (link && link.dataset.hw !== p.id) {

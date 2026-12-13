@@ -103,6 +103,10 @@
   {
    "id": "phongvan",
    "name": "Phỏng vấn, podcast"
+  },
+  {
+   "id": "dongtu",
+   "name": "Cụm động từ"
   }
  ],
  "entries": [
@@ -11383,6 +11387,6662 @@
     "cảm ơn đã theo dõi",
     "cảm ơn đã xem",
     "cảm ơn đã nghe"
+   ]
+  },
+  {
+   "id": "dongtu-01",
+   "slug": "get-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get up",
+   "ipa": "/ɡet̬ ˈʌp/",
+   "vi": "Thức dậy, ra khỏi giường; đứng dậy.",
+   "alts": [
+    "thức dậy",
+    "ngủ dậy",
+    "dậy",
+    "rời giường",
+    "đứng dậy"
+   ],
+   "use": "Wake up là mở mắt tỉnh giấc, get up là ra khỏi giường. Có thể wake up rồi nằm thêm mới get up.",
+   "ex": [
+    [
+     "I get up at six every day.",
+     "Ngày nào mình cũng dậy lúc sáu giờ."
+    ],
+    [
+     "I woke up at seven but didn't get up until nine.",
+     "Bảy giờ mình tỉnh nhưng chín giờ mới chịu dậy."
+    ]
+   ],
+   "sim": [
+    "wake up",
+    "get out of bed"
+   ]
+  },
+  {
+   "id": "dongtu-02",
+   "slug": "get-along-with-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get along with someone",
+   "ipa": "/ɡet̬ əˈlɑːŋ wɪð ˈsʌm.wʌn/",
+   "vi": "Hợp tính, hòa hợp với ai.",
+   "alts": [
+    "hợp nhau",
+    "hợp tính",
+    "hòa hợp",
+    "ăn ý",
+    "hợp cạ"
+   ],
+   "use": "Nói về quan hệ: bạn bè, đồng nghiệp, anh chị em. Không có người phía sau thì bỏ with: “We get along.”",
+   "ex": [
+    [
+     "Do you get along with your roommate?",
+     "Bạn với bạn cùng phòng có hợp nhau không?"
+    ],
+    [
+     "My sister and I don't really get along.",
+     "Mình với chị mình không hợp tính lắm."
+    ]
+   ],
+   "sim": [
+    "get on with someone",
+    "hit it off"
+   ]
+  },
+  {
+   "id": "dongtu-03",
+   "slug": "get-over-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get over something",
+   "ipa": "/ɡet̬ ˈoʊ.vɚ ˈsʌm.θɪŋ/",
+   "vi": "Vượt qua, quên được (chuyện buồn, bệnh, người yêu cũ).",
+   "alts": [
+    "vượt qua",
+    "quên được",
+    "nguôi ngoai",
+    "hết buồn",
+    "khỏi bệnh"
+   ],
+   "use": "Hết buồn sau một cú sốc, quên được người yêu cũ, hoặc khỏi một trận ốm. “Get over it!” là “bỏ qua đi!”, hơi phũ.",
+   "ex": [
+    [
+     "It took me months to get over the breakup.",
+     "Mình mất mấy tháng mới vượt qua được vụ chia tay."
+    ],
+    [
+     "I still haven't gotten over this cold.",
+     "Mình vẫn chưa khỏi cảm."
+    ]
+   ],
+   "sim": [
+    "move on",
+    "recover from something"
+   ]
+  },
+  {
+   "id": "dongtu-04",
+   "slug": "get-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get back",
+   "ipa": "/ɡet ˈbæk/",
+   "vi": "Về tới, quay về.",
+   "alts": [
+    "về tới",
+    "quay về",
+    "về nhà",
+    "về lại",
+    "trở về"
+   ],
+   "use": "Về lại chỗ cũ: nhà, văn phòng, khách sạn. Hay đi với from: “get back from work”.",
+   "ex": [
+    [
+     "What time did you get back last night?",
+     "Tối qua mấy giờ bạn về tới nhà?"
+    ],
+    [
+     "I just got back from Đà Nẵng.",
+     "Mình vừa đi Đà Nẵng về."
+    ]
+   ],
+   "sim": [
+    "come back",
+    "return"
+   ]
+  },
+  {
+   "id": "dongtu-05",
+   "slug": "get-back-to-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "get back to someone",
+   "ipa": "/ɡet ˈbæk tə ˈsʌm.wʌn/",
+   "vi": "Trả lời ai sau, báo lại sau.",
+   "alts": [
+    "báo lại sau",
+    "trả lời sau",
+    "phản hồi sau",
+    "liên lạc lại",
+    "hồi âm"
+   ],
+   "use": "Hứa sẽ trả lời sau khi chưa có câu trả lời ngay. Rất hay dùng trong công việc và email.",
+   "ex": [
+    [
+     "Let me check and get back to you.",
+     "Để mình kiểm tra rồi báo lại bạn nhé."
+    ],
+    [
+     "Sorry it took me so long to get back to you.",
+     "Xin lỗi lâu rồi mới trả lời bạn."
+    ]
+   ],
+   "sim": [
+    "follow up with someone",
+    "reply to someone"
+   ]
+  },
+  {
+   "id": "dongtu-06",
+   "slug": "get-by",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get by",
+   "ipa": "/ɡet ˈbaɪ/",
+   "vi": "Xoay xở, sống tạm đủ.",
+   "alts": [
+    "xoay xở",
+    "đủ sống",
+    "sống tạm",
+    "cầm cự",
+    "lay lắt"
+   ],
+   "use": "Có vừa đủ để sống hay để làm được việc, không dư dả. Cũng dùng cho ngoại ngữ: biết vừa đủ dùng.",
+   "ex": [
+    [
+     "We get by on one salary.",
+     "Nhà mình sống tạm bằng một đồng lương."
+    ],
+    [
+     "My Japanese isn't great, but I can get by.",
+     "Tiếng Nhật của mình không giỏi nhưng đủ xoay xở."
+    ]
+   ],
+   "sim": [
+    "make ends meet",
+    "manage"
+   ]
+  },
+  {
+   "id": "dongtu-07",
+   "slug": "get-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get in",
+   "ipa": "/ɡet̬ ˈɪn/",
+   "vi": "Lên xe (ô tô, taxi); vào trong.",
+   "alts": [
+    "lên xe",
+    "vào xe",
+    "vô xe",
+    "chui vào",
+    "vào trong"
+   ],
+   "use": "Lên xe hơi hay taxi, vì phải cúi người chui vào. Lên xe buýt, tàu, máy bay thì dùng get on.",
+   "ex": [
+    [
+     "Get in, I'll give you a ride.",
+     "Lên xe đi, mình chở bạn."
+    ],
+    [
+     "The door was locked, so we couldn't get in.",
+     "Cửa khóa nên tụi mình không vào được."
+    ]
+   ],
+   "sim": [
+    "get into the car",
+    "hop in"
+   ]
+  },
+  {
+   "id": "dongtu-08",
+   "slug": "get-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get on",
+   "ipa": "/ɡet̬ ˈɑːn/",
+   "vi": "Lên (xe buýt, tàu, máy bay, xe máy).",
+   "alts": [
+    "lên xe buýt",
+    "lên tàu",
+    "lên máy bay",
+    "lên xe",
+    "leo lên"
+   ],
+   "use": "Lên phương tiện mình có thể đứng hoặc ngồi trên đó: bus, train, plane, xe máy, xe đạp.",
+   "ex": [
+    [
+     "Get on the bus at the next stop.",
+     "Lên xe buýt ở trạm tới nhé."
+    ],
+    [
+     "We got on the plane just in time.",
+     "Tụi mình lên máy bay vừa kịp."
+    ]
+   ],
+   "sim": [
+    "board",
+    "hop on"
+   ]
+  },
+  {
+   "id": "dongtu-09",
+   "slug": "get-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get off",
+   "ipa": "/ɡet̬ ˈɑːf/",
+   "vi": "Xuống xe; tan làm.",
+   "alts": [
+    "xuống xe",
+    "xuống tàu",
+    "tan làm",
+    "tan ca",
+    "nghỉ làm"
+   ],
+   "use": "Xuống bus, tàu, máy bay. “Get off work” là tan làm. Xuống xe hơi thì dùng get out.",
+   "ex": [
+    [
+     "Get off at the third stop.",
+     "Xuống ở trạm thứ ba nhé."
+    ],
+    [
+     "What time do you get off work?",
+     "Mấy giờ bạn tan làm?"
+    ]
+   ],
+   "sim": [
+    "get out",
+    "finish work"
+   ]
+  },
+  {
+   "id": "dongtu-10",
+   "slug": "get-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get out",
+   "ipa": "/ɡet̬ ˈaʊt/",
+   "vi": "Ra ngoài, ra khỏi; xuống xe hơi.",
+   "alts": [
+    "ra ngoài",
+    "đi ra",
+    "xuống xe",
+    "ra khỏi",
+    "biến ra"
+   ],
+   "use": "Ra khỏi một chỗ hay khỏi xe hơi. “Get out!” có thể là đuổi đi, nhưng nói kiểu ngạc nhiên thì là “Xạo! Thật hả?”.",
+   "ex": [
+    [
+     "Let's get out of here.",
+     "Mình đi khỏi đây thôi."
+    ],
+    [
+     "You got the job? Get out!",
+     "Bạn được nhận rồi hả? Thật luôn!"
+    ]
+   ],
+   "sim": [
+    "leave",
+    "go out"
+   ]
+  },
+  {
+   "id": "dongtu-11",
+   "slug": "get-out-of-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get out of something",
+   "ipa": "/ɡet̬ ˈaʊt̬ əv ˈsʌm.θɪŋ/",
+   "vi": "Né, thoát khỏi (việc phải làm).",
+   "alts": [
+    "né",
+    "trốn việc",
+    "thoát được",
+    "khỏi phải làm",
+    "lách"
+   ],
+   "use": "Tìm cách khỏi phải làm điều mình đã hứa hay không muốn làm.",
+   "ex": [
+    [
+     "I tried to get out of the meeting, but I couldn't.",
+     "Mình tìm cách trốn buổi họp mà không được."
+    ],
+    [
+     "He always gets out of doing the dishes.",
+     "Lần nào ông ấy cũng né được vụ rửa chén."
+    ]
+   ],
+   "sim": [
+    "avoid something",
+    "dodge something"
+   ]
+  },
+  {
+   "id": "dongtu-12",
+   "slug": "get-together",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get together",
+   "ipa": "/ɡet̬ təˈɡeð.ɚ/",
+   "vi": "Tụ tập, gặp mặt.",
+   "alts": [
+    "tụ tập",
+    "gặp mặt",
+    "họp mặt",
+    "tụ họp",
+    "gặp nhau"
+   ],
+   "use": "Gặp nhau để vui chơi hoặc bàn chuyện. Danh từ “a get-together” là buổi họp mặt thân mật.",
+   "ex": [
+    [
+     "We should get together sometime.",
+     "Bữa nào tụi mình gặp nhau đi."
+    ],
+    [
+     "The whole family gets together for Tết.",
+     "Tết cả nhà tụ họp đông đủ."
+    ]
+   ],
+   "sim": [
+    "meet up",
+    "hang out"
+   ]
+  },
+  {
+   "id": "dongtu-13",
+   "slug": "get-rid-of-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get rid of something",
+   "ipa": "/ɡet ˈrɪd əv ˈsʌm.θɪŋ/",
+   "vi": "Bỏ đi, vứt đi, tống khứ.",
+   "alts": [
+    "vứt bỏ",
+    "bỏ đi",
+    "dẹp",
+    "tống khứ",
+    "dọn bớt"
+   ],
+   "use": "Bỏ đồ không cần, hay dứt một thứ phiền phức: đồ cũ, cơn đau đầu, thói quen xấu.",
+   "ex": [
+    [
+     "I need to get rid of some old clothes.",
+     "Mình phải dọn bớt đồ cũ."
+    ],
+    [
+     "I can't get rid of this headache.",
+     "Cơn đau đầu này mãi không dứt."
+    ]
+   ],
+   "sim": [
+    "throw something away",
+    "dispose of something"
+   ]
+  },
+  {
+   "id": "dongtu-14",
+   "slug": "get-away-with-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get away with something",
+   "ipa": "/ɡet̬ əˈweɪ wɪð ˈsʌm.θɪŋ/",
+   "vi": "Làm sai mà thoát, không bị sao.",
+   "alts": [
+    "thoát tội",
+    "không bị phạt",
+    "qua mặt",
+    "trót lọt",
+    "lọt lưới"
+   ],
+   "use": "Làm điều sai mà không bị bắt hay bị phạt. “You won't get away with this!” là câu dọa quen thuộc trong phim.",
+   "ex": [
+    [
+     "He cheated and got away with it.",
+     "Nó gian lận mà vẫn thoát."
+    ],
+    [
+     "You can't get away with being late every day.",
+     "Ngày nào cũng trễ thì không êm đâu."
+    ]
+   ],
+   "sim": [
+    "get off scot-free",
+    "escape punishment"
+   ]
+  },
+  {
+   "id": "dongtu-15",
+   "slug": "get-into-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get into something",
+   "ipa": "/ɡet̬ ˈɪn.tuː ˈsʌm.θɪŋ/",
+   "vi": "Bắt đầu mê, bắt đầu thích (một thứ).",
+   "alts": [
+    "bắt đầu mê",
+    "ghiền",
+    "nghiện",
+    "mê",
+    "bắt đầu thích"
+   ],
+   "use": "Bắt đầu hứng thú với một sở thích, môn thể thao, bộ phim. Cũng dùng cho trường: “get into Harvard” là đậu vào.",
+   "ex": [
+    [
+     "I got into K-dramas during the lockdown.",
+     "Mình ghiền phim Hàn từ hồi giãn cách."
+    ],
+    [
+     "How did you get into photography?",
+     "Sao bạn mê chụp ảnh vậy?"
+    ]
+   ],
+   "sim": [
+    "be into something",
+    "take something up"
+   ]
+  },
+  {
+   "id": "dongtu-16",
+   "slug": "get-through-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get through something",
+   "ipa": "/ɡet ˈθruː ˈsʌm.θɪŋ/",
+   "vi": "Vượt qua, trụ qua (giai đoạn khó); làm xong.",
+   "alts": [
+    "vượt qua",
+    "trụ qua",
+    "qua được",
+    "làm xong",
+    "cầm cự qua"
+   ],
+   "use": "Chịu đựng qua một thời gian khó, hay làm xong một đống việc. “Get through to someone” là gọi điện được, hoặc nói cho ai hiểu.",
+   "ex": [
+    [
+     "We'll get through this together.",
+     "Tụi mình sẽ cùng nhau vượt qua."
+    ],
+    [
+     "I have so many emails to get through.",
+     "Mình còn cả đống email phải xử lý."
+    ]
+   ],
+   "sim": [
+    "pull through",
+    "survive something"
+   ]
+  },
+  {
+   "id": "dongtu-17",
+   "slug": "get-around-to-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "get around to something",
+   "ipa": "/ɡet̬ əˈraʊnd tə ˈsʌm.θɪŋ/",
+   "vi": "Rốt cuộc cũng có thời gian làm.",
+   "alts": [
+    "rảnh làm",
+    "chưa có thời gian",
+    "lần lữa",
+    "rồi cũng làm",
+    "để sau"
+   ],
+   "use": "Làm một việc mình đã định từ lâu mà cứ để đó. Hay dùng ở thể phủ định: “I haven't gotten around to it.”",
+   "ex": [
+    [
+     "I haven't gotten around to replying yet.",
+     "Mình chưa có thời gian trả lời."
+    ],
+    [
+     "I finally got around to fixing my bike.",
+     "Cuối cùng mình cũng chịu sửa xe đạp."
+    ]
+   ],
+   "sim": [
+    "find time for something",
+    "get to something"
+   ]
+  },
+  {
+   "id": "dongtu-18",
+   "slug": "put-something-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put something on",
+   "ipa": "/ˈpʊt ˈsʌm.θɪŋ ˈɑːn/",
+   "vi": "Mặc vào, đeo vào; bật (nhạc, phim).",
+   "alts": [
+    "mặc vào",
+    "đeo vào",
+    "mang giày",
+    "bật nhạc",
+    "thoa kem"
+   ],
+   "use": "Hành động mặc vào. Đang mặc sẵn thì dùng wear. Cũng dùng cho bật nhạc, mở phim, thoa kem.",
+   "ex": [
+    [
+     "Put your jacket on, it's cold.",
+     "Mặc áo khoác vào, lạnh đó."
+    ],
+    [
+     "Let's put some music on.",
+     "Bật nhạc lên đi."
+    ]
+   ],
+   "sim": [
+    "wear something",
+    "take something off"
+   ]
+  },
+  {
+   "id": "dongtu-19",
+   "slug": "put-something-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put something off",
+   "ipa": "/ˈpʊt ˈsʌm.θɪŋ ˈɑːf/",
+   "vi": "Hoãn lại, để sau.",
+   "alts": [
+    "hoãn lại",
+    "để sau",
+    "dời lại",
+    "lần lữa",
+    "trì hoãn"
+   ],
+   "use": "Dời việc sang sau, thường vì ngại làm. Sau off là động từ thêm -ing: “put off going”.",
+   "ex": [
+    [
+     "Stop putting it off and just call her.",
+     "Đừng lần lữa nữa, gọi cô ấy đi."
+    ],
+    [
+     "I keep putting off going to the dentist.",
+     "Mình cứ hoãn hoài vụ đi nha sĩ."
+    ]
+   ],
+   "sim": [
+    "postpone something",
+    "procrastinate"
+   ]
+  },
+  {
+   "id": "dongtu-20",
+   "slug": "put-up-with-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put up with someone",
+   "ipa": "/pʊt̬ ˈʌp wɪð ˈsʌm.wʌn/",
+   "vi": "Chịu đựng, nhịn (ai, cái gì).",
+   "alts": [
+    "chịu đựng",
+    "nhịn",
+    "chịu nổi",
+    "cắn răng chịu",
+    "nhẫn nhịn"
+   ],
+   "use": "Chịu một người hay một tình huống khó chịu mà không phàn nàn.",
+   "ex": [
+    [
+     "I can't put up with the noise anymore.",
+     "Mình hết chịu nổi tiếng ồn rồi."
+    ],
+    [
+     "How do you put up with him?",
+     "Sao bạn chịu nổi ông ấy vậy?"
+    ]
+   ],
+   "sim": [
+    "tolerate someone",
+    "deal with someone"
+   ]
+  },
+  {
+   "id": "dongtu-21",
+   "slug": "put-something-away",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put something away",
+   "ipa": "/ˈpʊt ˈsʌm.θɪŋ əˈweɪ/",
+   "vi": "Cất đi, dọn đi.",
+   "alts": [
+    "cất đi",
+    "dọn dẹp",
+    "cất vào",
+    "dẹp đi",
+    "cất chỗ cũ"
+   ],
+   "use": "Cất đồ về đúng chỗ sau khi dùng. Cũng nói “put your phone away” là cất điện thoại đi.",
+   "ex": [
+    [
+     "Put your toys away, please.",
+     "Con cất đồ chơi đi nào."
+    ],
+    [
+     "Can you put your phone away during dinner?",
+     "Lúc ăn cơm cất điện thoại đi được không?"
+    ]
+   ],
+   "sim": [
+    "clean something up",
+    "tidy something up"
+   ]
+  },
+  {
+   "id": "dongtu-22",
+   "slug": "put-something-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put something down",
+   "ipa": "/ˈpʊt ˈsʌm.θɪŋ ˈdaʊn/",
+   "vi": "Đặt xuống, để xuống.",
+   "alts": [
+    "đặt xuống",
+    "để xuống",
+    "bỏ xuống",
+    "buông xuống",
+    "ghi lại"
+   ],
+   "use": "Đặt thứ đang cầm xuống. “Put someone down” lại là chê bai, hạ thấp ai.",
+   "ex": [
+    [
+     "Put the knife down!",
+     "Bỏ con dao xuống!"
+    ],
+    [
+     "I couldn't put the book down.",
+     "Cuốn sách hay tới mức mình không bỏ xuống được."
+    ]
+   ],
+   "sim": [
+    "set something down",
+    "pick something up"
+   ]
+  },
+  {
+   "id": "dongtu-23",
+   "slug": "put-something-together",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put something together",
+   "ipa": "/ˈpʊt ˈsʌm.θɪŋ təˈɡeð.ɚ/",
+   "vi": "Lắp ráp; gom lại, soạn ra.",
+   "alts": [
+    "lắp ráp",
+    "ráp lại",
+    "gom lại",
+    "soạn ra",
+    "chuẩn bị"
+   ],
+   "use": "Ráp đồ (tủ IKEA, mô hình), hoặc gom ý, gom tài liệu thành một thứ hoàn chỉnh.",
+   "ex": [
+    [
+     "It took two hours to put this desk together.",
+     "Ráp cái bàn này mất hai tiếng."
+    ],
+    [
+     "Can you put together a quick report?",
+     "Bạn soạn giúp một báo cáo ngắn được không?"
+    ]
+   ],
+   "sim": [
+    "assemble something",
+    "set something up"
+   ]
+  },
+  {
+   "id": "dongtu-24",
+   "slug": "put-someone-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put someone up",
+   "ipa": "/ˈpʊt ˈsʌm.wʌn ˈʌp/",
+   "vi": "Cho ai ở nhờ.",
+   "alts": [
+    "cho ở nhờ",
+    "cho ngủ nhờ",
+    "cho tá túc",
+    "ở nhờ",
+    "cho ở lại"
+   ],
+   "use": "Cho ai ngủ lại nhà mình một hai đêm.",
+   "ex": [
+    [
+     "Can you put me up for a night?",
+     "Cho mình ngủ nhờ một đêm được không?"
+    ],
+    [
+     "My aunt put us up when we visited Hà Nội.",
+     "Hồi ra Hà Nội, dì cho tụi mình ở nhờ."
+    ]
+   ],
+   "sim": [
+    "let someone stay",
+    "host someone"
+   ]
+  },
+  {
+   "id": "dongtu-25",
+   "slug": "put-on-weight",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "put on weight",
+   "ipa": "/pʊt̬ ɑːn ˈweɪt/",
+   "vi": "Tăng cân, lên ký.",
+   "alts": [
+    "tăng cân",
+    "lên ký",
+    "mập lên",
+    "béo lên",
+    "lên cân"
+   ],
+   "use": "Nói về cân nặng của mình thì tự nhiên. Nói thẳng người khác mập lên thường bị xem là bất lịch sự.",
+   "ex": [
+    [
+     "I've put on weight since I started working from home.",
+     "Từ hồi làm ở nhà mình lên ký."
+    ],
+    [
+     "I put on three kilos over Tết.",
+     "Ăn Tết xong mình lên ba ký."
+    ]
+   ],
+   "sim": [
+    "gain weight",
+    "lose weight"
+   ]
+  },
+  {
+   "id": "dongtu-26",
+   "slug": "put-someone-through",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "put someone through",
+   "ipa": "/ˈpʊt ˈsʌm.wʌn ˈθruː/",
+   "vi": "Nối máy cho ai (điện thoại).",
+   "alts": [
+    "nối máy",
+    "chuyển máy",
+    "kết nối",
+    "chuyển cuộc gọi",
+    "nối dây"
+   ],
+   "use": "Lễ tân hay tổng đài chuyển cuộc gọi tới đúng người.",
+   "ex": [
+    [
+     "Could you put me through to the manager?",
+     "Chị nối máy giúp tôi tới quản lý được không?"
+    ],
+    [
+     "Hold on, I'll put you through.",
+     "Chờ chút, tôi nối máy cho anh."
+    ]
+   ],
+   "sim": [
+    "transfer someone",
+    "connect someone"
+   ]
+  },
+  {
+   "id": "dongtu-27",
+   "slug": "take-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "take off",
+   "ipa": "/teɪk ˈɑːf/",
+   "vi": "Cất cánh; (việc gì) nổi lên nhanh; đi về.",
+   "alts": [
+    "cất cánh",
+    "nổi lên",
+    "thành công",
+    "đi về",
+    "chuồn"
+   ],
+   "use": "Máy bay cất cánh. Cũng nói một sản phẩm hay sự nghiệp “take off” khi bỗng thành công. Thân mật: “I'm gonna take off” là mình về đây.",
+   "ex": [
+    [
+     "The plane takes off at 9:40.",
+     "Máy bay cất cánh lúc 9 giờ 40."
+    ],
+    [
+     "It's late, I'm gonna take off.",
+     "Trễ rồi, mình về đây."
+    ]
+   ],
+   "sim": [
+    "head out",
+    "blow up"
+   ]
+  },
+  {
+   "id": "dongtu-28",
+   "slug": "take-something-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "take something off",
+   "ipa": "/ˈteɪk ˈsʌm.θɪŋ ˈɑːf/",
+   "vi": "Cởi ra, tháo ra; nghỉ (ngày làm).",
+   "alts": [
+    "cởi ra",
+    "tháo ra",
+    "cởi giày",
+    "bỏ ra",
+    "xin nghỉ"
+   ],
+   "use": "Cởi quần áo, giày, kính, trang sức. “Take a day off” là xin nghỉ một ngày. Mặc vào thì dùng put on.",
+   "ex": [
+    [
+     "Please take your shoes off.",
+     "Bạn cởi giày ra giúp nhé."
+    ],
+    [
+     "I'm taking Friday off.",
+     "Thứ Sáu mình xin nghỉ."
+    ]
+   ],
+   "sim": [
+    "remove something",
+    "put something on"
+   ]
+  },
+  {
+   "id": "dongtu-29",
+   "slug": "take-after-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "take after someone",
+   "ipa": "/teɪk ˈæf.tɚ ˈsʌm.wʌn/",
+   "vi": "Giống (cha mẹ, người lớn trong nhà).",
+   "alts": [
+    "giống bố",
+    "giống mẹ",
+    "giống ai",
+    "di truyền",
+    "y chang"
+   ],
+   "use": "Giống người lớn trong nhà về tính cách hay ngoại hình. Không dùng ở thể tiếp diễn.",
+   "ex": [
+    [
+     "She takes after her mom.",
+     "Con bé giống mẹ."
+    ],
+    [
+     "Who do you take after, your dad or your mom?",
+     "Bạn giống bố hay giống mẹ?"
+    ]
+   ],
+   "sim": [
+    "look like someone",
+    "resemble someone"
+   ]
+  },
+  {
+   "id": "dongtu-30",
+   "slug": "take-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "take something up",
+   "ipa": "/ˈteɪk ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Bắt đầu (một sở thích); chiếm (chỗ, thời gian).",
+   "alts": [
+    "bắt đầu tập",
+    "theo học",
+    "tập chơi",
+    "chiếm chỗ",
+    "tốn thời gian"
+   ],
+   "use": "Bắt đầu một sở thích hay môn mới. Cũng nói đồ đạc hay việc gì “take up” chỗ, thời gian.",
+   "ex": [
+    [
+     "I took up yoga last year.",
+     "Năm ngoái mình bắt đầu tập yoga."
+    ],
+    [
+     "This sofa takes up too much space.",
+     "Cái sofa này chiếm chỗ quá."
+    ]
+   ],
+   "sim": [
+    "start something",
+    "get into something"
+   ]
+  },
+  {
+   "id": "dongtu-31",
+   "slug": "take-something-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "take something back",
+   "ipa": "/ˈteɪk ˈsʌm.θɪŋ ˈbæk/",
+   "vi": "Trả lại (hàng); rút lại (lời nói).",
+   "alts": [
+    "trả hàng",
+    "đổi trả",
+    "trả lại",
+    "rút lại lời",
+    "nói lại"
+   ],
+   "use": "Đem đồ đã mua đi trả, hoặc rút lại câu mình vừa nói (“I take it back”).",
+   "ex": [
+    [
+     "These shoes are too small. I'm taking them back.",
+     "Đôi giày này chật quá, mình đem trả."
+    ],
+    [
+     "Okay, I take it back. You're not lazy.",
+     "Rồi, mình rút lại. Bạn không lười."
+    ]
+   ],
+   "sim": [
+    "return something",
+    "retract something"
+   ]
+  },
+  {
+   "id": "dongtu-32",
+   "slug": "take-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "take something out",
+   "ipa": "/ˈteɪk ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Lấy ra; đem (rác) đi đổ; rút (tiền).",
+   "alts": [
+    "lấy ra",
+    "đổ rác",
+    "rút tiền",
+    "mang ra",
+    "nhổ răng"
+   ],
+   "use": "Lấy thứ gì ra khỏi chỗ chứa. “Take out the trash” là đem rác đi đổ. Đồ ăn mang đi gọi là “takeout”.",
+   "ex": [
+    [
+     "Can you take out the trash?",
+     "Bạn đem rác đi đổ giúp được không?"
+    ],
+    [
+     "I need to take some cash out.",
+     "Mình phải rút ít tiền mặt."
+    ]
+   ],
+   "sim": [
+    "remove something",
+    "withdraw something"
+   ]
+  },
+  {
+   "id": "dongtu-33",
+   "slug": "take-someone-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "take someone out",
+   "ipa": "/ˈteɪk ˈsʌm.wʌn ˈaʊt/",
+   "vi": "Dẫn ai đi chơi, mời ai đi ăn.",
+   "alts": [
+    "dẫn đi chơi",
+    "mời đi ăn",
+    "dắt đi",
+    "đưa đi chơi",
+    "bao đi ăn"
+   ],
+   "use": "Mời và thường là trả tiền cho người kia: hẹn hò, sinh nhật, cảm ơn.",
+   "ex": [
+    [
+     "Let me take you out for dinner.",
+     "Để mình mời bạn đi ăn tối."
+    ],
+    [
+     "He took his mom out for her birthday.",
+     "Anh ấy dẫn mẹ đi chơi nhân sinh nhật bà."
+    ]
+   ],
+   "sim": [
+    "treat someone",
+    "ask someone out"
+   ]
+  },
+  {
+   "id": "dongtu-34",
+   "slug": "take-over",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "take over",
+   "ipa": "/teɪk ˈoʊ.vɚ/",
+   "vi": "Tiếp quản, làm thay; lấn át.",
+   "alts": [
+    "tiếp quản",
+    "làm thay",
+    "thế chỗ",
+    "thay ca",
+    "lấn át"
+   ],
+   "use": "Nhận phần việc của người khác. Cũng dùng khi một cảm xúc hay thứ gì đó lấn át: “Panic took over.”",
+   "ex": [
+    [
+     "I'm tired. Can you take over driving?",
+     "Mình mệt rồi, bạn lái thay được không?"
+    ],
+    [
+     "She'll take over the project next month.",
+     "Tháng sau chị ấy tiếp quản dự án."
+    ]
+   ],
+   "sim": [
+    "take charge",
+    "step in"
+   ]
+  },
+  {
+   "id": "dongtu-35",
+   "slug": "take-something-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "take something on",
+   "ipa": "/ˈteɪk ˈsʌm.θɪŋ ˈɑːn/",
+   "vi": "Nhận (thêm việc, trách nhiệm).",
+   "alts": [
+    "nhận việc",
+    "gánh thêm",
+    "ôm việc",
+    "đảm nhận",
+    "nhận thêm"
+   ],
+   "use": "Nhận thêm việc hoặc trách nhiệm, thường ngụ ý là nhiều.",
+   "ex": [
+    [
+     "I can't take on any more work right now.",
+     "Giờ mình không ôm thêm việc được nữa."
+    ],
+    [
+     "She took on too much this month.",
+     "Tháng này chị ấy nhận nhiều việc quá."
+    ]
+   ],
+   "sim": [
+    "take responsibility for something",
+    "handle something"
+   ]
+  },
+  {
+   "id": "dongtu-36",
+   "slug": "take-time-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "take time off",
+   "ipa": "/teɪk ˈtaɪm ˈɑːf/",
+   "vi": "Xin nghỉ phép, nghỉ một thời gian.",
+   "alts": [
+    "nghỉ phép",
+    "xin nghỉ",
+    "nghỉ ngơi",
+    "tạm nghỉ",
+    "nghỉ làm"
+   ],
+   "use": "Nghỉ làm hay nghỉ học một thời gian. Nói rõ bao lâu thì thay time: “take a week off”.",
+   "ex": [
+    [
+     "I'm taking time off after the project.",
+     "Xong dự án mình xin nghỉ một thời gian."
+    ],
+    [
+     "You should take a few days off.",
+     "Bạn nên nghỉ vài ngày đi."
+    ]
+   ],
+   "sim": [
+    "take a break",
+    "go on leave"
+   ]
+  },
+  {
+   "id": "dongtu-37",
+   "slug": "turn-something-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "turn something on",
+   "ipa": "/ˈtɝːn ˈsʌm.θɪŋ ˈɑːn/",
+   "vi": "Bật (đèn, máy).",
+   "alts": [
+    "bật lên",
+    "mở đèn",
+    "bật máy",
+    "mở máy",
+    "khởi động"
+   ],
+   "use": "Bật thiết bị: đèn, quạt, máy lạnh, TV. Cũng nói “turn on” cho máy tự bật.",
+   "ex": [
+    [
+     "Can you turn the AC on?",
+     "Bạn bật máy lạnh lên được không?"
+    ],
+    [
+     "Turn on the lights, it's dark.",
+     "Bật đèn đi, tối quá."
+    ]
+   ],
+   "sim": [
+    "switch something on",
+    "turn something off"
+   ]
+  },
+  {
+   "id": "dongtu-38",
+   "slug": "turn-something-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "turn something off",
+   "ipa": "/ˈtɝːn ˈsʌm.θɪŋ ˈɑːf/",
+   "vi": "Tắt (đèn, máy).",
+   "alts": [
+    "tắt đi",
+    "tắt đèn",
+    "tắt máy",
+    "tắt nguồn",
+    "khóa vòi"
+   ],
+   "use": "Tắt thiết bị hay khóa vòi nước. “That's a turn-off” lại là điều làm mất hứng.",
+   "ex": [
+    [
+     "Don't forget to turn off the stove.",
+     "Nhớ tắt bếp nhé."
+    ],
+    [
+     "Turn your phone off during the exam.",
+     "Tắt điện thoại trong giờ thi."
+    ]
+   ],
+   "sim": [
+    "switch something off",
+    "shut something off"
+   ]
+  },
+  {
+   "id": "dongtu-39",
+   "slug": "turn-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "turn something up",
+   "ipa": "/ˈtɝːn ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Vặn to, tăng lên.",
+   "alts": [
+    "vặn to",
+    "mở lớn",
+    "tăng âm lượng",
+    "tăng nhiệt",
+    "to lên"
+   ],
+   "use": "Tăng âm lượng, nhiệt độ, độ sáng.",
+   "ex": [
+    [
+     "Turn it up, I love this song!",
+     "Vặn to lên, mình mê bài này!"
+    ],
+    [
+     "Can you turn up the heat a bit?",
+     "Bạn tăng nhiệt độ lên chút được không?"
+    ]
+   ],
+   "sim": [
+    "crank something up",
+    "turn something down"
+   ]
+  },
+  {
+   "id": "dongtu-40",
+   "slug": "turn-something-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "turn something down",
+   "ipa": "/ˈtɝːn ˈsʌm.θɪŋ ˈdaʊn/",
+   "vi": "Vặn nhỏ; từ chối (lời mời, đề nghị).",
+   "alts": [
+    "vặn nhỏ",
+    "nhỏ lại",
+    "từ chối",
+    "khước từ",
+    "chối"
+   ],
+   "use": "Hai nghĩa đều thông dụng: giảm âm lượng, hoặc từ chối một lời mời, một offer việc làm.",
+   "ex": [
+    [
+     "Could you turn the music down?",
+     "Bạn vặn nhỏ nhạc được không?"
+    ],
+    [
+     "She turned down the job offer.",
+     "Cô ấy từ chối lời mời làm việc."
+    ]
+   ],
+   "sim": [
+    "decline something",
+    "turn something up"
+   ]
+  },
+  {
+   "id": "dongtu-41",
+   "slug": "turn-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "turn out",
+   "ipa": "/tɝːn ˈaʊt/",
+   "vi": "Hóa ra; (kết quả) thành ra.",
+   "alts": [
+    "hóa ra",
+    "thì ra",
+    "rốt cuộc",
+    "kết quả là",
+    "té ra"
+   ],
+   "use": "Kết quả khác với dự đoán. Hay gặp trong “It turns out…” và “How did it turn out?”.",
+   "ex": [
+    [
+     "It turns out he was right.",
+     "Hóa ra anh ấy đúng."
+    ],
+    [
+     "The cake turned out great!",
+     "Bánh ra lò ngon lành!"
+    ]
+   ],
+   "sim": [
+    "end up",
+    "prove to be"
+   ]
+  },
+  {
+   "id": "dongtu-42",
+   "slug": "turn-around",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "turn around",
+   "ipa": "/tɝːn əˈraʊnd/",
+   "vi": "Quay lại, quay đầu; xoay chuyển.",
+   "alts": [
+    "quay lại",
+    "quay đầu",
+    "xoay người",
+    "quay xe",
+    "đổi chiều"
+   ],
+   "use": "Quay người hay quay xe lại. Cũng nói một tình hình xấu “turn around” khi chuyển biến tốt.",
+   "ex": [
+    [
+     "Turn around, I want to see the back.",
+     "Quay lại, mình xem phía sau."
+    ],
+    [
+     "We missed the exit, so we had to turn around.",
+     "Tụi mình lỡ lối ra nên phải quay đầu."
+    ]
+   ],
+   "sim": [
+    "turn back",
+    "make a U-turn"
+   ]
+  },
+  {
+   "id": "dongtu-43",
+   "slug": "turn-into-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "turn into something",
+   "ipa": "/tɝːn ˈɪn.tuː ˈsʌm.θɪŋ/",
+   "vi": "Biến thành, trở thành.",
+   "alts": [
+    "biến thành",
+    "trở thành",
+    "hóa thành",
+    "thành ra",
+    "chuyển thành"
+   ],
+   "use": "Thay đổi hẳn sang một thứ khác, thường bất ngờ.",
+   "ex": [
+    [
+     "Our quick coffee turned into a three-hour chat.",
+     "Cà phê chớp nhoáng thành ra ngồi nói chuyện ba tiếng."
+    ],
+    [
+     "The rain turned into a storm.",
+     "Mưa chuyển thành bão."
+    ]
+   ],
+   "sim": [
+    "become something",
+    "change into something"
+   ]
+  },
+  {
+   "id": "dongtu-44",
+   "slug": "come-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come on",
+   "ipa": "/kʌm ˈɑːn/",
+   "vi": "Thôi mà; nhanh lên; cố lên.",
+   "alts": [
+    "thôi mà",
+    "nhanh lên",
+    "đi mà",
+    "cố lên",
+    "thôi đi"
+   ],
+   "use": "Nghĩa đổi theo giọng: giục (“Come on, we're late!”), năn nỉ (“Come on, just one more”), không tin (“Oh, come on!”) hay cổ vũ.",
+   "ex": [
+    [
+     "Come on, we're going to be late!",
+     "Nhanh lên, trễ bây giờ!"
+    ],
+    [
+     "Oh, come on. You don't really believe that.",
+     "Thôi đi, bạn đâu có tin thật."
+    ]
+   ],
+   "sim": [
+    "hurry up",
+    "give me a break"
+   ]
+  },
+  {
+   "id": "dongtu-45",
+   "slug": "come-over",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come over",
+   "ipa": "/kʌm ˈoʊ.vɚ/",
+   "vi": "Ghé qua (nhà ai), qua chơi.",
+   "alts": [
+    "qua chơi",
+    "ghé nhà",
+    "sang nhà",
+    "qua nhà",
+    "tới chơi"
+   ],
+   "use": "Đến nhà ai, hoặc mời ai đến nhà mình. Đi xa hơn thì dùng come by, drop by cũng được.",
+   "ex": [
+    [
+     "Do you want to come over for dinner?",
+     "Tối nay qua nhà mình ăn cơm không?"
+    ],
+    [
+     "Can I come over later?",
+     "Lát mình qua chơi được không?"
+    ]
+   ],
+   "sim": [
+    "drop by",
+    "swing by"
+   ]
+  },
+  {
+   "id": "dongtu-46",
+   "slug": "come-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come back",
+   "ipa": "/kʌm ˈbæk/",
+   "vi": "Quay lại, trở lại.",
+   "alts": [
+    "quay lại",
+    "trở lại",
+    "về lại",
+    "trở về",
+    "tái xuất"
+   ],
+   "use": "Quay về nơi người nói đang ở. Một ca sĩ hay một mốt thời trang cũng có thể “come back” (danh từ: a comeback).",
+   "ex": [
+    [
+     "I'll come back in ten minutes.",
+     "Mười phút nữa mình quay lại."
+    ],
+    [
+     "Low-rise jeans are coming back.",
+     "Quần cạp trễ đang quay lại."
+    ]
+   ],
+   "sim": [
+    "get back",
+    "return"
+   ]
+  },
+  {
+   "id": "dongtu-47",
+   "slug": "come-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come in",
+   "ipa": "/kʌm ˈɪn/",
+   "vi": "Vào, đi vào; (hàng) về.",
+   "alts": [
+    "mời vào",
+    "vào đi",
+    "vô đi",
+    "đi vào",
+    "hàng về"
+   ],
+   "use": "“Come in!” là mời vào khi có người gõ cửa. Hàng hóa, tin tức “come in” là vừa tới.",
+   "ex": [
+    [
+     "Come in, come in! Make yourself at home.",
+     "Vào đi, vào đi! Cứ tự nhiên như ở nhà."
+    ],
+    [
+     "The new stock comes in on Monday.",
+     "Thứ Hai hàng mới về."
+    ]
+   ],
+   "sim": [
+    "enter",
+    "step inside"
+   ]
+  },
+  {
+   "id": "dongtu-48",
+   "slug": "come-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come up",
+   "ipa": "/kʌm ˈʌp/",
+   "vi": "(Chuyện) phát sinh, được nhắc tới; sắp tới.",
+   "alts": [
+    "có việc đột xuất",
+    "phát sinh",
+    "được nhắc tới",
+    "sắp tới",
+    "nảy ra"
+   ],
+   "use": "Việc bất ngờ xảy ra, hoặc một chủ đề được nhắc tới. “Something came up” là lý do hủy hẹn quen thuộc.",
+   "ex": [
+    [
+     "Sorry, something came up at work.",
+     "Xin lỗi, công ty có việc đột xuất."
+    ],
+    [
+     "Your name came up in the meeting.",
+     "Trong buổi họp có nhắc tới tên bạn."
+    ]
+   ],
+   "sim": [
+    "crop up",
+    "pop up"
+   ]
+  },
+  {
+   "id": "dongtu-49",
+   "slug": "come-up-with-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come up with something",
+   "ipa": "/kʌm ˈʌp wɪð ˈsʌm.θɪŋ/",
+   "vi": "Nghĩ ra, nảy ra (ý tưởng, cách).",
+   "alts": [
+    "nghĩ ra",
+    "nảy ra",
+    "đưa ra ý tưởng",
+    "tìm ra",
+    "sáng tạo ra"
+   ],
+   "use": "Nghĩ ra ý tưởng, kế hoạch, câu trả lời, tên gọi.",
+   "ex": [
+    [
+     "Who came up with this idea?",
+     "Ai nghĩ ra ý này vậy?"
+    ],
+    [
+     "We need to come up with a plan.",
+     "Tụi mình phải nghĩ ra kế hoạch."
+    ]
+   ],
+   "sim": [
+    "think of something",
+    "figure something out"
+   ]
+  },
+  {
+   "id": "dongtu-50",
+   "slug": "come-across-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come across something",
+   "ipa": "/kʌm əˈkrɑːs ˈsʌm.θɪŋ/",
+   "vi": "Tình cờ thấy, tình cờ gặp; tạo ấn tượng.",
+   "alts": [
+    "tình cờ thấy",
+    "tình cờ gặp",
+    "vô tình đọc",
+    "lướt thấy",
+    "trông có vẻ"
+   ],
+   "use": "Tình cờ thấy một thứ. “Come across as…” là gây ấn tượng là: “He comes across as rude.”",
+   "ex": [
+    [
+     "I came across your post on Facebook.",
+     "Mình tình cờ lướt thấy bài bạn đăng trên Facebook."
+    ],
+    [
+     "She comes across as shy, but she's really funny.",
+     "Nhìn cô ấy có vẻ nhút nhát nhưng thật ra vui lắm."
+    ]
+   ],
+   "sim": [
+    "stumble upon something",
+    "run into someone"
+   ]
+  },
+  {
+   "id": "dongtu-51",
+   "slug": "come-along",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come along",
+   "ipa": "/kʌm əˈlɑːŋ/",
+   "vi": "Đi cùng, đi theo; tiến triển.",
+   "alts": [
+    "đi cùng",
+    "đi theo",
+    "đi chung",
+    "theo cùng",
+    "tiến triển"
+   ],
+   "use": "Đi cùng ai tới đâu. “How's it coming along?” là hỏi công việc tiến triển tới đâu rồi.",
+   "ex": [
+    [
+     "We're going to the beach. Want to come along?",
+     "Tụi mình đi biển, đi chung không?"
+    ],
+    [
+     "How's the project coming along?",
+     "Dự án tới đâu rồi?"
+    ]
+   ],
+   "sim": [
+    "tag along",
+    "come with someone"
+   ]
+  },
+  {
+   "id": "dongtu-52",
+   "slug": "come-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come out",
+   "ipa": "/kʌm ˈaʊt/",
+   "vi": "Ra mắt, phát hành; lộ ra; công khai.",
+   "alts": [
+    "ra mắt",
+    "phát hành",
+    "lộ ra",
+    "công khai",
+    "chụp ra"
+   ],
+   "use": "Phim, sách, sản phẩm ra mắt. Sự thật “comes out” là lộ ra. Ảnh “came out well” là chụp ra đẹp.",
+   "ex": [
+    [
+     "When does the new iPhone come out?",
+     "Bao giờ iPhone mới ra?"
+    ],
+    [
+     "The photos came out really well.",
+     "Ảnh chụp ra đẹp lắm."
+    ]
+   ],
+   "sim": [
+    "be released",
+    "come out with something"
+   ]
+  },
+  {
+   "id": "dongtu-53",
+   "slug": "come-down-with-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "come down with something",
+   "ipa": "/kʌm ˈdaʊn wɪð ˈsʌm.θɪŋ/",
+   "vi": "Bị (ốm nhẹ, cảm, sốt).",
+   "alts": [
+    "bị cảm",
+    "bị ốm",
+    "bị bệnh",
+    "nhuốm bệnh",
+    "trúng gió"
+   ],
+   "use": "Bắt đầu bị một bệnh nhẹ như cảm, cúm, sốt. Hay dùng “I think I'm coming down with something.”",
+   "ex": [
+    [
+     "I think I'm coming down with a cold.",
+     "Hình như mình sắp bị cảm."
+    ],
+    [
+     "Half the office came down with the flu.",
+     "Nửa văn phòng bị cúm."
+    ]
+   ],
+   "sim": [
+    "catch something",
+    "get sick"
+   ]
+  },
+  {
+   "id": "dongtu-54",
+   "slug": "give-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "give up",
+   "ipa": "/ɡɪv ˈʌp/",
+   "vi": "Bỏ cuộc, chịu thua.",
+   "alts": [
+    "bỏ cuộc",
+    "chịu thua",
+    "đầu hàng",
+    "nản",
+    "buông xuôi"
+   ],
+   "use": "Thôi không cố nữa. “I give up!” còn là “chịu, đoán không ra”.",
+   "ex": [
+    [
+     "Don't give up, you're almost there!",
+     "Đừng bỏ cuộc, sắp tới rồi!"
+    ],
+    [
+     "Okay, I give up. What's the answer?",
+     "Rồi, chịu thua. Đáp án là gì?"
+    ]
+   ],
+   "sim": [
+    "quit",
+    "throw in the towel"
+   ]
+  },
+  {
+   "id": "dongtu-55",
+   "slug": "give-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "give something up",
+   "ipa": "/ˈɡɪv ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Từ bỏ, bỏ (thói quen, thứ gì).",
+   "alts": [
+    "bỏ thuốc",
+    "từ bỏ",
+    "cai",
+    "bỏ hẳn",
+    "hi sinh"
+   ],
+   "use": "Bỏ một thói quen (thuốc lá, đường, cà phê) hoặc hi sinh một thứ.",
+   "ex": [
+    [
+     "I'm trying to give up sugar.",
+     "Mình đang cố bỏ đường."
+    ],
+    [
+     "She gave up her job to travel.",
+     "Cô ấy bỏ việc để đi du lịch."
+    ]
+   ],
+   "sim": [
+    "quit something",
+    "cut something out"
+   ]
+  },
+  {
+   "id": "dongtu-56",
+   "slug": "give-something-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "give something back",
+   "ipa": "/ˈɡɪv ˈsʌm.θɪŋ ˈbæk/",
+   "vi": "Trả lại.",
+   "alts": [
+    "trả lại",
+    "đưa lại",
+    "hoàn trả",
+    "trả",
+    "gửi lại"
+   ],
+   "use": "Trả lại món mình mượn hay nhặt được. “Give back” không có tân ngữ là đóng góp lại cho cộng đồng.",
+   "ex": [
+    [
+     "Give me back my phone!",
+     "Trả điện thoại đây!"
+    ],
+    [
+     "I'll give it back to you tomorrow.",
+     "Mai mình trả bạn nhé."
+    ]
+   ],
+   "sim": [
+    "return something",
+    "pay someone back"
+   ]
+  },
+  {
+   "id": "dongtu-57",
+   "slug": "give-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "give in",
+   "ipa": "/ɡɪv ˈɪn/",
+   "vi": "Nhượng bộ, chiều theo.",
+   "alts": [
+    "nhượng bộ",
+    "chiều theo",
+    "xuôi theo",
+    "nhún nhường",
+    "đầu hàng"
+   ],
+   "use": "Đồng ý điều mình không muốn sau khi bị nài nỉ, ép buộc.",
+   "ex": [
+    [
+     "My son kept crying, so I gave in and bought the toy.",
+     "Con mình khóc hoài nên mình đành mua đồ chơi."
+    ],
+    [
+     "Don't give in to pressure.",
+     "Đừng chịu khuất phục trước áp lực."
+    ]
+   ],
+   "sim": [
+    "cave in",
+    "give up"
+   ]
+  },
+  {
+   "id": "dongtu-58",
+   "slug": "give-something-away",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "give something away",
+   "ipa": "/ˈɡɪv ˈsʌm.θɪŋ əˈweɪ/",
+   "vi": "Cho đi, tặng; để lộ (bí mật).",
+   "alts": [
+    "cho đi",
+    "tặng miễn phí",
+    "phát miễn phí",
+    "để lộ",
+    "tiết lộ"
+   ],
+   "use": "Cho không đồ của mình, hoặc vô tình để lộ bí mật, kết phim. “A giveaway” là chương trình tặng quà.",
+   "ex": [
+    [
+     "I gave away all my old books.",
+     "Mình đem cho hết sách cũ."
+    ],
+    [
+     "Don't give away the ending!",
+     "Đừng có tiết lộ cái kết!"
+    ]
+   ],
+   "sim": [
+    "donate something",
+    "spoil something"
+   ]
+  },
+  {
+   "id": "dongtu-59",
+   "slug": "go-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go out",
+   "ipa": "/ɡoʊ ˈaʊt/",
+   "vi": "Ra ngoài chơi; (đèn, lửa) tắt.",
+   "alts": [
+    "đi chơi",
+    "ra ngoài",
+    "đi ra ngoài",
+    "cúp điện",
+    "tắt"
+   ],
+   "use": "Ra khỏi nhà để đi chơi, đi ăn. Đèn, điện, lửa “go out” là tắt, mất.",
+   "ex": [
+    [
+     "Do you want to go out tonight?",
+     "Tối nay đi chơi không?"
+    ],
+    [
+     "The power went out during the storm.",
+     "Bão làm cúp điện."
+    ]
+   ],
+   "sim": [
+    "head out",
+    "stay in"
+   ]
+  },
+  {
+   "id": "dongtu-60",
+   "slug": "go-out-with-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go out with someone",
+   "ipa": "/ɡoʊ ˈaʊt wɪð ˈsʌm.wʌn/",
+   "vi": "Hẹn hò, quen (ai).",
+   "alts": [
+    "hẹn hò",
+    "quen",
+    "cặp với",
+    "đi chơi với",
+    "làm người yêu"
+   ],
+   "use": "Hẹn hò hoặc đang quen nhau. Nhiều khi chỉ là đi chơi chung, tùy ngữ cảnh.",
+   "ex": [
+    [
+     "Will you go out with me?",
+     "Làm người yêu anh nhé?"
+    ],
+    [
+     "They've been going out for two years.",
+     "Hai người quen nhau được hai năm rồi."
+    ]
+   ],
+   "sim": [
+    "date someone",
+    "ask someone out"
+   ]
+  },
+  {
+   "id": "dongtu-61",
+   "slug": "go-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go on",
+   "ipa": "/ɡoʊ ˈɑːn/",
+   "vi": "Tiếp tục; (chuyện) đang diễn ra.",
+   "alts": [
+    "tiếp tục",
+    "nói tiếp đi",
+    "đang xảy ra",
+    "có chuyện gì",
+    "cứ đi"
+   ],
+   "use": "“Go on” mời người kia nói tiếp. “What's going on?” là có chuyện gì vậy.",
+   "ex": [
+    [
+     "Sorry, I interrupted you. Go on.",
+     "Xin lỗi, mình ngắt lời. Bạn nói tiếp đi."
+    ],
+    [
+     "What's going on here?",
+     "Có chuyện gì ở đây vậy?"
+    ]
+   ],
+   "sim": [
+    "carry on",
+    "keep going"
+   ]
+  },
+  {
+   "id": "dongtu-62",
+   "slug": "go-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go back",
+   "ipa": "/ɡoʊ ˈbæk/",
+   "vi": "Quay lại, trở về (nơi cũ).",
+   "alts": [
+    "quay về",
+    "trở về",
+    "về lại",
+    "quay lại",
+    "về quê"
+   ],
+   "use": "Quay về nơi mình từng ở. Khác come back: go back là đi xa khỏi chỗ người nói.",
+   "ex": [
+    [
+     "I'm going back to Huế for Tết.",
+     "Tết này mình về Huế."
+    ],
+    [
+     "We should go back to that restaurant.",
+     "Mình nên quay lại quán đó."
+    ]
+   ],
+   "sim": [
+    "return",
+    "head back"
+   ]
+  },
+  {
+   "id": "dongtu-63",
+   "slug": "go-away",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go away",
+   "ipa": "/ɡoʊ əˈweɪ/",
+   "vi": "Đi chỗ khác; biến mất; đi xa.",
+   "alts": [
+    "đi chỗ khác",
+    "biến đi",
+    "hết đau",
+    "đi xa",
+    "đi nghỉ"
+   ],
+   "use": "“Go away!” là đuổi đi, khá gắt. Cơn đau, vấn đề “go away” là hết. “Go away for the weekend” là đi nghỉ xa.",
+   "ex": [
+    [
+     "Has your headache gone away?",
+     "Hết nhức đầu chưa?"
+    ],
+    [
+     "We're going away for the weekend.",
+     "Cuối tuần tụi mình đi xa chơi."
+    ]
+   ],
+   "sim": [
+    "leave",
+    "disappear"
+   ]
+  },
+  {
+   "id": "dongtu-64",
+   "slug": "go-over-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go over something",
+   "ipa": "/ɡoʊ ˈoʊ.vɚ ˈsʌm.θɪŋ/",
+   "vi": "Xem lại, rà lại, ôn lại.",
+   "alts": [
+    "xem lại",
+    "rà lại",
+    "ôn lại",
+    "duyệt lại",
+    "kiểm tra lại"
+   ],
+   "use": "Xem kỹ lại một thứ: bài, kế hoạch, hợp đồng, trước khi chốt.",
+   "ex": [
+    [
+     "Let's go over the plan one more time.",
+     "Mình rà lại kế hoạch lần nữa nhé."
+    ],
+    [
+     "Can you go over my essay?",
+     "Bạn xem lại bài luận giúp mình được không?"
+    ]
+   ],
+   "sim": [
+    "review something",
+    "look something over"
+   ]
+  },
+  {
+   "id": "dongtu-65",
+   "slug": "go-through-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go through something",
+   "ipa": "/ɡoʊ ˈθruː ˈsʌm.θɪŋ/",
+   "vi": "Trải qua (chuyện khó); xem kỹ từng cái.",
+   "alts": [
+    "trải qua",
+    "đã trải qua",
+    "lục lọi",
+    "xem kỹ",
+    "chịu đựng"
+   ],
+   "use": "Trải qua giai đoạn khó khăn, hoặc xem lần lượt từng thứ: email, giấy tờ, túi xách.",
+   "ex": [
+    [
+     "She's going through a lot right now.",
+     "Dạo này chị ấy gặp nhiều chuyện lắm."
+    ],
+    [
+     "Stop going through my phone!",
+     "Đừng có lục điện thoại của mình!"
+    ]
+   ],
+   "sim": [
+    "experience something",
+    "get through something"
+   ]
+  },
+  {
+   "id": "dongtu-66",
+   "slug": "go-ahead",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go ahead",
+   "ipa": "/ɡoʊ əˈhed/",
+   "vi": "Cứ làm đi; đi trước đi.",
+   "alts": [
+    "cứ tự nhiên",
+    "cứ làm đi",
+    "mời bạn",
+    "đi trước đi",
+    "được thôi"
+   ],
+   "use": "Cho phép hoặc mời người kia làm trước. “Go ahead with something” là tiến hành.",
+   "ex": [
+    [
+     "Can I use your charger? — Sure, go ahead.",
+     "Mượn sạc chút nha? — Ừ, cứ dùng đi."
+    ],
+    [
+     "You go ahead, I'll catch up.",
+     "Bạn đi trước đi, mình theo sau."
+    ]
+   ],
+   "sim": [
+    "be my guest",
+    "help yourself"
+   ]
+  },
+  {
+   "id": "dongtu-67",
+   "slug": "go-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go off",
+   "ipa": "/ɡoʊ ˈɑːf/",
+   "vi": "(Chuông) reo; (bom) nổ; nổi khùng.",
+   "alts": [
+    "chuông reo",
+    "báo thức reo",
+    "nổ",
+    "nổi đóa",
+    "hú còi"
+   ],
+   "use": "Báo thức, chuông báo cháy reo. “Go off on someone” là nổi đóa với ai.",
+   "ex": [
+    [
+     "My alarm didn't go off this morning.",
+     "Sáng nay báo thức không reo."
+    ],
+    [
+     "He just went off on me for no reason.",
+     "Tự nhiên ông ấy nổi đóa với mình."
+    ]
+   ],
+   "sim": [
+    "ring",
+    "blow up"
+   ]
+  },
+  {
+   "id": "dongtu-68",
+   "slug": "go-with-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go with something",
+   "ipa": "/ɡoʊ wɪð ˈsʌm.θɪŋ/",
+   "vi": "Hợp với; chọn (cái gì).",
+   "alts": [
+    "hợp với",
+    "ăn rơ",
+    "đi với",
+    "chọn",
+    "lấy cái"
+   ],
+   "use": "Hai món hợp nhau (áo với quần, rượu với món ăn). Cũng dùng khi chọn: “I'll go with the blue one.”",
+   "ex": [
+    [
+     "Does this shirt go with these pants?",
+     "Áo này hợp với quần này không?"
+    ],
+    [
+     "I'll go with the chicken, please.",
+     "Cho tôi lấy món gà."
+    ]
+   ],
+   "sim": [
+    "match something",
+    "choose something"
+   ]
+  },
+  {
+   "id": "dongtu-69",
+   "slug": "go-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go up",
+   "ipa": "/ɡoʊ ˈʌp/",
+   "vi": "Tăng (giá, số lượng); đi lên.",
+   "alts": [
+    "tăng giá",
+    "tăng lên",
+    "lên giá",
+    "đi lên",
+    "leo thang"
+   ],
+   "use": "Giá cả, nhiệt độ, con số tăng lên. Ngược lại là go down.",
+   "ex": [
+    [
+     "Rent went up again this year.",
+     "Năm nay tiền nhà lại tăng."
+    ],
+    [
+     "Prices keep going up.",
+     "Giá cả cứ tăng hoài."
+    ]
+   ],
+   "sim": [
+    "increase",
+    "go down"
+   ]
+  },
+  {
+   "id": "dongtu-70",
+   "slug": "go-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "go down",
+   "ipa": "/ɡoʊ ˈdaʊn/",
+   "vi": "Giảm; (web, mạng) sập; xảy ra.",
+   "alts": [
+    "giảm giá",
+    "giảm xuống",
+    "sập mạng",
+    "web sập",
+    "xảy ra"
+   ],
+   "use": "Giá, sốt, số lượng giảm. Website, server “go down” là sập. Tiếng lóng: “What's going down?” là có chuyện gì.",
+   "ex": [
+    [
+     "My fever has gone down.",
+     "Mình hạ sốt rồi."
+    ],
+    [
+     "The website went down for an hour.",
+     "Trang web sập một tiếng."
+    ]
+   ],
+   "sim": [
+    "decrease",
+    "go up"
+   ]
+  },
+  {
+   "id": "dongtu-71",
+   "slug": "look-after-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "look after someone",
+   "ipa": "/lʊk ˈæf.tɚ ˈsʌm.wʌn/",
+   "vi": "Chăm sóc, trông (ai, cái gì).",
+   "alts": [
+    "chăm sóc",
+    "trông",
+    "giữ",
+    "coi giùm",
+    "săn sóc"
+   ],
+   "use": "Trông trẻ, trông nhà, chăm thú cưng, chăm người ốm. Gần nghĩa take care of.",
+   "ex": [
+    [
+     "Can you look after my cat this weekend?",
+     "Cuối tuần bạn trông con mèo giùm mình được không?"
+    ],
+    [
+     "Look after yourself!",
+     "Giữ gìn sức khỏe nhé!"
+    ]
+   ],
+   "sim": [
+    "take care of someone",
+    "babysit"
+   ]
+  },
+  {
+   "id": "dongtu-72",
+   "slug": "look-for-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "look for something",
+   "ipa": "/ˈlʊk fɚ ˈsʌm.θɪŋ/",
+   "vi": "Tìm, kiếm.",
+   "alts": [
+    "tìm",
+    "kiếm",
+    "đi tìm",
+    "lục tìm",
+    "đang tìm"
+   ],
+   "use": "Quá trình đi tìm. Tìm thấy rồi thì dùng find.",
+   "ex": [
+    [
+     "I'm looking for my keys. Have you seen them?",
+     "Mình đang tìm chìa khóa, bạn thấy không?"
+    ],
+    [
+     "Can I help you? — I'm just looking, thanks.",
+     "Anh cần gì ạ? — Tôi xem thôi, cảm ơn."
+    ]
+   ],
+   "sim": [
+    "search for something",
+    "find something"
+   ]
+  },
+  {
+   "id": "dongtu-73",
+   "slug": "look-forward-to-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "look forward to something",
+   "ipa": "/lʊk ˈfɔːr.wɚd tə ˈsʌm.θɪŋ/",
+   "vi": "Mong chờ, háo hức đợi.",
+   "alts": [
+    "mong chờ",
+    "háo hức",
+    "trông đợi",
+    "mong gặp",
+    "nóng lòng"
+   ],
+   "use": "To ở đây là giới từ, nên sau nó là danh từ hoặc V-ing: “look forward to seeing you”. Cuối email: “I look forward to hearing from you.”",
+   "ex": [
+    [
+     "I'm really looking forward to the trip.",
+     "Mình háo hức chuyến đi lắm."
+    ],
+    [
+     "I look forward to hearing from you.",
+     "Mong sớm nhận được phản hồi của anh chị."
+    ]
+   ],
+   "sim": [
+    "can't wait for something",
+    "be excited about something"
+   ]
+  },
+  {
+   "id": "dongtu-74",
+   "slug": "look-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "look something up",
+   "ipa": "/ˈlʊk ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Tra cứu (từ, thông tin).",
+   "alts": [
+    "tra cứu",
+    "tra từ",
+    "tra google",
+    "tìm trên mạng",
+    "tra từ điển"
+   ],
+   "use": "Tra trong từ điển, trên mạng, trong danh bạ.",
+   "ex": [
+    [
+     "If you don't know a word, look it up.",
+     "Không biết từ nào thì tra đi."
+    ],
+    [
+     "I looked up the restaurant on Google Maps.",
+     "Mình tra quán trên Google Maps."
+    ]
+   ],
+   "sim": [
+    "google something",
+    "search for something"
+   ]
+  },
+  {
+   "id": "dongtu-75",
+   "slug": "look-into-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "look into something",
+   "ipa": "/lʊk ˈɪn.tuː ˈsʌm.θɪŋ/",
+   "vi": "Xem xét, tìm hiểu (vấn đề).",
+   "alts": [
+    "xem xét",
+    "tìm hiểu",
+    "kiểm tra",
+    "điều tra",
+    "xử lý"
+   ],
+   "use": "Hứa sẽ tìm hiểu một vấn đề. Câu chăm sóc khách hàng hay dùng: “We'll look into it.”",
+   "ex": [
+    [
+     "Thanks for letting us know. We'll look into it.",
+     "Cảm ơn anh đã báo, bên em sẽ kiểm tra."
+    ],
+    [
+     "I'm looking into flights to Singapore.",
+     "Mình đang tìm hiểu vé đi Singapore."
+    ]
+   ],
+   "sim": [
+    "check something out",
+    "investigate something"
+   ]
+  },
+  {
+   "id": "dongtu-76",
+   "slug": "look-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "look out",
+   "ipa": "/lʊk ˈaʊt/",
+   "vi": "Coi chừng! Cẩn thận!",
+   "alts": [
+    "coi chừng",
+    "cẩn thận",
+    "để ý",
+    "tránh ra",
+    "chú ý"
+   ],
+   "use": "Hô lên khi có nguy hiểm trước mắt. “Look out for something” là để ý, canh chừng.",
+   "ex": [
+    [
+     "Look out! There's a car coming!",
+     "Coi chừng! Có xe tới!"
+    ],
+    [
+     "Look out for pickpockets.",
+     "Để ý móc túi nhé."
+    ]
+   ],
+   "sim": [
+    "watch out",
+    "be careful"
+   ]
+  },
+  {
+   "id": "dongtu-77",
+   "slug": "look-up-to-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "look up to someone",
+   "ipa": "/lʊk ˈʌp tə ˈsʌm.wʌn/",
+   "vi": "Ngưỡng mộ, kính trọng (ai).",
+   "alts": [
+    "ngưỡng mộ",
+    "kính trọng",
+    "noi gương",
+    "thần tượng",
+    "nể"
+   ],
+   "use": "Xem ai là tấm gương để học theo.",
+   "ex": [
+    [
+     "I've always looked up to my older brother.",
+     "Mình luôn ngưỡng mộ anh trai."
+    ],
+    [
+     "Kids look up to you, so be careful what you post.",
+     "Bọn nhỏ coi bạn là tấm gương nên đăng gì cẩn thận nhé."
+    ]
+   ],
+   "sim": [
+    "admire someone",
+    "respect someone"
+   ]
+  },
+  {
+   "id": "dongtu-78",
+   "slug": "look-down-on-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "look down on someone",
+   "ipa": "/lʊk ˈdaʊn ɑːn ˈsʌm.wʌn/",
+   "vi": "Coi thường, khinh (ai).",
+   "alts": [
+    "coi thường",
+    "khinh",
+    "xem thường",
+    "khinh thường",
+    "chê"
+   ],
+   "use": "Nghĩ mình hơn người khác. Ngược với look up to.",
+   "ex": [
+    [
+     "Don't look down on people who earn less.",
+     "Đừng coi thường người kiếm ít tiền hơn."
+    ],
+    [
+     "I felt like they were looking down on me.",
+     "Mình thấy như họ coi thường mình."
+    ]
+   ],
+   "sim": [
+    "think you're better than someone",
+    "look up to someone"
+   ]
+  },
+  {
+   "id": "dongtu-79",
+   "slug": "make-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "make up",
+   "ipa": "/meɪk ˈʌp/",
+   "vi": "Làm hòa.",
+   "alts": [
+    "làm hòa",
+    "làm lành",
+    "hòa giải",
+    "huề",
+    "hết giận"
+   ],
+   "use": "Làm lành sau khi cãi nhau. Danh từ “makeup” lại là đồ trang điểm.",
+   "ex": [
+    [
+     "Did you two make up yet?",
+     "Hai đứa làm hòa chưa?"
+    ],
+    [
+     "We had a fight, but we made up.",
+     "Tụi mình cãi nhau nhưng làm lành rồi."
+    ]
+   ],
+   "sim": [
+    "kiss and make up",
+    "patch things up"
+   ]
+  },
+  {
+   "id": "dongtu-80",
+   "slug": "make-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "make something up",
+   "ipa": "/ˈmeɪk ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Bịa ra, bịa chuyện.",
+   "alts": [
+    "bịa ra",
+    "bịa chuyện",
+    "nói xạo",
+    "chế ra",
+    "dựng chuyện"
+   ],
+   "use": "Bịa ra chuyện, lý do. “I'm not making this up!” là “Mình không bịa đâu!”.",
+   "ex": [
+    [
+     "Stop making up excuses.",
+     "Đừng bịa lý do nữa."
+    ],
+    [
+     "I swear I'm not making this up.",
+     "Thề là mình không bịa."
+    ]
+   ],
+   "sim": [
+    "invent something",
+    "lie"
+   ]
+  },
+  {
+   "id": "dongtu-81",
+   "slug": "make-up-for-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "make up for something",
+   "ipa": "/meɪk ˈʌp fɚ ˈsʌm.θɪŋ/",
+   "vi": "Bù lại, đền bù.",
+   "alts": [
+    "bù lại",
+    "đền bù",
+    "chuộc lỗi",
+    "bù đắp",
+    "đền"
+   ],
+   "use": "Làm gì đó để bù cho lỗi, cho thời gian đã mất.",
+   "ex": [
+    [
+     "Let me buy you dinner to make up for it.",
+     "Để mình mời bạn ăn tối chuộc lỗi."
+    ],
+    [
+     "I'm working late to make up for yesterday.",
+     "Mình làm trễ để bù cho hôm qua."
+    ]
+   ],
+   "sim": [
+    "compensate for something",
+    "make it up to someone"
+   ]
+  },
+  {
+   "id": "dongtu-82",
+   "slug": "make-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "make something out",
+   "ipa": "/ˈmeɪk ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Nhìn ra, nghe ra, đọc ra (khó khăn mới thấy).",
+   "alts": [
+    "nhìn ra",
+    "nghe ra",
+    "đọc ra",
+    "đọc được",
+    "hiểu được"
+   ],
+   "use": "Nhìn, nghe hay đọc được một thứ không rõ. Thường đi với can't.",
+   "ex": [
+    [
+     "I can't make out what he's saying.",
+     "Mình nghe không ra anh ấy nói gì."
+    ],
+    [
+     "Can you make out the sign from here?",
+     "Từ đây bạn đọc được tấm biển không?"
+    ]
+   ],
+   "sim": [
+    "figure something out",
+    "see something"
+   ]
+  },
+  {
+   "id": "dongtu-83",
+   "slug": "run-out-of-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "run out of something",
+   "ipa": "/rʌn ˈaʊt̬ əv ˈsʌm.θɪŋ/",
+   "vi": "Hết (sạch).",
+   "alts": [
+    "hết",
+    "cạn",
+    "hết sạch",
+    "hết hàng",
+    "hết pin"
+   ],
+   "use": "Dùng hết một thứ: tiền, thời gian, xăng, pin, hàng.",
+   "ex": [
+    [
+     "We've run out of milk.",
+     "Nhà hết sữa rồi."
+    ],
+    [
+     "My phone is about to run out of battery.",
+     "Điện thoại mình sắp hết pin."
+    ]
+   ],
+   "sim": [
+    "be out of something",
+    "use something up"
+   ]
+  },
+  {
+   "id": "dongtu-84",
+   "slug": "run-into-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "run into someone",
+   "ipa": "/rʌn ˈɪn.tuː ˈsʌm.wʌn/",
+   "vi": "Tình cờ gặp; gặp (rắc rối).",
+   "alts": [
+    "tình cờ gặp",
+    "đụng mặt",
+    "gặp",
+    "va phải",
+    "gặp trục trặc"
+   ],
+   "use": "Gặp người quen không hẹn trước. “Run into problems” là gặp trục trặc.",
+   "ex": [
+    [
+     "I ran into my old teacher at the mall.",
+     "Mình tình cờ gặp cô giáo cũ ở trung tâm thương mại."
+    ],
+    [
+     "We ran into some problems with the app.",
+     "Tụi mình gặp vài trục trặc với cái app."
+    ]
+   ],
+   "sim": [
+    "bump into someone",
+    "come across someone"
+   ]
+  },
+  {
+   "id": "dongtu-85",
+   "slug": "run-away",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "run away",
+   "ipa": "/rʌn əˈweɪ/",
+   "vi": "Bỏ chạy; bỏ nhà đi.",
+   "alts": [
+    "bỏ chạy",
+    "chạy trốn",
+    "bỏ nhà đi",
+    "trốn",
+    "né tránh"
+   ],
+   "use": "Chạy trốn khỏi ai hay chuyện gì, hoặc bỏ nhà đi.",
+   "ex": [
+    [
+     "The dog ran away when it heard the fireworks.",
+     "Nghe pháo hoa, con chó bỏ chạy mất."
+    ],
+    [
+     "You can't run away from your problems.",
+     "Bạn không thể trốn tránh vấn đề mãi."
+    ]
+   ],
+   "sim": [
+    "escape",
+    "flee"
+   ]
+  },
+  {
+   "id": "dongtu-86",
+   "slug": "run-something-by-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "run something by someone",
+   "ipa": "/ˈrʌn ˈsʌm.θɪŋ ˈbaɪ ˈsʌm.wʌn/",
+   "vi": "Hỏi ý kiến ai về chuyện gì.",
+   "alts": [
+    "hỏi ý kiến",
+    "xin ý kiến",
+    "trình bày",
+    "nói qua",
+    "hỏi qua"
+   ],
+   "use": "Đưa một ý tưởng cho ai nghe trước để xin ý kiến, nhất là trong công việc.",
+   "ex": [
+    [
+     "Can I run something by you?",
+     "Mình hỏi ý bạn chuyện này chút được không?"
+    ],
+    [
+     "Let me run it by my manager first.",
+     "Để mình hỏi ý quản lý trước."
+    ]
+   ],
+   "sim": [
+    "check with someone",
+    "get someone's opinion"
+   ]
+  },
+  {
+   "id": "dongtu-87",
+   "slug": "run-over",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "run over",
+   "ipa": "/rʌn ˈoʊ.vɚ/",
+   "vi": "Kéo dài quá giờ; (xe) cán qua.",
+   "alts": [
+    "quá giờ",
+    "lố giờ",
+    "kéo dài",
+    "cán qua",
+    "tràn ra"
+   ],
+   "use": "Cuộc họp, buổi học kéo dài quá giờ. “Run someone over” là xe cán người.",
+   "ex": [
+    [
+     "Sorry, the meeting ran over.",
+     "Xin lỗi, buổi họp bị lố giờ."
+    ],
+    [
+     "Our class ran over by twenty minutes.",
+     "Lớp tụi mình học lố hai mươi phút."
+    ]
+   ],
+   "sim": [
+    "go over time",
+    "run late"
+   ]
+  },
+  {
+   "id": "dongtu-88",
+   "slug": "back-someone-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "back someone up",
+   "ipa": "/ˈbæk ˈsʌm.wʌn ˈʌp/",
+   "vi": "Ủng hộ, bênh, làm chứng cho (ai).",
+   "alts": [
+    "ủng hộ",
+    "bênh vực",
+    "đứng về phía",
+    "làm chứng",
+    "hậu thuẫn"
+   ],
+   "use": "Đứng về phía ai, xác nhận lời họ nói là đúng.",
+   "ex": [
+    [
+     "Thanks for backing me up in the meeting.",
+     "Cảm ơn đã bênh mình trong buổi họp."
+    ],
+    [
+     "I was there. I can back you up.",
+     "Mình có mặt mà, mình làm chứng cho."
+    ]
+   ],
+   "sim": [
+    "support someone",
+    "have someone's back"
+   ]
+  },
+  {
+   "id": "dongtu-89",
+   "slug": "back-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "back something up",
+   "ipa": "/ˈbæk ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Sao lưu (dữ liệu).",
+   "alts": [
+    "sao lưu",
+    "backup",
+    "lưu dự phòng",
+    "lưu lại",
+    "dự phòng"
+   ],
+   "use": "Lưu bản dự phòng dữ liệu. Danh từ là “a backup”. “Back up” không tân ngữ còn là lùi xe.",
+   "ex": [
+    [
+     "Did you back up your photos?",
+     "Bạn sao lưu ảnh chưa?"
+    ],
+    [
+     "Back up your files before updating.",
+     "Sao lưu dữ liệu trước khi cập nhật nhé."
+    ]
+   ],
+   "sim": [
+    "save a copy of something",
+    "store something"
+   ]
+  },
+  {
+   "id": "dongtu-90",
+   "slug": "back-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "back off",
+   "ipa": "/bæk ˈɑːf/",
+   "vi": "Lùi lại; thôi đi, đừng ép nữa.",
+   "alts": [
+    "lùi lại",
+    "tránh ra",
+    "thôi đi",
+    "đừng ép",
+    "để yên"
+   ],
+   "use": "Bảo ai lùi lại hoặc đừng xen vào, đừng ép nữa. Khá gắt.",
+   "ex": [
+    [
+     "Back off! Give me some space.",
+     "Lùi ra! Để mình yên chút."
+    ],
+    [
+     "My parents finally backed off about marriage.",
+     "Cuối cùng bố mẹ cũng thôi giục mình lấy chồng."
+    ]
+   ],
+   "sim": [
+    "leave someone alone",
+    "step back"
+   ]
+  },
+  {
+   "id": "dongtu-91",
+   "slug": "break-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "break up",
+   "ipa": "/breɪk ˈʌp/",
+   "vi": "Chia tay; (tiếng) bị rè, đứt quãng.",
+   "alts": [
+    "chia tay",
+    "đường ai nấy đi",
+    "đứt gánh",
+    "tiếng bị rè",
+    "tan rã"
+   ],
+   "use": "Chấm dứt một mối quan hệ (“break up with someone”). Trong cuộc gọi, “You're breaking up” là tiếng bạn bị rè.",
+   "ex": [
+    [
+     "She broke up with her boyfriend last month.",
+     "Tháng trước cô ấy chia tay bạn trai."
+    ],
+    [
+     "Sorry, you're breaking up. Can you repeat that?",
+     "Xin lỗi, tiếng bị rè, bạn nói lại được không?"
+    ]
+   ],
+   "sim": [
+    "split up",
+    "dump someone"
+   ]
+  },
+  {
+   "id": "dongtu-92",
+   "slug": "break-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "break down",
+   "ipa": "/breɪk ˈdaʊn/",
+   "vi": "(Máy, xe) hỏng, chết máy; suy sụp, bật khóc.",
+   "alts": [
+    "chết máy",
+    "hỏng xe",
+    "bị hư",
+    "suy sụp",
+    "bật khóc"
+   ],
+   "use": "Xe, máy móc ngừng chạy. Người “break down” là gục khóc, suy sụp.",
+   "ex": [
+    [
+     "My motorbike broke down on the way to work.",
+     "Xe máy mình chết máy trên đường đi làm."
+    ],
+    [
+     "She broke down in tears.",
+     "Cô ấy òa khóc."
+    ]
+   ],
+   "sim": [
+    "stop working",
+    "fall apart"
+   ]
+  },
+  {
+   "id": "dongtu-93",
+   "slug": "break-into-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "break into something",
+   "ipa": "/breɪk ˈɪn.tuː ˈsʌm.θɪŋ/",
+   "vi": "Đột nhập; bỗng (cười, hát, chạy).",
+   "alts": [
+    "đột nhập",
+    "trộm vào",
+    "phá khóa",
+    "bẻ khóa",
+    "bỗng bật"
+   ],
+   "use": "Phá cửa vào nhà, xe để trộm. Cũng nói “break into a smile / song” là bỗng cười, bỗng hát.",
+   "ex": [
+    [
+     "Someone broke into my car last night.",
+     "Tối qua có người phá xe mình."
+    ],
+    [
+     "The whole room broke into laughter.",
+     "Cả phòng phá lên cười."
+    ]
+   ],
+   "sim": [
+    "break in",
+    "burst into something"
+   ]
+  },
+  {
+   "id": "dongtu-94",
+   "slug": "break-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "break out",
+   "ipa": "/breɪk ˈaʊt/",
+   "vi": "Bùng phát, nổ ra; (mụn) nổi.",
+   "alts": [
+    "bùng phát",
+    "nổ ra",
+    "nổi mụn",
+    "lên mụn",
+    "vượt ngục"
+   ],
+   "use": "Chiến tranh, dịch bệnh, hỏa hoạn bùng ra. “I'm breaking out” là mình đang nổi mụn.",
+   "ex": [
+    [
+     "A fire broke out in the building next door.",
+     "Tòa nhà bên cạnh bị cháy."
+    ],
+    [
+     "I always break out before my period.",
+     "Trước kỳ kinh mình hay nổi mụn."
+    ]
+   ],
+   "sim": [
+    "start suddenly",
+    "flare up"
+   ]
+  },
+  {
+   "id": "dongtu-95",
+   "slug": "bring-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "bring something up",
+   "ipa": "/ˈbrɪŋ ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Nhắc tới, đề cập (chuyện gì).",
+   "alts": [
+    "nhắc tới",
+    "đề cập",
+    "khơi lại",
+    "nêu ra",
+    "lôi ra"
+   ],
+   "use": "Nhắc tới một chủ đề, thường là chuyện nhạy cảm. “Bring up a child” là nuôi con khôn lớn.",
+   "ex": [
+    [
+     "Don't bring up politics at dinner.",
+     "Lúc ăn đừng nhắc chuyện chính trị."
+    ],
+    [
+     "Why do you keep bringing that up?",
+     "Sao bạn cứ khơi lại chuyện đó hoài?"
+    ]
+   ],
+   "sim": [
+    "mention something",
+    "raise something"
+   ]
+  },
+  {
+   "id": "dongtu-96",
+   "slug": "bring-something-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "bring something back",
+   "ipa": "/ˈbrɪŋ ˈsʌm.θɪŋ ˈbæk/",
+   "vi": "Mang về; gợi lại (kỷ niệm).",
+   "alts": [
+    "mang về",
+    "đem về",
+    "gợi lại",
+    "nhớ lại",
+    "đem trả"
+   ],
+   "use": "Mang về sau chuyến đi, trả lại món mượn, hoặc gợi lại ký ức: “This song brings back memories.”",
+   "ex": [
+    [
+     "Bring me back something from Japan!",
+     "Đi Nhật về nhớ mua quà cho mình nha!"
+    ],
+    [
+     "This song brings back so many memories.",
+     "Bài này gợi lại bao nhiêu kỷ niệm."
+    ]
+   ],
+   "sim": [
+    "return something",
+    "remind someone of something"
+   ]
+  },
+  {
+   "id": "dongtu-97",
+   "slug": "bring-someone-along",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "bring someone along",
+   "ipa": "/ˈbrɪŋ ˈsʌm.wʌn əˈlɑːŋ/",
+   "vi": "Dẫn theo, mang theo.",
+   "alts": [
+    "dẫn theo",
+    "rủ theo",
+    "mang theo",
+    "dắt theo",
+    "đem theo"
+   ],
+   "use": "Dẫn thêm người hay mang thêm đồ theo khi đi đâu.",
+   "ex": [
+    [
+     "Feel free to bring your friends along.",
+     "Cứ rủ bạn bè đi cùng nhé."
+    ],
+    [
+     "Can I bring my dog along?",
+     "Mình dắt chó theo được không?"
+    ]
+   ],
+   "sim": [
+    "bring someone with you",
+    "tag along"
+   ]
+  },
+  {
+   "id": "dongtu-98",
+   "slug": "call-someone-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "call someone back",
+   "ipa": "/ˈkɑːl ˈsʌm.wʌn ˈbæk/",
+   "vi": "Gọi lại cho ai.",
+   "alts": [
+    "gọi lại",
+    "gọi lại sau",
+    "gọi lại liền",
+    "phôn lại",
+    "gọi lại cho"
+   ],
+   "use": "Gọi lại cho người vừa gọi mình hay khi đang bận chưa nói được.",
+   "ex": [
+    [
+     "I'm driving. Can I call you back?",
+     "Mình đang lái xe, lát gọi lại nhé?"
+    ],
+    [
+     "Please ask him to call me back.",
+     "Nhờ chị nhắn anh ấy gọi lại cho tôi."
+    ]
+   ],
+   "sim": [
+    "get back to someone",
+    "return someone's call"
+   ]
+  },
+  {
+   "id": "dongtu-99",
+   "slug": "call-something-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "call something off",
+   "ipa": "/ˈkɑːl ˈsʌm.θɪŋ ˈɑːf/",
+   "vi": "Hủy (kế hoạch, sự kiện).",
+   "alts": [
+    "hủy",
+    "hủy bỏ",
+    "dẹp",
+    "hủy kèo",
+    "ngưng"
+   ],
+   "use": "Hủy một việc đã lên kế hoạch: buổi họp, trận đấu, đám cưới.",
+   "ex": [
+    [
+     "The match was called off because of the rain.",
+     "Trận đấu bị hủy vì mưa."
+    ],
+    [
+     "They called off the wedding.",
+     "Hai người hủy đám cưới rồi."
+    ]
+   ],
+   "sim": [
+    "cancel something",
+    "scrap something"
+   ]
+  },
+  {
+   "id": "dongtu-100",
+   "slug": "call-in-sick",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "call in sick",
+   "ipa": "/kɑːl ɪn ˈsɪk/",
+   "vi": "Gọi báo nghỉ ốm.",
+   "alts": [
+    "xin nghỉ ốm",
+    "báo ốm",
+    "nghỉ bệnh",
+    "nghỉ ốm",
+    "báo nghỉ"
+   ],
+   "use": "Gọi hay nhắn cho công ty báo hôm nay mình ốm, không đi làm được.",
+   "ex": [
+    [
+     "I feel terrible. I'm going to call in sick.",
+     "Mình mệt quá, chắc báo nghỉ ốm."
+    ],
+    [
+     "Three people called in sick today.",
+     "Hôm nay ba người báo ốm."
+    ]
+   ],
+   "sim": [
+    "take a sick day",
+    "take time off"
+   ]
+  },
+  {
+   "id": "dongtu-101",
+   "slug": "catch-up-with-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "catch up with someone",
+   "ipa": "/kætʃ ˈʌp wɪð ˈsʌm.wʌn/",
+   "vi": "Gặp lại hàn huyên; đuổi kịp (ai).",
+   "alts": [
+    "hàn huyên",
+    "gặp lại",
+    "tám chuyện",
+    "đuổi kịp",
+    "bắt kịp"
+   ],
+   "use": "Gặp lại người lâu không gặp để kể chuyện. Cũng là đuổi kịp người đi trước. Danh từ: “Let's have a catch-up.”",
+   "ex": [
+    [
+     "Let's grab coffee and catch up!",
+     "Đi cà phê tám chuyện đi!"
+    ],
+    [
+     "You go ahead, I'll catch up with you.",
+     "Bạn đi trước đi, mình theo sau."
+    ]
+   ],
+   "sim": [
+    "keep up with someone",
+    "get together"
+   ]
+  },
+  {
+   "id": "dongtu-102",
+   "slug": "catch-up-on-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "catch up on something",
+   "ipa": "/kætʃ ˈʌp ɑːn ˈsʌm.θɪŋ/",
+   "vi": "Bù lại (việc tồn, giấc ngủ); xem bù.",
+   "alts": [
+    "bù lại",
+    "làm bù",
+    "ngủ bù",
+    "xem bù",
+    "cày bù"
+   ],
+   "use": "Làm cho hết phần đang bị tồn: việc, giấc ngủ, phim chưa xem.",
+   "ex": [
+    [
+     "I'm going to catch up on sleep this weekend.",
+     "Cuối tuần này mình ngủ bù."
+    ],
+    [
+     "I have so much work to catch up on.",
+     "Mình còn bao nhiêu việc tồn phải làm bù."
+    ]
+   ],
+   "sim": [
+    "make up for something",
+    "fall behind"
+   ]
+  },
+  {
+   "id": "dongtu-103",
+   "slug": "check-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "check out",
+   "ipa": "/tʃek ˈaʊt/",
+   "vi": "Trả phòng; thanh toán (khi mua online).",
+   "alts": [
+    "trả phòng",
+    "thanh toán",
+    "check-out",
+    "tính tiền",
+    "rời khách sạn"
+   ],
+   "use": "Trả phòng khách sạn, hoặc bước thanh toán khi mua hàng.",
+   "ex": [
+    [
+     "Checkout is at noon.",
+     "Mười hai giờ trưa trả phòng."
+    ],
+    [
+     "We checked out early to catch the flight.",
+     "Tụi mình trả phòng sớm cho kịp chuyến bay."
+    ]
+   ],
+   "sim": [
+    "check in",
+    "pay"
+   ]
+  },
+  {
+   "id": "dongtu-104",
+   "slug": "check-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "check something out",
+   "ipa": "/ˈtʃek ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Xem thử, ghé xem.",
+   "alts": [
+    "xem thử",
+    "coi thử",
+    "ghé xem",
+    "tham khảo",
+    "ngó qua"
+   ],
+   "use": "Xem thử một thứ thú vị: quán mới, video, sản phẩm. “Check it out!” là “Xem nè!”.",
+   "ex": [
+    [
+     "You should check out this new café.",
+     "Bạn nên ghé thử quán cà phê mới này."
+    ],
+    [
+     "Check this out! I got a new phone.",
+     "Xem nè! Mình có điện thoại mới."
+    ]
+   ],
+   "sim": [
+    "take a look at something",
+    "try something out"
+   ]
+  },
+  {
+   "id": "dongtu-105",
+   "slug": "check-on-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "check on someone",
+   "ipa": "/ˈtʃek ɑːn ˈsʌm.wʌn/",
+   "vi": "Xem tình hình, ngó chừng (ai).",
+   "alts": [
+    "ngó chừng",
+    "xem tình hình",
+    "hỏi thăm",
+    "coi chừng",
+    "kiểm tra"
+   ],
+   "use": "Xem người hay việc gì có ổn không: em bé đang ngủ, người ốm, nồi canh.",
+   "ex": [
+    [
+     "I'll go check on the baby.",
+     "Mình đi xem em bé cái."
+    ],
+    [
+     "Just wanted to check on you. Are you feeling better?",
+     "Mình hỏi thăm chút, bạn đỡ chưa?"
+    ]
+   ],
+   "sim": [
+    "look in on someone",
+    "keep an eye on someone"
+   ]
+  },
+  {
+   "id": "dongtu-106",
+   "slug": "drop-by",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "drop by",
+   "ipa": "/drɑːp ˈbaɪ/",
+   "vi": "Ghé qua (chơi, một lát).",
+   "alts": [
+    "ghé qua",
+    "ghé chơi",
+    "tạt qua",
+    "ghé ngang",
+    "ghé"
+   ],
+   "use": "Ghé thăm ngắn, thường không hẹn trước.",
+   "ex": [
+    [
+     "Feel free to drop by anytime.",
+     "Lúc nào rảnh cứ ghé chơi."
+    ],
+    [
+     "I'll drop by your office after lunch.",
+     "Ăn trưa xong mình ghé văn phòng bạn."
+    ]
+   ],
+   "sim": [
+    "come over",
+    "swing by"
+   ]
+  },
+  {
+   "id": "dongtu-107",
+   "slug": "drop-someone-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "drop someone off",
+   "ipa": "/ˈdrɑːp ˈsʌm.wʌn ˈɑːf/",
+   "vi": "Thả (ai) xuống, đưa (ai) tới.",
+   "alts": [
+    "thả xuống",
+    "cho xuống",
+    "đưa tới",
+    "chở tới",
+    "gửi đồ"
+   ],
+   "use": "Chở ai tới nơi rồi để họ xuống. “Drop something off” là đem đồ tới gửi.",
+   "ex": [
+    [
+     "Can you drop me off at the station?",
+     "Bạn cho mình xuống ở ga được không?"
+    ],
+    [
+     "I'll drop off the documents tomorrow.",
+     "Mai mình đem giấy tờ qua."
+    ]
+   ],
+   "sim": [
+    "pick someone up",
+    "give someone a ride"
+   ]
+  },
+  {
+   "id": "dongtu-108",
+   "slug": "drop-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "drop out",
+   "ipa": "/drɑːp ˈaʊt/",
+   "vi": "Bỏ học; rút lui.",
+   "alts": [
+    "bỏ học",
+    "nghỉ học",
+    "rút lui",
+    "bỏ ngang",
+    "bỏ cuộc"
+   ],
+   "use": "Bỏ ngang việc học hay một cuộc thi. Người bỏ học gọi là “a dropout”.",
+   "ex": [
+    [
+     "He dropped out of college to start a business.",
+     "Anh ấy bỏ đại học để khởi nghiệp."
+    ],
+    [
+     "Two players dropped out of the tournament.",
+     "Hai người chơi rút khỏi giải."
+    ]
+   ],
+   "sim": [
+    "quit",
+    "give up"
+   ]
+  },
+  {
+   "id": "dongtu-109",
+   "slug": "fall-apart",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "fall apart",
+   "ipa": "/fɑːl əˈpɑːrt/",
+   "vi": "Rã ra, hư nát; suy sụp.",
+   "alts": [
+    "rã ra",
+    "bung ra",
+    "hư nát",
+    "sụp đổ",
+    "suy sụp"
+   ],
+   "use": "Đồ cũ bung ra từng mảnh; kế hoạch, mối quan hệ đổ vỡ; người suy sụp.",
+   "ex": [
+    [
+     "My shoes are falling apart.",
+     "Đôi giày mình sắp bung đế."
+    ],
+    [
+     "Everything fell apart after he left.",
+     "Anh ấy đi rồi mọi thứ đổ vỡ hết."
+    ]
+   ],
+   "sim": [
+    "break down",
+    "go to pieces"
+   ]
+  },
+  {
+   "id": "dongtu-110",
+   "slug": "fall-behind",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "fall behind",
+   "ipa": "/fɑːl bɪˈhaɪnd/",
+   "vi": "Tụt lại, chậm tiến độ.",
+   "alts": [
+    "tụt lại",
+    "chậm tiến độ",
+    "trễ hạn",
+    "đuối",
+    "bị bỏ lại"
+   ],
+   "use": "Làm chậm hơn kế hoạch hay chậm hơn người khác: học, việc, trả nợ.",
+   "ex": [
+    [
+     "I fell behind in class when I was sick.",
+     "Hồi bị ốm mình học bị đuối."
+    ],
+    [
+     "We're falling behind schedule.",
+     "Tụi mình đang chậm tiến độ."
+    ]
+   ],
+   "sim": [
+    "lag behind",
+    "keep up with someone"
+   ]
+  },
+  {
+   "id": "dongtu-111",
+   "slug": "fall-for-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "fall for someone",
+   "ipa": "/ˈfɑːl fɚ ˈsʌm.wʌn/",
+   "vi": "Phải lòng (ai); mắc lừa.",
+   "alts": [
+    "phải lòng",
+    "đổ",
+    "say nắng",
+    "mắc lừa",
+    "dính bẫy"
+   ],
+   "use": "Bắt đầu yêu ai. “Fall for something” lại là tin một trò lừa.",
+   "ex": [
+    [
+     "I think I'm falling for her.",
+     "Hình như mình đổ cô ấy rồi."
+    ],
+    [
+     "I can't believe you fell for that!",
+     "Không tin được là bạn dính bẫy đó!"
+    ]
+   ],
+   "sim": [
+    "have a crush on someone",
+    "be fooled by something"
+   ]
+  },
+  {
+   "id": "dongtu-112",
+   "slug": "fill-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "fill something out",
+   "ipa": "/ˈfɪl ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Điền (đơn, mẫu).",
+   "alts": [
+    "điền đơn",
+    "điền form",
+    "điền thông tin",
+    "khai",
+    "làm đơn"
+   ],
+   "use": "Điền hết một mẫu đơn, phiếu. Người Anh hay nói fill in.",
+   "ex": [
+    [
+     "Please fill out this form.",
+     "Anh chị điền giúp mẫu này."
+    ],
+    [
+     "It took me an hour to fill out the visa application.",
+     "Mình mất cả tiếng điền đơn xin visa."
+    ]
+   ],
+   "sim": [
+    "fill something in",
+    "complete something"
+   ]
+  },
+  {
+   "id": "dongtu-113",
+   "slug": "fill-in-for-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "fill in for someone",
+   "ipa": "/fɪl ˈɪn fɚ ˈsʌm.wʌn/",
+   "vi": "Làm thay, thế chỗ (ai).",
+   "alts": [
+    "làm thay",
+    "thế chỗ",
+    "đứng thay",
+    "trực thay",
+    "thay ca"
+   ],
+   "use": "Làm thay khi ai nghỉ. “Fill someone in” lại là kể cho ai biết chuyện họ bỏ lỡ.",
+   "ex": [
+    [
+     "Can you fill in for me tomorrow?",
+     "Mai bạn làm thay mình được không?"
+    ],
+    [
+     "I'm filling in for Linh this week.",
+     "Tuần này mình làm thay Linh."
+    ]
+   ],
+   "sim": [
+    "cover for someone",
+    "stand in for someone"
+   ]
+  },
+  {
+   "id": "dongtu-114",
+   "slug": "fill-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "fill up",
+   "ipa": "/fɪl ˈʌp/",
+   "vi": "Đổ đầy (xăng); ăn no.",
+   "alts": [
+    "đổ đầy",
+    "đổ xăng",
+    "đầy bình",
+    "ăn no",
+    "kín chỗ"
+   ],
+   "use": "Đổ đầy bình xăng (“fill up the tank”). Cũng là ăn no, hoặc chỗ nào đó kín người.",
+   "ex": [
+    [
+     "I need to fill up before the trip.",
+     "Mình phải đổ đầy xăng trước chuyến đi."
+    ],
+    [
+     "Don't fill up on bread.",
+     "Đừng ăn no bánh mì nha."
+    ]
+   ],
+   "sim": [
+    "top up",
+    "fill something in"
+   ]
+  },
+  {
+   "id": "dongtu-115",
+   "slug": "hang-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "hang out",
+   "ipa": "/hæŋ ˈaʊt/",
+   "vi": "Đi chơi, tụ tập, la cà.",
+   "alts": [
+    "đi chơi",
+    "tụ tập",
+    "la cà",
+    "đi chơi chung",
+    "chill"
+   ],
+   "use": "Ở bên nhau cho vui, không có kế hoạch gì đặc biệt. Rất hay dùng với bạn bè.",
+   "ex": [
+    [
+     "We used to hang out every weekend.",
+     "Hồi trước cuối tuần nào tụi mình cũng đi chơi."
+    ],
+    [
+     "Who do you usually hang out with?",
+     "Bạn hay đi chơi với ai?"
+    ]
+   ],
+   "sim": [
+    "chill",
+    "get together"
+   ]
+  },
+  {
+   "id": "dongtu-116",
+   "slug": "hang-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "hang on",
+   "ipa": "/hæŋ ˈɑːn/",
+   "vi": "Đợi chút; bám chặt.",
+   "alts": [
+    "đợi chút",
+    "chờ tí",
+    "khoan đã",
+    "bám chặt",
+    "giữ chặt"
+   ],
+   "use": "Bảo ai đợi một chút. “Hang on to something” là giữ chặt, giữ lại.",
+   "ex": [
+    [
+     "Hang on, let me grab my bag.",
+     "Đợi chút, mình lấy cái túi."
+    ],
+    [
+     "Hang on tight!",
+     "Bám chặt vào!"
+    ]
+   ],
+   "sim": [
+    "hold on",
+    "wait a sec"
+   ]
+  },
+  {
+   "id": "dongtu-117",
+   "slug": "hang-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "hang up",
+   "ipa": "/hæŋ ˈʌp/",
+   "vi": "Cúp máy.",
+   "alts": [
+    "cúp máy",
+    "dập máy",
+    "tắt máy",
+    "ngắt máy",
+    "cúp ngang"
+   ],
+   "use": "Kết thúc cuộc gọi. “Hang up on someone” là dập máy ngang khi người kia đang nói. “Hang something up” còn là treo lên (áo).",
+   "ex": [
+    [
+     "Don't hang up! I'm still talking.",
+     "Đừng cúp máy! Mình đang nói mà."
+    ],
+    [
+     "She hung up on me.",
+     "Cô ấy dập máy ngang."
+    ]
+   ],
+   "sim": [
+    "end the call",
+    "pick up"
+   ]
+  },
+  {
+   "id": "dongtu-118",
+   "slug": "hold-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "hold on",
+   "ipa": "/hoʊld ˈɑːn/",
+   "vi": "Đợi chút; giữ chặt.",
+   "alts": [
+    "chờ chút",
+    "đợi máy",
+    "khoan",
+    "giữ chặt",
+    "bám vào"
+   ],
+   "use": "Bảo ai đợi, nhất là khi đang nghe điện thoại. Cũng là bám chặt.",
+   "ex": [
+    [
+     "Hold on, I'll check.",
+     "Chờ chút, để mình xem."
+    ],
+    [
+     "Hold on, that's not what I said.",
+     "Khoan, mình đâu có nói vậy."
+    ]
+   ],
+   "sim": [
+    "hang on",
+    "wait a minute"
+   ]
+  },
+  {
+   "id": "dongtu-119",
+   "slug": "hold-someone-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "hold someone up",
+   "ipa": "/ˈhoʊld ˈsʌm.wʌn ˈʌp/",
+   "vi": "Làm ai trễ, làm chậm.",
+   "alts": [
+    "làm trễ",
+    "làm chậm",
+    "làm kẹt",
+    "giữ chân",
+    "cản trở"
+   ],
+   "use": "Làm ai bị trễ. “What's the holdup?” là sao lâu vậy. Cũng có nghĩa cướp (a holdup).",
+   "ex": [
+    [
+     "Sorry I'm late. I got held up at work.",
+     "Xin lỗi mình trễ, bị kẹt việc ở công ty."
+    ],
+    [
+     "I don't want to hold you up.",
+     "Mình không muốn làm bạn trễ."
+    ]
+   ],
+   "sim": [
+    "delay someone",
+    "keep someone"
+   ]
+  },
+  {
+   "id": "dongtu-120",
+   "slug": "hold-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "hold back",
+   "ipa": "/hoʊld ˈbæk/",
+   "vi": "Kiềm chế, kìm lại; giấu bớt.",
+   "alts": [
+    "kiềm chế",
+    "kìm lại",
+    "nín",
+    "ngại ngùng",
+    "giấu bớt"
+   ],
+   "use": "Không nói hay làm hết những gì mình muốn. “Don't hold back” là cứ thoải mái, đừng ngại.",
+   "ex": [
+    [
+     "I had to hold back my tears.",
+     "Mình phải cố nín khóc."
+    ],
+    [
+     "Tell me what you think. Don't hold back.",
+     "Cứ nói thật suy nghĩ của bạn, đừng ngại."
+    ]
+   ],
+   "sim": [
+    "restrain yourself",
+    "hold something in"
+   ]
+  },
+  {
+   "id": "dongtu-121",
+   "slug": "keep-up-with-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "keep up with someone",
+   "ipa": "/kiːp ˈʌp wɪð ˈsʌm.wʌn/",
+   "vi": "Theo kịp, bắt kịp.",
+   "alts": [
+    "theo kịp",
+    "bắt kịp",
+    "đuổi kịp",
+    "cập nhật",
+    "chạy theo"
+   ],
+   "use": "Đi, học, làm cho kịp người khác; hay cập nhật tin tức (“keep up with the news”).",
+   "ex": [
+    [
+     "Slow down, I can't keep up with you.",
+     "Đi chậm thôi, mình theo không kịp."
+    ],
+    [
+     "It's hard to keep up with all the new apps.",
+     "Khó mà theo kịp hết mấy app mới."
+    ]
+   ],
+   "sim": [
+    "catch up with someone",
+    "fall behind"
+   ]
+  },
+  {
+   "id": "dongtu-122",
+   "slug": "keep-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "keep something up",
+   "ipa": "/ˈkiːp ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Duy trì, giữ vững.",
+   "alts": [
+    "duy trì",
+    "giữ vững",
+    "tiếp tục",
+    "giữ phong độ",
+    "phát huy"
+   ],
+   "use": "Tiếp tục làm tốt như hiện tại. “Keep it up!” là “Cứ thế phát huy nhé!”.",
+   "ex": [
+    [
+     "Great job! Keep it up!",
+     "Làm tốt lắm! Cứ thế phát huy nhé!"
+    ],
+    [
+     "I can't keep up this pace forever.",
+     "Mình không thể giữ nhịp này mãi được."
+    ]
+   ],
+   "sim": [
+    "keep going",
+    "maintain something"
+   ]
+  },
+  {
+   "id": "dongtu-123",
+   "slug": "keep-something-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "keep something down",
+   "ipa": "/ˈkiːp ˈsʌm.θɪŋ ˈdaʊn/",
+   "vi": "Giữ nhỏ (tiếng ồn); giữ thấp (chi phí).",
+   "alts": [
+    "nói nhỏ",
+    "giữ yên lặng",
+    "nhỏ tiếng",
+    "giảm chi phí",
+    "kìm"
+   ],
+   "use": "Nói nhỏ lại, bớt ồn. Cũng dùng cho chi phí: giữ ở mức thấp.",
+   "ex": [
+    [
+     "Keep it down, the baby's sleeping.",
+     "Nhỏ tiếng thôi, em bé đang ngủ."
+    ],
+    [
+     "We need to keep costs down.",
+     "Tụi mình phải giữ chi phí thấp."
+    ]
+   ],
+   "sim": [
+    "quiet down",
+    "turn something down"
+   ]
+  },
+  {
+   "id": "dongtu-124",
+   "slug": "pick-someone-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pick someone up",
+   "ipa": "/ˈpɪk ˈsʌm.wʌn ˈʌp/",
+   "vi": "Đón (ai).",
+   "alts": [
+    "đón",
+    "rước",
+    "đi đón",
+    "chở về",
+    "ghé đón"
+   ],
+   "use": "Đến đón ai, thường bằng xe. Đón ở sân bay, ở trường, ở chỗ làm đều dùng được.",
+   "ex": [
+    [
+     "I'll pick you up at seven.",
+     "Bảy giờ mình qua đón bạn."
+    ],
+    [
+     "Who's picking up the kids today?",
+     "Hôm nay ai đón tụi nhỏ?"
+    ]
+   ],
+   "sim": [
+    "drop someone off",
+    "give someone a ride"
+   ]
+  },
+  {
+   "id": "dongtu-125",
+   "slug": "pick-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pick something up",
+   "ipa": "/ˈpɪk ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Nhặt lên; ghé mua, ghé lấy; học lỏm được.",
+   "alts": [
+    "nhặt lên",
+    "lượm",
+    "ghé lấy",
+    "ghé mua",
+    "học lỏm"
+   ],
+   "use": "Nhặt đồ lên, ghé lấy hàng hay mua tiện đường, hoặc học được một thứ không cần cố.",
+   "ex": [
+    [
+     "Can you pick up some bread on the way home?",
+     "Trên đường về bạn ghé mua ít bánh mì nhé."
+    ],
+    [
+     "I picked up some Korean from watching dramas.",
+     "Xem phim Hàn mà mình học lỏm được ít tiếng Hàn."
+    ]
+   ],
+   "sim": [
+    "grab something",
+    "put something down"
+   ]
+  },
+  {
+   "id": "dongtu-126",
+   "slug": "pick-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pick up",
+   "ipa": "/pɪk ˈʌp/",
+   "vi": "Nghe máy; khá lên, đông lên.",
+   "alts": [
+    "nghe máy",
+    "bắt máy",
+    "nhấc máy",
+    "khá lên",
+    "đông khách"
+   ],
+   "use": "Nghe điện thoại. Việc buôn bán, thời tiết “pick up” là khá lên, mạnh lên.",
+   "ex": [
+    [
+     "I called three times, but she didn't pick up.",
+     "Mình gọi ba lần mà cô ấy không nghe máy."
+    ],
+    [
+     "Business usually picks up before Tết.",
+     "Buôn bán thường đông lên trước Tết."
+    ]
+   ],
+   "sim": [
+    "answer the phone",
+    "hang up"
+   ]
+  },
+  {
+   "id": "dongtu-127",
+   "slug": "pick-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pick something out",
+   "ipa": "/ˈpɪk ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Chọn ra, lựa.",
+   "alts": [
+    "chọn ra",
+    "lựa",
+    "chọn",
+    "lựa ra",
+    "nhận ra"
+   ],
+   "use": "Chọn một thứ trong nhiều thứ, cẩn thận lựa.",
+   "ex": [
+    [
+     "Can you help me pick out a gift for my mom?",
+     "Bạn lựa giúp mình món quà cho mẹ được không?"
+    ],
+    [
+     "She picked out a nice dress for the wedding.",
+     "Cô ấy chọn được cái đầm đẹp đi đám cưới."
+    ]
+   ],
+   "sim": [
+    "choose something",
+    "select something"
+   ]
+  },
+  {
+   "id": "dongtu-128",
+   "slug": "set-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "set something up",
+   "ipa": "/ˈset̬ ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Cài đặt, lắp đặt; sắp xếp (buổi họp).",
+   "alts": [
+    "cài đặt",
+    "lắp đặt",
+    "thiết lập",
+    "sắp xếp",
+    "tổ chức"
+   ],
+   "use": "Lắp đặt, cài máy móc; dựng đồ; sắp xếp một cuộc hẹn, một công ty.",
+   "ex": [
+    [
+     "Can you help me set up my new laptop?",
+     "Bạn cài giúp mình cái laptop mới được không?"
+    ],
+    [
+     "Let's set up a meeting for next week.",
+     "Mình hẹn một buổi họp tuần sau nhé."
+    ]
+   ],
+   "sim": [
+    "arrange something",
+    "install something"
+   ]
+  },
+  {
+   "id": "dongtu-129",
+   "slug": "set-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "set off",
+   "ipa": "/set̬ ˈɑːf/",
+   "vi": "Khởi hành, lên đường.",
+   "alts": [
+    "khởi hành",
+    "lên đường",
+    "xuất phát",
+    "bắt đầu đi",
+    "đi"
+   ],
+   "use": "Bắt đầu chuyến đi. “Set something off” là làm kích hoạt: chuông báo, pháo.",
+   "ex": [
+    [
+     "We set off early to avoid traffic.",
+     "Tụi mình đi sớm cho khỏi kẹt xe."
+    ],
+    [
+     "Burnt toast set off the fire alarm.",
+     "Bánh mì cháy làm chuông báo cháy kêu."
+    ]
+   ],
+   "sim": [
+    "head out",
+    "leave"
+   ]
+  },
+  {
+   "id": "dongtu-130",
+   "slug": "set-someone-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "set someone up",
+   "ipa": "/ˈset̬ ˈsʌm.wʌn ˈʌp/",
+   "vi": "Mai mối; gài bẫy (ai).",
+   "alts": [
+    "mai mối",
+    "gán ghép",
+    "làm mai",
+    "gài bẫy",
+    "đổ oan"
+   ],
+   "use": "Giới thiệu hai người để họ hẹn hò (“set someone up with someone”). Cũng có nghĩa gài ai cho họ bị đổ tội.",
+   "ex": [
+    [
+     "My friend tried to set me up with her cousin.",
+     "Bạn mình định mai mối mình với anh họ nó."
+    ],
+    [
+     "I didn't do it. I was set up!",
+     "Không phải tôi. Tôi bị gài!"
+    ]
+   ],
+   "sim": [
+    "fix someone up",
+    "frame someone"
+   ]
+  },
+  {
+   "id": "dongtu-131",
+   "slug": "show-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "show up",
+   "ipa": "/ʃoʊ ˈʌp/",
+   "vi": "Có mặt, tới, xuất hiện.",
+   "alts": [
+    "có mặt",
+    "xuất hiện",
+    "tới",
+    "ló mặt",
+    "đến"
+   ],
+   "use": "Đến chỗ hẹn, thường nhấn mạnh trễ hay không tới. Cũng là hiện ra (trên màn hình).",
+   "ex": [
+    [
+     "He showed up an hour late.",
+     "Anh ta tới trễ cả tiếng."
+    ],
+    [
+     "Only five people showed up.",
+     "Chỉ có năm người tới."
+    ]
+   ],
+   "sim": [
+    "turn up",
+    "arrive"
+   ]
+  },
+  {
+   "id": "dongtu-132",
+   "slug": "show-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "show off",
+   "ipa": "/ʃoʊ ˈɑːf/",
+   "vi": "Khoe khoang, làm màu.",
+   "alts": [
+    "khoe khoang",
+    "làm màu",
+    "khoe",
+    "sống ảo",
+    "phô trương"
+   ],
+   "use": "Khoe để người khác chú ý. Người hay khoe gọi là “a show-off”.",
+   "ex": [
+    [
+     "Stop showing off!",
+     "Thôi đừng khoe nữa!"
+    ],
+    [
+     "He's just showing off his new car.",
+     "Ông ấy chỉ khoe xe mới thôi."
+    ]
+   ],
+   "sim": [
+    "brag",
+    "flex"
+   ]
+  },
+  {
+   "id": "dongtu-133",
+   "slug": "show-someone-around",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "show someone around",
+   "ipa": "/ˈʃoʊ ˈsʌm.wʌn əˈraʊnd/",
+   "vi": "Dẫn ai đi tham quan, đi một vòng.",
+   "alts": [
+    "dẫn đi tham quan",
+    "dẫn đi một vòng",
+    "giới thiệu",
+    "dẫn đi xem",
+    "hướng dẫn"
+   ],
+   "use": "Dẫn người mới đi xem chỗ ở, công ty, thành phố.",
+   "ex": [
+    [
+     "Let me show you around the office.",
+     "Để mình dẫn bạn đi một vòng văn phòng."
+    ],
+    [
+     "When you come to Sài Gòn, I'll show you around.",
+     "Bạn vô Sài Gòn mình dẫn đi chơi."
+    ]
+   ],
+   "sim": [
+    "give someone a tour",
+    "take someone around"
+   ]
+  },
+  {
+   "id": "dongtu-134",
+   "slug": "throw-something-away",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "throw something away",
+   "ipa": "/ˈθroʊ ˈsʌm.θɪŋ əˈweɪ/",
+   "vi": "Vứt đi, bỏ đi.",
+   "alts": [
+    "vứt đi",
+    "bỏ đi",
+    "quăng đi",
+    "vứt rác",
+    "bỏ thùng rác"
+   ],
+   "use": "Vứt vào thùng rác. Còn nói “throw out” cũng được.",
+   "ex": [
+    [
+     "Don't throw that away, I still need it!",
+     "Đừng vứt cái đó, mình còn dùng!"
+    ],
+    [
+     "I threw away all my old notes.",
+     "Mình vứt hết tập vở cũ."
+    ]
+   ],
+   "sim": [
+    "throw something out",
+    "get rid of something"
+   ]
+  },
+  {
+   "id": "dongtu-135",
+   "slug": "throw-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "throw up",
+   "ipa": "/θroʊ ˈʌp/",
+   "vi": "Nôn, ói.",
+   "alts": [
+    "nôn",
+    "ói",
+    "mửa",
+    "buồn nôn",
+    "say xe"
+   ],
+   "use": "Cách nói thông dụng hơn vomit. “I feel like I'm going to throw up” là mình muốn ói.",
+   "ex": [
+    [
+     "I think I'm going to throw up.",
+     "Chắc mình sắp ói."
+    ],
+    [
+     "She threw up on the bus.",
+     "Cô ấy ói trên xe buýt."
+    ]
+   ],
+   "sim": [
+    "vomit",
+    "be sick"
+   ]
+  },
+  {
+   "id": "dongtu-136",
+   "slug": "try-something-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "try something on",
+   "ipa": "/ˈtraɪ ˈsʌm.θɪŋ ˈɑːn/",
+   "vi": "Mặc thử, thử (đồ).",
+   "alts": [
+    "mặc thử",
+    "thử đồ",
+    "mang thử",
+    "đội thử",
+    "thử size"
+   ],
+   "use": "Mặc thử quần áo, giày dép trước khi mua.",
+   "ex": [
+    [
+     "Can I try this on?",
+     "Em mặc thử cái này được không?"
+    ],
+    [
+     "Where can I try these on?",
+     "Phòng thử đồ ở đâu ạ?"
+    ]
+   ],
+   "sim": [
+    "try something out",
+    "put something on"
+   ]
+  },
+  {
+   "id": "dongtu-137",
+   "slug": "try-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "try something out",
+   "ipa": "/ˈtraɪ ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Dùng thử, chạy thử.",
+   "alts": [
+    "dùng thử",
+    "chạy thử",
+    "trải nghiệm",
+    "thử nghiệm",
+    "thử xem"
+   ],
+   "use": "Dùng thử để xem có tốt không: app, công thức, máy móc, quán mới.",
+   "ex": [
+    [
+     "I want to try out the new menu.",
+     "Mình muốn ăn thử thực đơn mới."
+    ],
+    [
+     "You can try it out for free for a month.",
+     "Bạn được dùng thử miễn phí một tháng."
+    ]
+   ],
+   "sim": [
+    "test something",
+    "check something out"
+   ]
+  },
+  {
+   "id": "dongtu-138",
+   "slug": "wake-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "wake up",
+   "ipa": "/weɪk ˈʌp/",
+   "vi": "Thức dậy, tỉnh giấc.",
+   "alts": [
+    "thức dậy",
+    "tỉnh giấc",
+    "tỉnh dậy",
+    "dậy",
+    "thức giấc"
+   ],
+   "use": "Tỉnh khỏi giấc ngủ. “Wake up!” cũng là “tỉnh lại đi!” khi ai đang mơ mộng.",
+   "ex": [
+    [
+     "I woke up at 5 a.m. and couldn't fall back asleep.",
+     "Năm giờ sáng mình tỉnh rồi không ngủ lại được."
+    ],
+    [
+     "Wake up! We're late!",
+     "Dậy đi! Trễ rồi!"
+    ]
+   ],
+   "sim": [
+    "get up",
+    "fall asleep"
+   ]
+  },
+  {
+   "id": "dongtu-139",
+   "slug": "wake-someone-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "wake someone up",
+   "ipa": "/ˈweɪk ˈsʌm.wʌn ˈʌp/",
+   "vi": "Đánh thức (ai).",
+   "alts": [
+    "đánh thức",
+    "gọi dậy",
+    "kêu dậy",
+    "làm thức giấc",
+    "đánh thức dậy"
+   ],
+   "use": "Làm ai tỉnh dậy, cố ý hay vô tình.",
+   "ex": [
+    [
+     "Can you wake me up at seven?",
+     "Bảy giờ gọi mình dậy được không?"
+    ],
+    [
+     "Sorry, did I wake you up?",
+     "Xin lỗi, mình làm bạn thức giấc hả?"
+    ]
+   ],
+   "sim": [
+    "get someone up",
+    "wake up"
+   ]
+  },
+  {
+   "id": "dongtu-140",
+   "slug": "work-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "work out",
+   "ipa": "/wɝːk ˈaʊt/",
+   "vi": "Tập thể dục; (mọi chuyện) ổn thỏa, suôn sẻ.",
+   "alts": [
+    "tập gym",
+    "tập thể dục",
+    "tập luyện",
+    "ổn thỏa",
+    "suôn sẻ"
+   ],
+   "use": "Hai nghĩa đều rất hay dùng: tập thể dục, và mọi chuyện diễn ra tốt (“It'll all work out”).",
+   "ex": [
+    [
+     "I work out three times a week.",
+     "Một tuần mình tập ba buổi."
+    ],
+    [
+     "Don't worry, it'll all work out.",
+     "Đừng lo, rồi mọi chuyện sẽ ổn."
+    ]
+   ],
+   "sim": [
+    "exercise",
+    "turn out well"
+   ]
+  },
+  {
+   "id": "dongtu-141",
+   "slug": "work-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "work something out",
+   "ipa": "/ˈwɝːk ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Tìm ra cách giải quyết; tính ra.",
+   "alts": [
+    "giải quyết",
+    "tìm cách",
+    "thu xếp",
+    "tính ra",
+    "dàn xếp"
+   ],
+   "use": "Cùng nhau tìm cách giải quyết, hoặc tính toán ra một con số.",
+   "ex": [
+    [
+     "We'll work something out.",
+     "Tụi mình sẽ tìm ra cách thôi."
+    ],
+    [
+     "Let's work out how much each person owes.",
+     "Tính xem mỗi người phải trả bao nhiêu nhé."
+    ]
+   ],
+   "sim": [
+    "figure something out",
+    "sort something out"
+   ]
+  },
+  {
+   "id": "dongtu-142",
+   "slug": "work-on-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "work on something",
+   "ipa": "/ˈwɝːk ɑːn ˈsʌm.θɪŋ/",
+   "vi": "Đang làm, đang cải thiện (cái gì).",
+   "alts": [
+    "đang làm",
+    "đang cải thiện",
+    "đang luyện",
+    "đang xử lý",
+    "đang sửa"
+   ],
+   "use": "Đang tập trung làm một việc, hoặc đang cố cải thiện một điểm yếu.",
+   "ex": [
+    [
+     "I'm working on a new project.",
+     "Mình đang làm một dự án mới."
+    ],
+    [
+     "I need to work on my pronunciation.",
+     "Mình phải luyện phát âm."
+    ]
+   ],
+   "sim": [
+    "improve something",
+    "focus on something"
+   ]
+  },
+  {
+   "id": "dongtu-143",
+   "slug": "calm-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "calm down",
+   "ipa": "/kɑːm ˈdaʊn/",
+   "vi": "Bình tĩnh lại.",
+   "alts": [
+    "bình tĩnh",
+    "bình tĩnh lại",
+    "hạ hỏa",
+    "từ từ",
+    "dịu xuống"
+   ],
+   "use": "Bảo ai bình tĩnh hay tự mình bình tĩnh lại. Nói “Calm down!” với người đang giận có khi càng làm họ giận hơn.",
+   "ex": [
+    [
+     "Calm down and tell me what happened.",
+     "Bình tĩnh rồi kể mình nghe chuyện gì."
+    ],
+    [
+     "It took me a while to calm down.",
+     "Mình mất một lúc mới bình tĩnh lại được."
+    ]
+   ],
+   "sim": [
+    "chill out",
+    "relax"
+   ]
+  },
+  {
+   "id": "dongtu-144",
+   "slug": "cheer-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "cheer up",
+   "ipa": "/tʃɪr ˈʌp/",
+   "vi": "Vui lên!",
+   "alts": [
+    "vui lên",
+    "đừng buồn",
+    "tươi lên",
+    "lên tinh thần",
+    "phấn chấn lên"
+   ],
+   "use": "Bảo ai đừng buồn nữa. “Cheer someone up” là làm ai vui lên.",
+   "ex": [
+    [
+     "Cheer up! It's not the end of the world.",
+     "Vui lên! Có phải tận thế đâu."
+    ],
+    [
+     "I bought you ice cream to cheer you up.",
+     "Mua kem cho bạn vui nè."
+    ]
+   ],
+   "sim": [
+    "chin up",
+    "lighten up"
+   ]
+  },
+  {
+   "id": "dongtu-145",
+   "slug": "hurry-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "hurry up",
+   "ipa": "/ˌhɝː.i ˈʌp/",
+   "vi": "Nhanh lên.",
+   "alts": [
+    "nhanh lên",
+    "lẹ lên",
+    "mau lên",
+    "khẩn trương",
+    "nhanh nhanh"
+   ],
+   "use": "Giục ai làm nhanh. Nói với người lạ thì nhẹ hơn: “Could you hurry, please?”",
+   "ex": [
+    [
+     "Hurry up, the movie starts in five minutes!",
+     "Nhanh lên, năm phút nữa phim chiếu rồi!"
+    ],
+    [
+     "Can you hurry up in the bathroom?",
+     "Bạn trong toilet nhanh lên được không?"
+    ]
+   ],
+   "sim": [
+    "come on",
+    "get a move on"
+   ]
+  },
+  {
+   "id": "dongtu-146",
+   "slug": "sort-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "sort something out",
+   "ipa": "/ˈsɔːrt ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Giải quyết, thu xếp; sắp xếp lại.",
+   "alts": [
+    "giải quyết",
+    "thu xếp",
+    "xử lý",
+    "dọn dẹp",
+    "sắp xếp"
+   ],
+   "use": "Xử lý cho xong một vấn đề, hay sắp xếp lại cho gọn.",
+   "ex": [
+    [
+     "Don't worry, I'll sort it out.",
+     "Đừng lo, để mình xử lý."
+    ],
+    [
+     "I need to sort out my closet.",
+     "Mình phải dọn lại tủ đồ."
+    ]
+   ],
+   "sim": [
+    "work something out",
+    "deal with something"
+   ]
+  },
+  {
+   "id": "dongtu-147",
+   "slug": "clean-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "clean up",
+   "ipa": "/kliːn ˈʌp/",
+   "vi": "Dọn dẹp.",
+   "alts": [
+    "dọn dẹp",
+    "lau dọn",
+    "dọn sạch",
+    "thu dọn",
+    "rửa ráy"
+   ],
+   "use": "Dọn dẹp cho sạch sau khi ăn uống, tiệc tùng, làm bừa.",
+   "ex": [
+    [
+     "Let's clean up before Mom gets home.",
+     "Dọn dẹp trước khi mẹ về đi."
+    ],
+    [
+     "Who's going to clean up this mess?",
+     "Ai dọn đống bừa bộn này đây?"
+    ]
+   ],
+   "sim": [
+    "tidy up",
+    "put something away"
+   ]
+  },
+  {
+   "id": "dongtu-148",
+   "slug": "dress-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "dress up",
+   "ipa": "/dres ˈʌp/",
+   "vi": "Ăn diện, mặc đẹp; hóa trang.",
+   "alts": [
+    "ăn diện",
+    "mặc đẹp",
+    "diện đồ",
+    "hóa trang",
+    "chưng diện"
+   ],
+   "use": "Mặc đẹp hơn bình thường cho dịp đặc biệt. “Dress up as…” là hóa trang thành.",
+   "ex": [
+    [
+     "Do I need to dress up for the party?",
+     "Đi tiệc có cần mặc đẹp không?"
+    ],
+    [
+     "She dressed up as a witch for Halloween.",
+     "Halloween cô ấy hóa trang thành phù thủy."
+    ]
+   ],
+   "sim": [
+    "get dressed up",
+    "dress down"
+   ]
+  },
+  {
+   "id": "dongtu-149",
+   "slug": "eat-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "eat out",
+   "ipa": "/iːt̬ ˈaʊt/",
+   "vi": "Ăn ngoài, đi ăn tiệm.",
+   "alts": [
+    "ăn ngoài",
+    "đi ăn tiệm",
+    "ăn quán",
+    "đi ăn",
+    "ăn hàng"
+   ],
+   "use": "Ăn ở nhà hàng, quán thay vì nấu ở nhà.",
+   "ex": [
+    [
+     "Let's eat out tonight. I'm too tired to cook.",
+     "Tối nay ăn ngoài đi, mình mệt không nấu nổi."
+    ],
+    [
+     "We eat out way too much.",
+     "Nhà mình ăn ngoài nhiều quá."
+    ]
+   ],
+   "sim": [
+    "go out to eat",
+    "eat in"
+   ]
+  },
+  {
+   "id": "dongtu-150",
+   "slug": "grow-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "grow up",
+   "ipa": "/ɡroʊ ˈʌp/",
+   "vi": "Lớn lên, trưởng thành.",
+   "alts": [
+    "lớn lên",
+    "trưởng thành",
+    "khôn lớn",
+    "người lớn",
+    "chững chạc"
+   ],
+   "use": "Lớn lên ở đâu, hay muốn làm gì khi lớn. “Grow up!” là “Người lớn rồi, chín chắn chút đi!”.",
+   "ex": [
+    [
+     "I grew up in a small town near Huế.",
+     "Mình lớn lên ở một thị trấn nhỏ gần Huế."
+    ],
+    [
+     "What do you want to be when you grow up?",
+     "Lớn lên con muốn làm gì?"
+    ]
+   ],
+   "sim": [
+    "mature",
+    "be raised"
+   ]
+  },
+  {
+   "id": "dongtu-151",
+   "slug": "grow-out-of-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "grow out of something",
+   "ipa": "/ɡroʊ ˈaʊt̬ əv ˈsʌm.θɪŋ/",
+   "vi": "Lớn quá không còn vừa; lớn rồi hết (thói quen).",
+   "alts": [
+    "không còn vừa",
+    "chật rồi",
+    "lớn rồi hết",
+    "bỏ được",
+    "hết thích"
+   ],
+   "use": "Trẻ lớn quá mặc không vừa đồ nữa, hay lớn lên thì hết một thói quen.",
+   "ex": [
+    [
+     "My son has already grown out of these shoes.",
+     "Con mình đã chật đôi giày này rồi."
+    ],
+    [
+     "Don't worry, he'll grow out of it.",
+     "Đừng lo, lớn lên nó sẽ hết."
+    ]
+   ],
+   "sim": [
+    "outgrow something",
+    "grow up"
+   ]
+  },
+  {
+   "id": "dongtu-152",
+   "slug": "let-someone-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "let someone down",
+   "ipa": "/ˈlet̬ ˈsʌm.wʌn ˈdaʊn/",
+   "vi": "Làm ai thất vọng.",
+   "alts": [
+    "làm thất vọng",
+    "phụ lòng",
+    "làm buồn lòng",
+    "thất hứa",
+    "không như kỳ vọng"
+   ],
+   "use": "Không làm được điều người khác trông đợi ở mình.",
+   "ex": [
+    [
+     "I'm counting on you. Don't let me down.",
+     "Mình trông cậy bạn đó, đừng làm mình thất vọng."
+    ],
+    [
+     "I feel like I let my parents down.",
+     "Mình thấy như đã phụ lòng bố mẹ."
+    ]
+   ],
+   "sim": [
+    "disappoint someone",
+    "fail someone"
+   ]
+  },
+  {
+   "id": "dongtu-153",
+   "slug": "mess-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "mess up",
+   "ipa": "/mes ˈʌp/",
+   "vi": "Làm hỏng, làm rối; mắc lỗi.",
+   "alts": [
+    "làm hỏng",
+    "làm hư",
+    "phá hỏng",
+    "mắc lỗi",
+    "toang"
+   ],
+   "use": "Làm sai, làm hỏng việc. “I messed up” là cách nhận lỗi thật lòng, thân mật.",
+   "ex": [
+    [
+     "I messed up. I'm really sorry.",
+     "Mình làm hỏng rồi, xin lỗi nhiều."
+    ],
+    [
+     "Don't mess up my hair!",
+     "Đừng làm rối tóc mình!"
+    ]
+   ],
+   "sim": [
+    "screw up",
+    "make a mistake"
+   ]
+  },
+  {
+   "id": "dongtu-154",
+   "slug": "mess-around",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "mess around",
+   "ipa": "/mes əˈraʊnd/",
+   "vi": "Đùa giỡn, làm linh tinh; nghịch.",
+   "alts": [
+    "giỡn",
+    "đùa giỡn",
+    "làm linh tinh",
+    "nghịch",
+    "lông bông"
+   ],
+   "use": "Làm chuyện không nghiêm túc, phí thời gian. “Stop messing around!” là thôi giỡn đi.",
+   "ex": [
+    [
+     "Stop messing around and do your homework.",
+     "Thôi giỡn đi, làm bài đi."
+    ],
+    [
+     "I was just messing around. Don't be mad.",
+     "Mình giỡn thôi mà, đừng giận."
+    ]
+   ],
+   "sim": [
+    "fool around",
+    "goof off"
+   ]
+  },
+  {
+   "id": "dongtu-155",
+   "slug": "pay-someone-back",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pay someone back",
+   "ipa": "/ˈpeɪ ˈsʌm.wʌn ˈbæk/",
+   "vi": "Trả lại tiền (cho ai).",
+   "alts": [
+    "trả tiền",
+    "trả nợ",
+    "hoàn tiền",
+    "gửi lại tiền",
+    "trả lại"
+   ],
+   "use": "Trả lại tiền đã mượn hay ai đã trả hộ. Cũng có nghĩa trả đũa.",
+   "ex": [
+    [
+     "I'll pay you back on Friday.",
+     "Thứ Sáu mình trả bạn nhé."
+    ],
+    [
+     "Did he ever pay you back?",
+     "Ông ấy trả tiền bạn chưa?"
+    ]
+   ],
+   "sim": [
+    "give something back",
+    "pay off"
+   ]
+  },
+  {
+   "id": "dongtu-156",
+   "slug": "pay-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pay off",
+   "ipa": "/peɪ ˈɑːf/",
+   "vi": "Có kết quả, được đền đáp; trả hết (nợ).",
+   "alts": [
+    "được đền đáp",
+    "có kết quả",
+    "đáng công",
+    "trả hết nợ",
+    "tất toán"
+   ],
+   "use": "Công sức bỏ ra cuối cùng có kết quả. “Pay off a loan” là trả hết khoản vay.",
+   "ex": [
+    [
+     "All that hard work paid off!",
+     "Bao nhiêu công sức đã được đền đáp!"
+    ],
+    [
+     "I finally paid off my student loan.",
+     "Cuối cùng mình trả xong khoản vay học phí."
+    ]
+   ],
+   "sim": [
+    "be worth it",
+    "pay someone back"
+   ]
+  },
+  {
+   "id": "dongtu-157",
+   "slug": "pass-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pass out",
+   "ipa": "/pæs ˈaʊt/",
+   "vi": "Ngất xỉu; ngủ gục (vì mệt, say).",
+   "alts": [
+    "ngất",
+    "xỉu",
+    "bất tỉnh",
+    "ngủ gục",
+    "say xỉn"
+   ],
+   "use": "Ngất đi, hoặc ngủ gục vì quá mệt hay say. “Pass something out” là phát cho mọi người.",
+   "ex": [
+    [
+     "It was so hot that a guy passed out in line.",
+     "Trời nóng tới mức có người xỉu lúc xếp hàng."
+    ],
+    [
+     "I passed out as soon as I got home.",
+     "Về tới nhà là mình lăn ra ngủ."
+    ]
+   ],
+   "sim": [
+    "faint",
+    "black out"
+   ]
+  },
+  {
+   "id": "dongtu-158",
+   "slug": "pass-away",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "pass away",
+   "ipa": "/pæs əˈweɪ/",
+   "vi": "Qua đời, mất.",
+   "alts": [
+    "qua đời",
+    "mất",
+    "ra đi",
+    "từ trần",
+    "khuất núi"
+   ],
+   "use": "Cách nói tế nhị của die, dùng khi nói về người thân của ai.",
+   "ex": [
+    [
+     "Her grandfather passed away last year.",
+     "Ông cô ấy mất năm ngoái."
+    ],
+    [
+     "I'm sorry to hear your dad passed away.",
+     "Mình rất tiếc khi nghe tin bố bạn mất."
+    ]
+   ],
+   "sim": [
+    "die",
+    "lose someone"
+   ]
+  },
+  {
+   "id": "dongtu-159",
+   "slug": "sign-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "sign up",
+   "ipa": "/saɪn ˈʌp/",
+   "vi": "Đăng ký (tài khoản, khóa học).",
+   "alts": [
+    "đăng ký",
+    "ghi danh",
+    "tạo tài khoản",
+    "đăng kí",
+    "báo danh"
+   ],
+   "use": "Đăng ký tham gia hay tạo tài khoản: “sign up for a class”. Đăng nhập thì là log in / sign in.",
+   "ex": [
+    [
+     "I signed up for a cooking class.",
+     "Mình đăng ký một lớp nấu ăn."
+    ],
+    [
+     "Sign up with your email.",
+     "Đăng ký bằng email nhé."
+    ]
+   ],
+   "sim": [
+    "register",
+    "enroll"
+   ]
+  },
+  {
+   "id": "dongtu-160",
+   "slug": "stay-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "stay up",
+   "ipa": "/steɪ ˈʌp/",
+   "vi": "Thức khuya.",
+   "alts": [
+    "thức khuya",
+    "thức đêm",
+    "cú đêm",
+    "chưa ngủ",
+    "thức trắng"
+   ],
+   "use": "Không đi ngủ, thức tới khuya. “Stay up all night” là thức trắng.",
+   "ex": [
+    [
+     "I stayed up late watching the match.",
+     "Mình thức khuya xem đá bóng."
+    ],
+    [
+     "Don't stay up too late.",
+     "Đừng thức khuya quá nhé."
+    ]
+   ],
+   "sim": [
+    "pull an all-nighter",
+    "go to bed"
+   ]
+  },
+  {
+   "id": "dongtu-161",
+   "slug": "stay-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "stay in",
+   "ipa": "/steɪ ˈɪn/",
+   "vi": "Ở nhà (không ra ngoài).",
+   "alts": [
+    "ở nhà",
+    "ru rú ở nhà",
+    "không đi đâu",
+    "ở trong nhà",
+    "nằm nhà"
+   ],
+   "use": "Ở nhà buổi tối thay vì đi chơi. Ngược với go out.",
+   "ex": [
+    [
+     "I'm just going to stay in tonight.",
+     "Tối nay mình ở nhà thôi."
+    ],
+    [
+     "It's raining, let's stay in and watch a movie.",
+     "Mưa rồi, ở nhà xem phim đi."
+    ]
+   ],
+   "sim": [
+    "stay home",
+    "go out"
+   ]
+  },
+  {
+   "id": "dongtu-162",
+   "slug": "log-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "log in",
+   "ipa": "/lɑːɡ ˈɪn/",
+   "vi": "Đăng nhập.",
+   "alts": [
+    "đăng nhập",
+    "login",
+    "vào tài khoản",
+    "sign in",
+    "đăng nhập vào"
+   ],
+   "use": "Vào tài khoản bằng mật khẩu. Danh từ viết liền: “login”.",
+   "ex": [
+    [
+     "I can't log in to my account.",
+     "Mình không đăng nhập vào tài khoản được."
+    ],
+    [
+     "Log in with Google.",
+     "Đăng nhập bằng Google."
+    ]
+   ],
+   "sim": [
+    "sign in",
+    "log out"
+   ]
+  },
+  {
+   "id": "dongtu-163",
+   "slug": "log-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "log out",
+   "ipa": "/lɑːɡ ˈaʊt/",
+   "vi": "Đăng xuất.",
+   "alts": [
+    "đăng xuất",
+    "logout",
+    "thoát tài khoản",
+    "sign out",
+    "thoát ra"
+   ],
+   "use": "Thoát khỏi tài khoản, nhất là trên máy dùng chung.",
+   "ex": [
+    [
+     "Don't forget to log out on the shared computer.",
+     "Nhớ đăng xuất trên máy dùng chung nhé."
+    ],
+    [
+     "The app keeps logging me out.",
+     "App cứ tự đăng xuất hoài."
+    ]
+   ],
+   "sim": [
+    "sign out",
+    "log in"
+   ]
+  },
+  {
+   "id": "dongtu-164",
+   "slug": "count-on-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "count on someone",
+   "ipa": "/ˈkaʊnt ɑːn ˈsʌm.wʌn/",
+   "vi": "Trông cậy, tin tưởng vào (ai).",
+   "alts": [
+    "trông cậy",
+    "tin cậy",
+    "dựa vào",
+    "trông chờ",
+    "tin tưởng"
+   ],
+   "use": "Tin rằng ai sẽ giúp mình hoặc sẽ làm như đã hứa.",
+   "ex": [
+    [
+     "You can always count on me.",
+     "Lúc nào bạn cũng có thể trông cậy vào mình."
+    ],
+    [
+     "Don't count on the weather being nice.",
+     "Đừng trông chờ thời tiết đẹp."
+    ]
+   ],
+   "sim": [
+    "rely on someone",
+    "depend on someone"
+   ]
+  },
+  {
+   "id": "dongtu-165",
+   "slug": "freak-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "freak out",
+   "ipa": "/friːk ˈaʊt/",
+   "vi": "Hoảng loạn, phát hoảng; nổi điên.",
+   "alts": [
+    "hoảng loạn",
+    "phát hoảng",
+    "hoảng hốt",
+    "sợ phát khiếp",
+    "nổi điên"
+   ],
+   "use": "Phản ứng mạnh vì sợ, lo hay giận. “Don't freak out” là đừng hoảng.",
+   "ex": [
+    [
+     "Don't freak out, but I scratched your car.",
+     "Đừng hoảng nhé, mình làm trầy xe bạn rồi."
+    ],
+    [
+     "I freaked out when I couldn't find my passport.",
+     "Không thấy hộ chiếu, mình phát hoảng."
+    ]
+   ],
+   "sim": [
+    "panic",
+    "lose it"
+   ]
+  },
+  {
+   "id": "dongtu-166",
+   "slug": "chill-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "chill out",
+   "ipa": "/tʃɪl ˈaʊt/",
+   "vi": "Thư giãn; bình tĩnh đi.",
+   "alts": [
+    "thư giãn",
+    "xả hơi",
+    "chill",
+    "bình tĩnh",
+    "thả lỏng"
+   ],
+   "use": "Nghỉ ngơi cho thoải mái, hoặc bảo ai bình tĩnh. Rất thân mật.",
+   "ex": [
+    [
+     "We just chilled out at home all weekend.",
+     "Cả cuối tuần tụi mình chỉ nằm nhà xả hơi."
+    ],
+    [
+     "Chill out, it's not a big deal.",
+     "Bình tĩnh, có gì to tát đâu."
+    ]
+   ],
+   "sim": [
+    "relax",
+    "calm down"
+   ]
+  },
+  {
+   "id": "dongtu-167",
+   "slug": "zone-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "zone out",
+   "ipa": "/zoʊn ˈaʊt/",
+   "vi": "Đơ, thả hồn, mất tập trung.",
+   "alts": [
+    "đơ",
+    "thả hồn",
+    "lơ đãng",
+    "mất tập trung",
+    "treo não"
+   ],
+   "use": "Bỗng không để ý xung quanh, như đầu óc đi đâu mất.",
+   "ex": [
+    [
+     "Sorry, I zoned out for a second. What did you say?",
+     "Xin lỗi, mình đơ mất một giây. Bạn nói gì?"
+    ],
+    [
+     "I always zone out in long meetings.",
+     "Họp lâu là mình thả hồn."
+    ]
+   ],
+   "sim": [
+    "space out",
+    "daydream"
+   ]
+  },
+  {
+   "id": "dongtu-168",
+   "slug": "cut-down-on-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "cut down on something",
+   "ipa": "/kʌt ˈdaʊn ɑːn ˈsʌm.θɪŋ/",
+   "vi": "Cắt giảm, bớt (ăn, uống, dùng).",
+   "alts": [
+    "cắt giảm",
+    "bớt",
+    "giảm bớt",
+    "hạn chế",
+    "kiêng bớt"
+   ],
+   "use": "Dùng ít đi một thứ: đường, cà phê, thời gian dùng điện thoại, chi tiêu.",
+   "ex": [
+    [
+     "I'm trying to cut down on coffee.",
+     "Mình đang cố bớt cà phê."
+    ],
+    [
+     "We need to cut down on eating out.",
+     "Phải bớt ăn ngoài lại thôi."
+    ]
+   ],
+   "sim": [
+    "reduce something",
+    "give something up"
+   ]
+  },
+  {
+   "id": "dongtu-169",
+   "slug": "cut-someone-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "cut someone off",
+   "ipa": "/ˈkʌt ˈsʌm.wʌn ˈɑːf/",
+   "vi": "Ngắt lời; tạt đầu xe; cắt đứt liên lạc.",
+   "alts": [
+    "ngắt lời",
+    "cắt ngang",
+    "tạt đầu",
+    "chặn đầu",
+    "cắt liên lạc"
+   ],
+   "use": "Ngắt lời người đang nói, chạy xe tạt đầu, hay cắt đứt quan hệ. Cuộc gọi “got cut off” là bị rớt.",
+   "ex": [
+    [
+     "Sorry, I didn't mean to cut you off.",
+     "Xin lỗi, mình không cố ý ngắt lời bạn."
+    ],
+    [
+     "Some guy on a motorbike just cut me off!",
+     "Có thằng chạy xe máy vừa tạt đầu mình!"
+    ]
+   ],
+   "sim": [
+    "interrupt someone",
+    "talk over someone"
+   ]
+  },
+  {
+   "id": "dongtu-170",
+   "slug": "slow-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "slow down",
+   "ipa": "/sloʊ ˈdaʊn/",
+   "vi": "Chậm lại.",
+   "alts": [
+    "chậm lại",
+    "từ từ",
+    "chạy chậm",
+    "nói chậm",
+    "giảm tốc"
+   ],
+   "use": "Đi, chạy, nói chậm lại. Cũng là sống chậm lại, bớt làm.",
+   "ex": [
+    [
+     "Slow down, you're driving too fast!",
+     "Chạy chậm lại, nhanh quá!"
+    ],
+    [
+     "You need to slow down and get some rest.",
+     "Bạn phải sống chậm lại và nghỉ ngơi đi."
+    ]
+   ],
+   "sim": [
+    "take it easy",
+    "speed up"
+   ]
+  },
+  {
+   "id": "dongtu-171",
+   "slug": "speak-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "speak up",
+   "ipa": "/spiːk ˈʌp/",
+   "vi": "Nói to lên; lên tiếng.",
+   "alts": [
+    "nói to lên",
+    "nói lớn",
+    "lên tiếng",
+    "dám nói",
+    "phát biểu"
+   ],
+   "use": "Nói to hơn cho người khác nghe rõ, hoặc dám nói ý kiến của mình.",
+   "ex": [
+    [
+     "Can you speak up? I can't hear you.",
+     "Bạn nói to lên được không? Mình không nghe."
+    ],
+    [
+     "If something's wrong, speak up.",
+     "Có gì không ổn thì cứ lên tiếng."
+    ]
+   ],
+   "sim": [
+    "speak louder",
+    "say something"
+   ]
+  },
+  {
+   "id": "dongtu-172",
+   "slug": "blow-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "blow up",
+   "ipa": "/bloʊ ˈʌp/",
+   "vi": "Nổ tung; nổi giận; (tin nhắn) tới tấp; nổi rần rần.",
+   "alts": [
+    "nổ tung",
+    "nổi đóa",
+    "nổi giận",
+    "tin nhắn tới tấp",
+    "viral"
+   ],
+   "use": "Nổ, nổi giận đùng đùng. Thân mật: “My phone is blowing up” là tin nhắn tới liên tục; một video “blew up” là bỗng nổi rần rần.",
+   "ex": [
+    [
+     "My phone has been blowing up all morning.",
+     "Cả sáng điện thoại mình rung liên tục."
+    ],
+    [
+     "Her video blew up overnight.",
+     "Video của cô ấy nổi rần rần chỉ sau một đêm."
+    ]
+   ],
+   "sim": [
+    "go viral",
+    "lose your temper"
+   ]
+  },
+  {
+   "id": "dongtu-173",
+   "slug": "point-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "point something out",
+   "ipa": "/ˈpɔɪnt ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Chỉ ra, nêu ra.",
+   "alts": [
+    "chỉ ra",
+    "nêu ra",
+    "lưu ý",
+    "nhắc",
+    "chỉ cho thấy"
+   ],
+   "use": "Làm người khác chú ý tới một điều: lỗi, chi tiết, sự thật.",
+   "ex": [
+    [
+     "Thanks for pointing that out.",
+     "Cảm ơn đã chỉ ra điều đó."
+    ],
+    [
+     "She pointed out a mistake in my report.",
+     "Chị ấy chỉ ra một lỗi trong báo cáo của mình."
+    ]
+   ],
+   "sim": [
+    "mention something",
+    "highlight something"
+   ]
+  },
+  {
+   "id": "dongtu-174",
+   "slug": "help-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "help out",
+   "ipa": "/help ˈaʊt/",
+   "vi": "Phụ giúp, giúp một tay.",
+   "alts": [
+    "phụ giúp",
+    "giúp một tay",
+    "phụ một tay",
+    "đỡ đần",
+    "giúp đỡ"
+   ],
+   "use": "Giúp một chút, nhất là khi người kia đang bận hay khó khăn. “Help someone out” cũng được.",
+   "ex": [
+    [
+     "Thanks for helping out today.",
+     "Cảm ơn hôm nay đã phụ một tay."
+    ],
+    [
+     "Can you help me out with this?",
+     "Phụ mình cái này được không?"
+    ]
+   ],
+   "sim": [
+    "give someone a hand",
+    "pitch in"
+   ]
+  },
+  {
+   "id": "dongtu-175",
+   "slug": "hand-something-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "hand something in",
+   "ipa": "/ˈhænd ˈsʌm.θɪŋ ˈɪn/",
+   "vi": "Nộp (bài, giấy tờ).",
+   "alts": [
+    "nộp bài",
+    "nộp",
+    "nộp đơn",
+    "giao nộp",
+    "nộp hồ sơ"
+   ],
+   "use": "Nộp bài cho thầy cô, nộp đơn cho công ty. “Hand in your notice” là nộp đơn nghỉ việc.",
+   "ex": [
+    [
+     "Please hand in your essays by Friday.",
+     "Các em nộp bài luận trước thứ Sáu nhé."
+    ],
+    [
+     "I handed in my resignation today.",
+     "Hôm nay mình nộp đơn nghỉ việc."
+    ]
+   ],
+   "sim": [
+    "turn something in",
+    "submit something"
+   ]
+  },
+  {
+   "id": "dongtu-176",
+   "slug": "deal-with-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "deal with something",
+   "ipa": "/ˈdiːl wɪð ˈsʌm.θɪŋ/",
+   "vi": "Xử lý, đối phó với (việc, người).",
+   "alts": [
+    "xử lý",
+    "đối phó",
+    "giải quyết",
+    "chịu đựng",
+    "lo liệu"
+   ],
+   "use": "Xử lý một vấn đề hay đối phó với người khó chịu. “I can't deal with this right now” là giờ mình hết sức lo chuyện này.",
+   "ex": [
+    [
+     "I'll deal with it tomorrow.",
+     "Mai mình xử lý."
+    ],
+    [
+     "I can't deal with this right now.",
+     "Giờ mình không đủ sức lo chuyện này."
+    ]
+   ],
+   "sim": [
+    "handle something",
+    "cope with something"
+   ]
+  },
+  {
+   "id": "dongtu-177",
+   "slug": "figure-something-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "figure something out",
+   "ipa": "/ˈfɪɡ.jɚ ˈsʌm.θɪŋ ˈaʊt/",
+   "vi": "Nghĩ ra, tìm ra, hiểu ra.",
+   "alts": [
+    "tìm ra",
+    "nghĩ ra",
+    "hiểu ra",
+    "mò ra",
+    "tìm cách"
+   ],
+   "use": "Suy nghĩ mãi rồi cũng hiểu ra hay tìm ra cách.",
+   "ex": [
+    [
+     "I can't figure out how this works.",
+     "Mình không hiểu cái này dùng sao."
+    ],
+    [
+     "Don't worry, we'll figure it out.",
+     "Đừng lo, tụi mình sẽ tìm ra cách."
+    ]
+   ],
+   "sim": [
+    "work something out",
+    "solve something"
+   ]
+  },
+  {
+   "id": "dongtu-178",
+   "slug": "find-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "find out",
+   "ipa": "/faɪnd ˈaʊt/",
+   "vi": "Phát hiện ra, biết được.",
+   "alts": [
+    "phát hiện",
+    "biết được",
+    "tìm hiểu",
+    "hỏi ra",
+    "biết tin"
+   ],
+   "use": "Biết được một thông tin, sự thật mình chưa biết.",
+   "ex": [
+    [
+     "When did you find out?",
+     "Bạn biết chuyện khi nào?"
+    ],
+    [
+     "Let me find out what time it starts.",
+     "Để mình hỏi xem mấy giờ bắt đầu."
+    ]
+   ],
+   "sim": [
+    "learn",
+    "discover"
+   ]
+  },
+  {
+   "id": "dongtu-179",
+   "slug": "end-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "end up",
+   "ipa": "/end ˈʌp/",
+   "vi": "Rốt cuộc thì, cuối cùng lại.",
+   "alts": [
+    "rốt cuộc",
+    "cuối cùng",
+    "rốt cục",
+    "kết cục",
+    "thành ra"
+   ],
+   "use": "Kết quả không có trong dự định. Sau end up là V-ing hoặc nơi chốn: “We ended up staying home.”",
+   "ex": [
+    [
+     "We ended up staying home.",
+     "Rốt cuộc tụi mình ở nhà."
+    ],
+    [
+     "How did you end up in Đà Lạt?",
+     "Sao bạn lại dạt lên Đà Lạt vậy?"
+    ]
+   ],
+   "sim": [
+    "turn out",
+    "wind up"
+   ]
+  },
+  {
+   "id": "dongtu-180",
+   "slug": "sit-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "sit down",
+   "ipa": "/sɪt ˈdaʊn/",
+   "vi": "Ngồi xuống.",
+   "alts": [
+    "ngồi xuống",
+    "mời ngồi",
+    "ngồi đi",
+    "ngồi",
+    "an tọa"
+   ],
+   "use": "Ngồi xuống. Mời ngồi lịch sự: “Please, have a seat.”",
+   "ex": [
+    [
+     "Please sit down.",
+     "Mời ngồi."
+    ],
+    [
+     "Can we sit down and talk about this?",
+     "Mình ngồi xuống nói chuyện này được không?"
+    ]
+   ],
+   "sim": [
+    "have a seat",
+    "stand up"
+   ]
+  },
+  {
+   "id": "dongtu-181",
+   "slug": "stand-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "stand up",
+   "ipa": "/stænd ˈʌp/",
+   "vi": "Đứng dậy.",
+   "alts": [
+    "đứng dậy",
+    "đứng lên",
+    "đứng",
+    "đứng thẳng",
+    "dựng đứng"
+   ],
+   "use": "Từ ngồi chuyển sang đứng. “Stand someone up” là cho ai leo cây.",
+   "ex": [
+    [
+     "Everyone stood up when she came in.",
+     "Cô ấy bước vào, mọi người đứng dậy."
+    ],
+    [
+     "Stand up straight!",
+     "Đứng thẳng lên!"
+    ]
+   ],
+   "sim": [
+    "get up",
+    "sit down"
+   ]
+  },
+  {
+   "id": "dongtu-182",
+   "slug": "stand-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "stand out",
+   "ipa": "/stænd ˈaʊt/",
+   "vi": "Nổi bật.",
+   "alts": [
+    "nổi bật",
+    "nổi trội",
+    "gây chú ý",
+    "khác biệt",
+    "xuất sắc"
+   ],
+   "use": "Dễ được chú ý hơn những người, thứ xung quanh.",
+   "ex": [
+    [
+     "Your CV needs to stand out.",
+     "CV của bạn phải nổi bật."
+    ],
+    [
+     "She really stands out in a crowd.",
+     "Cô ấy nổi bật giữa đám đông."
+    ]
+   ],
+   "sim": [
+    "catch someone's eye",
+    "blend in"
+   ]
+  },
+  {
+   "id": "dongtu-183",
+   "slug": "stand-up-for-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "stand up for someone",
+   "ipa": "/stænd ˈʌp fɚ ˈsʌm.wʌn/",
+   "vi": "Bênh vực, đứng ra bảo vệ (ai).",
+   "alts": [
+    "bênh vực",
+    "bảo vệ",
+    "đứng về phía",
+    "bênh",
+    "lên tiếng bảo vệ"
+   ],
+   "use": "Lên tiếng bảo vệ ai hay một điều đúng. “Stand up for yourself” là tự bảo vệ mình.",
+   "ex": [
+    [
+     "Thanks for standing up for me.",
+     "Cảm ơn đã bênh mình."
+    ],
+    [
+     "You need to stand up for yourself.",
+     "Bạn phải biết tự bảo vệ mình."
+    ]
+   ],
+   "sim": [
+    "back someone up",
+    "defend someone"
+   ]
+  },
+  {
+   "id": "dongtu-184",
+   "slug": "carry-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "carry on",
+   "ipa": "/ˌker.i ˈɑːn/",
+   "vi": "Tiếp tục.",
+   "alts": [
+    "tiếp tục",
+    "cứ tiếp",
+    "làm tiếp",
+    "nói tiếp",
+    "cứ thế"
+   ],
+   "use": "Tiếp tục làm việc đang làm. Hay gặp trong tiếng Anh-Anh.",
+   "ex": [
+    [
+     "Sorry to interrupt. Please carry on.",
+     "Xin lỗi đã cắt ngang, anh cứ nói tiếp."
+    ],
+    [
+     "We carried on walking despite the rain.",
+     "Dù mưa tụi mình vẫn đi tiếp."
+    ]
+   ],
+   "sim": [
+    "go on",
+    "keep going"
+   ]
+  },
+  {
+   "id": "dongtu-185",
+   "slug": "shut-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "shut up",
+   "ipa": "/ʃʌt̬ ˈʌp/",
+   "vi": "Im đi! (thô); Không thể nào! (thân mật).",
+   "alts": [
+    "im đi",
+    "câm miệng",
+    "im miệng",
+    "xạo",
+    "không thể nào"
+   ],
+   "use": "Bảo ai im là rất thô, tránh dùng. Nhưng giữa bạn thân, “Shut up!” nói kiểu ngạc nhiên vui là “Không thể nào!”.",
+   "ex": [
+    [
+     "You won the lottery? Shut up!",
+     "Bạn trúng số hả? Không thể nào!"
+    ],
+    [
+     "Shut up, that's amazing!",
+     "Trời, thật hả, đỉnh vậy!"
+    ]
+   ],
+   "sim": [
+    "be quiet",
+    "no way"
+   ]
+  },
+  {
+   "id": "dongtu-186",
+   "slug": "fit-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "fit in",
+   "ipa": "/fɪt̬ ˈɪn/",
+   "vi": "Hòa nhập, hợp với nhóm.",
+   "alts": [
+    "hòa nhập",
+    "hợp nhóm",
+    "lạc lõng",
+    "thích nghi",
+    "hòa đồng"
+   ],
+   "use": "Cảm thấy mình thuộc về một nhóm. Hay dùng phủ định: “I don't fit in here.”",
+   "ex": [
+    [
+     "It took me a while to fit in at my new school.",
+     "Mình mất một thời gian mới hòa nhập ở trường mới."
+    ],
+    [
+     "I never really fit in with that group.",
+     "Mình chưa bao giờ thật sự hợp với nhóm đó."
+    ]
+   ],
+   "sim": [
+    "belong",
+    "stand out"
+   ]
+  },
+  {
+   "id": "dongtu-187",
+   "slug": "sell-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "sell out",
+   "ipa": "/sel ˈaʊt/",
+   "vi": "Bán hết, cháy hàng.",
+   "alts": [
+    "bán hết",
+    "cháy vé",
+    "hết vé",
+    "cháy hàng",
+    "hết hàng"
+   ],
+   "use": "Vé, hàng bán sạch. “Sold out” là hết vé, hết hàng.",
+   "ex": [
+    [
+     "The concert sold out in ten minutes.",
+     "Vé buổi hòa nhạc bán hết trong mười phút."
+    ],
+    [
+     "Sorry, we're sold out.",
+     "Xin lỗi, bên em hết hàng rồi."
+    ]
+   ],
+   "sim": [
+    "run out of something",
+    "be out of stock"
+   ]
+  },
+  {
+   "id": "dongtu-188",
+   "slug": "pull-over",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "pull over",
+   "ipa": "/pʊl ˈoʊ.vɚ/",
+   "vi": "Tấp vào lề.",
+   "alts": [
+    "tấp vào lề",
+    "dừng xe",
+    "tấp xe",
+    "đỗ lại",
+    "ghé vào"
+   ],
+   "use": "Dừng xe sát lề đường. Cảnh sát hay nói “Pull over!”; nói với tài xế taxi thì “Can you pull over here?”.",
+   "ex": [
+    [
+     "Can you pull over here, please?",
+     "Anh tấp vào đây giúp em."
+    ],
+    [
+     "The police pulled him over for speeding.",
+     "Cảnh sát chặn ông ấy lại vì chạy quá tốc độ."
+    ]
+   ],
+   "sim": [
+    "stop the car",
+    "pull up"
+   ]
+  },
+  {
+   "id": "dongtu-189",
+   "slug": "hit-on-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "hit on someone",
+   "ipa": "/ˈhɪt̬ ɑːn ˈsʌm.wʌn/",
+   "vi": "Tán tỉnh, thả thính (ai).",
+   "alts": [
+    "tán tỉnh",
+    "thả thính",
+    "cưa cẩm",
+    "tán",
+    "ve vãn"
+   ],
+   "use": "Tán tỉnh lộ liễu, thường người kia không thích. “Are you hitting on me?” là bạn đang thả thính mình hả.",
+   "ex": [
+    [
+     "Some guy was hitting on me at the bar.",
+     "Có ông cứ tán tỉnh mình ở quán bar."
+    ],
+    [
+     "Wait, are you hitting on me?",
+     "Khoan, bạn đang thả thính mình hả?"
+    ]
+   ],
+   "sim": [
+    "flirt with someone",
+    "ask someone out"
+   ]
+  },
+  {
+   "id": "dongtu-190",
+   "slug": "ask-someone-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "ask someone out",
+   "ipa": "/ˈæsk ˈsʌm.wʌn ˈaʊt/",
+   "vi": "Mời ai đi chơi, rủ hẹn hò.",
+   "alts": [
+    "rủ hẹn hò",
+    "mời đi chơi",
+    "hẹn đi chơi",
+    "ngỏ lời",
+    "tỏ tình"
+   ],
+   "use": "Mời người mình thích đi hẹn hò.",
+   "ex": [
+    [
+     "Just ask her out already!",
+     "Rủ cô ấy đi chơi đại đi!"
+    ],
+    [
+     "He finally asked me out.",
+     "Cuối cùng anh ấy cũng rủ mình đi chơi."
+    ]
+   ],
+   "sim": [
+    "go out with someone",
+    "take someone out"
+   ]
+  },
+  {
+   "id": "dongtu-191",
+   "slug": "ask-around",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "ask around",
+   "ipa": "/æsk əˈraʊnd/",
+   "vi": "Hỏi thăm khắp nơi, hỏi quanh.",
+   "alts": [
+    "hỏi thăm",
+    "hỏi xung quanh",
+    "hỏi quanh",
+    "dò hỏi",
+    "hỏi mọi người"
+   ],
+   "use": "Hỏi nhiều người để tìm thông tin hay sự giúp đỡ.",
+   "ex": [
+    [
+     "I'll ask around and see if anyone has a spare room.",
+     "Để mình hỏi quanh xem ai có phòng trống."
+    ],
+    [
+     "I asked around, but nobody knew.",
+     "Mình hỏi mọi người rồi mà không ai biết."
+    ]
+   ],
+   "sim": [
+    "ask people",
+    "look into something"
+   ]
+  },
+  {
+   "id": "dongtu-192",
+   "slug": "move-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "move in",
+   "ipa": "/muːv ˈɪn/",
+   "vi": "Dọn đến ở; dọn về ở chung.",
+   "alts": [
+    "dọn đến",
+    "chuyển đến",
+    "dọn về ở chung",
+    "về chung nhà",
+    "dọn vào"
+   ],
+   "use": "Chuyển đến nhà mới. “Move in together” là dọn về ở chung.",
+   "ex": [
+    [
+     "When are you moving in?",
+     "Khi nào bạn dọn đến?"
+    ],
+    [
+     "We moved in together last year.",
+     "Năm ngoái tụi mình dọn về ở chung."
+    ]
+   ],
+   "sim": [
+    "move out",
+    "settle in"
+   ]
+  },
+  {
+   "id": "dongtu-193",
+   "slug": "move-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "move out",
+   "ipa": "/muːv ˈaʊt/",
+   "vi": "Dọn đi, chuyển ra ở riêng.",
+   "alts": [
+    "dọn đi",
+    "chuyển đi",
+    "ra ở riêng",
+    "dọn ra",
+    "trả nhà"
+   ],
+   "use": "Rời khỏi chỗ đang ở. “Move out of my parents' place” là ra ở riêng.",
+   "ex": [
+    [
+     "I moved out when I was 22.",
+     "Mình ra ở riêng năm 22 tuổi."
+    ],
+    [
+     "Our neighbors are moving out next week.",
+     "Hàng xóm tuần sau dọn đi."
+    ]
+   ],
+   "sim": [
+    "move in",
+    "leave"
+   ]
+  },
+  {
+   "id": "dongtu-194",
+   "slug": "move-on",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "move on",
+   "ipa": "/muːv ˈɑːn/",
+   "vi": "Bước tiếp, cho qua; chuyển sang (việc khác).",
+   "alts": [
+    "bước tiếp",
+    "cho qua",
+    "quên đi",
+    "buông bỏ",
+    "chuyển sang"
+   ],
+   "use": "Thôi nghĩ về chuyện cũ để sống tiếp. Trong họp: “Let's move on to the next point.”",
+   "ex": [
+    [
+     "It's time to move on.",
+     "Tới lúc bước tiếp rồi."
+    ],
+    [
+     "Let's move on to the next item.",
+     "Mình chuyển sang mục tiếp theo nhé."
+    ]
+   ],
+   "sim": [
+    "get over something",
+    "let it go"
+   ]
+  },
+  {
+   "id": "dongtu-195",
+   "slug": "head-out",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "head out",
+   "ipa": "/hed ˈaʊt/",
+   "vi": "Đi về; ra ngoài, lên đường.",
+   "alts": [
+    "về đây",
+    "đi đây",
+    "ra ngoài",
+    "lên đường",
+    "đi trước nha"
+   ],
+   "use": "Cách nói thân mật khi rời đi: “I'm gonna head out” là mình về đây.",
+   "ex": [
+    [
+     "Alright, I'm gonna head out. See you tomorrow!",
+     "Thôi mình về đây, mai gặp nhé!"
+    ],
+    [
+     "What time are we heading out?",
+     "Mấy giờ mình đi?"
+    ]
+   ],
+   "sim": [
+    "take off",
+    "leave"
+   ]
+  },
+  {
+   "id": "dongtu-196",
+   "slug": "doze-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "doze off",
+   "ipa": "/doʊz ˈɑːf/",
+   "vi": "Ngủ gật, thiếp đi.",
+   "alts": [
+    "ngủ gật",
+    "thiếp đi",
+    "gà gật",
+    "ngủ quên",
+    "chợp mắt"
+   ],
+   "use": "Lỡ ngủ thiếp đi một lúc, thường ở chỗ không nên ngủ.",
+   "ex": [
+    [
+     "I dozed off during the movie.",
+     "Mình ngủ gật lúc xem phim."
+    ],
+    [
+     "Sorry, I must have dozed off.",
+     "Xin lỗi, chắc mình thiếp đi."
+    ]
+   ],
+   "sim": [
+    "nod off",
+    "fall asleep"
+   ]
+  },
+  {
+   "id": "dongtu-197",
+   "slug": "sleep-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "sleep in",
+   "ipa": "/sliːp ˈɪn/",
+   "vi": "Ngủ nướng, ngủ trễ.",
+   "alts": [
+    "ngủ nướng",
+    "ngủ trễ",
+    "ngủ bù",
+    "dậy trễ",
+    "nướng"
+   ],
+   "use": "Cố ý ngủ dậy trễ hơn thường lệ, nhất là cuối tuần.",
+   "ex": [
+    [
+     "I love sleeping in on Sundays.",
+     "Mình mê ngủ nướng ngày Chủ nhật."
+    ],
+    [
+     "Sorry I'm late, I slept in.",
+     "Xin lỗi mình trễ, mình ngủ quên."
+    ]
+   ],
+   "sim": [
+    "lie in",
+    "oversleep"
+   ]
+  },
+  {
+   "id": "dongtu-198",
+   "slug": "sleep-over",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "sleep over",
+   "ipa": "/sliːp ˈoʊ.vɚ/",
+   "vi": "Ngủ lại nhà ai.",
+   "alts": [
+    "ngủ lại",
+    "ngủ nhờ",
+    "ngủ qua đêm",
+    "ở lại qua đêm",
+    "ngủ chung"
+   ],
+   "use": "Ngủ lại nhà bạn một đêm. Danh từ “a sleepover” là bữa tụ tập ngủ lại nhà bạn.",
+   "ex": [
+    [
+     "Can I sleep over at Mai's house?",
+     "Con ngủ lại nhà Mai được không?"
+    ],
+    [
+     "It's late. Why don't you just sleep over?",
+     "Trễ rồi, ngủ lại luôn đi."
+    ]
+   ],
+   "sim": [
+    "stay over",
+    "spend the night"
+   ]
+  },
+  {
+   "id": "dongtu-199",
+   "slug": "warm-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "warm up",
+   "ipa": "/wɔːrm ˈʌp/",
+   "vi": "Khởi động; hâm nóng; ấm lên.",
+   "alts": [
+    "khởi động",
+    "hâm nóng",
+    "làm nóng",
+    "ấm lên",
+    "hâm lại"
+   ],
+   "use": "Khởi động trước khi tập, hâm lại đồ ăn (“warm up the soup”), hay trời ấm lên.",
+   "ex": [
+    [
+     "Always warm up before you run.",
+     "Chạy bộ thì luôn khởi động trước."
+    ],
+    [
+     "Let me warm up some leftovers.",
+     "Để mình hâm lại đồ ăn thừa."
+    ]
+   ],
+   "sim": [
+    "heat something up",
+    "stretch"
+   ]
+  },
+  {
+   "id": "dongtu-200",
+   "slug": "write-something-down",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "write something down",
+   "ipa": "/ˈraɪt ˈsʌm.θɪŋ ˈdaʊn/",
+   "vi": "Ghi lại, chép lại.",
+   "alts": [
+    "ghi lại",
+    "ghi chép",
+    "chép lại",
+    "note lại",
+    "viết ra"
+   ],
+   "use": "Viết ra giấy hay vào điện thoại để khỏi quên.",
+   "ex": [
+    [
+     "Let me write down your number.",
+     "Để mình ghi lại số của bạn."
+    ],
+    [
+     "Write it down so you don't forget.",
+     "Ghi lại kẻo quên."
+    ]
+   ],
+   "sim": [
+    "note something down",
+    "jot something down"
+   ]
+  },
+  {
+   "id": "dongtu-201",
+   "slug": "open-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "open up",
+   "ipa": "/ˌoʊ.pən ˈʌp/",
+   "vi": "Mở lòng, tâm sự.",
+   "alts": [
+    "mở lòng",
+    "tâm sự",
+    "chia sẻ",
+    "giãi bày",
+    "cởi mở"
+   ],
+   "use": "Bắt đầu chia sẻ cảm xúc, chuyện riêng. “Open up to someone” là mở lòng với ai.",
+   "ex": [
+    [
+     "It's hard for me to open up to people.",
+     "Mình khó mở lòng với người khác."
+    ],
+    [
+     "Thanks for opening up to me.",
+     "Cảm ơn đã tâm sự với mình."
+    ]
+   ],
+   "sim": [
+    "share your feelings",
+    "talk about something"
+   ]
+  },
+  {
+   "id": "dongtu-202",
+   "slug": "wrap-something-up",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "wrap something up",
+   "ipa": "/ˈræp ˈsʌm.θɪŋ ˈʌp/",
+   "vi": "Kết thúc, chốt lại (buổi họp, công việc).",
+   "alts": [
+    "kết thúc",
+    "chốt lại",
+    "tổng kết",
+    "xong xuôi",
+    "khép lại"
+   ],
+   "use": "Hoàn tất hay kết thúc một việc. Rất hay dùng trong họp: “Let's wrap up.” Cũng là gói quà.",
+   "ex": [
+    [
+     "Let's wrap things up. It's almost five.",
+     "Mình chốt lại nhé, sắp năm giờ rồi."
+    ],
+    [
+     "I'll wrap up this report by tomorrow.",
+     "Mai mình làm xong báo cáo này."
+    ]
+   ],
+   "sim": [
+    "finish something",
+    "close something out"
+   ]
+  },
+  {
+   "id": "dongtu-203",
+   "slug": "follow-up-on-something",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "follow up on something",
+   "ipa": "/ˌfɑː.loʊ ˈʌp ɑːn ˈsʌm.θɪŋ/",
+   "vi": "Theo dõi tiếp, nhắc lại (việc đã bàn).",
+   "alts": [
+    "theo dõi tiếp",
+    "nhắc lại",
+    "hỏi lại",
+    "bám việc",
+    "cập nhật"
+   ],
+   "use": "Liên hệ lại để xem một việc tới đâu. Email công việc hay mở đầu: “I'm just following up on…”.",
+   "ex": [
+    [
+     "I'm just following up on my email from last week.",
+     "Em xin nhắc lại email tuần trước ạ."
+    ],
+    [
+     "I'll follow up with the client tomorrow.",
+     "Mai mình liên hệ lại khách hàng."
+    ]
+   ],
+   "sim": [
+    "get back to someone",
+    "check in"
+   ]
+  },
+  {
+   "id": "dongtu-204",
+   "slug": "reach-out-to-someone",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "reach out to someone",
+   "ipa": "/riːtʃ ˈaʊt tə ˈsʌm.wʌn/",
+   "vi": "Liên hệ (ai), tìm tới (ai).",
+   "alts": [
+    "liên hệ",
+    "liên lạc",
+    "nhắn tin",
+    "tìm tới",
+    "kết nối"
+   ],
+   "use": "Liên hệ với ai, nhất là trong công việc hay khi cần giúp. Email hay kết bằng “Feel free to reach out.”",
+   "ex": [
+    [
+     "Feel free to reach out if you have any questions.",
+     "Có thắc mắc gì cứ liên hệ nhé."
+    ],
+    [
+     "A recruiter reached out to me on LinkedIn.",
+     "Có một nhà tuyển dụng liên hệ mình trên LinkedIn."
+    ]
+   ],
+   "sim": [
+    "contact someone",
+    "get in touch with someone"
+   ]
+  },
+  {
+   "id": "dongtu-205",
+   "slug": "lay-someone-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "lay someone off",
+   "ipa": "/ˈleɪ ˈsʌm.wʌn ˈɑːf/",
+   "vi": "Cho (ai) nghỉ việc, cắt giảm nhân sự.",
+   "alts": [
+    "cho nghỉ việc",
+    "sa thải",
+    "cắt giảm nhân sự",
+    "bị cho nghỉ",
+    "layoff"
+   ],
+   "use": "Công ty cho nghỉ việc vì thiếu việc, cắt giảm chi phí, không phải vì lỗi của nhân viên (đó là fire).",
+   "ex": [
+    [
+     "I got laid off last month.",
+     "Tháng trước mình bị cho nghỉ việc."
+    ],
+    [
+     "The company laid off 200 people.",
+     "Công ty cắt giảm 200 người."
+    ]
+   ],
+   "sim": [
+    "let someone go",
+    "fire someone"
+   ]
+  },
+  {
+   "id": "dongtu-206",
+   "slug": "chip-in",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "chip in",
+   "ipa": "/tʃɪp ˈɪn/",
+   "vi": "Góp tiền, hùn; góp lời.",
+   "alts": [
+    "góp tiền",
+    "hùn tiền",
+    "góp quỹ",
+    "hùn",
+    "góp ý"
+   ],
+   "use": "Mỗi người góp một ít tiền cho việc chung: mua quà, trả tiền. Cũng là chen vào góp ý.",
+   "ex": [
+    [
+     "Let's all chip in for her birthday gift.",
+     "Mỗi người góp một ít mua quà sinh nhật cho cô ấy nhé."
+    ],
+    [
+     "I can chip in 100k.",
+     "Mình góp 100 nghìn."
+    ]
+   ],
+   "sim": [
+    "pitch in",
+    "split the bill"
+   ]
+  },
+  {
+   "id": "dongtu-207",
+   "slug": "kick-off",
+   "c": "dongtu",
+   "t": "c",
+   "r": 2,
+   "en": "kick off",
+   "ipa": "/kɪk ˈɑːf/",
+   "vi": "Bắt đầu, khai mạc.",
+   "alts": [
+    "bắt đầu",
+    "khai mạc",
+    "mở màn",
+    "khởi động",
+    "giao bóng"
+   ],
+   "use": "Bắt đầu một trận đấu, sự kiện, cuộc họp. “A kickoff meeting” là buổi họp khởi động dự án.",
+   "ex": [
+    [
+     "The match kicks off at 8.",
+     "Trận đấu bắt đầu lúc 8 giờ."
+    ],
+    [
+     "Let's kick off the meeting with some updates.",
+     "Mở đầu buổi họp bằng vài cập nhật nhé."
+    ]
+   ],
+   "sim": [
+    "start",
+    "get started"
+   ]
+  },
+  {
+   "id": "dongtu-208",
+   "slug": "stick-around",
+   "c": "dongtu",
+   "t": "c",
+   "r": 1,
+   "en": "stick around",
+   "ipa": "/stɪk əˈraʊnd/",
+   "vi": "Ở lại chơi, nán lại.",
+   "alts": [
+    "ở lại",
+    "nán lại",
+    "ở lại chơi",
+    "chờ thêm",
+    "đừng về vội"
+   ],
+   "use": "Ở lại thêm một lúc chứ chưa đi.",
+   "ex": [
+    [
+     "Stick around, the party's just getting started.",
+     "Ở lại chơi đi, tiệc mới bắt đầu mà."
+    ],
+    [
+     "I can't stick around for long.",
+     "Mình không ở lâu được."
+    ]
+   ],
+   "sim": [
+    "hang around",
+    "stay"
    ]
   }
  ]

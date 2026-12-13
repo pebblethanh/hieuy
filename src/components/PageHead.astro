@@ -7,14 +7,16 @@ interface Props {
   eyebrow?: string;
   crumbs?: Crumb[];
   lede?: string;
+  /** Language of the title when it isn't Vietnamese (an English verb, say). */
+  titleLang?: string;
 }
-const { title, eyebrow, crumbs, lede } = Astro.props;
+const { title, eyebrow, crumbs, lede, titleLang } = Astro.props;
 ---
 <header class="pagehead">
   {crumbs
     ? <nav class="crumb" aria-label="Vị trí">{crumbs.map((c, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>)}</nav>
     : eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h1 class="display">{title}</h1>
+  <h1 class="display" lang={titleLang}>{title}</h1>
   {lede && <p class="lede-s">{lede}</p>}
   <slot />
 </header>

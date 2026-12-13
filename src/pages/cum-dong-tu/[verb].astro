@@ -1,0 +1,48 @@
+---
+/* All the phrasal verbs of one verb (/cum-dong-tu/get). Verbs with only one or two have no page of
+   their own; their card on /cum-dong-tu is enough. */
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { PV_GROUPS, PV_PAGE_MIN, PV_URL, PHRASES, verbUrl } from "../../lib/content.js";
+import { pvBare, seenIn } from "../../lib/phrasal.js";
+import { row, entryUrl, breadcrumbLd } from "../../lib/views.js";
+
+export function getStaticPaths() {
+  return PV_GROUPS.filter((g) => g.items.length >= PV_PAGE_MIN).map((g) => ({ params: { verb: g.verb }, props: { g } }));
+}
+const { g } = Astro.props;
+const others = PV_GROUPS.filter((x) => x.items.length >= PV_PAGE_MIN);
+// Sentences elsewhere in the dictionary that use one of these phrasal verbs, one per entry.
+const seen = [];
+for (const p of g.items) for (const s of seenIn(p.en, PHRASES, 6)) if (!seen.some((x) => x.entry === s.entry)) seen.push(s);
+const site = Astro.site.href.replace(/\/$/, "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", name: `Cụm động từ với “${g.verb}”`, inLanguage: "vi", url: site + verbUrl(g), isPartOf: { "@type": "CollectionPage", name: "Cụm động từ", url: site + PV_URL } },
+    breadcrumbLd(site, [["HieuY", "/"], ["Cụm động từ", PV_URL], [g.verb, verbUrl(g)]]),
+  ],
+};
+---
+<Base page="pv" jsonLd={jsonLd} title={`Cụm động từ với “${g.verb}”`}
+  description={`${g.items.length} cụm động từ với “${g.verb}” hay dùng hằng ngày: ${g.items.slice(0, 5).map((p) => pvBare(p.en)).join(", ")}… Nghĩa tiếng Việt, lúc dùng và ví dụ.`}>
+  <PageHead crumbs={[{ label: "Cụm động từ", href: PV_URL }, { label: `${g.items.length} cụm` }]} title={g.verb} titleLang="en"
+    lede={`${g.items.length} cụm động từ với “${g.verb}” người bản xứ hay nói. Bấm vào một cụm để xem nghĩa, lúc dùng và ví dụ.`} />
+  <div class="rows" set:html={g.items.map((p) => row(p)).join("")} />
+  {seen.length > 0 && (
+    <section class="sec pvseen">
+      <div class="sec-h"><h2>Gặp trong câu</h2></div>
+      <ul class="seen">
+        {seen.slice(0, 8).map((s) => <li><a href={entryUrl(s.entry)} data-hw={s.entry.id} lang="en" set:html={s.html} /></li>)}
+      </ul>
+    </section>
+  )}
+  <nav class="sec pvother" aria-label="Động từ khác">
+    <div class="sec-h"><h2>Động từ khác</h2><a href={PV_URL}>Xem tất cả</a></div>
+    <ul class="tchips">
+      {others.map((x) => (
+        <li><a class="chip" href={verbUrl(x)} lang="en" aria-current={x === g ? "page" : undefined}>{x.verb}<span class="ct">{x.items.length}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</Base>
