@@ -85,6 +85,15 @@ can't), `get up` (no object). The verb is the first word; the entry page works o
 
     node scripts/content-add.mjs supabase/content/batch-3.mjs supabase/migrations/20261217_phrasal_verbs.sql
 
+**Corrections** to phrases already in the dictionary go in a batch's `fix` export:
+`{ "khen-01": { en: "…", ipa: "…", ex: [...] } }`, with the same field names as new entries
+(plus `slug`, to give a renamed phrase a matching URL). The migration changes a field only
+where Supabase still holds the value the script saw, so an edit you made by hand in the Table
+Editor is kept; its last query reports how many corrections were applied. Batch 4 (December
+2026) filled every topic to 20 phrases and corrected 17 entries after an editor's read-through:
+
+    node scripts/content-add.mjs supabase/content/batch-4.mjs supabase/migrations/20261218_fill_topics_and_fixes.sql
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 

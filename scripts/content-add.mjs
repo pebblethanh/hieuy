@@ -4,6 +4,9 @@
 // A batch file exports
 //   topics: [[id, name, afterId], ...]   new topics, each placed after an existing (or new) one
 //   add:    { topicId: [entry, ...] }   new entries, same fields as supabase/content/everyday-a.mjs
+//   fix:    { entryId: { field: value } }  corrections to entries already in the dictionary (same
+//           field names; also slug). Supabase only takes a correction where the field still holds
+//           the value this script saw, so an edit made by hand in the Table Editor is never overwritten.
 //
 // It starts from tests/fixtures/phrases.json (what Supabase holds now), numbers new entries after
 // the last id in each topic (suckhoe-09, suckhoe-10, ...), checks everything, then writes one SQL
@@ -25,6 +28,7 @@ const FIXTURE = new URL("../tests/fixtures/phrases.json", import.meta.url);
 const batch = await import(pathToFileURL(path.resolve(batchArg)).href);
 const topics = batch.topics || [];
 const add = batch.add || {};
+const fix = batch.fix || {};
 const base = JSON.parse(await readFile(FIXTURE, "utf8"));
 const problems = [];
 // Entries an earlier run of this batch added: the ids in the migration it wrote. Only these may be
@@ -35,6 +39,14 @@ const ours = new Set([
   ...[...prevSql.matchAll(/^\s*\('([a-z0-9]+-\d+)', '/gm)].map((m) => m[1]),
   ...[...prevSql.matchAll(/^-- entry ids: (.*)$/gm)].flatMap((m) => m[1].trim().split(/\s+/)),
 ]);
+
+// Corrections an earlier run wrote: keep the value each field had before it, so a re-run (which
+// starts from the corrected fixture) writes the same SQL.
+const prevOld = new Map();
+for (const m of prevSql.matchAll(/decode\('\n([A-Za-z0-9+/=\n]+)\n', 'base64'\)/g)) {
+  const list = JSON.parse(Buffer.from(m[1].replace(/\n/g, ""), "base64").toString("utf8"));
+  for (const r of list) if (r.col) prevOld.set(`${r.id}.${r.col}`, r.old);
+}
 
 // ---- topics: keep the current order, put each new one after its neighbour
 const order = base.categories.map((c) => ({ ...c }));
@@ -86,6 +98,34 @@ for (const [cat, list] of Object.entries(add)) {
   }
 }
 
+// ---- corrections to entries already in the dictionary
+const COL = { slug: "slug", t: "kind", r: "register", adv: "advanced", en: "en", ipa: "ipa", vi: "vi", alts: "vi_alts",
+  use: "use_note", ex: "examples", sim: "similar_phrases" };
+const colValue = (e, k) => (k === "adv" ? !!e.adv : k === "alts" ? e.alts || [] : e[k]);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const fixRows = [];
+for (const [id, change] of Object.entries(fix)) {
+  const e = entries.find((x) => x.id === id);
+  if (!e) { problems.push(`fix ${id}: no such entry.`); continue; }
+  if (fresh.includes(e)) { problems.push(`fix ${id}: it is added by this batch, change it there.`); continue; }
+  for (const [k, v] of Object.entries(change)) {
+    if (!COL[k]) { problems.push(`fix ${id}: unknown field ${k}.`); continue; }
+    const old = prevOld.has(`${id}.${COL[k]}`) ? prevOld.get(`${id}.${COL[k]}`) : colValue(e, k);
+    if (same(old, v)) { problems.push(`fix ${id}.${k}: the new value is the same as the old one.`); continue; }
+    if (k === "en") {
+      const other = enWhere.get(norm(v));
+      if (other && other !== e) { problems.push(`fix ${id}: "${v}" already exists (${other.id}).`); continue; }
+      enWhere.delete(norm(e.en));
+      enWhere.set(norm(v), e);
+    }
+    if (k === "slug") {
+      if (v !== slugify(v) || entries.some((x) => x !== e && x.slug === v)) { problems.push(`fix ${id}: bad or taken slug "${v}".`); continue; }
+    }
+    if (k === "adv") { if (v) e.adv = 1; else delete e.adv; } else e[k] = v;
+    fixRows.push({ id, col: COL[k], old, new: v });
+  }
+}
+
 // An entry an earlier run added but the batch no longer has: take it out of the fixture.
 const keep = new Set(fresh.map((e) => e.id));
 const dropped = entries.filter((e) => ours.has(e.id) && !keep.has(e.id)).map((e) => e.id);
@@ -111,9 +151,29 @@ const payload = fresh.map((e) => ({
   id: e.id, slug: e.slug, category_id: e.c, kind: e.t, register: e.r, advanced: !!e.adv, en: e.en, ipa: e.ipa,
   vi: e.vi, vi_alts: e.alts || [], use_note: e.use, examples: e.ex, similar_phrases: e.sim, sort: num(e) * 10,
 }));
-const b64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64").match(/.{1,100}/g).join("\n");
+const b64of = (x) => Buffer.from(JSON.stringify(x), "utf8").toString("base64").match(/.{1,100}/g).join("\n");
+const b64 = b64of(payload);
+const fixIds = [...new Set(fixRows.map((r) => r.id))];
+// The value of a field as JSON, to compare with a correction's old and new values.
+const now = `case f.col ${Object.values(COL).map((c) => `when '${c}' then to_jsonb(e.${c})`).join(" ")} end`;
+const fixSql = !fixRows.length ? "" : `
+-- Corrections (${fixRows.length} fields in ${fixIds.length} entries). Each field changes only if it still
+-- holds the value this was written against, so your own edits in the Table Editor stay.
+drop table if exists hieuy_fix;
+create temp table hieuy_fix as
+select * from jsonb_to_recordset(convert_from(decode('
+${b64of(fixRows)}
+', 'base64'), 'UTF8')::jsonb) as x(id text, col text, old jsonb, new jsonb);
+${["slug", "kind", "en", "ipa", "vi", "use_note"].map((c) => `
+update entries e set ${c} = f.new #>> '{}' from hieuy_fix f where f.id = e.id and f.col = '${c}' and to_jsonb(e.${c}) = f.old;`).join("")}
+update entries e set register = (f.new #>> '{}')::int from hieuy_fix f where f.id = e.id and f.col = 'register' and to_jsonb(e.register) = f.old;
+update entries e set advanced = (f.new #>> '{}')::boolean from hieuy_fix f where f.id = e.id and f.col = 'advanced' and to_jsonb(e.advanced) = f.old;
+update entries e set vi_alts = array(select jsonb_array_elements_text(f.new)) from hieuy_fix f where f.id = e.id and f.col = 'vi_alts' and to_jsonb(e.vi_alts) = f.old;
+update entries e set similar_phrases = array(select jsonb_array_elements_text(f.new)) from hieuy_fix f where f.id = e.id and f.col = 'similar_phrases' and to_jsonb(e.similar_phrases) = f.old;
+update entries e set examples = f.new from hieuy_fix f where f.id = e.id and f.col = 'examples' and e.examples = f.old;
+`;
 const idLines = fresh.map((e) => e.id).join(" ").match(/.{1,96}(\s|$)/g).map((l) => `-- entry ids: ${l.trim()}`).join("\n");
-const sql = `-- HieuY: ${fresh.length} more phrases${newTopics.length ? ` and ${newTopics.length} new topic${newTopics.length > 1 ? "s" : ""} (${newTopics.join(", ")})` : ""}.
+const sql = `-- HieuY: ${fresh.length} more phrases${fixRows.length ? `, corrections to ${fixIds.length}` : ""}${newTopics.length ? ` and ${newTopics.length} new topic${newTopics.length > 1 ? "s" : ""} (${newTopics.join(", ")})` : ""}.
 -- Run once in Supabase → SQL Editor. Safe to run again: rows that already exist are left alone.
 -- Generated by scripts/content-add.mjs from ${path.relative(process.cwd(), path.resolve(batchArg))}; edit that, not this file.
 -- ${counts}
@@ -139,7 +199,7 @@ ${b64}
 ', 'base64'), 'UTF8')::jsonb) as x(id text, slug text, category_id text, kind text, register int, advanced boolean, en text, ipa text,
   vi text, vi_alts text[], use_note text, examples jsonb, similar_phrases text[], sort int)
 on conflict (id) do nothing;
-
+${fixSql}
 alter table entries enable trigger user;
 alter table categories enable trigger user;
 -- fires the rebuild once (no rows change)
@@ -147,11 +207,16 @@ update entries set sort = sort where false;
 
 commit;
 
--- Check: should say ${fresh.length}.
+${fixRows.length ? `-- Check: should say ${fresh.length}, ${fixRows.length} and ${fixRows.length}. If fixes_applied is lower, some
+-- fields had been edited by hand since and were left as they are.
+select (select count(*) from entries where id in (${fresh.map((e) => q(e.id)).join(", ")})) as phrases_in_this_batch,
+  (select count(*) from hieuy_fix f join entries e on e.id = f.id where ${now} = f.new) as fixes_applied,
+  (select count(*) from hieuy_fix) as fixes_total;
+` : `-- Check: should say ${fresh.length}.
 select count(*) as phrases_in_this_batch from entries where id in (${fresh.map((e) => q(e.id)).join(", ")});
-`;
+`}`;
 const stray = sql.split("\n").filter((l) => !l.startsWith("--") && /;./.test(l));
 if (stray.length) { console.error(`Semicolon inside a statement:\n${stray[0].slice(0, 120)}`); process.exit(1); }
 await writeFile(path.resolve(outArg), sql);
 await writeFile(FIXTURE, JSON.stringify(after, null, 1) + "\n");
-console.log(`OK: ${after.categories.length} topics, ${after.entries.length} entries (${fresh.length} in this batch: ${counts}). Wrote ${outArg} and the test fixture.`);
+console.log(`OK: ${after.categories.length} topics, ${after.entries.length} entries (${fresh.length} in this batch: ${counts}; ${fixRows.length} corrected fields in ${fixIds.length} entries). Wrote ${outArg} and the test fixture.`);
