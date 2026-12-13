@@ -1,8 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base page="review" title="Ôn tập" noindex>
-  <div class="pagehead"><p class="eyebrow">Thẻ ghi nhớ</p><h1 class="display">Ôn tập</h1><p>Mặt trước là nghĩa tiếng Việt. Nghĩ xem tiếng Anh nói thế nào, lật thẻ, rồi chọn “Nhớ rồi” hoặc “Chưa nhớ”. Câu nào nhớ rồi sẽ quay lại sau vài ngày, câu chưa nhớ quay lại ngay.</p></div>
-  <div id="review"><div class="skel"><div class="skel-ln w60"></div><div class="skel-box"></div></div></div>
+<Base page="review" title="Ôn tập" noindex crumbs={[{ label: "Ôn tập" }]}>
+  <h1 class="sr-only">Ôn tập</h1>
+  <div id="review" class="rv"><div class="skel"><div class="skel-ln w60"></div><div class="skel-box"></div></div></div>
   <noscript><p class="notice">Ôn tập cần bật JavaScript.</p></noscript>
 </Base>

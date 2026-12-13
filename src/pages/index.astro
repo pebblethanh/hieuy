@@ -1,11 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { CATS, PH, byCat, catUrl } from "../lib/content.js";
-import { hoi, row, SPK, entryUrl, todayIdx, suggestions } from "../lib/views.js";
-import { num } from "../lib/text.js";
+import Lookup from "../components/Lookup.astro";
+import { PH } from "../lib/content.js";
+import { suggestions } from "../lib/views.js";
 
-// Built once; the browser swaps in the right "today" if the day has changed since the build.
-const today = PH[todayIdx(PH.length)];
 const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
   "@context": "https://schema.org",
@@ -16,42 +14,7 @@ const jsonLd = {
   potentialAction: { "@type": "SearchAction", target: site + "/?q={search_term_string}", "query-input": "required name=search_term_string" },
 };
 ---
-<Base page="home" jsonLd={jsonLd}>
+<Base page="home" jsonLd={jsonLd} crumbs={[{ label: "Tra cứu" }]}>
   <script is:inline slot="head" src="/legacy.js"></script>
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Từ điển câu nói · Anh – Việt</p>
-      <h1 class="display">Nói điều bạn muốn, theo cách <mark>người ta vẫn nói.</mark></h1>
-      <p class="lede">Tra bằng tiếng Việt, kể cả không dấu. Mỗi câu có nghĩa, lúc dùng và ví dụ thật để bạn nói ngay.</p>
-      <form class="search" role="search" action="/" method="get">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bạn muốn nói gì? Ví dụ: không gấp đâu" aria-label="Tìm câu hoặc từ" aria-controls="results">
-      </form>
-      <div class="try">Thử: <button type="button" data-q="khong gap">không gấp</button><button type="button" data-q="cam on">cảm ơn</button><button type="button" data-q="dong y">đồng ý</button><button type="button" data-q="bat ngo">bất ngờ</button></div>
-    </div>
-    <aside class="today" id="today" aria-label="Câu hôm nay">
-      <div class="perch" set:html={hoi("wave")} />
-      <p class="eyebrow">Câu hôm nay<span data-today-date></span></p>
-      <a class="hw" href={entryUrl(today)} data-hw={today.id} data-hwid={today.id}>{today.en}</a>
-      <p class="mean">{today.vi}</p>
-      <blockquote>{today.ex[0][0]}<span>{today.ex[0][1]}</span></blockquote>
-      <div style="margin-top:16px"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button></div>
-    </aside>
-  </section>
-  <div id="results" aria-live="polite">
-    <div class="split" id="browse">
-      <section class="sec">
-        <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem tất cả</a></div>
-        <ol class="index one">
-          {CATS.map((c, i) => (
-            <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
-          ))}
-        </ol>
-      </section>
-      <section class="sec">
-        <div class="sec-h"><h2>Gợi ý hôm nay</h2></div>
-        <div class="rows" id="picks" set:html={suggestions(PH).map((p) => row(p)).join("")} />
-      </section>
-    </div>
-  </div>
+  <Lookup mode="home" list={suggestions(PH)} listTitle="Gợi ý hôm nay" />
 </Base>

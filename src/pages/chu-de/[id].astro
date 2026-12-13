@@ -1,17 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Lookup from "../../components/Lookup.astro";
 import { CATS, byCat } from "../../lib/content.js";
-import { row } from "../../lib/views.js";
-import { num } from "../../lib/text.js";
 
 export function getStaticPaths() {
-  return CATS.map((c, i) => ({ params: { id: c.id }, props: { c, i } }));
+  return CATS.map((c) => ({ params: { id: c.id }, props: { c } }));
 }
-const { c, i } = Astro.props;
+const { c } = Astro.props;
 const list = byCat(c.id);
 ---
-<Base page="cats" title={c.name} description={`${c.name}: ${list.length} câu tiếng Anh tự nhiên, như ${list.slice(0, 3).map((p) => `“${p.en}”`).join(", ")}…`}>
-  <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / {num(i)}</nav>
-  <div class="pagehead" style="padding-top:12px"><h1 class="display">{c.name}</h1><p>{list.length} mục</p></div>
-  <div class="rows" set:html={list.map((p) => row(p)).join("")} />
+<Base page="cat" title={c.name} description={`${c.name}: ${list.length} câu tiếng Anh tự nhiên, như ${list.slice(0, 3).map((p) => `“${p.en}”`).join(", ")}…`}
+  crumbs={[{ label: "Chủ đề", href: "/chu-de" }, { label: c.name }]} back="/chu-de" catId={c.id}>
+  <Lookup mode="cat" list={list} listTitle={c.name} listTag="h1" selected={list[0]} detailTag="h2" />
 </Base>

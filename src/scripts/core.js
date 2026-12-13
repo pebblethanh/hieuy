@@ -3,7 +3,8 @@ import { createStore } from "../lib/store.js";
 import { createRemote } from "../lib/remote.js";
 import { SUPABASE } from "../config.js";
 import { esc } from "../lib/text.js";
-import { hoi } from "../lib/views.js";
+import { hoi, crumbs } from "../lib/views.js";
+import { dayStr } from "../lib/srs.js";
 
 /* ---------- Supabase (loaded lazily so pages paint without it) ---------- */
 let sbPromise = null;
@@ -106,7 +107,7 @@ export function paintAcct() {
   if (!SUPABASE.url) { el.innerHTML = ""; return; }
   if (!authKnown) { el.innerHTML = ""; return; }
   if (!user) {
-    el.innerHTML = '<button type="button" class="btn sm" data-signin>Đăng nhập Google</button>';
+    el.innerHTML = '<button type="button" class="btn sm" data-signin><span>Đăng nhập<span class="wide-only"> Google</span></span></button>';
     return;
   }
   const md = user.user_metadata || {};
@@ -240,18 +241,26 @@ export function renderInto(el, html) {
   }
   el.innerHTML = html;
   if (sel) el.querySelector(sel)?.focus({ preventScroll: true });
-  reveal(el);
 }
 
-let io = null;
-export function reveal(root = document) {
-  const els = root.querySelectorAll("[data-reveal]:not(.show)");
-  if (!els.length) return;
-  if (reduce || !("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("show")); return; }
-  io ||= new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); }
-  }), { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
-  els.forEach((el) => io.observe(el));
+/** Top bar breadcrumbs, when the page changes what it shows without reloading. */
+export function setCrumbs(list) {
+  const el = document.getElementById("crumbs");
+  if (el) el.innerHTML = crumbs(list);
+}
+
+/** Cards due for review today (the badge on "Ôn tập"). */
+export function dueCount(s = store.state) {
+  const today = dayStr();
+  return Object.values(s.review || {}).filter((r) => r && r.d <= today).length;
+}
+function paintDue() {
+  const n = dueCount();
+  document.querySelectorAll("[data-due]").forEach((b) => {
+    b.hidden = !n;
+    b.textContent = n > 99 ? "99+" : String(n);
+    b.setAttribute("aria-label", `${n} thẻ đến hạn`);
+  });
 }
 
 /** Red dot on rows the visitor has saved. */
@@ -277,18 +286,27 @@ export function loadPhrases() {
 /* ---------- global wiring ---------- */
 export function initCore() {
   paintThemeBtn();
-  reveal();
   markSaved();
-  onState(() => markSaved());
+  paintDue();
+  onState(() => { markSaved(); paintDue(); });
   initAuth();
 
   document.addEventListener("click", (e) => {
     const t = e.target;
     if (acctOpen && !t.closest("#acct")) setAcctOpen(false);
+    const back = t.closest("a[data-back]");
+    if (back && !e.defaultPrevented) {
+      // Phones: go back to where the visitor came from when it was this site, else to the topic.
+      let same = false;
+      try { same = document.referrer && new URL(document.referrer).origin === location.origin; } catch { /* ignore */ }
+      if (same && history.length > 1) { e.preventDefault(); history.back(); }
+      return;
+    }
     const a = t.closest("a[data-hw]");
     if (a) {
+      if (e.defaultPrevented) return;   // shown in place by the lookup screen
       // Name the headword so the browser morphs it into the next page's title.
-      if (!document.querySelector(".entry")) {
+      if (!document.querySelector('.lookup[data-mode="entry"]')) {
         document.querySelectorAll("[data-hwid]").forEach((x) => (x.style.viewTransitionName = ""));
         const hw = a.querySelector("[data-hwid]") || (a.hasAttribute("data-hwid") ? a : null);
         if (hw) hw.style.viewTransitionName = "hw";
@@ -306,6 +324,12 @@ export function initCore() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && acctOpen) setAcctOpen(false, true);
+    // "/" searches from anywhere; pages with a search box handle it themselves.
+    if (e.key === "/" && !document.getElementById("q") && !e.metaKey && !e.ctrlKey && !e.altKey
+      && !(e.target.closest && e.target.closest("input,textarea,select,[contenteditable]"))) {
+      e.preventDefault();
+      location.assign("/?focus");
+    }
   });
   addEventListener("pageshow", (e) => {
     if (e.persisted) document.querySelectorAll("[data-hwid]").forEach((x) => (x.style.viewTransitionName = ""));

@@ -17,7 +17,7 @@
     if (!e.viewTransition) return;
     var id = null;
     try { id = sessionStorage.getItem("hieuy-hw"); } catch (_) {}
-    if (!id || document.querySelector(".entry")) return;
+    if (!id || document.querySelector('.lookup[data-mode="entry"]')) return;
     var el = document.querySelector('[data-hwid="' + id.replace(/["\\]/g, "") + '"]');
     if (!el) return;
     el.style.viewTransitionName = "hw";
