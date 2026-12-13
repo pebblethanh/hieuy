@@ -3,7 +3,8 @@
 //
 // A batch file exports
 //   topics: [[id, name, afterId], ...]   new topics, each placed after an existing (or new) one
-//   add:    { topicId: [entry, ...] }   new entries, same fields as supabase/content/everyday-a.mjs
+//   add:    { topicId: [entry, ...] }   new entries, same fields as supabase/content/everyday-a.mjs,
+//           plus s: the subtopic id from src/lib/subs.js
 //   fix:    { entryId: { field: value } }  corrections to entries already in the dictionary (same
 //           field names; also slug). Supabase only takes a correction where the field still holds
 //           the value this script saw, so an edit made by hand in the Table Editor is never overwritten.
@@ -18,6 +19,7 @@ import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { slugify, norm } from "../src/lib/text.js";
 import { validatePhrases } from "../src/lib/validate.js";
+import { isSub } from "../src/lib/subs.js";
 
 const [batchArg, outArg] = process.argv.slice(2);
 if (!batchArg || !outArg) {
@@ -79,6 +81,7 @@ for (const [cat, list] of Object.entries(add)) {
     if (!Array.isArray(x.alts) || x.alts.length < 2) problems.push(`${at}: give at least 2 Vietnamese alternatives.`);
     if (!Array.isArray(x.ex) || x.ex.length < 2) problems.push(`${at}: give 2 examples.`);
     if (!Array.isArray(x.sim) || x.sim.length < 1) problems.push(`${at}: give at least 1 similar phrase.`);
+    if (x.s != null && !isSub(cat, x.s)) problems.push(`${at}: "${x.s}" is not a subtopic of ${cat} (src/lib/subs.js).`);
     const old = enWhere.get(key);
     let e;
     if (old && ours.has(old.id) && old.c === cat) e = old; // added by an earlier run of this batch
@@ -94,14 +97,15 @@ for (const [cat, list] of Object.entries(add)) {
     Object.assign(e, { t: x.t, r: x.r });
     if (x.adv) e.adv = 1; else delete e.adv;
     Object.assign(e, { en: x.en, ipa: x.ipa, vi: x.vi, alts: x.alts, use: x.use, ex: x.ex, sim: x.sim });
+    if (x.s) e.s = x.s; else delete e.s;
     fresh.push(e);
   }
 }
 
 // ---- corrections to entries already in the dictionary
 const COL = { slug: "slug", t: "kind", r: "register", adv: "advanced", en: "en", ipa: "ipa", vi: "vi", alts: "vi_alts",
-  use: "use_note", ex: "examples", sim: "similar_phrases" };
-const colValue = (e, k) => (k === "adv" ? !!e.adv : k === "alts" ? e.alts || [] : e[k]);
+  use: "use_note", ex: "examples", sim: "similar_phrases", s: "sub" };
+const colValue = (e, k) => (k === "adv" ? !!e.adv : k === "alts" ? e.alts || [] : e[k] ?? null);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const fixRows = [];
 for (const [id, change] of Object.entries(fix)) {
@@ -121,6 +125,7 @@ for (const [id, change] of Object.entries(fix)) {
     if (k === "slug") {
       if (v !== slugify(v) || entries.some((x) => x !== e && x.slug === v)) { problems.push(`fix ${id}: bad or taken slug "${v}".`); continue; }
     }
+    if (k === "s" && !isSub(e.c, v)) { problems.push(`fix ${id}: "${v}" is not a subtopic of ${e.c}.`); continue; }
     if (k === "adv") { if (v) e.adv = 1; else delete e.adv; } else e[k] = v;
     fixRows.push({ id, col: COL[k], old, new: v });
   }
@@ -149,23 +154,24 @@ const rows = (list) => list.join(",\n  ");
 const counts = Object.entries(add).map(([c, l]) => `${c} +${l.length}`).join(", ");
 const payload = fresh.map((e) => ({
   id: e.id, slug: e.slug, category_id: e.c, kind: e.t, register: e.r, advanced: !!e.adv, en: e.en, ipa: e.ipa,
-  vi: e.vi, vi_alts: e.alts || [], use_note: e.use, examples: e.ex, similar_phrases: e.sim, sort: num(e) * 10,
+  vi: e.vi, vi_alts: e.alts || [], use_note: e.use, examples: e.ex, similar_phrases: e.sim, sort: num(e) * 10, sub: e.s || null,
 }));
 const b64of = (x) => Buffer.from(JSON.stringify(x), "utf8").toString("base64").match(/.{1,100}/g).join("\n");
 const b64 = b64of(payload);
 const fixIds = [...new Set(fixRows.map((r) => r.id))];
 // The value of a field as JSON, to compare with a correction's old and new values.
-const now = `case f.col ${Object.values(COL).map((c) => `when '${c}' then to_jsonb(e.${c})`).join(" ")} end`;
+const now = `case f.col ${Object.values(COL).map((c) => `when '${c}' then coalesce(to_jsonb(e.${c}), 'null')`).join(" ")} end`;
 const fixSql = !fixRows.length ? "" : `
 -- Corrections (${fixRows.length} fields in ${fixIds.length} entries). Each field changes only if it still
 -- holds the value this was written against, so your own edits in the Table Editor stay.
 drop table if exists hieuy_fix;
 create temp table hieuy_fix as
-select * from jsonb_to_recordset(convert_from(decode('
+-- A JSON null comes out of jsonb_to_recordset as SQL NULL; keep it as JSON 'null' so it compares.
+select id, col, coalesce(old, 'null') as old, coalesce(new, 'null') as new from jsonb_to_recordset(convert_from(decode('
 ${b64of(fixRows)}
 ', 'base64'), 'UTF8')::jsonb) as x(id text, col text, old jsonb, new jsonb);
-${["slug", "kind", "en", "ipa", "vi", "use_note"].map((c) => `
-update entries e set ${c} = f.new #>> '{}' from hieuy_fix f where f.id = e.id and f.col = '${c}' and to_jsonb(e.${c}) = f.old;`).join("")}
+${["slug", "kind", "en", "ipa", "vi", "use_note", "sub"].map((c) => `
+update entries e set ${c} = f.new #>> '{}' from hieuy_fix f where f.id = e.id and f.col = '${c}' and coalesce(to_jsonb(e.${c}), 'null') = f.old;`).join("")}
 update entries e set register = (f.new #>> '{}')::int from hieuy_fix f where f.id = e.id and f.col = 'register' and to_jsonb(e.register) = f.old;
 update entries e set advanced = (f.new #>> '{}')::boolean from hieuy_fix f where f.id = e.id and f.col = 'advanced' and to_jsonb(e.advanced) = f.old;
 update entries e set vi_alts = array(select jsonb_array_elements_text(f.new)) from hieuy_fix f where f.id = e.id and f.col = 'vi_alts' and to_jsonb(e.vi_alts) = f.old;
@@ -183,6 +189,9 @@ ${idLines}
 
 begin;
 
+-- Each entry's subtopic (see src/lib/subs.js); added December 2026, harmless to repeat.
+alter table entries add column if not exists sub text;
+
 -- One rebuild at the end instead of one per statement.
 alter table entries disable trigger user;
 alter table categories disable trigger user;
@@ -192,12 +201,12 @@ insert into categories (id, name, sort) values
   ${rows(order.map((c, i) => `(${q(c.id)}, ${q(c.name)}, ${i})`))}
 on conflict (id) do update set sort = excluded.sort;
 
-insert into entries (id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort)
-select id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort
+insert into entries (id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort, sub)
+select id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort, sub
 from jsonb_to_recordset(convert_from(decode('
 ${b64}
 ', 'base64'), 'UTF8')::jsonb) as x(id text, slug text, category_id text, kind text, register int, advanced boolean, en text, ipa text,
-  vi text, vi_alts text[], use_note text, examples jsonb, similar_phrases text[], sort int)
+  vi text, vi_alts text[], use_note text, examples jsonb, similar_phrases text[], sort int, sub text)
 on conflict (id) do nothing;
 ${fixSql}
 alter table entries enable trigger user;

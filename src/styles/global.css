@@ -611,3 +611,13 @@ html[data-scene="none"] .scene-off{display:none}
   .pvcard .mn,.pvlist .mn{display:none}
   .pvlist{padding-top:12px}
 }
+
+/* topic page: subtopics */
+.subjump{margin-top:2px}
+.subsec{scroll-margin-top:96px}
+.subsec + .subsec{margin-top:34px}
+.sub-h{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;padding-top:8px;border-top:3px solid var(--green);font-family:var(--disp);font-weight:800;font-stretch:85%;letter-spacing:-.02em;font-size:26px;color:var(--green)}
+.subsec:target .sub-h{border-top-color:var(--ochre)}
+.sub-h .ct{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+/* the phone header is two rows (~111px): land jump targets below it */
+@media (max-width:820px){.subsec,.pvcard,.pvlist li{scroll-margin-top:128px}}

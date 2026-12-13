@@ -94,6 +94,17 @@ Editor is kept; its last query reports how many corrections were applied. Batch 
 
     node scripts/content-add.mjs supabase/content/batch-4.mjs supabase/migrations/20261218_fill_topics_and_fixes.sql
 
+**Subtopics.** Each topic is split into 2 to 4 groups, listed in `src/lib/subs.js` (id and
+Vietnamese name, in display order). A phrase's group is its `s` field (column `sub` in
+Supabase). The topic page `/chu-de/<id>` shows every phrase under its group heading, with
+jump links (`#<sub>`); there are no numbered pages any more (`vercel.json` redirects the old
+`/chu-de/<id>/2` URLs). Give every new phrase an `s`; the generator rejects one that isn't in
+`subs.js`, and a phrase without one shows under "Khác". To move a phrase, use a fix:
+`{ "cafe-03": { s: "ban" } }`. To add a group, add it to `subs.js` first. Batch 5 (December
+2026) set the group of all 524 topic phrases and added 269 everyday phrases:
+
+    node scripts/content-add.mjs supabase/content/batch-5.mjs supabase/migrations/20261219_subtopics_and_more.sql
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 

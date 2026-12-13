@@ -1,9 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { PH, PV, PHRASES, catOf, byCat, catUrl, groupOf, verbUrl, PV_URL, PV_PAGE_MIN } from "../../lib/content.js";
-import { SPK, HEART, tags, entryUrl, paginate, breadcrumbLd } from "../../lib/views.js";
+import { SPK, HEART, tags, entryUrl, breadcrumbLd } from "../../lib/views.js";
 import { PV_CAT, pvParts, pvHtml, seenIn, SPLIT_NOTE, splitExample } from "../../lib/phrasal.js";
 import { num } from "../../lib/text.js";
+import { groupBySub } from "../../lib/subs.js";
 
 export function getStaticPaths() {
   return PH.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -13,7 +14,7 @@ const c = catOf(p.c);
 const isPv = p.c === PV_CAT;
 // A phrasal verb belongs to its verb's group; prev/next run through all phrasal verbs by verb.
 const g = isPv ? groupOf(p) : null;
-const list = isPv ? PV.slice().sort((a, b) => pvParts(a.en).verb.localeCompare(pvParts(b.en).verb) || PV.indexOf(a) - PV.indexOf(b)) : byCat(p.c);
+const list = isPv ? PV.slice().sort((a, b) => pvParts(a.en).verb.localeCompare(pvParts(b.en).verb) || PV.indexOf(a) - PV.indexOf(b)) : groupBySub(p.c, byCat(p.c)).flatMap((x) => x.items); // same order as the topic page
 const k = list.indexOf(p);
 const prev = list[(k - 1 + list.length) % list.length];
 const next = list[(k + 1) % list.length];
@@ -23,10 +24,10 @@ const RELATED = 6;
 const related = isPv
   ? g.items.filter((x) => x !== p)
   : Array.from({ length: Math.min(RELATED, list.length - 1) }, (_, j) => list[(k + 1 + j) % list.length]);
-// Link to the topic page this phrase is on.
-const first = paginate(list.length, 1);
-const topicPage = Math.floor(k / (first.end - first.start)) + 1;
-const topicHref = isPv ? verbUrl(g) : topicPage > 1 ? `${catUrl(c)}/${topicPage}` : catUrl(c);
+// The topic page, at this phrase's subtopic.
+const subs = isPv ? [] : groupBySub(p.c, byCat(p.c));
+const sub = subs.length > 1 ? subs.find((x) => x.items.includes(p)) : null;
+const topicHref = isPv ? verbUrl(g) : sub ? `${catUrl(c)}#${sub.id}` : catUrl(c);
 // Phrasal verbs: can the object split it, and where else the dictionary uses it.
 const split = isPv ? pvParts(p.en).split : "";
 const splitEx = isPv ? splitExample(p.en) : null;
@@ -54,7 +55,7 @@ const jsonLd = {
   description={`“${p.en}” nghĩa là “${p.vi}”${p.alts && p.alts.length ? ` (${p.alts.slice(0, 3).join(", ")})` : ""}. ${p.use} Ví dụ: ${p.ex[0][0]}`}>
   {isPv
     ? <nav class="crumb" aria-label="Vị trí"><a href={PV_URL}>Cụm động từ</a> / <a href={verbUrl(g)} lang="en">{g.verb}</a></nav>
-    : <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / <a href={catUrl(c)}>{c.name}</a></nav>}
+    : <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / <a href={catUrl(c)}>{c.name}</a>{sub && <> / <a href={topicHref}>{sub.name}</a></>}</nav>}
   <article class="entry" data-id={p.id}>
     <div class="top">
       <div class="tags" set:html={tags(p)} />

@@ -5,6 +5,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/chu-de/:id/:page(\\d+)", "destination": "/chu-de/:id", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",

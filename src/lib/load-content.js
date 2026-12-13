@@ -30,7 +30,18 @@ export function rowToEntry(r) {
   e.use = r.use_note;
   e.ex = r.examples || [];
   e.sim = r.similar_phrases || [];
+  if (r.sub) e.s = r.sub;
   return e;
+}
+
+async function entriesWith(sb, cols, extra, order) {
+  try {
+    return await all(sb, "entries", [cols, ...extra].join(","), order);
+  } catch (e) {
+    const missing = extra.find((c) => new RegExp(`\\b${c}\\b`).test(e.message));
+    if (!missing) throw e;
+    return entriesWith(sb, cols, extra.filter((c) => c !== missing), order);
+  }
 }
 
 /** For working offline: HIEUY_CONTENT_FILE=tests/fixtures/phrases.json npm run dev */
@@ -51,12 +62,9 @@ export async function loadContent({ url = process.env.SUPABASE_URL || SUPABASE.u
   const entOrder = [["sort", { ascending: true, nullsFirst: false }], ["id", { ascending: true }]];
   const [cats, ents] = await Promise.all([
     all(sb, "categories", "id,name,sort", [["sort", { ascending: true }], ["id", { ascending: true }]]),
-    // vi_alts (other Vietnamese ways to say it) arrived later: build without it until the
-    // migration that adds it has been run.
-    all(sb, "entries", cols + ",vi_alts", entOrder).catch((e) => {
-      if (/vi_alts/.test(e.message)) return all(sb, "entries", cols, entOrder);
-      throw e;
-    }),
+    // vi_alts (other Vietnamese ways to say it) and sub (the subtopic) arrived later: build
+    // without whichever the database doesn't have yet, until the migration adding it has run.
+    entriesWith(sb, cols, ["vi_alts", "sub"], entOrder),
   ]);
   const order = new Map(cats.map((c, i) => [c.id, i]));
   const data = {
