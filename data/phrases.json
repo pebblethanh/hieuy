@@ -1,0 +1,2368 @@
+{
+ "categories": [
+  {
+   "id": "chao",
+   "name": "Chào hỏi, làm quen"
+  },
+  {
+   "id": "camon",
+   "name": "Cảm ơn, xin lỗi"
+  },
+  {
+   "id": "dongy",
+   "name": "Đồng ý, từ chối"
+  },
+  {
+   "id": "cafe",
+   "name": "Quán cà phê, ăn uống"
+  },
+  {
+   "id": "congso",
+   "name": "Công sở hằng ngày"
+  },
+  {
+   "id": "hop",
+   "name": "Họp, thảo luận"
+  },
+  {
+   "id": "nhan",
+   "name": "Nhắn tin, chat"
+  },
+  {
+   "id": "khen",
+   "name": "Khen, nhận lời khen"
+  },
+  {
+   "id": "camxuc",
+   "name": "Cảm xúc, phản ứng"
+  },
+  {
+   "id": "phongvan",
+   "name": "Phỏng vấn, podcast"
+  }
+ ],
+ "entries": [
+  {
+   "id": "chao-01",
+   "c": "chao",
+   "t": "c",
+   "r": 1,
+   "en": "How's it going?",
+   "vi": "Dạo này thế nào?",
+   "use": "Lời chào hỏi thăm chung. Người nghe thường chỉ đáp ngắn: Good, you?",
+   "ex": [
+    [
+     "Hey Minh, how's it going?",
+     "Chào Minh, dạo này thế nào?"
+    ],
+    [
+     "How's it going with the new job?",
+     "Công việc mới thế nào rồi?"
+    ]
+   ],
+   "sim": [
+    "What's up?",
+    "How've you been?"
+   ]
+  },
+  {
+   "id": "chao-02",
+   "c": "chao",
+   "t": "c",
+   "r": 1,
+   "en": "Long time no see!",
+   "vi": "Lâu rồi không gặp!",
+   "use": "Gặp lại người quen sau một thời gian dài.",
+   "ex": [
+    [
+     "Long time no see! You look great.",
+     "Lâu rồi không gặp! Trông bạn khỏe lắm."
+    ],
+    [
+     "Wow, long time no see. How was Da Nang?",
+     "Ồ, lâu quá không gặp. Đà Nẵng thế nào?"
+    ]
+   ],
+   "sim": [
+    "It's been ages!",
+    "Good to see you again."
+   ]
+  },
+  {
+   "id": "chao-03",
+   "c": "chao",
+   "t": "c",
+   "r": 2,
+   "en": "Nice to finally meet you.",
+   "vi": "Rất vui cuối cùng cũng được gặp bạn.",
+   "use": "Khi đã nghe tên hoặc nói chuyện online trước khi gặp mặt.",
+   "ex": [
+    [
+     "Nice to finally meet you. I've heard so much about you.",
+     "Rất vui được gặp bạn. Tôi nghe nói về bạn nhiều rồi."
+    ],
+    [
+     "Nice to finally meet you in person after all those calls.",
+     "Vui quá, cuối cùng cũng gặp trực tiếp sau ngần ấy cuộc gọi."
+    ]
+   ],
+   "sim": [
+    "Great to put a face to the name.",
+    "I've heard a lot about you."
+   ]
+  },
+  {
+   "id": "chao-04",
+   "c": "chao",
+   "t": "c",
+   "r": 2,
+   "en": "What do you do?",
+   "vi": "Bạn làm nghề gì?",
+   "use": "Hỏi công việc khi mới quen. Tránh hỏi quá sớm trong buổi gặp trang trọng, dễ bị coi là sỗ sàng.",
+   "ex": [
+    [
+     "So, what do you do?",
+     "Vậy bạn làm nghề gì?"
+    ],
+    [
+     "What do you do for a living these days?",
+     "Dạo này bạn làm nghề gì để sống?"
+    ]
+   ],
+   "sim": [
+    "What field are you in?",
+    "What brings you here?"
+   ]
+  },
+  {
+   "id": "chao-05",
+   "c": "chao",
+   "t": "c",
+   "r": 2,
+   "en": "I don't think we've met.",
+   "vi": "Hình như mình chưa gặp nhau.",
+   "use": "Tự giới thiệu lịch sự với người lạ trong một nhóm.",
+   "ex": [
+    [
+     "Hi, I don't think we've met. I'm Lan.",
+     "Chào, hình như mình chưa gặp nhau. Mình là Lan."
+    ],
+    [
+     "I don't think we've met — are you new here?",
+     "Mình chưa gặp nhau nhỉ, bạn mới đến à?"
+    ]
+   ],
+   "sim": [
+    "I don't believe we've been introduced.",
+    "Have we met before?"
+   ]
+  },
+  {
+   "id": "chao-06",
+   "c": "chao",
+   "t": "c",
+   "r": 1,
+   "en": "Small world!",
+   "vi": "Đúng là trái đất tròn!",
+   "use": "Ngạc nhiên khi phát hiện một điểm chung bất ngờ với người mới quen.",
+   "ex": [
+    [
+     "You used to live in Hue too? Small world!",
+     "Bạn cũng từng sống ở Huế à? Đúng là trái đất tròn!"
+    ],
+    [
+     "Small world, my sister knows your roommate.",
+     "Trái đất tròn thật, chị tôi quen bạn cùng phòng của bạn."
+    ]
+   ],
+   "sim": [
+    "What a coincidence!",
+    "No way, really?"
+   ]
+  },
+  {
+   "id": "chao-07",
+   "c": "chao",
+   "t": "c",
+   "r": 1,
+   "en": "Catch you later.",
+   "vi": "Lát gặp lại nhé.",
+   "use": "Chào tạm biệt thân mật, ngụ ý sẽ sớm gặp lại.",
+   "ex": [
+    [
+     "I gotta run, catch you later.",
+     "Mình phải đi rồi, lát gặp lại nhé."
+    ],
+    [
+     "Catch you later, same time tomorrow?",
+     "Hẹn gặp lại, mai cùng giờ nhé?"
+    ]
+   ],
+   "sim": [
+    "See you around.",
+    "Later!"
+   ]
+  },
+  {
+   "id": "chao-08",
+   "c": "chao",
+   "t": "c",
+   "r": 2,
+   "en": "How do you two know each other?",
+   "vi": "Hai bạn quen nhau thế nào vậy?",
+   "use": "Hỏi khi thấy hai người quen biết nhau mà bạn chưa rõ mối liên hệ.",
+   "ex": [
+    [
+     "How do you two know each other?",
+     "Hai bạn quen nhau kiểu gì vậy?"
+    ],
+    [
+     "Wait, how do you two know each other? From college?",
+     "Khoan, hai bạn quen nhau từ đâu? Hồi đại học à?"
+    ]
+   ],
+   "sim": [
+    "What's the story with you two?",
+    "How did you guys meet?"
+   ]
+  },
+  {
+   "id": "chao-09",
+   "c": "chao",
+   "t": "c",
+   "r": 1,
+   "en": "Take care!",
+   "vi": "Giữ gìn sức khỏe nhé!",
+   "use": "Lời chào tạm biệt ấm áp, dùng được với hầu hết mọi người.",
+   "ex": [
+    [
+     "Take care, and say hi to your family for me.",
+     "Giữ gìn sức khỏe nhé, gửi lời hỏi thăm gia đình bạn giúp mình."
+    ],
+    [
+     "Alright, take care! Text me when you land.",
+     "Thôi, giữ sức khỏe nhé! Hạ cánh thì nhắn mình."
+    ]
+   ],
+   "sim": [
+    "Look after yourself.",
+    "Take it easy."
+   ]
+  },
+  {
+   "id": "chao-10",
+   "c": "chao",
+   "t": "c",
+   "r": 2,
+   "adv": 1,
+   "en": "I've heard so much about you.",
+   "vi": "Tôi nghe kể về bạn nhiều lắm rồi.",
+   "use": "Nói khi gặp ai mà bạn bè chung đã nhắc tới trước đó.",
+   "ex": [
+    [
+     "I've heard so much about you, all good things.",
+     "Tôi nghe kể về bạn nhiều, toàn chuyện tốt thôi."
+    ],
+    [
+     "So you're Minh! I've heard so much about you.",
+     "Vậy ra bạn là Minh! Nghe kể về bạn nhiều lắm rồi."
+    ]
+   ],
+   "sim": [
+    "Your reputation precedes you.",
+    "Finally, a face to the name."
+   ]
+  },
+  {
+   "id": "camon-01",
+   "c": "camon",
+   "t": "c",
+   "r": 1,
+   "en": "You're a lifesaver.",
+   "vi": "Bạn đúng là cứu tinh.",
+   "use": "Cảm ơn ai vừa giúp bạn một việc gấp.",
+   "ex": [
+    [
+     "You fixed it before the demo? You're a lifesaver.",
+     "Bạn sửa kịp trước buổi demo à? Đúng là cứu tinh."
+    ],
+    [
+     "Thanks for covering my shift. You're a lifesaver.",
+     "Cảm ơn đã làm thay ca cho tôi. Cứu tôi một phen."
+    ]
+   ],
+   "sim": [
+    "I owe you one.",
+    "You saved me."
+   ]
+  },
+  {
+   "id": "camon-02",
+   "c": "camon",
+   "t": "c",
+   "r": 1,
+   "en": "No worries.",
+   "vi": "Không sao đâu.",
+   "use": "Đáp lại lời cảm ơn hoặc một lời xin lỗi nhỏ.",
+   "ex": [
+    [
+     "Sorry I'm late! — No worries, we just started.",
+     "Xin lỗi tôi đến muộn! — Không sao, bọn mình vừa bắt đầu."
+    ],
+    [
+     "Thanks for the ride. — No worries.",
+     "Cảm ơn đã chở tôi. — Không có gì."
+    ]
+   ],
+   "sim": [
+    "Anytime.",
+    "Don't mention it."
+   ]
+  },
+  {
+   "id": "camon-03",
+   "c": "camon",
+   "t": "c",
+   "r": 1,
+   "en": "My bad.",
+   "vi": "Lỗi của tôi.",
+   "use": "Nhận một lỗi nhỏ với bạn bè, đồng nghiệp. Lỗi lớn hoặc với sếp thì nói I'm sorry.",
+   "ex": [
+    [
+     "My bad, I sent you the wrong file.",
+     "Lỗi tôi, tôi gửi nhầm file cho bạn."
+    ],
+    [
+     "Oh, my bad. I thought the meeting was at three.",
+     "Ôi, lỗi tôi. Tôi tưởng họp lúc ba giờ."
+    ]
+   ],
+   "sim": [
+    "That's on me.",
+    "Sorry about that."
+   ]
+  },
+  {
+   "id": "camon-04",
+   "c": "camon",
+   "t": "c",
+   "r": 2,
+   "en": "I really appreciate it.",
+   "vi": "Tôi thực sự rất biết ơn.",
+   "use": "Cảm ơn chân thành, trang trọng hơn thanks một chút.",
+   "ex": [
+    [
+     "Thanks for staying late to help. I really appreciate it.",
+     "Cảm ơn bạn đã ở lại trễ để giúp. Tôi thực sự biết ơn."
+    ],
+    [
+     "I really appreciate you making time for this.",
+     "Tôi rất biết ơn vì bạn đã dành thời gian cho việc này."
+    ]
+   ],
+   "sim": [
+    "That means a lot to me.",
+    "I'm grateful."
+   ]
+  },
+  {
+   "id": "camon-05",
+   "c": "camon",
+   "t": "c",
+   "r": 3,
+   "en": "I'm so sorry about that.",
+   "vi": "Tôi thành thật xin lỗi về chuyện đó.",
+   "use": "Xin lỗi trang trọng cho một lỗi rõ ràng, thường kèm cách khắc phục.",
+   "ex": [
+    [
+     "I'm so sorry about that — I'll resend the invoice right away.",
+     "Tôi thành thật xin lỗi, tôi sẽ gửi lại hóa đơn ngay."
+    ],
+    [
+     "I'm so sorry about the mix-up earlier.",
+     "Tôi thật sự xin lỗi về sự nhầm lẫn lúc nãy."
+    ]
+   ],
+   "sim": [
+    "Please accept my apologies.",
+    "That's entirely my fault."
+   ]
+  },
+  {
+   "id": "camon-06",
+   "c": "camon",
+   "t": "c",
+   "r": 1,
+   "en": "Thanks a bunch.",
+   "vi": "Cảm ơn nhiều nha.",
+   "use": "Cảm ơn thân mật, thường dùng với bạn bè.",
+   "ex": [
+    [
+     "You found my keys? Thanks a bunch!",
+     "Bạn tìm thấy chìa khóa của mình à? Cảm ơn nhiều nha!"
+    ],
+    [
+     "Thanks a bunch for the ride home.",
+     "Cảm ơn nhiều vì đã chở mình về."
+    ]
+   ],
+   "sim": [
+    "Thanks a ton.",
+    "Appreciate it."
+   ]
+  },
+  {
+   "id": "camon-07",
+   "c": "camon",
+   "t": "c",
+   "r": 2,
+   "adv": 1,
+   "en": "I can't thank you enough.",
+   "vi": "Tôi không biết cảm ơn bạn thế nào cho đủ.",
+   "use": "Cảm ơn sâu sắc cho một việc giúp đỡ lớn.",
+   "ex": [
+    [
+     "You helped me through the hardest year. I can't thank you enough.",
+     "Bạn đã giúp tôi qua năm khó khăn nhất. Tôi không biết cảm ơn sao cho đủ."
+    ],
+    [
+     "I can't thank you enough for recommending me.",
+     "Tôi vô cùng biết ơn vì bạn đã giới thiệu tôi."
+    ]
+   ],
+   "sim": [
+    "Words can't express my gratitude.",
+    "I owe you big time."
+   ]
+  },
+  {
+   "id": "camon-08",
+   "c": "camon",
+   "t": "c",
+   "r": 2,
+   "en": "It won't happen again.",
+   "vi": "Việc này sẽ không lặp lại nữa.",
+   "use": "Nhận lỗi và cam kết sửa, thường dùng ở công sở.",
+   "ex": [
+    [
+     "Sorry for the delay, it won't happen again.",
+     "Xin lỗi vì sự chậm trễ, việc này sẽ không lặp lại."
+    ],
+    [
+     "I missed that step. It won't happen again.",
+     "Tôi đã bỏ sót bước đó. Sẽ không tái diễn đâu."
+    ]
+   ],
+   "sim": [
+    "I'll make sure of it.",
+    "Noted, I'll be more careful."
+   ]
+  },
+  {
+   "id": "camon-09",
+   "c": "camon",
+   "t": "c",
+   "r": 1,
+   "en": "No harm done.",
+   "vi": "Không sao, chẳng ảnh hưởng gì đâu.",
+   "use": "Trấn an ai đó sau một lỗi nhỏ không gây hậu quả.",
+   "ex": [
+    [
+     "I almost sent that to the wrong group — no harm done though.",
+     "Suýt nữa mình gửi nhầm nhóm, may mà không sao."
+    ],
+    [
+     "No harm done, we caught it in time.",
+     "Không sao cả, mình phát hiện kịp mà."
+    ]
+   ],
+   "sim": [
+    "All good.",
+    "Nothing to worry about."
+   ]
+  },
+  {
+   "id": "camon-10",
+   "c": "camon",
+   "t": "c",
+   "r": 3,
+   "en": "I appreciate you taking the time.",
+   "vi": "Cảm ơn bạn đã dành thời gian.",
+   "use": "Cảm ơn trang trọng khi kết thúc một cuộc gặp, phỏng vấn, hay cuộc gọi.",
+   "ex": [
+    [
+     "I appreciate you taking the time to meet with me today.",
+     "Cảm ơn bạn đã dành thời gian gặp tôi hôm nay."
+    ],
+    [
+     "I know you're busy, so I appreciate you taking the time.",
+     "Tôi biết bạn bận, nên rất cảm ơn vì bạn đã dành thời gian."
+    ]
+   ],
+   "sim": [
+    "Thank you for your time.",
+    "I know this took time out of your day."
+   ]
+  },
+  {
+   "id": "dongy-01",
+   "c": "dongy",
+   "t": "c",
+   "r": 1,
+   "en": "Works for me.",
+   "vi": "Với tôi thì được.",
+   "use": "Đồng ý với một đề xuất về giờ giấc hay kế hoạch.",
+   "ex": [
+    [
+     "How about Friday at ten? — Works for me.",
+     "Thứ Sáu lúc mười giờ nhé? — Tôi được."
+    ],
+    [
+     "We can split the bill. — Works for me.",
+     "Mình chia tiền nhé. — Được thôi."
+    ]
+   ],
+   "sim": [
+    "Sounds good.",
+    "I'm fine with that."
+   ]
+  },
+  {
+   "id": "dongy-02",
+   "c": "dongy",
+   "t": "c",
+   "r": 1,
+   "en": "I'll pass.",
+   "vi": "Thôi, tôi không tham gia đâu.",
+   "use": "Từ chối một lời mời hay đề nghị một cách nhẹ nhàng.",
+   "ex": [
+    [
+     "Drinks after work? — I'll pass tonight, I'm beat.",
+     "Đi uống sau giờ làm không? — Tối nay tôi thôi, mệt quá."
+    ],
+    [
+     "I'll pass on dessert, thanks.",
+     "Tôi không ăn tráng miệng đâu, cảm ơn."
+    ]
+   ],
+   "sim": [
+    "Maybe next time.",
+    "I'll sit this one out."
+   ]
+  },
+  {
+   "id": "dongy-03",
+   "c": "dongy",
+   "t": "c",
+   "r": 2,
+   "en": "Fair point.",
+   "vi": "Cũng có lý.",
+   "use": "Công nhận ý của người khác, kể cả khi đang tranh luận.",
+   "ex": [
+    [
+     "Fair point. We don't have the budget for that yet.",
+     "Cũng có lý. Mình chưa có ngân sách cho việc đó."
+    ],
+    [
+     "That's a fair point. Let's test it first.",
+     "Ý đó hợp lý. Thử trước đã."
+    ]
+   ],
+   "sim": [
+    "Good point.",
+    "That makes sense."
+   ]
+  },
+  {
+   "id": "dongy-04",
+   "c": "dongy",
+   "t": "c",
+   "r": 1,
+   "en": "I'm in.",
+   "vi": "Mình tham gia.",
+   "use": "Đồng ý tham gia một kế hoạch hay lời mời.",
+   "ex": [
+    [
+     "We're grabbing lunch at noon. — I'm in.",
+     "Bọn mình ăn trưa lúc 12h. — Mình tham gia."
+    ],
+    [
+     "Road trip this weekend? I'm in!",
+     "Đi phượt cuối tuần này không? Mình tham gia!"
+    ]
+   ],
+   "sim": [
+    "Count me in.",
+    "Sounds fun, let's do it."
+   ]
+  },
+  {
+   "id": "dongy-05",
+   "c": "dongy",
+   "t": "c",
+   "r": 1,
+   "en": "Count me out.",
+   "vi": "Đừng tính mình vào nhé.",
+   "use": "Từ chối không tham gia một kế hoạch, rõ ràng nhưng không gay gắt.",
+   "ex": [
+    [
+     "Karaoke at midnight? Count me out.",
+     "Hát karaoke lúc nửa đêm à? Đừng tính mình vào."
+    ],
+    [
+     "If it involves public speaking, count me out.",
+     "Nếu phải nói trước đám đông thì thôi, đừng tính mình."
+    ]
+   ],
+   "sim": [
+    "I'll have to sit this one out.",
+    "Not for me, thanks."
+   ]
+  },
+  {
+   "id": "dongy-06",
+   "c": "dongy",
+   "t": "c",
+   "r": 2,
+   "adv": 1,
+   "en": "That's a deal-breaker for me.",
+   "vi": "Cái đó thì mình chịu, không thỏa thuận được.",
+   "use": "Nói khi một điều kiện khiến bạn không thể đồng ý, dù phần còn lại ổn.",
+   "ex": [
+    [
+     "No remote work at all? That's a deal-breaker for me.",
+     "Không được làm từ xa chút nào à? Vậy thì mình chịu."
+    ],
+    [
+     "The salary's fine, but the hours are a deal-breaker.",
+     "Lương thì ổn, nhưng giờ giấc là điều mình không thể chấp nhận."
+    ]
+   ],
+   "sim": [
+    "I can't get past that.",
+    "That changes everything for me."
+   ]
+  },
+  {
+   "id": "dongy-07",
+   "c": "dongy",
+   "t": "c",
+   "r": 2,
+   "en": "I'd rather not.",
+   "vi": "Mình không muốn lắm.",
+   "use": "Từ chối lịch sự, thường khi được hỏi trực tiếp có muốn làm gì không.",
+   "ex": [
+    [
+     "Want to go first? — I'd rather not, you go ahead.",
+     "Bạn muốn làm trước không? — Mình không muốn lắm, bạn làm trước đi."
+    ],
+    [
+     "I'd rather not talk about it right now.",
+     "Mình không muốn nói về chuyện đó lúc này."
+    ]
+   ],
+   "sim": [
+    "I'll pass, if that's okay.",
+    "Not really, no."
+   ]
+  },
+  {
+   "id": "dongy-08",
+   "c": "dongy",
+   "t": "c",
+   "r": 1,
+   "en": "Deal.",
+   "vi": "Đồng ý, chốt vậy nhé.",
+   "use": "Chốt một thỏa thuận hay trao đổi ngắn gọn.",
+   "ex": [
+    [
+     "You cook, I'll do the dishes. — Deal.",
+     "Bạn nấu, mình rửa chén. — Chốt vậy."
+    ],
+    [
+     "I'll drive there if you drive back. Deal?",
+     "Mình lái đi nếu bạn lái về. Được không?"
+    ]
+   ],
+   "sim": [
+    "You've got a deal.",
+    "Sounds fair."
+   ]
+  },
+  {
+   "id": "dongy-09",
+   "c": "dongy",
+   "t": "c",
+   "r": 2,
+   "adv": 1,
+   "en": "I'm on the fence about it.",
+   "vi": "Mình vẫn còn phân vân chưa quyết được.",
+   "use": "Chưa nghiêng hẳn về bên nào, đang cân nhắc.",
+   "ex": [
+    [
+     "Should we move offices? I'm still on the fence.",
+     "Có nên chuyển văn phòng không? Mình vẫn còn phân vân."
+    ],
+    [
+     "I was on the fence, but the reviews convinced me.",
+     "Mình còn đang lưỡng lự, nhưng mấy bài đánh giá đã thuyết phục mình."
+    ]
+   ],
+   "sim": [
+    "I'm torn.",
+    "I haven't made up my mind."
+   ]
+  },
+  {
+   "id": "dongy-10",
+   "c": "dongy",
+   "t": "c",
+   "r": 2,
+   "en": "Let's agree to disagree.",
+   "vi": "Thôi mình mỗi người giữ ý kiến riêng vậy.",
+   "use": "Kết thúc một cuộc tranh luận không đi đến thống nhất, giữ hòa khí.",
+   "ex": [
+    [
+     "I don't think we'll see eye to eye on this. Let's agree to disagree.",
+     "Chắc mình không thống nhất được chuyện này đâu. Thôi mỗi người giữ ý riêng vậy."
+    ],
+    [
+     "Let's just agree to disagree and move on.",
+     "Thôi mình giữ ý kiến riêng rồi qua chuyện khác nhé."
+    ]
+   ],
+   "sim": [
+    "We'll have to disagree on that one.",
+    "Let's leave it there."
+   ]
+  },
+  {
+   "id": "cafe-01",
+   "c": "cafe",
+   "t": "c",
+   "r": 2,
+   "en": "Could I get…?",
+   "vi": "Cho tôi…",
+   "use": "Gọi món lịch sự ở quầy.",
+   "ex": [
+    [
+     "Could I get an iced latte, please?",
+     "Cho tôi một latte đá."
+    ],
+    [
+     "Could I get that with less sugar?",
+     "Cho tôi ít đường hơn được không?"
+    ]
+   ],
+   "sim": [
+    "I'll have…",
+    "Can I grab…?"
+   ]
+  },
+  {
+   "id": "cafe-02",
+   "c": "cafe",
+   "t": "c",
+   "r": 2,
+   "en": "For here or to go?",
+   "vi": "Dùng ở đây hay mang đi?",
+   "use": "Nhân viên hay hỏi câu này. Bạn đáp For here hoặc To go.",
+   "ex": [
+    [
+     "For here or to go? — To go, please.",
+     "Dùng ở đây hay mang đi? — Mang đi ạ."
+    ],
+    [
+     "Is that for here or to go?",
+     "Anh dùng ở đây hay mang về?"
+    ]
+   ],
+   "sim": [
+    "Eat in or take away? (Anh)",
+    "Takeaway?"
+   ]
+  },
+  {
+   "id": "cafe-03",
+   "c": "cafe",
+   "t": "c",
+   "r": 2,
+   "en": "Could we get the check?",
+   "vi": "Cho chúng tôi thanh toán.",
+   "use": "Gọi tính tiền ở nhà hàng. Người Anh thường nói the bill.",
+   "ex": [
+    [
+     "Excuse me, could we get the check?",
+     "Anh ơi, cho bọn tôi thanh toán."
+    ],
+    [
+     "Could we get the check? We're in a bit of a rush.",
+     "Tính tiền giúp tôi với, chúng tôi hơi vội."
+    ]
+   ],
+   "sim": [
+    "Can we get the bill?",
+    "We're ready to pay."
+   ]
+  },
+  {
+   "id": "cafe-04",
+   "c": "cafe",
+   "t": "c",
+   "r": 2,
+   "en": "Is it very spicy?",
+   "vi": "Món này có cay lắm không?",
+   "use": "Hỏi trước khi gọi món lạ.",
+   "ex": [
+    [
+     "Is it very spicy? I can't handle too much heat.",
+     "Món này cay lắm không? Mình không ăn cay được nhiều."
+    ],
+    [
+     "Is this dish very spicy, or can you make it mild?",
+     "Món này cay lắm không, hay làm bớt cay được không?"
+    ]
+   ],
+   "sim": [
+    "How spicy is this?",
+    "Can you make it mild?"
+   ]
+  },
+  {
+   "id": "cafe-05",
+   "c": "cafe",
+   "t": "c",
+   "r": 2,
+   "en": "Could I get a refill?",
+   "vi": "Cho tôi thêm nước được không?",
+   "use": "Xin rót thêm nước lọc hay cà phê ở quán.",
+   "ex": [
+    [
+     "Could I get a refill on water, please?",
+     "Cho tôi thêm nước lọc được không ạ?"
+    ],
+    [
+     "Excuse me, could I get a refill?",
+     "Xin lỗi, cho tôi thêm một ly nữa được không?"
+    ]
+   ],
+   "sim": [
+    "Can I get more water?",
+    "One more, please."
+   ]
+  },
+  {
+   "id": "cafe-06",
+   "c": "cafe",
+   "t": "c",
+   "r": 1,
+   "en": "I'm starving.",
+   "vi": "Mình đói meo rồi.",
+   "use": "Nói rất đói, thân mật, hơi phóng đại.",
+   "ex": [
+    [
+     "Let's eat now, I'm starving.",
+     "Ăn ngay đi, mình đói meo rồi."
+    ],
+    [
+     "I skipped breakfast and now I'm starving.",
+     "Mình bỏ bữa sáng nên giờ đói meo."
+    ]
+   ],
+   "sim": [
+    "I could eat a horse.",
+    "I'm so hungry."
+   ]
+  },
+  {
+   "id": "cafe-07",
+   "c": "cafe",
+   "t": "c",
+   "r": 1,
+   "en": "This one's on me.",
+   "vi": "Lần này để mình trả.",
+   "use": "Chủ động mời trả tiền cho cả nhóm hay một người.",
+   "ex": [
+    [
+     "This one's on me, you got lunch last time.",
+     "Lần này để mình trả, lần trước bạn mời ăn trưa rồi."
+    ],
+    [
+     "Don't worry about it, this one's on me.",
+     "Đừng lo, lần này mình trả."
+    ]
+   ],
+   "sim": [
+    "I've got this.",
+    "My treat."
+   ]
+  },
+  {
+   "id": "cafe-08",
+   "c": "cafe",
+   "t": "c",
+   "r": 1,
+   "en": "Let's split it.",
+   "vi": "Mình chia đôi đi.",
+   "use": "Đề nghị chia tiền hoặc chia món ăn.",
+   "ex": [
+    [
+     "The pizza's huge, let's split it.",
+     "Bánh pizza to quá, mình chia đôi đi."
+    ],
+    [
+     "Let's just split the bill evenly.",
+     "Mình chia đều hóa đơn luôn đi."
+    ]
+   ],
+   "sim": [
+    "Let's go halves.",
+    "We can split the bill."
+   ]
+  },
+  {
+   "id": "cafe-09",
+   "c": "cafe",
+   "t": "c",
+   "r": 2,
+   "en": "Table for two, please.",
+   "vi": "Cho tôi bàn hai người.",
+   "use": "Xin bàn khi vừa bước vào nhà hàng.",
+   "ex": [
+    [
+     "Hi, table for two, please.",
+     "Chào, cho tôi bàn hai người ạ."
+    ],
+    [
+     "Do you have a table for two available now?",
+     "Giờ có bàn trống cho hai người không ạ?"
+    ]
+   ],
+   "sim": [
+    "Do you have a table for two?",
+    "Two, please."
+   ]
+  },
+  {
+   "id": "cafe-10",
+   "c": "cafe",
+   "t": "w",
+   "r": 2,
+   "en": "to-go",
+   "ipa": "/təˈɡoʊ/",
+   "vi": "mang đi",
+   "use": "Tính từ/trạng từ chỉ đồ ăn mua mang đi, phổ biến ở Mỹ (Anh hay dùng takeaway).",
+   "ex": [
+    [
+     "Can I get this to-go?",
+     "Cho tôi món này mang đi được không?"
+    ],
+    [
+     "I'll just grab a to-go coffee.",
+     "Mình lấy một ly cà phê mang đi thôi."
+    ]
+   ],
+   "sim": [
+    "takeaway (Anh)",
+    "carry-out"
+   ]
+  },
+  {
+   "id": "congso-01",
+   "c": "congso",
+   "t": "c",
+   "r": 1,
+   "en": "Got a sec?",
+   "vi": "Rảnh chút không?",
+   "use": "Mở lời trước khi hỏi hay nhờ đồng nghiệp.",
+   "ex": [
+    [
+     "Got a sec? I want to show you something.",
+     "Rảnh chút không? Tôi muốn cho bạn xem cái này."
+    ],
+    [
+     "Hey, got a sec to look at this email?",
+     "Này, xem giúp tôi email này một chút được không?"
+    ]
+   ],
+   "sim": [
+    "Do you have a minute?",
+    "Is now a good time?"
+   ]
+  },
+  {
+   "id": "congso-02",
+   "c": "congso",
+   "t": "c",
+   "r": 2,
+   "en": "Let me get back to you.",
+   "vi": "Để tôi xem lại rồi báo bạn sau.",
+   "use": "Khi chưa có câu trả lời ngay. Nói xong thì nhớ báo lại.",
+   "ex": [
+    [
+     "I'm not sure about the deadline. Let me get back to you.",
+     "Tôi chưa chắc về hạn chót. Để tôi báo lại sau."
+    ],
+    [
+     "Let me get back to you on that by Friday.",
+     "Việc đó để tôi trả lời bạn trước thứ Sáu."
+    ]
+   ],
+   "sim": [
+    "I'll circle back.",
+    "I'll let you know."
+   ]
+  },
+  {
+   "id": "congso-03",
+   "c": "congso",
+   "t": "c",
+   "r": 1,
+   "en": "I'm heading out.",
+   "vi": "Tôi về trước đây.",
+   "use": "Báo mình rời văn phòng hay một buổi gặp.",
+   "ex": [
+    [
+     "I'm heading out. See you tomorrow!",
+     "Tôi về đây. Mai gặp nhé!"
+    ],
+    [
+     "I'm heading out early today, I have a dentist appointment.",
+     "Hôm nay tôi về sớm, tôi có lịch nha sĩ."
+    ]
+   ],
+   "sim": [
+    "I'm off.",
+    "I'm taking off."
+   ]
+  },
+  {
+   "id": "congso-04",
+   "c": "congso",
+   "t": "c",
+   "r": 1,
+   "en": "I'll ping you.",
+   "vi": "Lát mình nhắn bạn nhé.",
+   "use": "Hứa sẽ nhắn tin nội bộ (Slack, Teams) sau.",
+   "ex": [
+    [
+     "I'll ping you once the deploy is done.",
+     "Khi nào deploy xong mình nhắn bạn nhé."
+    ],
+    [
+     "I'll ping you on Slack with the details.",
+     "Mình sẽ nhắn chi tiết qua Slack cho bạn."
+    ]
+   ],
+   "sim": [
+    "I'll message you.",
+    "I'll shoot you a message."
+   ]
+  },
+  {
+   "id": "congso-05",
+   "c": "congso",
+   "t": "c",
+   "r": 2,
+   "en": "Let's touch base tomorrow.",
+   "vi": "Mai mình trao đổi nhanh nhé.",
+   "use": "Hẹn cập nhật tiến độ ngắn gọn, không nhất thiết là họp chính thức.",
+   "ex": [
+    [
+     "Let's touch base tomorrow morning on this.",
+     "Sáng mai mình trao đổi nhanh về việc này nhé."
+    ],
+    [
+     "We should touch base before the client call.",
+     "Mình nên trao đổi trước khi gọi khách hàng."
+    ]
+   ],
+   "sim": [
+    "Let's sync up tomorrow.",
+    "Let's check in later."
+   ]
+  },
+  {
+   "id": "congso-06",
+   "c": "congso",
+   "t": "c",
+   "r": 1,
+   "en": "I'm swamped today.",
+   "vi": "Hôm nay mình ngập đầu việc.",
+   "use": "Nói rất bận, nhiều việc dồn lại.",
+   "ex": [
+    [
+     "Can't talk now, I'm swamped today.",
+     "Giờ không nói chuyện được, hôm nay mình ngập đầu việc."
+    ],
+    [
+     "Sorry for the slow reply, I've been swamped.",
+     "Xin lỗi trả lời chậm, dạo này mình bận ngập đầu."
+    ]
+   ],
+   "sim": [
+    "I'm slammed.",
+    "I'm buried in work."
+   ]
+  },
+  {
+   "id": "congso-07",
+   "c": "congso",
+   "t": "c",
+   "r": 2,
+   "en": "Can you loop me in?",
+   "vi": "Cho mình tham gia cùng với nhé?",
+   "use": "Xin được thêm vào một email, cuộc họp hay nhóm chat.",
+   "ex": [
+    [
+     "Can you loop me in on that email thread?",
+     "Cho mình tham gia vào chuỗi email đó được không?"
+    ],
+    [
+     "Loop me in next time you talk to the client.",
+     "Lần sau nói chuyện với khách hàng thì cho mình tham gia cùng nhé."
+    ]
+   ],
+   "sim": [
+    "Can you cc me?",
+    "Add me to the thread, please."
+   ]
+  },
+  {
+   "id": "congso-08",
+   "c": "congso",
+   "t": "c",
+   "r": 2,
+   "en": "I'm running a bit behind.",
+   "vi": "Mình đang hơi trễ tiến độ.",
+   "use": "Báo trước khi trễ hẹn hoặc trễ deadline một chút.",
+   "ex": [
+    [
+     "I'm running a bit behind, I'll send it by noon.",
+     "Mình đang hơi trễ, trưa nay mình gửi."
+    ],
+    [
+     "Sorry, I'm running a bit behind on the report.",
+     "Xin lỗi, mình đang hơi trễ phần báo cáo."
+    ]
+   ],
+   "sim": [
+    "I'm a little behind schedule.",
+    "I need a bit more time."
+   ]
+  },
+  {
+   "id": "congso-09",
+   "c": "congso",
+   "t": "c",
+   "r": 3,
+   "en": "Let's table this for now.",
+   "vi": "Việc này mình gác lại đã.",
+   "use": "Tạm hoãn một vấn đề để bàn sau, dùng trong tiếng Anh Mỹ (ở Anh, 'to table' lại có nghĩa ngược là đưa ra bàn ngay).",
+   "ex": [
+    [
+     "We're out of time, let's table this for now.",
+     "Hết giờ rồi, việc này mình gác lại đã."
+    ],
+    [
+     "Let's table this until we have more data.",
+     "Mình gác việc này lại đến khi có thêm dữ liệu."
+    ]
+   ],
+   "sim": [
+    "Let's park this for later.",
+    "We can revisit this another time."
+   ]
+  },
+  {
+   "id": "congso-10",
+   "c": "congso",
+   "t": "c",
+   "r": 1,
+   "en": "I'm on it.",
+   "vi": "Để mình lo.",
+   "use": "Nhận một việc và xác nhận sẽ làm ngay.",
+   "ex": [
+    [
+     "Can you fix that bug today? — I'm on it.",
+     "Hôm nay sửa được lỗi đó không? — Để mình lo."
+    ],
+    [
+     "I'm on it, give me twenty minutes.",
+     "Để mình lo, cho mình hai mươi phút."
+    ]
+   ],
+   "sim": [
+    "I'll handle it.",
+    "Consider it done."
+   ]
+  },
+  {
+   "id": "hop-01",
+   "c": "hop",
+   "t": "c",
+   "r": 2,
+   "en": "Let me back up a bit.",
+   "vi": "Để tôi nói lại từ đầu một chút.",
+   "use": "Quay lại giải thích phần bối cảnh bị bỏ qua.",
+   "ex": [
+    [
+     "Let me back up a bit and explain why we changed the plan.",
+     "Để tôi nói lại từ đầu vì sao mình đổi kế hoạch."
+    ],
+    [
+     "Sorry, let me back up a bit. This started last month.",
+     "Xin lỗi, để tôi kể lại. Chuyện này bắt đầu từ tháng trước."
+    ]
+   ],
+   "sim": [
+    "To give some context…",
+    "Let me rewind."
+   ]
+  },
+  {
+   "id": "hop-02",
+   "c": "hop",
+   "t": "c",
+   "r": 2,
+   "en": "I couldn't agree more.",
+   "vi": "Tôi hoàn toàn đồng ý.",
+   "use": "Đồng ý mạnh mẽ, nghe ấm áp.",
+   "ex": [
+    [
+     "We need better documentation. — I couldn't agree more.",
+     "Mình cần tài liệu tốt hơn. — Tôi hoàn toàn đồng ý."
+    ],
+    [
+     "I couldn't agree more with what Lan just said.",
+     "Tôi đồng ý hoàn toàn với điều Lan vừa nói."
+    ]
+   ],
+   "sim": [
+    "Totally.",
+    "Absolutely."
+   ]
+  },
+  {
+   "id": "hop-03",
+   "c": "hop",
+   "t": "c",
+   "r": 3,
+   "en": "Let's circle back to that.",
+   "vi": "Lát nữa mình quay lại chuyện này.",
+   "use": "Gác một ý để bàn sau trong cuộc họp.",
+   "ex": [
+    [
+     "Good question. Let's circle back to that after the demo.",
+     "Câu hỏi hay. Mình bàn lại sau phần demo nhé."
+    ],
+    [
+     "Can we circle back to the budget at the end?",
+     "Cuối buổi mình quay lại chuyện ngân sách được không?"
+    ]
+   ],
+   "sim": [
+    "Let's park that for now.",
+    "Can we come back to that?"
+   ]
+  },
+  {
+   "id": "hop-04",
+   "c": "hop",
+   "t": "c",
+   "r": 3,
+   "en": "Let's take it offline.",
+   "vi": "Chuyện này mình bàn riêng sau nhé.",
+   "use": "Gợi ý bàn một chủ đề riêng ngoài cuộc họp để tiết kiệm thời gian chung.",
+   "ex": [
+    [
+     "That's a good question, let's take it offline.",
+     "Câu hỏi hay đấy, mình bàn riêng sau nhé."
+    ],
+    [
+     "Let's take the pricing discussion offline.",
+     "Chuyện giá cả mình bàn riêng ngoài cuộc họp này nhé."
+    ]
+   ],
+   "sim": [
+    "Let's discuss this separately.",
+    "Can we chat about this after?"
+   ]
+  },
+  {
+   "id": "hop-05",
+   "c": "hop",
+   "t": "c",
+   "r": 2,
+   "en": "To summarize…",
+   "vi": "Tóm lại là…",
+   "use": "Mở đầu phần tóm tắt ở cuối cuộc họp.",
+   "ex": [
+    [
+     "To summarize, we're launching next Monday.",
+     "Tóm lại là, mình sẽ ra mắt vào thứ Hai tới."
+    ],
+    [
+     "To summarize what we've covered so far…",
+     "Tóm lại những gì mình đã bàn tới giờ…"
+    ]
+   ],
+   "sim": [
+    "In short…",
+    "So, to wrap up the key points…"
+   ]
+  },
+  {
+   "id": "hop-06",
+   "c": "hop",
+   "t": "c",
+   "r": 3,
+   "adv": 1,
+   "en": "I'll defer to you on this.",
+   "vi": "Việc này mình để bạn quyết định.",
+   "use": "Nhường quyền quyết định cho người hiểu rõ chuyên môn hơn.",
+   "ex": [
+    [
+     "You know the system better, I'll defer to you on this.",
+     "Bạn hiểu hệ thống hơn, việc này mình để bạn quyết."
+    ],
+    [
+     "I'll defer to the legal team on that point.",
+     "Điểm đó mình để đội pháp lý quyết định."
+    ]
+   ],
+   "sim": [
+    "I'll leave that call to you.",
+    "You're better placed to decide."
+   ]
+  },
+  {
+   "id": "hop-07",
+   "c": "hop",
+   "t": "c",
+   "r": 1,
+   "en": "Can everyone see my screen?",
+   "vi": "Mọi người thấy màn hình mình chưa?",
+   "use": "Câu hỏi quen thuộc khi chia sẻ màn hình trong họp online.",
+   "ex": [
+    [
+     "Can everyone see my screen okay?",
+     "Mọi người thấy màn hình mình rõ chưa?"
+    ],
+    [
+     "Give me a thumbs up if you can see my screen.",
+     "Nếu thấy màn hình mình thì giơ ngón cái lên nhé."
+    ]
+   ],
+   "sim": [
+    "Is my screen showing?",
+    "Can you all see this?"
+   ]
+  },
+  {
+   "id": "hop-08",
+   "c": "hop",
+   "t": "c",
+   "r": 2,
+   "en": "Let's wrap it up.",
+   "vi": "Mình kết thúc ở đây nhé.",
+   "use": "Báo hiệu cuộc họp sắp kết thúc.",
+   "ex": [
+    [
+     "We're almost out of time, let's wrap it up.",
+     "Sắp hết giờ rồi, mình kết thúc ở đây nhé."
+    ],
+    [
+     "Let's wrap it up with any final questions.",
+     "Mình kết thúc với vài câu hỏi cuối nhé."
+    ]
+   ],
+   "sim": [
+    "Let's call it there.",
+    "That's about it for today."
+   ]
+  },
+  {
+   "id": "hop-09",
+   "c": "hop",
+   "t": "c",
+   "r": 2,
+   "adv": 1,
+   "en": "I want to push back on that.",
+   "vi": "Mình muốn phản biện ý đó một chút.",
+   "use": "Không đồng ý một cách xây dựng, thường dùng khi tranh luận chuyên môn.",
+   "ex": [
+    [
+     "I want to push back on that a little — the timeline seems tight.",
+     "Mình muốn phản biện chút, thời gian có vẻ hơi gấp."
+    ],
+    [
+     "I'd like to push back on the assumption here.",
+     "Mình muốn phản biện giả định ở đây."
+    ]
+   ],
+   "sim": [
+    "I have to disagree, respectfully.",
+    "Can I offer a different take?"
+   ]
+  },
+  {
+   "id": "hop-10",
+   "c": "hop",
+   "t": "c",
+   "r": 3,
+   "adv": 1,
+   "en": "Just to play devil's advocate…",
+   "vi": "Để mình thử phản biện theo chiều ngược lại…",
+   "use": "Nêu ý kiến trái chiều có chủ đích để kiểm tra lập luận, không phải ý kiến thật của bạn.",
+   "ex": [
+    [
+     "Just to play devil's advocate, what if the client says no?",
+     "Thử phản biện ngược lại nhé, nếu khách hàng từ chối thì sao?"
+    ],
+    [
+     "Playing devil's advocate here, is this really scalable?",
+     "Mình phản biện ngược lại chút, liệu cái này có mở rộng được không?"
+    ]
+   ],
+   "sim": [
+    "Let me challenge that for a second.",
+    "Just to poke holes in this…"
+   ]
+  },
+  {
+   "id": "nhan-01",
+   "c": "nhan",
+   "t": "c",
+   "r": 1,
+   "en": "Got it.",
+   "vi": "Rõ rồi.",
+   "use": "Báo đã nắm ý, ngắn gọn.",
+   "ex": [
+    [
+     "Please send it before five. — Got it.",
+     "Gửi trước năm giờ nhé. — Rõ rồi."
+    ],
+    [
+     "Got it, I'll update the slides.",
+     "Hiểu rồi, tôi sẽ sửa slide."
+    ]
+   ],
+   "sim": [
+    "Noted.",
+    "Makes sense."
+   ]
+  },
+  {
+   "id": "nhan-02",
+   "c": "nhan",
+   "t": "c",
+   "r": 2,
+   "en": "Sorry for the late reply.",
+   "vi": "Xin lỗi vì trả lời muộn.",
+   "use": "Mở đầu tin nhắn khi bạn phản hồi chậm.",
+   "ex": [
+    [
+     "Sorry for the late reply, I was on a flight.",
+     "Xin lỗi trả lời muộn, lúc đó tôi đang bay."
+    ],
+    [
+     "Sorry for the late reply! Yes, Thursday works.",
+     "Xin lỗi trả lời muộn nhé! Thứ Năm được."
+    ]
+   ],
+   "sim": [
+    "Sorry, just saw this.",
+    "Apologies for the delay."
+   ]
+  },
+  {
+   "id": "nhan-03",
+   "c": "nhan",
+   "t": "c",
+   "r": 1,
+   "en": "No rush.",
+   "vi": "Không gấp đâu.",
+   "use": "Cho người kia thêm thời gian.",
+   "ex": [
+    [
+     "Take a look when you can, no rush.",
+     "Bạn rảnh thì xem nhé, không gấp."
+    ],
+    [
+     "No rush, tomorrow is fine.",
+     "Không vội đâu, mai cũng được."
+    ]
+   ],
+   "sim": [
+    "Take your time.",
+    "Whenever you're ready."
+   ]
+  },
+  {
+   "id": "nhan-04",
+   "c": "nhan",
+   "t": "c",
+   "r": 1,
+   "en": "On my way!",
+   "vi": "Mình đang tới!",
+   "use": "Báo đã xuất phát, đang trên đường đến.",
+   "ex": [
+    [
+     "Running late? — On my way!",
+     "Trễ hả? — Mình đang tới!"
+    ],
+    [
+     "On my way, be there in ten.",
+     "Mình đang tới, mười phút nữa tới nơi."
+    ]
+   ],
+   "sim": [
+    "Almost there.",
+    "Heading over now."
+   ]
+  },
+  {
+   "id": "nhan-05",
+   "c": "nhan",
+   "t": "c",
+   "r": 2,
+   "en": "Can you send that over?",
+   "vi": "Gửi cái đó qua cho mình được không?",
+   "use": "Xin ai đó gửi một file hay thông tin.",
+   "ex": [
+    [
+     "Can you send that over when you get a chance?",
+     "Rảnh thì gửi cái đó qua cho mình nhé?"
+    ],
+    [
+     "Can you send the slides over before the call?",
+     "Gửi slide qua cho mình trước cuộc gọi được không?"
+    ]
+   ],
+   "sim": [
+    "Mind sending that my way?",
+    "Could you share that with me?"
+   ]
+  },
+  {
+   "id": "nhan-06",
+   "c": "nhan",
+   "t": "c",
+   "r": 1,
+   "en": "Let's hop on a call.",
+   "vi": "Hay là gọi điện nói cho nhanh.",
+   "use": "Đề nghị chuyển từ nhắn tin sang gọi điện khi vấn đề phức tạp.",
+   "ex": [
+    [
+     "This is getting complicated, let's hop on a call.",
+     "Chuyện này rối quá, hay là gọi điện nói cho nhanh."
+    ],
+    [
+     "Let's hop on a quick call instead of texting.",
+     "Gọi điện nhanh một chút thay vì nhắn tin nhé."
+    ]
+   ],
+   "sim": [
+    "Let's just call instead.",
+    "Want to jump on a quick call?"
+   ]
+  },
+  {
+   "id": "nhan-07",
+   "c": "nhan",
+   "t": "c",
+   "r": 2,
+   "en": "Just checking in.",
+   "vi": "Mình hỏi thăm chút thôi.",
+   "use": "Mở đầu tin nhắn hỏi thăm nhẹ nhàng, không có gì gấp.",
+   "ex": [
+    [
+     "Just checking in, how did the interview go?",
+     "Hỏi thăm chút, buổi phỏng vấn thế nào rồi?"
+    ],
+    [
+     "Just checking in on the order status.",
+     "Mình hỏi thăm tình trạng đơn hàng chút."
+    ]
+   ],
+   "sim": [
+    "Just following up.",
+    "Quick check-in."
+   ]
+  },
+  {
+   "id": "nhan-08",
+   "c": "nhan",
+   "t": "c",
+   "r": 1,
+   "en": "Oops, wrong chat.",
+   "vi": "Á, nhắn nhầm nhóm rồi.",
+   "use": "Nói khi lỡ gửi tin nhắn sai nhóm hay sai người.",
+   "ex": [
+    [
+     "Oops, wrong chat, ignore that!",
+     "Á, nhắn nhầm nhóm rồi, bỏ qua giúp mình nhé!"
+    ],
+    [
+     "Sorry, wrong chat — that wasn't meant for you.",
+     "Xin lỗi, nhầm nhóm rồi, tin đó không phải gửi cho bạn."
+    ]
+   ],
+   "sim": [
+    "Sorry, wrong group.",
+    "Ignore my last message."
+   ]
+  },
+  {
+   "id": "nhan-09",
+   "c": "nhan",
+   "t": "c",
+   "r": 1,
+   "en": "Brb.",
+   "vi": "Quay lại ngay.",
+   "use": "Viết tắt của \"be right back\", báo tạm rời khỏi cuộc trò chuyện một lát.",
+   "ex": [
+    [
+     "Brb, someone's at the door.",
+     "Quay lại ngay, có người gõ cửa."
+    ],
+    [
+     "Brb, grabbing coffee.",
+     "Quay lại ngay, mình đi lấy cà phê."
+    ]
+   ],
+   "sim": [
+    "Give me a sec.",
+    "Back in a minute."
+   ]
+  },
+  {
+   "id": "nhan-10",
+   "c": "nhan",
+   "t": "c",
+   "r": 2,
+   "en": "Keep me posted.",
+   "vi": "Có gì thì báo mình nhé.",
+   "use": "Xin được cập nhật tình hình sau.",
+   "ex": [
+    [
+     "Keep me posted on how the launch goes.",
+     "Có gì về buổi ra mắt thì báo mình nhé."
+    ],
+    [
+     "Keep me posted, I'm curious how it turns out.",
+     "Báo mình với nhé, mình tò mò kết quả thế nào."
+    ]
+   ],
+   "sim": [
+    "Let me know how it goes.",
+    "Keep me in the loop."
+   ]
+  },
+  {
+   "id": "khen-01",
+   "c": "khen",
+   "t": "w",
+   "r": 2,
+   "adv": 1,
+   "en": "mesmerizing",
+   "ipa": "/ˈmez.mə.raɪ.zɪŋ/",
+   "vi": "cuốn hút, mê hoặc",
+   "use": "Khen giọng hát, màn trình diễn, cảnh đẹp khiến bạn không rời mắt.",
+   "ex": [
+    [
+     "Her voice was mesmerizing.",
+     "Giọng cô ấy cuốn hút lắm."
+    ],
+    [
+     "The view from the top was mesmerizing.",
+     "Cảnh nhìn từ trên đỉnh đẹp mê hồn."
+    ]
+   ],
+   "sim": [
+    "stunning",
+    "captivating"
+   ]
+  },
+  {
+   "id": "khen-02",
+   "c": "khen",
+   "t": "c",
+   "r": 1,
+   "en": "You nailed it.",
+   "vi": "Bạn làm xuất sắc quá.",
+   "use": "Khen ai làm rất tốt một việc.",
+   "ex": [
+    [
+     "You nailed it in the presentation today.",
+     "Hôm nay bạn thuyết trình xuất sắc."
+    ],
+    [
+     "First try and you nailed it!",
+     "Lần đầu mà làm chuẩn luôn!"
+    ]
+   ],
+   "sim": [
+    "You killed it!",
+    "Great job!"
+   ]
+  },
+  {
+   "id": "khen-03",
+   "c": "khen",
+   "t": "c",
+   "r": 2,
+   "en": "That means a lot.",
+   "vi": "Điều đó rất có ý nghĩa với tôi.",
+   "use": "Đáp lại một lời khen hay lời động viên chân thành.",
+   "ex": [
+    [
+     "Thanks, that really means a lot.",
+     "Cảm ơn, điều đó có ý nghĩa với tôi lắm."
+    ],
+    [
+     "Coming from you, that means a lot.",
+     "Được bạn nói vậy, tôi vui lắm."
+    ]
+   ],
+   "sim": [
+    "I really appreciate it.",
+    "That's so kind of you."
+   ]
+  },
+  {
+   "id": "khen-04",
+   "c": "khen",
+   "t": "w",
+   "r": 3,
+   "adv": 1,
+   "en": "impeccable",
+   "ipa": "/ɪmˈpek.ə.bəl/",
+   "vi": "hoàn hảo, không chê vào đâu được",
+   "use": "Khen điều gì đó không có một lỗi nhỏ nào, khá trang trọng.",
+   "ex": [
+    [
+     "Her timing was impeccable.",
+     "Cách cô ấy canh thời điểm hoàn hảo không chê được."
+    ],
+    [
+     "The service here is impeccable.",
+     "Dịch vụ ở đây hoàn hảo không chê vào đâu được."
+    ]
+   ],
+   "sim": [
+    "flawless",
+    "immaculate"
+   ]
+  },
+  {
+   "id": "khen-05",
+   "c": "khen",
+   "t": "c",
+   "r": 2,
+   "en": "You've got a great eye for this.",
+   "vi": "Bạn có con mắt thẩm mỹ tốt thật đấy.",
+   "use": "Khen khả năng nhìn nhận, chọn lựa tốt (thiết kế, màu sắc, chi tiết).",
+   "ex": [
+    [
+     "You've got a great eye for color.",
+     "Bạn có con mắt chọn màu tốt thật."
+    ],
+    [
+     "You've got a great eye for this, the layout looks so clean.",
+     "Bạn có gu thẩm mỹ tốt thật, bố cục nhìn gọn gàng ghê."
+    ]
+   ],
+   "sim": [
+    "You have a good eye.",
+    "You clearly know what you're doing."
+   ]
+  },
+  {
+   "id": "khen-06",
+   "c": "khen",
+   "t": "c",
+   "r": 3,
+   "en": "Hats off to you.",
+   "vi": "Thật sự nể phục bạn.",
+   "use": "Khen trang trọng, thể hiện sự nể phục rõ ràng.",
+   "ex": [
+    [
+     "Hats off to you for finishing the marathon.",
+     "Thật sự nể phục bạn vì đã chạy xong marathon."
+    ],
+    [
+     "Hats off to the whole team for pulling this off.",
+     "Nể phục cả đội vì đã làm được việc này."
+    ]
+   ],
+   "sim": [
+    "I take my hat off to you.",
+    "Major respect."
+   ]
+  },
+  {
+   "id": "khen-07",
+   "c": "khen",
+   "t": "c",
+   "r": 2,
+   "en": "I'm impressed.",
+   "vi": "Mình thực sự ấn tượng.",
+   "use": "Khen ngắn gọn, chân thành, dùng được trong nhiều tình huống.",
+   "ex": [
+    [
+     "I'm impressed, you learned that so fast.",
+     "Mình ấn tượng thật, bạn học cái đó nhanh ghê."
+    ],
+    [
+     "Honestly, I'm impressed by how calm you stayed.",
+     "Thật lòng, mình ấn tượng vì bạn giữ bình tĩnh được vậy."
+    ]
+   ],
+   "sim": [
+    "I'm really impressed.",
+    "Well done, seriously."
+   ]
+  },
+  {
+   "id": "khen-08",
+   "c": "khen",
+   "t": "c",
+   "r": 3,
+   "adv": 1,
+   "en": "That's no small feat.",
+   "vi": "Đó không phải chuyện dễ làm đâu.",
+   "use": "Công nhận một thành tích khó đạt được, trang trọng.",
+   "ex": [
+    [
+     "Finishing the project in two weeks is no small feat.",
+     "Hoàn thành dự án trong hai tuần không phải chuyện dễ đâu."
+    ],
+    [
+     "Raising three kids while working full-time is no small feat.",
+     "Nuôi ba đứa con trong khi vẫn đi làm toàn thời gian không phải chuyện dễ."
+    ]
+   ],
+   "sim": [
+    "That's quite an achievement.",
+    "That took real effort."
+   ]
+  },
+  {
+   "id": "khen-09",
+   "c": "khen",
+   "t": "c",
+   "r": 2,
+   "en": "You make it look easy.",
+   "vi": "Bạn làm cứ như dễ lắm vậy.",
+   "use": "Khen ai làm việc khó một cách trôi chảy, tự nhiên.",
+   "ex": [
+    [
+     "You make public speaking look easy.",
+     "Bạn nói trước đám đông cứ như dễ lắm vậy."
+    ],
+    [
+     "Honestly, you make cooking look easy.",
+     "Thật tình, bạn nấu ăn cứ như dễ lắm."
+    ]
+   ],
+   "sim": [
+    "You make it seem effortless.",
+    "Piece of cake for you, huh?"
+   ]
+  },
+  {
+   "id": "khen-10",
+   "c": "khen",
+   "t": "c",
+   "r": 2,
+   "en": "Kudos to the whole team.",
+   "vi": "Chúc mừng cả đội nhé.",
+   "use": "Khen chung cả một nhóm vì thành quả tập thể.",
+   "ex": [
+    [
+     "Kudos to the whole team for shipping on time.",
+     "Chúc mừng cả đội vì đã hoàn thành đúng hạn."
+    ],
+    [
+     "Kudos to everyone who helped out this week.",
+     "Chúc mừng mọi người đã giúp đỡ trong tuần này."
+    ]
+   ],
+   "sim": [
+    "Great job, everyone.",
+    "Well done, team."
+   ]
+  },
+  {
+   "id": "camxuc-01",
+   "c": "camxuc",
+   "t": "w",
+   "r": 2,
+   "en": "exhausted",
+   "ipa": "/ɪɡˈzɔː.stɪd/",
+   "vi": "kiệt sức",
+   "use": "Mệt rã rời, mạnh hơn very tired.",
+   "ex": [
+    [
+     "I'm exhausted after that hike.",
+     "Đi bộ xong chuyến đó tôi kiệt sức."
+    ],
+    [
+     "She looked exhausted after the night shift.",
+     "Sau ca đêm trông cô ấy mệt rã rời."
+    ]
+   ],
+   "sim": [
+    "worn out",
+    "wiped out"
+   ]
+  },
+  {
+   "id": "camxuc-02",
+   "c": "camxuc",
+   "t": "c",
+   "r": 1,
+   "adv": 1,
+   "en": "I'm blown away.",
+   "vi": "Tôi thực sự choáng ngợp.",
+   "use": "Rất ấn tượng vì điều gì đó tuyệt vời.",
+   "ex": [
+    [
+     "I'm blown away by how fast you learned this.",
+     "Tôi phục bạn học cái này nhanh thật."
+    ],
+    [
+     "The food in Hanoi blew me away.",
+     "Đồ ăn Hà Nội làm tôi mê luôn."
+    ]
+   ],
+   "sim": [
+    "I'm amazed.",
+    "That's incredible."
+   ]
+  },
+  {
+   "id": "camxuc-03",
+   "c": "camxuc",
+   "t": "c",
+   "r": 2,
+   "adv": 1,
+   "en": "That caught me off guard.",
+   "vi": "Chuyện đó làm tôi bất ngờ.",
+   "use": "Khi bị hỏi hay gặp chuyện không lường trước.",
+   "ex": [
+    [
+     "Her question caught me off guard.",
+     "Câu hỏi của cô ấy làm tôi bất ngờ."
+    ],
+    [
+     "Honestly, the news caught me off guard.",
+     "Thật lòng mà nói, tin đó làm tôi bất ngờ."
+    ]
+   ],
+   "sim": [
+    "I didn't see that coming.",
+    "That took me by surprise."
+   ]
+  },
+  {
+   "id": "camxuc-04",
+   "c": "camxuc",
+   "t": "w",
+   "r": 2,
+   "en": "overwhelmed",
+   "ipa": "/ˌoʊ.vɚˈwelmd/",
+   "vi": "quá tải, choáng ngợp",
+   "use": "Cảm giác có quá nhiều việc hoặc cảm xúc cùng lúc, có thể theo hướng tích cực hoặc tiêu cực.",
+   "ex": [
+    [
+     "I'm a bit overwhelmed with all these deadlines.",
+     "Mình hơi quá tải với đống deadline này."
+    ],
+    [
+     "She felt overwhelmed by everyone's support.",
+     "Cô ấy thấy choáng ngợp trước sự ủng hộ của mọi người."
+    ]
+   ],
+   "sim": [
+    "swamped",
+    "stressed out"
+   ]
+  },
+  {
+   "id": "camxuc-05",
+   "c": "camxuc",
+   "t": "c",
+   "r": 1,
+   "adv": 1,
+   "en": "I'm over the moon.",
+   "vi": "Mình vui muốn bay lên mây luôn.",
+   "use": "Rất vui mừng về một tin tốt.",
+   "ex": [
+    [
+     "I got the job! I'm over the moon.",
+     "Mình được nhận việc rồi! Vui muốn bay lên mây luôn."
+    ],
+    [
+     "We're over the moon about the new apartment.",
+     "Bọn mình vui muốn bay lên mây về căn hộ mới."
+    ]
+   ],
+   "sim": [
+    "I'm thrilled.",
+    "I'm on cloud nine."
+   ]
+  },
+  {
+   "id": "camxuc-06",
+   "c": "camxuc",
+   "t": "c",
+   "r": 2,
+   "adv": 1,
+   "en": "I'm on edge.",
+   "vi": "Mình đang căng thẳng, hồi hộp lắm.",
+   "use": "Cảm giác lo lắng, dễ giật mình, thường trước một sự kiện quan trọng.",
+   "ex": [
+    [
+     "I've been on edge all week before the exam.",
+     "Cả tuần nay trước kỳ thi mình căng thẳng lắm."
+    ],
+    [
+     "Sorry, I'm a bit on edge today.",
+     "Xin lỗi, hôm nay mình hơi căng thẳng."
+    ]
+   ],
+   "sim": [
+    "I'm anxious.",
+    "I'm a nervous wreck."
+   ]
+  },
+  {
+   "id": "camxuc-07",
+   "c": "camxuc",
+   "t": "c",
+   "r": 2,
+   "en": "That hit me hard.",
+   "vi": "Chuyện đó khiến mình rất suy nghĩ.",
+   "use": "Một điều gì đó ảnh hưởng mạnh đến cảm xúc của bạn, thường là tin buồn.",
+   "ex": [
+    [
+     "The news about the layoffs hit me hard.",
+     "Tin sa thải đó khiến mình rất suy nghĩ."
+    ],
+    [
+     "That line in the movie hit me hard.",
+     "Câu thoại đó trong phim làm mình xúc động thật sự."
+    ]
+   ],
+   "sim": [
+    "That really got to me.",
+    "That shook me."
+   ]
+  },
+  {
+   "id": "camxuc-08",
+   "c": "camxuc",
+   "t": "c",
+   "r": 2,
+   "en": "I'm relieved.",
+   "vi": "Mình thấy nhẹ cả người.",
+   "use": "Cảm giác bớt lo sau khi một chuyện căng thẳng được giải quyết.",
+   "ex": [
+    [
+     "The results came back fine. I'm so relieved.",
+     "Kết quả tốt rồi, mình nhẹ cả người."
+    ],
+    [
+     "I'm relieved the flight wasn't cancelled.",
+     "Mình nhẹ người vì chuyến bay không bị hủy."
+    ]
+   ],
+   "sim": [
+    "That's a weight off my shoulders.",
+    "I can finally breathe."
+   ]
+  },
+  {
+   "id": "camxuc-09",
+   "c": "camxuc",
+   "t": "w",
+   "r": 2,
+   "adv": 1,
+   "en": "bittersweet",
+   "ipa": "/ˈbɪt.ɚ.swiːt/",
+   "vi": "vừa vui vừa buồn lẫn lộn",
+   "use": "Cảm xúc lẫn lộn, thường khi một điều tốt kết thúc.",
+   "ex": [
+    [
+     "Graduation was bittersweet.",
+     "Ngày tốt nghiệp vừa vui vừa buồn."
+    ],
+    [
+     "It's bittersweet watching her move out.",
+     "Nhìn cô ấy dọn ra riêng, mình vừa mừng vừa buồn."
+    ]
+   ],
+   "sim": [
+    "mixed feelings",
+    "happy-sad"
+   ]
+  },
+  {
+   "id": "camxuc-10",
+   "c": "camxuc",
+   "t": "c",
+   "r": 1,
+   "adv": 1,
+   "en": "I'm not gonna lie, that stung.",
+   "vi": "Nói thật là chuyện đó làm mình đau lòng.",
+   "use": "Thừa nhận một lời nói hay hành động nào đó khiến bạn tổn thương, dù không muốn lộ ra.",
+   "ex": [
+    [
+     "I'm not gonna lie, that comment stung a little.",
+     "Nói thật, câu nói đó làm mình hơi đau lòng."
+    ],
+    [
+     "That stung, but I get why you said it.",
+     "Câu đó làm mình hơi tổn thương, nhưng mình hiểu vì sao bạn nói vậy."
+    ]
+   ],
+   "sim": [
+    "That kind of hurt, honestly.",
+    "Ouch, that one stung."
+   ]
+  },
+  {
+   "id": "phongvan-01",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "Thanks for having me.",
+   "vi": "Cảm ơn đã mời tôi.",
+   "use": "Câu cố định khi làm khách: podcast, sự kiện, bữa tối.",
+   "ex": [
+    [
+     "Thanks for having me, I'm excited to be here.",
+     "Cảm ơn đã mời tôi, tôi rất vui được ở đây."
+    ],
+    [
+     "Thanks for having me over, dinner was amazing.",
+     "Cảm ơn đã mời tôi đến chơi, bữa tối tuyệt lắm."
+    ]
+   ],
+   "sim": [
+    "Happy to be here.",
+    "Glad to be on the show."
+   ]
+  },
+  {
+   "id": "phongvan-02",
+   "c": "phongvan",
+   "t": "c",
+   "r": 1,
+   "en": "Fire away.",
+   "vi": "Cứ hỏi đi.",
+   "use": "Mời người kia đặt câu hỏi, bạn đã sẵn sàng.",
+   "ex": [
+    [
+     "Can I ask you a few questions? — Sure, fire away.",
+     "Tôi hỏi bạn vài câu được không? — Được, cứ hỏi đi."
+    ],
+    [
+     "I've got time now. Fire away.",
+     "Giờ tôi rảnh rồi. Hỏi đi."
+    ]
+   ],
+   "sim": [
+    "Throw them at me.",
+    "Go ahead."
+   ]
+  },
+  {
+   "id": "phongvan-03",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "That's a great question.",
+   "vi": "Câu hỏi hay đấy.",
+   "use": "Mua thêm vài giây suy nghĩ. Đừng nói câu này với mọi câu hỏi.",
+   "ex": [
+    [
+     "That's a great question. I'd say it depends on the team.",
+     "Câu hỏi hay đấy. Tôi nghĩ còn tùy vào nhóm."
+    ],
+    [
+     "That's a great question, and I don't have a full answer yet.",
+     "Câu hỏi hay, và tôi chưa có câu trả lời đầy đủ."
+    ]
+   ],
+   "sim": [
+    "Good question.",
+    "Let me think about that."
+   ]
+  },
+  {
+   "id": "phongvan-04",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "Let's dive right in.",
+   "vi": "Mình vào chuyện luôn nhé.",
+   "use": "Mở đầu phỏng vấn hay podcast, bỏ qua phần dạo đầu.",
+   "ex": [
+    [
+     "Let's dive right in — tell us about your background.",
+     "Vào chuyện luôn nhé, kể về quá trình của bạn đi."
+    ],
+    [
+     "No time to waste, let's dive right in.",
+     "Không có thời gian để phí, mình vào chuyện luôn."
+    ]
+   ],
+   "sim": [
+    "Let's get started.",
+    "Shall we jump right in?"
+   ]
+  },
+  {
+   "id": "phongvan-05",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "Walk me through your process.",
+   "vi": "Kể cho tôi nghe quy trình bạn làm thế nào.",
+   "use": "Xin giải thích từng bước một cách chi tiết, hay dùng trong phỏng vấn kỹ thuật.",
+   "ex": [
+    [
+     "Walk me through your process for debugging this.",
+     "Kể tôi nghe bạn gỡ lỗi cái này theo quy trình nào."
+    ],
+    [
+     "Can you walk me through how you made this decision?",
+     "Bạn kể cho tôi nghe bạn đã quyết định việc đó thế nào không?"
+    ]
+   ],
+   "sim": [
+    "Can you break that down for me?",
+    "Take me through the steps."
+   ]
+  },
+  {
+   "id": "phongvan-06",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "That's a wrap.",
+   "vi": "Vậy là xong buổi ghi hình/ghi âm rồi.",
+   "use": "Báo hiệu kết thúc một buổi quay hoặc thu âm.",
+   "ex": [
+    [
+     "That's a wrap, thanks everyone!",
+     "Vậy là xong rồi, cảm ơn mọi người!"
+    ],
+    [
+     "And that's a wrap for today's episode.",
+     "Và đó là kết thúc cho tập hôm nay."
+    ]
+   ],
+   "sim": [
+    "That's all for today.",
+    "We're done here."
+   ]
+  },
+  {
+   "id": "phongvan-07",
+   "c": "phongvan",
+   "t": "c",
+   "r": 3,
+   "en": "I'll let you take it from here.",
+   "vi": "Tôi xin nhường lời cho bạn.",
+   "use": "Nhường phần trình bày tiếp theo cho người khác, trang trọng.",
+   "ex": [
+    [
+     "I've covered the background, I'll let you take it from here.",
+     "Tôi đã nói phần bối cảnh rồi, xin nhường lời cho bạn."
+    ],
+    [
+     "I'll let you take it from here since you know the data best.",
+     "Tôi nhường lời cho bạn vì bạn hiểu dữ liệu nhất."
+    ]
+   ],
+   "sim": [
+    "Over to you.",
+    "I'll hand it over to you now."
+   ]
+  },
+  {
+   "id": "phongvan-08",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "To wrap things up…",
+   "vi": "Để kết lại thì…",
+   "use": "Mở đầu câu nói tóm tắt trước khi kết thúc buổi phỏng vấn.",
+   "ex": [
+    [
+     "To wrap things up, what's one piece of advice you'd give?",
+     "Để kết lại, bạn có lời khuyên nào muốn chia sẻ không?"
+    ],
+    [
+     "To wrap things up, thank you so much for joining us.",
+     "Để kết lại, cảm ơn bạn rất nhiều vì đã tham gia cùng chúng tôi."
+    ]
+   ],
+   "sim": [
+    "Before we finish up…",
+    "As a final note…"
+   ]
+  },
+  {
+   "id": "phongvan-09",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "What's next for you?",
+   "vi": "Sắp tới bạn có dự định gì?",
+   "use": "Hỏi về kế hoạch tương lai của khách mời, thường ở cuối buổi.",
+   "ex": [
+    [
+     "So, what's next for you after this project?",
+     "Vậy sau dự án này, bạn có dự định gì tiếp theo?"
+    ],
+    [
+     "What's next for you and the team this year?",
+     "Năm nay bạn và đội có dự định gì tiếp theo?"
+    ]
+   ],
+   "sim": [
+    "What are your plans going forward?",
+    "Where do you go from here?"
+   ]
+  },
+  {
+   "id": "phongvan-10",
+   "c": "phongvan",
+   "t": "c",
+   "r": 2,
+   "en": "Thanks again for tuning in.",
+   "vi": "Một lần nữa cảm ơn mọi người đã theo dõi.",
+   "use": "Lời kết quen thuộc cuối podcast hay video, cảm ơn người xem/nghe.",
+   "ex": [
+    [
+     "Thanks again for tuning in, see you next week.",
+     "Một lần nữa cảm ơn mọi người đã theo dõi, hẹn gặp tuần sau."
+    ],
+    [
+     "Thanks again for tuning in to this episode.",
+     "Cảm ơn mọi người đã theo dõi tập này."
+    ]
+   ],
+   "sim": [
+    "Thanks for listening.",
+    "Appreciate you watching."
+   ]
+  }
+ ]
+}
