@@ -2,12 +2,12 @@
 import { store, onState, onAuth, currentUser, loadPhrases, renderInto, markSaved, toast, ask } from "./core.js";
 import { uuid, isEmpty } from "../lib/store.js";
 import { esc } from "../lib/text.js";
-import { row, empty } from "../lib/views.js";
+import { row, empty, paginate, pager } from "../lib/views.js";
 
 export async function init() {
   const root = document.getElementById("book");
   let tab = sessionStorage.getItem("hieuy-book-tab") || "fav";
-  let formOpen = false, editing = null, prefill = "";
+  let formOpen = false, editing = null, prefill = "", page = 1;
   let byId = new Map();
 
   const params = new URL(location.href).searchParams;
@@ -19,7 +19,7 @@ export async function init() {
   try { ({ byId } = await loadPhrases()); }
   catch { root.innerHTML = empty("Không tải được từ điển. Kiểm tra kết nối mạng rồi tải lại trang."); return; }
 
-  function setTab(t) { tab = t; formOpen = false; editing = null; try { sessionStorage.setItem("hieuy-book-tab", t); } catch { /* ignore */ } paint(); }
+  function setTab(t) { tab = t; page = 1; formOpen = false; editing = null; try { sessionStorage.setItem("hieuy-book-tab", t); } catch { /* ignore */ } paint(); }
 
   function paint() {
     const s = store.state;
@@ -43,20 +43,24 @@ export async function init() {
           <div class="full" style="max-width:240px"><button type="submit" class="btn pri">${editing ? "Lưu thay đổi" : "Lưu vào sổ"}</button></div>
         </form>`;
       }
+      const pg = paginate(s.mine.length, page);
+      page = pg.cur;
       h += s.mine.length
-        ? '<div style="margin-top:8px">' + s.mine.map((m) => `<div class="mine" data-reveal>
+        ? '<div style="margin-top:8px">' + s.mine.slice(pg.start, pg.end).map((m) => `<div class="mine" data-reveal>
             <div class="vi">${esc(m.vi)}</div>
             <div class="acts"><button type="button" class="del" data-edit="${esc(m.id)}" aria-label="Sửa: ${esc(m.vi)}">Sửa</button><button type="button" class="del" data-del="${esc(m.id)}" aria-label="Xóa: ${esc(m.vi)}">Xóa</button></div>
             ${m.en ? `<div class="en" lang="en">${esc(m.en)}</div>` : '<div class="wait">Chưa có câu tiếng Anh</div>'}
             ${m.note ? `<div class="nt">${esc(m.note)}</div>` : ""}
             ${/^https?:\/\//i.test(m.link || "") ? `<div class="nt"><a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(m.link)}</a></div>` : ""}
-          </div>`).join("") + "</div>"
+          </div>`).join("") + "</div>" + pager(pg.cur, pg.pages)
         : empty("Chưa có câu nào. Ghi lại câu tiếng Việt bạn hay muốn nói, rồi điền cách nói tiếng Anh khi tìm ra.");
     } else {
       const list = tab === "fav" ? null : s.lists.find((l) => l.id === tab);
       const items = (list ? list.items : s.fav).map((id) => byId.get(id)).filter(Boolean);
+      const pg = paginate(items.length, page);
+      page = pg.cur;
       h += items.length
-        ? `<div class="rows" style="margin-top:8px;border-top:0">${items.map((p) => row(p)).join("")}</div>`
+        ? `<div class="rows" style="margin-top:8px;border-top:0">${items.slice(pg.start, pg.end).map((p) => row(p)).join("")}</div>${pager(pg.cur, pg.pages)}`
         : empty(tab === "fav" ? "Chưa lưu mục nào. Mở một câu và bấm “Lưu vào yêu thích”." : "Danh sách này đang trống. Mở một câu và bấm “Thêm vào danh sách”.");
       if (list) h += `<div style="margin-top:20px"><button type="button" class="del" data-dell="${esc(list.id)}">Xóa danh sách “${esc(list.name)}”</button></div>`;
     }
@@ -69,6 +73,14 @@ export async function init() {
     if (!b) return;
     const d = b.dataset;
     if (d.bt) return setTab(d.bt);
+    if (d.pg) {
+      page = Number(d.pg); paint();
+      root.querySelector(`.pg [aria-current="page"]`)?.focus({ preventScroll: true });
+      // Show the new page from its top, below the sticky header.
+      const tabs = root.querySelector(".tabs");
+      if (tabs) scrollTo({ top: tabs.getBoundingClientRect().top + scrollY - (document.querySelector(".site-h")?.offsetHeight || 0) - 12 });
+      return;
+    }
     if (d.add != null) {
       formOpen = !formOpen; editing = null; prefill = "";
       paint();

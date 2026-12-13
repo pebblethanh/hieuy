@@ -37,6 +37,37 @@ export function row(p, saved = false) {
   return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}">${esc(p.en)}</span><span class="mn">${esc(p.vi)}</span><span class="tg">${saved ? '<span class="saved-dot" title="Đã lưu"></span>' : ""}<span class="pill">${p.t === "w" ? "Từ" : "Cụm"}</span></span></a>`;
 }
 
+/* ---------- pagination ----------
+   Pages are balanced: 16 items make two pages of 8, not 12 + 4. At most `per` items a page. */
+export const PER_PAGE = 12;
+export function paginate(n, page = 1, per = PER_PAGE) {
+  const pages = Math.max(1, Math.ceil(n / per));
+  const size = Math.ceil(n / pages) || per;
+  const cur = Math.min(Math.max(1, Math.floor(Number(page)) || 1), pages);
+  return { pages, cur, start: (cur - 1) * size, end: Math.min(n, cur * size) };
+}
+/** Page numbers to show: all of them when few, otherwise 1 … around current … last. */
+export function pageNums(cur, pages) {
+  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  const set = new Set([1, pages, cur - 1, cur, cur + 1].filter((x) => x >= 1 && x <= pages));
+  const out = [];
+  [...set].sort((a, b) => a - b).forEach((x, i, a) => { if (i && x - a[i - 1] > 1) out.push(0); out.push(x); });
+  return out;
+}
+/** A pager. `href(n)` gives each page's link; without it, buttons carry data-pg="n" for a script. */
+export function pager(cur, pages, href) {
+  if (pages <= 1) return "";
+  const item = (n, label, aria, cls = "") => {
+    if (n < 1 || n > pages) return `<span class="pg-a pg-off ${cls}" aria-hidden="true">${label}</span>`;
+    const cur_ = n === cur && !cls ? ' aria-current="page"' : "";
+    return href
+      ? `<a class="pg-a ${cls}" href="${esc(href(n))}"${cur_} aria-label="${aria}">${label}</a>`
+      : `<button type="button" class="pg-a ${cls}" data-pg="${n}"${cur_} aria-label="${aria}">${label}</button>`;
+  };
+  const nums = pageNums(cur, pages).map((n) => (n ? item(n, String(n), `Trang ${n}`) : '<span class="pg-gap" aria-hidden="true">…</span>')).join("");
+  return `<nav class="pg" aria-label="Phân trang">${item(cur - 1, "‹", "Trang trước", "pg-prev")}${nums}${item(cur + 1, "›", "Trang sau", "pg-next")}<span class="pg-of">Trang ${cur}/${pages}</span></nav>`;
+}
+
 export function empty(msgHtml, mood = "think") {
   return `<div class="empty">${hoi(mood)}<p>${msgHtml}</p></div>`;
 }

@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { PH, CATS, catOf, byCat, catUrl } from "../../lib/content.js";
-import { SPK, HEART, tags, entryUrl } from "../../lib/views.js";
+import { SPK, HEART, tags, entryUrl, paginate } from "../../lib/views.js";
 import { num } from "../../lib/text.js";
 
 export function getStaticPaths() {
@@ -13,6 +13,13 @@ const list = byCat(p.c);
 const k = list.indexOf(p);
 const prev = list[(k - 1 + list.length) % list.length];
 const next = list[(k + 1) % list.length];
+// "Cùng chủ đề": the next few phrases of the topic (not the whole topic), then a link to it.
+const RELATED = 6;
+const related = Array.from({ length: Math.min(RELATED, list.length - 1) }, (_, j) => list[(k + 1 + j) % list.length]);
+// Link to the topic page this phrase is on.
+const first = paginate(list.length, 1);
+const topicPage = Math.floor(k / (first.end - first.start)) + 1;
+const topicHref = topicPage > 1 ? `${catUrl(c)}/${topicPage}` : catUrl(c);
 const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
   "@context": "https://schema.org",
@@ -66,8 +73,9 @@ const jsonLd = {
         </>}
         <h3 class="lab" style="margin-top:22px">Cùng chủ đề</h3>
         <ul class="mini">
-          {list.filter((x) => x !== p).map((x) => <li><a href={entryUrl(x)} data-hw={x.id} lang="en">{x.en}</a></li>)}
+          {related.map((x) => <li><a href={entryUrl(x)} data-hw={x.id} lang="en">{x.en}</a></li>)}
         </ul>
+        <a class="mini-more" href={topicHref}>Xem cả {list.length} câu trong “{c.name}” →</a>
       </aside>
     </div>
     <nav class="pager" aria-label="Mục trước và sau">

@@ -4,7 +4,7 @@
 import { loadPhrases, renderInto, markSaved, toast } from "./core.js";
 import { search } from "../lib/search.js";
 import { esc } from "../lib/text.js";
-import { row, empty, entryUrl, todayIdx, suggestions } from "../lib/views.js";
+import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager } from "../lib/views.js";
 
 export function init() {
   const d = new Date();
@@ -12,7 +12,7 @@ export function init() {
 
   const results = document.getElementById("results");
   let browseHtml = results ? results.innerHTML : "";
-  let q = "";
+  let q = "", page = 1;
   const input = document.getElementById("q");
   if (input && results) initSearch();
 
@@ -25,16 +25,18 @@ export function init() {
         if (q.trim() !== query) return;
         const hits = search(entries, query);
         const add = `/so-tay?add=${encodeURIComponent(query)}`;
+        const pg = paginate(hits.length, page);
+        const href = (n) => { const u = new URL(location.href); u.searchParams.set("q", query); if (n > 1) u.searchParams.set("trang", n); else u.searchParams.delete("trang"); return u.pathname + u.search; };
         renderInto(results, `<section class="sec"><div class="sec-h"><h2>${hits.length} kết quả cho “${esc(query)}”</h2></div>` +
           (hits.length
-            ? `<div class="rows">${hits.map((p) => row(p)).join("")}</div>`
+            ? `<div class="rows">${hits.slice(pg.start, pg.end).map((p) => row(p)).join("")}</div>${pager(pg.cur, pg.pages, href)}`
             : empty(`Chưa có mục này trong từ điển. <a href="${esc(add)}">Ghi “${esc(query)}” vào Sổ tay</a> để nhớ tìm cách nói sau.`)) +
           "</section>");
         markSaved(results);
       }).catch(() => toast("Không tải được từ điển. Kiểm tra kết nối mạng"));
     }
-    function setQuery(v, { push = false, fromUrl = false } = {}) {
-      q = v;
+    function setQuery(v, { push = false, fromUrl = false, pg = 1 } = {}) {
+      q = v; page = pg;
       if (input.value !== v) input.value = v;
       paint();
       if (fromUrl) return;
@@ -42,6 +44,7 @@ export function init() {
       const write = () => {
         const u = new URL(location.href);
         if (q.trim()) u.searchParams.set("q", q.trim()); else u.searchParams.delete("q");
+        if (page > 1 && q.trim()) u.searchParams.set("trang", page); else u.searchParams.delete("trang");
         if (u.href !== location.href) history[push ? "pushState" : "replaceState"]({}, "", u);
       };
       if (push) write(); else urlTimer = setTimeout(write, 400);
@@ -53,9 +56,20 @@ export function init() {
       const b = e.target.closest("[data-q]");
       if (b) setQuery(b.dataset.q, { push: true });
     });
-    addEventListener("popstate", () => setQuery(new URL(location.href).searchParams.get("q") || "", { fromUrl: true }));
+    // Page links in the results: change page without reloading, then bring the list into view.
+    results.addEventListener("click", (e) => {
+      const a = e.target.closest(".pg a[href]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      setQuery(q, { push: true, pg: Number(new URL(a.href).searchParams.get("trang")) || 1 });
+      // Room for the sticky header, whatever its height on this screen.
+      const top = results.getBoundingClientRect().top + scrollY - (document.querySelector(".site-h")?.offsetHeight || 0) - 12;
+      scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+    const fromUrl = () => { const sp = new URL(location.href).searchParams; return [sp.get("q") || "", { fromUrl: true, pg: Number(sp.get("trang")) || 1 }]; };
+    addEventListener("popstate", () => setQuery(...fromUrl()));
     const initial = new URL(location.href).searchParams.get("q");
-    if (initial) setQuery(initial, { fromUrl: true });
+    if (initial) setQuery(...fromUrl());
     else if (new URL(location.href).searchParams.has("focus")) input.focus();
   }
 

@@ -133,6 +133,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .mini{list-style:none;margin:0;padding:0}
 .mini a{display:block;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
 .mini a:hover{color:var(--green-2)}
+.mini-more{display:inline-block;margin-top:12px;font-weight:700;font-size:14.5px;color:var(--green-2);text-decoration:none}
+.mini-more:hover{text-decoration:underline;text-underline-offset:3px}
+.pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:24px}
+.pg-a{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+.pg-a:hover{border-color:var(--ink)}
+.pg-a[aria-current="page"]{background:var(--green);border-color:var(--green);color:var(--accent-ink);cursor:default}
+.pg-off{opacity:.35;cursor:default}
+.pg-off:hover{border-color:var(--line)}
+.pg-gap{min-width:20px;text-align:center;color:var(--muted)}
+.pg-of{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:18px;border-top:2px solid var(--edge)}
 .pager a{text-decoration:none;display:block}
 .pager a span{display:block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}

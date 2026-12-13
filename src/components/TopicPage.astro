@@ -1,0 +1,22 @@
+---
+/* One page of a topic's phrases. Page 1 is /chu-de/<id>, later pages /chu-de/<id>/<n>. */
+import PageHead from "./PageHead.astro";
+import Base from "../layouts/Base.astro";
+import { CATS, byCat, catUrl } from "../lib/content.js";
+import { row, paginate, pager } from "../lib/views.js";
+import { num } from "../lib/text.js";
+
+interface Props { c: { id: string; name: string }; i: number; page: number }
+const { c, i, page } = Astro.props;
+const list = byCat(c.id);
+const pg = paginate(list.length, page);
+const href = (n: number) => (n === 1 ? catUrl(c) : `${catUrl(c)}/${n}`);
+const shown = list.slice(pg.start, pg.end);
+const range = pg.pages > 1 ? ` Đang xem câu ${pg.start + 1}–${pg.end}.` : "";
+---
+<Base page="cats" title={pg.cur > 1 ? `${c.name} · Trang ${pg.cur}` : c.name}
+  description={`${c.name}: ${list.length} câu tiếng Anh tự nhiên, như ${shown.slice(0, 3).map((p) => `“${p.en}”`).join(", ")}…`}>
+  <PageHead crumbs={[{ label: "Chủ đề", href: "/chu-de" }, { label: `${num(i)} / ${String(CATS.length).padStart(2, "0")}` }]} title={c.name} lede={`${list.length} câu hay dùng. Bấm vào một câu để xem nghĩa, lúc dùng và ví dụ.${range}`} />
+  <div class="rows" set:html={shown.map((p) => row(p)).join("")} />
+  <Fragment set:html={pager(pg.cur, pg.pages, href)} />
+</Base>
