@@ -48,7 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .today blockquote{margin:16px 0 0;padding:14px 0 0;border-top:1.5px solid rgba(23,32,28,.25);font-size:16px}
 .today blockquote span{display:block;color:#4B4320;font-size:14.5px}
 .today .eyebrow{color:#4B4320}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:20px;padding-top:32px}.today{margin-top:96px}}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:32px}.today{margin-top:96px}}
 .sec{padding:40px 0 8px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
 .sec-h h2{font-family:var(--disp);font-weight:800;font-stretch:85%;letter-spacing:-.02em;font-size:30px;margin:0;color:var(--green)}
