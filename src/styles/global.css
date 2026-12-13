@@ -422,3 +422,16 @@ a.btn{text-decoration:none}
 :root[data-theme="dark"] .band-art .hs{stroke:var(--brand)}
 :root[data-theme="dark"] .band-art .hf{fill:var(--brand)}
 :root[data-theme="dark"] .mascot-note{background:var(--tint-ochre);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ochre) 60%,transparent)}
+
+/* ---------- confirm dialog (core.js ask) ---------- */
+.ask{width:min(420px,calc(100vw - 32px));padding:26px 24px 22px;border:2px solid var(--edge);border-radius:6px 22px 6px 6px;background:var(--sheet);color:var(--ink);box-shadow:6px 6px 0 var(--drop-pop);text-align:center}
+.ask::backdrop{background:color-mix(in srgb,var(--ink) 35%,transparent);backdrop-filter:blur(2px)}
+.ask[open]{animation:ask-in .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes ask-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.ask-art svg{width:64px;height:auto;margin:0 auto 6px;display:block}
+.ask h2{font-family:var(--disp);font-size:24px;line-height:1.15;color:var(--green);margin:0 0 8px}
+.ask p{margin:0;color:var(--muted);line-height:1.5}
+.ask-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn.danger{background:var(--red);color:var(--accent-ink);border-color:var(--red)}
+.btn.danger:hover{box-shadow:3px 3px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.ask[open]{animation:none}}

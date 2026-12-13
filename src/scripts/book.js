@@ -1,5 +1,5 @@
 /* Sổ tay: favourites, the visitor's lists, and "Câu của tôi" (phrases they want to learn to say). */
-import { store, onState, onAuth, currentUser, loadPhrases, renderInto, markSaved, toast } from "./core.js";
+import { store, onState, onAuth, currentUser, loadPhrases, renderInto, markSaved, toast, ask } from "./core.js";
 import { uuid, isEmpty } from "../lib/store.js";
 import { esc } from "../lib/text.js";
 import { row, empty } from "../lib/views.js";
@@ -64,7 +64,7 @@ export async function init() {
     markSaved(root);
   }
 
-  root.addEventListener("click", (e) => {
+  root.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
@@ -89,7 +89,7 @@ export async function init() {
     }
     if (d.dell) {
       const l = store.state.lists.find((x) => x.id === d.dell);
-      if (!l || !confirm(`Xóa danh sách “${l.name}”? Các câu trong đó vẫn còn trong từ điển.`)) return;
+      if (!l || !(await ask({ title: `Xóa danh sách “${l.name}”?`, body: "Các câu trong đó vẫn còn trong từ điển.", ok: "Xóa danh sách", danger: true }))) return;
       store.apply({ t: "list-", id: l.id });
       setTab("fav");
       toast("Đã xóa danh sách");

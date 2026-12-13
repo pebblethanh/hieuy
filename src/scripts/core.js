@@ -95,7 +95,7 @@ export async function signOut() {
   if (!sb || !user) return;
   const uid = user.id;
   const left = await store.settle();
-  if (left && !confirm(`Còn ${left} thay đổi chưa đồng bộ được (có thể do mất mạng). Đăng xuất bây giờ sẽ mất các thay đổi này. Vẫn đăng xuất?`)) return;
+  if (left && !(await ask({ title: "Vẫn đăng xuất?", body: `Còn ${left} thay đổi chưa đồng bộ được (có thể do mất mạng). Đăng xuất bây giờ sẽ mất các thay đổi này.`, ok: "Vẫn đăng xuất", cancel: "Ở lại", danger: true }))) return;
   await sb.auth.signOut().catch(() => {});
   store.forget(uid);
   setUser(null);
@@ -206,6 +206,30 @@ osDark.addEventListener?.("change", (e) => { if (!savedTheme()) switchTheme(e.ma
 addEventListener("storage", (e) => { if (e.key === THEME_KEY) switchTheme(savedTheme() || (osDark.matches ? "dark" : "light")); });
 
 export const hoiHtml = hoi;
+
+/* ---------- confirm dialog (instead of the browser's confirm()) ---------- */
+/** Asks a yes/no question in the app's style. Resolves true if confirmed.
+    ask({ title, body, ok: "Xóa", cancel: "Hủy", danger: true }) */
+export function ask({ title, body = "", ok = "Đồng ý", cancel = "Hủy", danger = false, mood = "think" }) {
+  return new Promise((resolve) => {
+    const dlg = document.createElement("dialog");
+    dlg.className = "ask";
+    dlg.setAttribute("aria-labelledby", "ask-h");
+    dlg.innerHTML = `<div class="ask-art">${hoi(mood)}</div>
+      <h2 id="ask-h">${esc(title)}</h2>${body ? `<p>${esc(body)}</p>` : ""}
+      <div class="ask-acts"><button type="button" class="btn" value="no">${esc(cancel)}</button><button type="button" class="btn ${danger ? "danger" : "pri"}" value="yes">${esc(ok)}</button></div>`;
+    document.body.appendChild(dlg);
+    let answer = false;
+    dlg.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (b) { answer = b.value === "yes"; dlg.close(); }
+      else if (e.target === dlg) dlg.close(); // click on the backdrop
+    });
+    dlg.addEventListener("close", () => { dlg.remove(); resolve(answer); });
+    dlg.showModal();
+    dlg.querySelector('[value="no"]').focus(); // the safe choice has focus
+  });
+}
 
 /* ---------- toast ---------- */
 let tt = null;
