@@ -15,12 +15,13 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | Path | What |
 | --- | --- |
 | `src/lib/load-content.js` | Reads the dictionary from Supabase at build time and checks it. |
-| `src/pages/` | One file per page: `index.astro` (welcome), `tu-dien.astro` (dictionary search), `gioi-thieu.astro` (about), `dang-nhap.astro` (sign-in). `e/[slug].astro` makes a page for every entry, `chu-de/[id].astro` one per topic. |
+| `src/pages/` | One file per page: `index.astro` (welcome), `tu-dien.astro` (dictionary search), `gioi-thieu.astro` (about), `dang-nhap.astro` (sign-in). `e/[slug].astro` makes a page for every entry, `chu-de/[id].astro` one per topic (`chu-de/[id]/[p].astro` for page 2 on). |
 | `src/components/PageHead.astro` | The header every page starts with: label or breadcrumbs, big title, one line. |
 | `src/lib/store.js` | Notebook storage and sync (favourites, lists, "Câu của tôi", review progress). Read the comment at the top. |
 | `src/lib/remote.js` | The Supabase calls the store makes. |
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). |
+| `src/lib/audio.js`, `scripts/tts/` | Recorded audio: clips in `public/audio`, made with Kokoro. See `scripts/tts/README.md`. |
 | `src/config.js` | Supabase URL + publishable key, contact email. |
 | `supabase/` | Database schema and migrations. |
 
@@ -59,6 +60,9 @@ Vercel by hand after editing.
 fixes to the first 100 entries. `npm run content-sql` checks them and writes
 `supabase/migrations/20261215_everyday_content.sql` (run that in the SQL Editor) and the
 fixture. Fixes only apply where the text is still the original, so your own edits are kept.
+
+**Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
+branch it makes. Until then those sentences use the device's voice.
 
 ## Database changes
 

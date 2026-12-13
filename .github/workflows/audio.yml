@@ -1,0 +1,72 @@
+# Records natural-sounding audio for every phrase with Kokoro (free, open source).
+# Run it by hand: GitHub → Actions → "Record audio" → Run workflow. It records only new or changed
+# sentences and pushes them to a new branch, audio/<run number>; merge that branch into main to
+# publish the clips. See scripts/tts/README.md.
+name: Record audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Kokoro voice: af_heart, af_bella, am_michael (US) or bf_emma, bm_george (UK). Changing it re-records everything."
+        required: false
+        default: "af_heart"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record-audio
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/tts/requirements.txt
+
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+
+      - name: Kokoro
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r scripts/tts/requirements.txt
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-v1
+
+      - name: Record new sentences
+        env:
+          # The live site's dictionary. Set a repository variable SITE_URL if the address changes.
+          PHRASES_URL: ${{ vars.SITE_URL || 'https://hieuy.vercel.app' }}/phrases.json
+          TTS_VOICE: ${{ inputs.voice || 'af_heart' }}
+        run: python scripts/tts/generate.py --prune
+
+      - name: Push the clips to a branch
+        run: |
+          git add public/audio
+          if git diff --cached --quiet; then
+            echo "Every sentence already has audio. Nothing to merge." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          n=$(git diff --cached --name-only --diff-filter=A -- 'public/audio/c/*.mp3' | wc -l)
+          branch="audio/${{ github.run_number }}"
+          git switch -q -c "$branch"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Audio: ${n} new clips"
+          git push -q origin "$branch"
+          url="${{ github.server_url }}/${{ github.repository }}/compare/main...${branch}?expand=1"
+          echo "Recorded ${n} new clips on **${branch}**. [Open a pull request to merge them](${url})." >> "$GITHUB_STEP_SUMMARY"

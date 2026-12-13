@@ -4,6 +4,7 @@ import { createRemote } from "../lib/remote.js";
 import { SUPABASE } from "../config.js";
 import { esc } from "../lib/text.js";
 import { hoi } from "../lib/views.js";
+import { spoken, clipKey, clipUrl, MANIFEST } from "../lib/audio.js";
 
 /* ---------- Supabase (loaded lazily so pages paint without it) ---------- */
 let sbPromise = null;
@@ -258,19 +259,55 @@ function pickVoice() {
 }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
 let playing = null;
+/* Recorded clips (natural voice) when the sentence has one; the device's voice otherwise. */
+let clips = null, clipVoice = "", clipsLoading = null, audio = null;
+export function loadClips() {
+  if (!clipsLoading) {
+    clipsLoading = fetch(MANIFEST).then((r) => (r.ok ? r.json() : null)).then((m) => {
+      if (m && Array.isArray(m.clips) && m.voice) { clips = new Set(m.clips); clipVoice = m.voice; }
+    }).catch(() => {});
+  }
+  return clipsLoading;
+}
+function setPlaying(btn) {
+  if (playing && playing !== btn) playing.classList.remove("ing");
+  playing = btn || null;
+  if (btn) btn.classList.add("ing");
+}
+function donePlaying(btn) {
+  if (!btn) return;
+  btn.classList.remove("ing");
+  if (playing === btn) playing = null;
+}
+function stopAll() {
+  if (audio) { audio.onended = audio.onerror = audio.onpause = null; audio.pause(); }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
 export function speak(text, btn) {
-  if (!("speechSynthesis" in window)) return toast("Trình duyệt này chưa hỗ trợ đọc to");
+  const words = spoken(text);
+  stopAll();
+  const key = clips && clipKey(clipVoice, words);
+  if (key && clips.has(key)) {
+    audio = audio || new Audio();
+    audio.src = clipUrl(key);
+    setPlaying(btn);
+    const fallback = () => { audio.onerror = null; speakDevice(words, btn); };
+    audio.onended = audio.onpause = () => donePlaying(btn);
+    audio.onerror = fallback;
+    audio.play().catch((e) => { if (e && e.name !== "AbortError") fallback(); });
+    return;
+  }
+  speakDevice(words, btn);
+}
+function speakDevice(words, btn) {
+  if (!("speechSynthesis" in window)) { donePlaying(btn); return toast("Trình duyệt này chưa hỗ trợ đọc to"); }
   if (voicesLoaded && !voice && !warned) { warned = true; toast("Máy chưa có giọng đọc tiếng Anh. Hãy thêm trong Cài đặt › Ngôn ngữ"); }
-  const u = new SpeechSynthesisUtterance(String(text).replace(/…/g, "").replace(/\s—\s/g, ". "));
+  const u = new SpeechSynthesisUtterance(words);
   u.lang = voice ? voice.lang : "en-US";
   if (voice) u.voice = voice;
   u.rate = 0.92;
-  if (playing) playing.classList.remove("ing");
-  if (btn) {
-    btn.classList.add("ing");
-    playing = btn;
-    u.onend = u.onerror = () => btn.classList.remove("ing");
-  }
+  setPlaying(btn);
+  if (btn) u.onend = u.onerror = () => donePlaying(btn);
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
@@ -326,6 +363,10 @@ export function loadPhrases() {
 /* ---------- global wiring ---------- */
 export function initCore() {
   paintThemeBtn();
+  // Fetch the list of recorded clips once the page is idle, where something can be played.
+  if (document.querySelector("[data-say]") || document.body.dataset.page === "review") {
+    (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => loadClips());
+  }
   reveal();
   markSaved();
   onState(() => markSaved());
