@@ -1,0 +1,54 @@
+/* Reads the dictionary from Supabase (tables `categories` and `entries`) at build time.
+   Uses the public publishable key: these tables are readable by anyone, by design.
+   Throws if Supabase can't be reached or the data has problems, which fails the build;
+   Vercel then keeps serving the last good version of the site. */
+import { createClient } from "@supabase/supabase-js";
+import { SUPABASE } from "../config.js";
+import { validatePhrases } from "./validate.js";
+
+const PAGE = 1000; // Supabase returns at most 1000 rows per request
+
+async function all(sb, table, columns, order) {
+  const rows = [];
+  for (let from = 0; ; from += PAGE) {
+    let q = sb.from(table).select(columns);
+    for (const [col, opts] of order) q = q.order(col, opts);
+    const { data, error } = await q.range(from, from + PAGE - 1);
+    if (error) throw new Error(`Supabase ${table}: ${error.message}`);
+    rows.push(...data);
+    if (data.length < PAGE) return rows;
+  }
+}
+
+export function rowToEntry(r) {
+  const e = { id: r.id, slug: r.slug, c: r.category_id, t: r.kind, r: r.register };
+  if (r.advanced) e.adv = 1;
+  e.en = r.en;
+  if (r.ipa) e.ipa = r.ipa;
+  e.vi = r.vi;
+  e.use = r.use_note;
+  e.ex = r.examples || [];
+  e.sim = r.similar_phrases || [];
+  return e;
+}
+
+export async function loadContent({ url = process.env.SUPABASE_URL || SUPABASE.url, key = process.env.SUPABASE_ANON_KEY || SUPABASE.anonKey } = {}) {
+  const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const [cats, ents] = await Promise.all([
+    all(sb, "categories", "id,name,sort", [["sort", { ascending: true }], ["id", { ascending: true }]]),
+    all(sb, "entries", "id,slug,category_id,kind,register,advanced,en,ipa,vi,use_note,examples,similar_phrases,sort",
+      [["sort", { ascending: true, nullsFirst: false }], ["id", { ascending: true }]]),
+  ]);
+  const order = new Map(cats.map((c, i) => [c.id, i]));
+  const data = {
+    categories: cats.map((c) => ({ id: c.id, name: c.name })),
+    // grouped by topic (topic order), then each entry's own order
+    entries: ents.map(rowToEntry).sort((a, b) => (order.get(a.c) ?? 1e9) - (order.get(b.c) ?? 1e9)),
+  };
+  const problems = validatePhrases(data);
+  if (!data.entries.length) problems.unshift("Supabase returned no entries (is the `entries` table empty, or not readable by the public key?).");
+  if (problems.length) {
+    throw new Error(`The dictionary in Supabase has ${problems.length} problem(s); the site was not rebuilt:\n  ` + problems.join("\n  "));
+  }
+  return data;
+}

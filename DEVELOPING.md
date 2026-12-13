@@ -6,7 +6,7 @@ Google sign-in and notebook sync.
 ```bash
 npm install
 npm run dev        # http://localhost:4321
-npm run build      # checks the data, then builds into dist/
+npm run build      # reads the dictionary from Supabase, checks it, builds into dist/
 npm test           # unit tests (sync engine, search, review scheduling, data checks)
 ```
 
@@ -14,7 +14,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 
 | Path | What |
 | --- | --- |
-| `data/phrases.json` | The dictionary. Single source of truth: every page is generated from it. |
+| `src/lib/load-content.js` | Reads the dictionary from Supabase at build time and checks it. |
 | `src/pages/` | One file per page. `e/[slug].astro` makes a page for every entry, `chu-de/[id].astro` one per topic. |
 | `src/lib/store.js` | Notebook storage and sync (favourites, lists, "Câu của tôi", review progress). Read the comment at the top. |
 | `src/lib/remote.js` | The Supabase calls the store makes. |
@@ -25,21 +25,26 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 
 ## Adding or editing entries
 
-In a spreadsheet:
+The dictionary lives in Supabase, in the `categories` and `entries` tables. Edit them in
+Supabase → Table Editor (one row at a time, or Import data from CSV for many). Every page is
+built from those tables, and a database trigger asks Vercel to rebuild the site after each
+save, so a change is live about a minute later.
 
-```bash
-npm run export-csv                 # writes phrases.csv; open in Google Sheets / Excel
-npm run import-csv -- phrases.csv  # merges it back into data/phrases.json
-```
+- **New entry:** fill in `id` (e.g. `cafe-11`), `category_id`, `kind` (`c` cụm từ / `w` từ),
+  `register` (1 thân mật, 2 trung tính, 3 trang trọng), `en`, `vi`, `use_note`, `examples`
+  (`[["English", "Tiếng Việt"], ...]`) and `similar_phrases`. Leave `slug` empty: it is made
+  from the English text. `sort` sets the order within a topic (empty = last).
+- **Don't change a `slug`** once an entry is live: it is the page address.
+- **Don't delete entries** people may have saved; their favourites and list items go with them.
+- If an edit has a problem (an example without a translation, say), the rebuild stops and the
+  site stays on the last good version. `npm run check-content` shows the problems; Vercel's
+  deployment log shows them too.
 
-Leave `id` and `slug` empty on new rows; they are generated. Don't change the `slug` of an
-existing entry: it is the page address, and links to it would break. Nothing is saved if a row
-has a problem; the import lists what to fix. `npm run check-data` checks the file at any time,
-and every build runs it, so bad data never deploys.
+Automatic rebuilds need a Vercel deploy hook stored in the database once; see
+`supabase/migrations/20261214b_rebuild_on_content_change.sql`. Without it, redeploy from
+Vercel by hand after editing.
 
-New entries must also exist in Supabase before anyone can save them. Either set
-`SUPABASE_SERVICE_ROLE_KEY` in Vercel (Production only) so each production deploy copies them
-automatically, or run `SUPABASE_SERVICE_ROLE_KEY=... npm run push-content` yourself.
+`tests/fixtures/phrases.json` is a snapshot used by the tests only; the site never reads it.
 
 ## Database changes
 

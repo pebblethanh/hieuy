@@ -16,3 +16,6 @@ grant execute on function auth.uid() to anon, authenticated;
 grant usage on schema public to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;
+-- Supabase keeps extensions in the "extensions" schema, usable by every role.
+create schema if not exists extensions;
+grant usage on schema extensions to anon, authenticated;

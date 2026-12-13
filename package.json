@@ -4,13 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-data.mjs && node scripts/import-phrases.mjs --if-configured && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "check-data": "node scripts/check-data.mjs",
-    "export-csv": "node scripts/phrases-csv.mjs export",
-    "import-csv": "node scripts/phrases-csv.mjs import",
-    "push-content": "node scripts/import-phrases.mjs",
+    "check-content": "node scripts/check-content.mjs",
     "test:sql": "tests/sql/run.sh"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-/* Checks data/phrases.json. Used by `npm run check-data`, the build, and the CSV importer.
+/* Checks the dictionary (categories + entries). Used by the build and `npm run check-content`.
    Returns a list of human-readable problems; empty means the data is fine. */
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

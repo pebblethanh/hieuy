@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import data from "../data/phrases.json";
+import data from "./fixtures/phrases.json";
 import { search } from "../src/lib/search.js";
 import { grade, queue, stats, addDays } from "../src/lib/srs.js";
 import { slugify, fold } from "../src/lib/text.js";
@@ -56,7 +56,7 @@ describe("spaced repetition", () => {
 });
 
 describe("content", () => {
-  it("data/phrases.json is valid", () => {
+  it("the test snapshot of the dictionary is valid", () => {
     expect(validatePhrases(data)).toEqual([]);
   });
   it("catches common mistakes", () => {

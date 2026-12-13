@@ -1,10 +1,8 @@
-/* Build-time access to the dictionary. data/phrases.json is the single source of truth:
-   pages are generated from it, and scripts/import-phrases.mjs copies it into Supabase. */
-import raw from "../../data/phrases.json";
-import { validatePhrases } from "./validate.js";
+/* Build-time access to the dictionary. Supabase is the source: edit categories and entries in
+   the Supabase Table Editor and the site is rebuilt from them (see DEVELOPING.md). */
+import { loadContent } from "./load-content.js";
 
-const problems = validatePhrases(raw);
-if (problems.length) throw new Error("data/phrases.json has problems:\n  " + problems.join("\n  "));
+const raw = await loadContent();
 
 export const CATS = raw.categories;
 export const PH = raw.entries;

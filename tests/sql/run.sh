@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
-# Applies schema + migrations to a scratch database and checks cleanup, RLS and account deletion.
+# Applies schema + migrations (twice: they must be re-runnable) to a scratch database and checks
+# cleanup, row-level security, account deletion, slugs and the rebuild trigger.
 # Usage: PGHOST=... PGPORT=... PGUSER=postgres tests/sql/run.sh
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 DB=hieuy_test
-psql -q -d postgres -c "drop database if exists $DB" -c "create database $DB" >/dev/null
-psql -q -d postgres -c "drop role if exists anon" -c "drop role if exists authenticated" >/dev/null 2>&1 || true
+TWICE=1 BEFORE_MIGRATIONS=tests/sql/test.sql tests/sql/apply.sh $DB
 q() { psql -X -q -v ON_ERROR_STOP=1 -d $DB -tA "$@"; }
-q -f tests/sql/supabase-shim.sql
-q -f supabase/schema.sql
-q -f tests/sql/test.sql
-for f in supabase/migrations/*.sql; do q -f "$f"; q -f "$f"; done   # twice: must be re-runnable
 fail=0
 check() { if [ "$2" == "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected [$3] got [$2]"; fail=1; fi; }
 A=aaaaaaaa-0000-4000-8000-000000000001; B=bbbbbbbb-0000-4000-8000-000000000002
@@ -20,6 +16,33 @@ check "duplicate lists merged per user" "$(q -c "select count(*) from lists wher
 check "other users' lists untouched" "$(q -c "select count(*) from lists where user_id='$B'")" "1"
 check "items moved to the kept list" "$(q -c "select string_agg(entry_id,',' order by entry_id) from list_items where list_id='11111111-0000-4000-8000-000000000001'")" "chao-01,chao-02"
 check "identical phrases deduped, different ones kept" "$(q -c "select count(*) from my_phrases where user_id='$A'")" "2"
+
+check "content: existing entry text kept, not overwritten" "$(q -c "select en from entries where id='chao-01'")" "Hi"
+check "content: existing entry gets slug from the old file" "$(q -c "select slug from entries where id='chao-01'")" "hows-it-going"
+check "content: existing entry gets IPA" "$(q -c "select ipa is not null from entries where id='chao-01'")" "t"
+check "content: all entries present with slugs" "$(q -c "select count(*) from entries where slug ~ '^[a-z0-9-]+\$'")" "100"
+check "content: slugify handles Vietnamese and punctuation" "$(q -c "select public.hieuy_slugify('Đồng ý, nhé!')")" "dong-y-nhe"
+q -c "insert into entries (id,category_id,kind,register,en,vi,use_note,examples) values ('cafe-90','cafe','c',2,'Can I pay by card?','Trả thẻ được không?','x','[[\"a\",\"b\"]]')"
+check "content: new entry gets a slug automatically" "$(q -c "select slug from entries where id='cafe-90'")" "can-i-pay-by-card"
+q -c "insert into entries (id,category_id,kind,register,en,vi,use_note,examples) values ('cafe-91','cafe','c',2,'Can I pay by card!','Trả thẻ?','x','[[\"a\",\"b\"]]')"
+check "content: clashing slug gets a number" "$(q -c "select slug from entries where id='cafe-91'")" "can-i-pay-by-card-2"
+q -c "update entries set en='May I pay by card?' where id='cafe-90'"
+check "content: editing the English keeps the page address" "$(q -c "select slug from entries where id='cafe-90'")" "can-i-pay-by-card"
+out=$(q -c "update entries set slug='Bad Slug' where id='cafe-90'" 2>&1 || true)
+check "content: malformed slug refused" "$(grep -c 'entries_slug_format' <<<"$out")" "1"
+out=$(q -c "set role anon; insert into entries (id,category_id,kind,register,en,vi,use_note,examples) values ('x-1','cafe','c',1,'x','x','x','[[\"a\",\"b\"]]')" 2>&1 || true)
+check "content: the public cannot write entries" "$(grep -c 'row-level security' <<<"$out")" "1"
+
+q -c "delete from net.calls"
+q -c "update entries set sort = sort where category_id='cafe'"
+check "rebuild: nothing sent before a deploy hook is set" "$(q -c "select count(*) from net.calls")" "0"
+q -c "insert into private.settings values ('deploy_hook_url','https://api.vercel.com/v1/integrations/deploy/test')"
+q -c "update entries set sort = sort where category_id='cafe'"
+check "rebuild: one call for a 12-row edit" "$(q -c "select count(*) from net.calls")" "1"
+q -c "update categories set name = name where id='cafe'"
+check "rebuild: category edits rebuild too" "$(q -c "select count(*) from net.calls")" "2"
+out=$(q -c "set role anon; select * from private.settings" 2>&1 || true)
+check "rebuild: the public cannot read the deploy hook URL" "$(grep -c 'permission denied' <<<"$out")" "1"
 
 check "RLS: user sees only own lists" "$(as $A "select count(*) from lists")" "1"
 check "RLS: anon sees no lists" "$(q -c "set role anon; select count(*) from lists" | tail -1)" "0"
