@@ -1,7 +1,9 @@
 /* Welcome page and Từ điển page.
    - Từ điển: live search; the query is kept in the address bar as ?q=.
    - Both: today's phrase and suggestions follow the visitor's date, not the build date. */
-import { loadPhrases, renderInto, markSaved, toast } from "./core.js";
+import { loadPhrases, renderInto, markSaved, toast, store, onState, onAuth, currentUser } from "./core.js";
+import { isEmpty } from "../lib/store.js";
+import { stats } from "../lib/srs.js";
 import { search } from "../lib/search.js";
 import { esc } from "../lib/text.js";
 import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager } from "../lib/views.js";
@@ -15,6 +17,7 @@ export function init() {
   let q = "", page = 1;
   const input = document.getElementById("q");
   if (input && results) initSearch();
+  if (document.getElementById("hq")) initWelcome();
 
   function initSearch() {
     let urlTimer = null;
@@ -80,6 +83,7 @@ export function init() {
     const link = card && card.querySelector("a.hw");
     if (link && link.dataset.hw !== p.id) {
       link.href = entryUrl(p); link.dataset.hw = p.id; link.dataset.hwid = p.id; link.textContent = p.en;
+      paintTodayFav();
       card.querySelector(".mean").textContent = p.vi;
       card.querySelector("blockquote").innerHTML = `${esc(p.ex[0][0])}<span>${esc(p.ex[0][1])}</span>`;
       card.querySelector("[data-say]").dataset.say = p.en;
@@ -101,4 +105,118 @@ export function init() {
       if (picks && !same(picks)) { renderInto(picks, html); markSaved(picks); }
     }
   }).catch(() => {});
+}
+
+/* ---------- welcome page ---------- */
+function paintTodayFav() {
+  const btn = document.querySelector("[data-today-fav]");
+  const link = document.querySelector("#today a.hw");
+  if (!btn || !link) return;
+  const on = store.state.fav.includes(link.dataset.hw);
+  btn.setAttribute("aria-pressed", String(on));
+  btn.querySelector("span").textContent = on ? "Đã lưu" : "Lưu";
+}
+
+function initWelcome() {
+  // Save today's phrase straight from the card.
+  document.querySelector("[data-today-fav]")?.addEventListener("click", () => {
+    const id = document.querySelector("#today a.hw").dataset.hw;
+    const on = store.state.fav.includes(id);
+    store.apply({ t: on ? "fav-" : "fav+", e: id });
+    toast(on ? "Đã bỏ khỏi yêu thích" : "Đã lưu vào yêu thích");
+  });
+  paintTodayFav();
+  onState(paintTodayFav);
+
+  initSuggest();
+
+  // For people who have used HieuY before: their review and notebook first, no "how it works".
+  const me = document.getElementById("me"), how = document.getElementById("how-sec");
+  let byId = null, all = [];
+  function paintMe() {
+    if (!byId) return;
+    const s = store.state, used = !isEmpty(s);
+    if (how) how.hidden = used;
+    me.hidden = !(used || currentUser());
+    if (me.hidden) return;
+    const st = stats(all, s.review);
+    const due = me.querySelector("[data-me-due]"), go = me.querySelector("[data-me-go]");
+    if (st.due) { due.textContent = `${st.due} câu đến hạn`; go.textContent = "Ôn ngay"; }
+    else if (!st.seen) { due.textContent = "Chưa ôn câu nào"; go.textContent = "Bắt đầu ôn"; }
+    else { due.textContent = "Xong rồi, hôm nay hết câu đến hạn"; go.textContent = "Học thêm câu mới"; }
+    me.querySelector("[data-me-learned]").textContent = st.seen
+      ? `Đã thuộc ${st.learned} câu · đã học ${st.seen} câu`
+      : "Vài phút mỗi ngày, câu nào nhớ rồi sẽ quay lại thưa dần.";
+    const parts = [`${s.fav.length} câu yêu thích`];
+    if (s.lists.length) parts.push(`${s.lists.length} danh sách`);
+    if (s.mine.length) parts.push(`${s.mine.length} câu của tôi`);
+    me.querySelector("[data-me-count]").textContent = parts.join(" · ");
+    const recent = s.fav.slice(-4).reverse().map((id) => byId.get(id)).filter(Boolean);
+    renderInto(me.querySelector("[data-me-recent]"), recent.length
+      ? recent.map((p) => `<li><a href="${entryUrl(p)}" data-hw="${esc(p.id)}"><b lang="en">${esc(p.en)}</b><span>${esc(p.vi)}</span></a></li>`).join("")
+      : '<li class="me-empty">Chưa lưu câu nào. Mở một câu và bấm “Lưu vào yêu thích”.</li>');
+  }
+  loadPhrases().then((d) => { byId = d.byId; all = d.entries.map((p) => p.id); paintMe(); }).catch(() => {});
+  onState(paintMe);
+  onAuth(paintMe);
+}
+
+/* Live suggestions under the welcome page's search box (an ARIA combobox). Enter with nothing
+   picked, or "Xem tất cả", goes to the full results in Từ điển. */
+function initSuggest() {
+  const input = document.getElementById("hq"), box = document.getElementById("hsug"), form = input.form;
+  let active = -1, seq = 0;
+  const opts = () => [...box.querySelectorAll("[role=option]")];
+  function close() {
+    box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1;
+  }
+  function setActive(i) {
+    const o = opts();
+    if (!o.length) return;
+    active = (i + o.length) % o.length;
+    o.forEach((el, k) => el.classList.toggle("on", k === active));
+    input.setAttribute("aria-activedescendant", o[active].id);
+    o[active].scrollIntoView({ block: "nearest" });
+  }
+  function update() {
+    const query = input.value.trim(), mine = ++seq;
+    if (!query) return close();
+    loadPhrases().then(({ entries }) => {
+      if (mine !== seq) return;
+      const hits = search(entries, query);
+      const all = `/tu-dien?q=${encodeURIComponent(query)}`;
+      box.innerHTML = hits.slice(0, 5).map((p, i) =>
+        `<a role="option" id="hsug-${i}" class="sug-o" href="${entryUrl(p)}" data-hw="${esc(p.id)}" tabindex="-1"><b lang="en">${esc(p.en)}</b><span>${esc(p.vi)}</span></a>`).join("") +
+        `<a role="option" id="hsug-all" class="sug-all" href="${esc(all)}" tabindex="-1">${hits.length
+          ? (hits.length > 5 ? `Xem tất cả ${hits.length} kết quả →` : "Mở trong Từ điển →")
+          : `Chưa có “${esc(query)}”. Tra trong Từ điển →`}</a>`;
+      active = -1; input.removeAttribute("aria-activedescendant");
+      box.hidden = false; input.setAttribute("aria-expanded", "true");
+    }).catch(() => close());
+  }
+  input.addEventListener("input", update);
+  input.addEventListener("focus", () => { if (input.value.trim()) update(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (box.hidden) { update(); return; }
+      e.preventDefault(); setActive(active + (e.key === "ArrowDown" ? 1 : -1));
+    } else if (e.key === "Enter" && !box.hidden && active >= 0) {
+      e.preventDefault(); location.href = opts()[active].href;
+    } else if (e.key === "Escape" && !box.hidden) {
+      e.preventDefault(); close();
+    }
+  });
+  // Keep focus in the box while clicking a suggestion; close when focus leaves the form.
+  box.addEventListener("mousedown", (e) => e.preventDefault());
+  form.addEventListener("focusout", () => setTimeout(() => { if (!form.contains(document.activeElement)) close(); }, 0));
+  document.addEventListener("click", (e) => { if (!form.contains(e.target)) close(); });
+  // "Thử" chips show their suggestions here instead of leaving the page.
+  document.querySelector(".hero .try")?.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-q]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    input.value = a.dataset.q;
+    input.focus();
+    update();
+  });
 }

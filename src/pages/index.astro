@@ -3,7 +3,7 @@
    sign in. The dictionary itself lives at /tu-dien. */
 import Base from "../layouts/Base.astro";
 import { CATS, PH, byCat, catUrl } from "../lib/content.js";
-import { hoi, row, SPK, entryUrl, todayIdx, suggestions } from "../lib/views.js";
+import { hoi, row, SPK, HEART, entryUrl, todayIdx, suggestions } from "../lib/views.js";
 import { num } from "../lib/text.js";
 
 // Built once; the browser swaps in the right "today" if the day has changed since the build.
@@ -26,12 +26,15 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
       <p class="eyebrow">Từ điển câu nói · Anh – Việt</p>
       <h1 class="display">Nói điều bạn muốn, theo cách <mark>người ta vẫn nói.</mark></h1>
       <p class="lede">Tra bằng tiếng Việt, kể cả không dấu. Mỗi câu có nghĩa, lúc dùng và ví dụ thật để bạn nói ngay.</p>
-      <form class="search" role="search" action="/tu-dien" method="get">
+      <form class="search" role="search" action="/tu-dien" method="get" id="hsearch">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="hq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bạn muốn nói gì? Ví dụ: không gấp đâu" aria-label="Tìm câu hoặc từ">
+        <input id="hq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bạn muốn nói gì? Ví dụ: không gấp đâu" aria-label="Tìm câu hoặc từ"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hsug">
         <button type="submit">Tra</button>
+        <div class="sug" id="hsug" role="listbox" aria-label="Gợi ý" hidden></div>
       </form>
-      <div class="try">Thử: {tries.map(([q, label]) => <a href={`/tu-dien?q=${encodeURIComponent(q)}`}>{label}</a>)}</div>
+      <div class="try">Thử: {tries.map(([q, label]) => <a href={`/tu-dien?q=${encodeURIComponent(q)}`} data-q={label}>{label}</a>)}</div>
+      <p class="facts"><span><b>{PH.length}</b> câu</span><span><b>{CATS.length}</b> chủ đề</span><span>Miễn phí, không quảng cáo</span></p>
     </div>
     <aside class="today" id="today" aria-label="Câu hôm nay">
       <div class="perch" set:html={hoi("wave")} />
@@ -39,11 +42,26 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
       <a class="hw" href={entryUrl(today)} data-hw={today.id} data-hwid={today.id}>{today.en}</a>
       <p class="mean">{today.vi}</p>
       <blockquote>{today.ex[0][0]}<span>{today.ex[0][1]}</span></blockquote>
-      <div style="margin-top:16px"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button></div>
+      <div class="today-acts"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button><button type="button" class="play" data-today-fav aria-pressed="false"><Fragment set:html={HEART} /><span>Lưu</span></button></div>
     </aside>
   </section>
 
-  <section class="sec" aria-labelledby="how">
+  <section class="me" id="me" aria-labelledby="me-h" hidden>
+    <h2 id="me-h" class="sr-only">Của bạn</h2>
+    <div class="me-card me-rev">
+      <p class="eyebrow">Ôn tập hôm nay</p>
+      <p class="me-big" data-me-due></p>
+      <p class="me-sub" data-me-learned></p>
+      <a class="btn pri" href="/on-tap" data-me-go>Ôn ngay</a>
+    </div>
+    <div class="me-card me-book">
+      <div class="me-top"><p class="eyebrow">Sổ tay của bạn</p><a href="/so-tay">Mở sổ tay →</a></div>
+      <p class="me-sub" data-me-count></p>
+      <ul class="me-list" data-me-recent></ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how" id="how-sec">
     <div class="sec-h"><h2 id="how">Học với HieuY</h2><a href="/gioi-thieu">Tìm hiểu thêm</a></div>
     <ol class="steps">
       <li>
