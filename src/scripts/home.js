@@ -134,6 +134,7 @@ function initWelcome() {
 
   initSuggest();
   initScene();
+  initToon();
 
   // For people who have used HieuY before: their review and notebook first, no "how it works".
   const me = document.getElementById("me"), how = document.getElementById("how-sec");
@@ -164,6 +165,64 @@ function initWelcome() {
   loadPhrases().then((d) => { byId = d.byId; all = d.entries.map((p) => p.id); paintMe(); }).catch(() => {});
   onState(paintMe);
   onAuth(paintMe);
+}
+
+/* The cartoon above "Câu hôm nay": Hỏi types a line in Vietnamese, then Ý answers with the
+   English. It starts on the line built into the page, runs only while on screen, and starts
+   paused for people who ask for reduced motion; the button pauses and resumes it. */
+function initToon() {
+  const box = document.getElementById("toon");
+  if (!box) return;
+  let lines = [];
+  try { lines = JSON.parse(box.dataset.lines); } catch { /* keep the built-in line */ }
+  if (lines.length < 2) return;
+  const a = box.querySelector(".tn-ba"), b = box.querySelector(".tn-bb"), btn = box.querySelector(".toon-pause");
+  const DOTS = '<span class="tn-dots"><i></i><i></i><i></i></span>';
+  let i = 0, timers = [], running = false, started = false, seen = true;
+  let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const mood = (...c) => { box.classList.remove("think", "say-a", "say-b", "love"); box.classList.add(...c); };
+  const say = (ln) => ({
+    vi: `<span class="tn-t" lang="vi">${esc(ln.vi)}</span>`,
+    en: `<a class="tn-t" lang="en" href="${esc(ln.href)}" tabindex="-1">${esc(ln.en)}</a>`,
+  });
+  function play() {
+    const ln = lines[i % lines.length];
+    mood();
+    a.classList.remove("on"); b.classList.remove("on");
+    at(500, () => { a.innerHTML = DOTS; a.classList.add("on"); mood("think"); });
+    at(1600, () => { a.innerHTML = say(ln).vi; mood("say-a"); });
+    at(2600, () => mood());
+    at(3100, () => { b.innerHTML = DOTS; b.classList.add("on"); });
+    at(4000, () => { b.innerHTML = say(ln).en; mood("say-b", "love"); });
+    at(5100, () => mood());
+    at(8600, () => { a.classList.remove("on"); b.classList.remove("on"); });
+    at(9100, () => { i++; play(); });
+  }
+  function sync() {
+    box.classList.toggle("paused", paused);
+    btn.setAttribute("aria-pressed", String(paused));
+    const run = !paused && seen && !document.hidden;
+    if (run === running) return;
+    running = run;
+    timers.forEach(clearTimeout); timers = [];
+    mood();
+    if (!run) {
+      // Stopped: show the whole exchange, never a half-typed one.
+      const ln = say(lines[i % lines.length]);
+      a.innerHTML = ln.vi; b.innerHTML = ln.en;
+      a.classList.add("on"); b.classList.add("on");
+      return;
+    }
+    // The first time, let the line already on the page stay a moment before moving on.
+    at(started ? 300 : 3000, () => { if (!started) { started = true; i = 1; } play(); });
+  }
+  btn.addEventListener("click", () => { paused = !paused; sync(); });
+  document.addEventListener("visibilitychange", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(box);
+  }
+  sync();
 }
 
 /* Live suggestions under the welcome page's search box (an ARIA combobox). Enter with nothing

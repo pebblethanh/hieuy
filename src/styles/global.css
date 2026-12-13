@@ -41,15 +41,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--muted)}
 .try button{font-size:14px;font-weight:600;background:transparent;border:1px dashed var(--muted);border-radius:99px;padding:3px 12px;cursor:pointer;color:var(--ink)}
 .try button:hover{border-style:solid;border-color:var(--ink)}
-.today{position:relative;background:var(--ochre);color:#17201C;border-radius:6px 28px 6px 6px;padding:28px 26px 24px;margin-top:70px}
-.perch{position:absolute;right:22px;top:-92px;width:92px}
+.today{position:relative;background:var(--ochre);color:#17201C;border-radius:6px 28px 6px 6px;padding:28px 26px 24px}
 .today .hw{display:block;font-family:var(--disp);font-weight:800;font-stretch:85%;letter-spacing:-.03em;font-size:clamp(32px,3.4vw,44px);line-height:1.02;margin:10px 0 0;text-decoration:none;color:inherit}
 .today .hw:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .today .mean{font-size:17px;font-weight:600;margin:6px 0 0}
 .today blockquote{margin:16px 0 0;padding:14px 0 0;border-top:1.5px solid rgba(23,32,28,.25);font-size:16px}
 .today blockquote span{display:block;color:#4B4320;font-size:14.5px}
 .today .eyebrow{color:#4B4320}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:32px}.today{margin-top:96px}}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:32px}}
 .sec{padding:40px 0 8px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
 .sec-h h2{font-family:var(--disp);font-weight:800;font-stretch:85%;letter-spacing:-.02em;font-size:30px;margin:0;color:var(--green)}
@@ -520,7 +519,6 @@ a.btn{text-decoration:none}
 .scene-art::after{content:"";position:absolute;inset:0;background:url(/scenes/pencil.webp) 0 0/300px auto;mix-blend-mode:soft-light;opacity:.5;pointer-events:none}
 :root[data-theme="dark"] .scene-art::after{opacity:.32}
 html[data-scene]:not([data-scene="hanoi"]) .scene-art[data-art="hanoi"]{opacity:0}
-html:not([data-scene="none"]) .hero .perch{display:none}
 .scene-ui{position:absolute;left:14px;top:12px;z-index:16}
 .scene-pick{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 10px;border:2px solid var(--edge);border-radius:99px;background:color-mix(in srgb,var(--sheet) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:2px 2px 0 var(--drop);font:inherit;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}
 .scene-pick:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--drop)}
@@ -548,6 +546,62 @@ html[data-scene="none"] .scene-off{display:none}
   .scene-place{display:none}
   html:not([data-scene="none"]) .scene-ui{left:auto;top:auto;right:10px;bottom:10px}
   html:not([data-scene="none"]) .scene-menu{left:auto;right:0}
+}
+
+/* ---------- welcome: the cartoon above "Câu hôm nay" (src/lib/toon.js, played by home.js) ---------- */
+.hero-r{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.toon{position:relative;height:200px;margin-bottom:-4px}
+.toon-stage{position:absolute;inset:0}
+.tn-who{position:absolute;bottom:0;width:128px}
+.tn-who svg{display:block;width:100%;height:auto;overflow:visible;animation:tn-bob 1.8s ease-in-out infinite alternate}
+.tn-a{left:4px}
+.tn-b{right:4px}
+.tn-b svg{animation-delay:-.9s}
+.toon .tn-eyes{transform-box:fill-box;transform-origin:center;animation:tn-blink 4.6s infinite}
+.tn-b .tn-eyes{animation-delay:-2.3s}
+.toon .tn-open{opacity:0;transform-box:fill-box;transform-origin:center}
+.tn-a .tn-arm{transform-box:view-box;transform-origin:74px 92px}
+.tn-b .tn-arm{transform-box:view-box;transform-origin:108px 70px}
+.toon.say-a .tn-a,.toon.say-b .tn-b{animation:tn-hop .7s ease-out}
+.toon.say-a .tn-a .tn-smile,.toon.say-b .tn-b .tn-smile{opacity:0}
+.toon.say-a .tn-a .tn-open,.toon.say-b .tn-b .tn-open{opacity:1;animation:tn-talk .15s ease-in-out infinite alternate}
+.toon.say-a .tn-a .tn-arm,.toon.say-b .tn-b .tn-arm{animation:tn-wave .6s ease-in-out 2}
+.tn-q,.tn-heart{position:absolute;opacity:0;pointer-events:none}
+.tn-q{left:104px;top:44px;width:20px}
+.tn-heart{right:16px;top:56px;width:22px}
+.tn-q svg,.tn-heart svg{display:block;width:100%;height:auto}
+.toon.think .tn-q{animation:tn-float 1.1s ease-out}
+.toon.love .tn-heart{animation:tn-float 1.5s ease-out}
+.tn-bub{position:absolute;margin:0;width:max-content;max-width:min(60%,270px);padding:8px 14px 9px;border:2px solid var(--edge);border-radius:18px;background:var(--sheet);color:var(--ink);box-shadow:3px 3px 0 var(--drop);font-size:16px;font-weight:600;line-height:1.3;opacity:0;transform:scale(.3);transition:opacity .2s,transform .38s cubic-bezier(.34,1.56,.64,1)}
+.tn-bub.on{opacity:1;transform:none}
+.tn-ba{left:118px;top:16px;border-bottom-left-radius:4px;transform-origin:0 100%}
+.tn-bb{right:142px;top:84px;border-bottom-right-radius:4px;transform-origin:100% 100%;background:var(--green);border-color:var(--edge);color:var(--accent-ink);font-family:var(--disp);font-weight:800;font-stretch:88%;font-size:21px;letter-spacing:-.01em;line-height:1.1}
+.tn-bb a{color:inherit;text-decoration:none}
+.tn-bb a:hover{text-decoration:underline;text-underline-offset:4px}
+.tn-dots{display:inline-flex;gap:4px;padding:5px 2px}
+.tn-dots i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:tn-dot 1s ease-in-out infinite}
+.tn-dots i:nth-child(2){animation-delay:.15s}
+.tn-dots i:nth-child(3){animation-delay:.3s}
+.toon-pause{position:absolute;right:0;top:0;display:grid;place-items:center;width:30px;height:30px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--sheet);color:var(--muted);cursor:pointer;opacity:.8}
+.toon-pause:hover,.toon-pause:focus-visible{opacity:1;color:var(--ink);border-color:var(--ink)}
+.toon-pause .i-play,.toon-pause[aria-pressed="true"] .i-pause{display:none}
+.toon-pause[aria-pressed="true"] .i-play{display:block}
+.toon.paused *{animation-play-state:paused!important}
+@keyframes tn-bob{to{transform:translateY(-4px)}}
+@keyframes tn-hop{0%,100%{transform:none}35%{transform:translateY(-16px) rotate(-3deg)}60%{transform:none}78%{transform:translateY(-5px)}}
+@keyframes tn-blink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes tn-talk{from{transform:scaleY(.3)}}
+@keyframes tn-wave{0%,100%{transform:none}30%{transform:rotate(-16deg)}70%{transform:rotate(10deg)}}
+@keyframes tn-float{0%{opacity:0;transform:translateY(10px) scale(.5)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-16px) rotate(12deg)}}
+@keyframes tn-dot{0%,70%,100%{opacity:.3;transform:none}35%{opacity:1;transform:translateY(-3px)}}
+@media (max-width:860px){
+  .toon{height:170px;margin-top:8px}
+  .tn-who{width:92px}
+  .tn-ba{left:86px;top:22px}
+  .tn-bb{right:100px;top:80px;font-size:19px}
+  .tn-bub{max-width:60%;font-size:15px}
+  .tn-q{left:76px;top:50px}
+  .tn-heart{right:10px;top:60px}
 }
 
 /* ---------- phrasal verbs ---------- */

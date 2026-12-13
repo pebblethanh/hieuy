@@ -8,6 +8,7 @@ import { hoi, row, SPK, HEART, entryUrl, todayIdx, suggestions } from "../lib/vi
 import { num } from "../lib/text.js";
 import { SCENES, DEFAULT_SCENE, sceneById } from "../lib/scenes/meta.js";
 import { sceneSvg } from "../lib/scenes/art.js";
+import { TOON_LINES, TOON_Q, TOON_HEART, toonHoi, toonY } from "../lib/toon.js";
 
 // Built once; the browser swaps in the right "today" if the day has changed since the build.
 const today = PHRASES[todayIdx(PHRASES.length)];
@@ -22,6 +23,9 @@ const jsonLd = {
 };
 const scene0 = sceneById(DEFAULT_SCENE);
 const PIN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--sheet)"/></svg>';
+// The cartoon's lines: each a phrase in the dictionary, Vietnamese first, then the English.
+const toon = TOON_LINES.map((en) => PHRASES.find((p) => p.en === en)).filter(Boolean).map((p) => ({ vi: p.vi, en: p.en, href: entryUrl(p) }));
+const PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
 const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong gap", "không gấp"], ["het tien", "hết tiền"]];
 ---
 <Base page="welcome" jsonLd={jsonLd}>
@@ -41,14 +45,28 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
       <div class="try">Thử: {tries.map(([q, label]) => <a href={`/tu-dien?q=${encodeURIComponent(q)}`} data-q={label}>{label}</a>)}</div>
       <p class="facts"><span><b>{PHRASES.length}</b> câu</span><span><b>{PV.length}</b> cụm động từ</span><span><b>{CATS.length}</b> chủ đề</span><span>Miễn phí, không quảng cáo</span></p>
     </div>
-    <aside class="today" id="today" aria-label="Câu hôm nay">
-      <div class="perch" set:html={hoi("wave")} />
-      <p class="eyebrow">Câu hôm nay<span data-today-date></span></p>
-      <a class="hw" href={entryUrl(today)} data-hw={today.id} data-hwid={today.id} lang="en">{today.en}</a>
-      <p class="mean">{today.vi}</p>
-      <blockquote>{today.ex[0][0]}<span>{today.ex[0][1]}</span></blockquote>
-      <div class="today-acts"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button><button type="button" class="play" data-today-fav aria-pressed="false"><Fragment set:html={HEART} /><span>Lưu</span></button></div>
-    </aside>
+    <div class="hero-r">
+      {toon.length > 0 && (
+        <div class="toon" id="toon" data-lines={JSON.stringify(toon)}>
+          <div class="toon-stage" aria-hidden="true">
+            <div class="tn-who tn-a" set:html={toonHoi()} />
+            <div class="tn-who tn-b" set:html={toonY()} />
+            <span class="tn-q" set:html={TOON_Q} />
+            <span class="tn-heart" set:html={TOON_HEART} />
+            <p class="tn-bub tn-ba on"><span class="tn-t" lang="vi">{toon[0].vi}</span></p>
+            <p class="tn-bub tn-bb on"><a class="tn-t" lang="en" href={toon[0].href} tabindex="-1">{toon[0].en}</a></p>
+          </div>
+          <button type="button" class="toon-pause" aria-pressed="false" aria-label="Dừng hoạt hình" title="Dừng hoạt hình" set:html={PAUSE} />
+        </div>
+      )}
+      <aside class="today" id="today" aria-label="Câu hôm nay">
+        <p class="eyebrow">Câu hôm nay<span data-today-date></span></p>
+        <a class="hw" href={entryUrl(today)} data-hw={today.id} data-hwid={today.id} lang="en">{today.en}</a>
+        <p class="mean">{today.vi}</p>
+        <blockquote>{today.ex[0][0]}<span>{today.ex[0][1]}</span></blockquote>
+        <div class="today-acts"><button type="button" class="play" data-say={today.en}><Fragment set:html={SPK} />Nghe</button><button type="button" class="play" data-today-fav aria-pressed="false"><Fragment set:html={HEART} /><span>Lưu</span></button></div>
+      </aside>
+    </div>
     <div class="scene" id="scene">
       <div class="scene-art" data-art={scene0.id} set:html={sceneSvg(scene0.id)} />
       <div class="scene-ui">
