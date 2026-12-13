@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 import { CONTACT_EMAIL } from "../config.js";
 const updated = "13/12/2026";
 ---
-<Base page="legal" crumbs={[{ label: "Quyền riêng tư" }]} doc title="Quyền riêng tư" description="HieuY lưu gì, lưu ở đâu, và cách bạn xóa dữ liệu của mình.">
-  <div class="doc-in">
-  <div class="pagehead"><p class="eyebrow">Cập nhật {updated}</p><h1>Quyền riêng tư</h1><p>HieuY lưu ít nhất có thể, chỉ để sổ tay của bạn đi theo bạn.</p></div>
+<Base page="legal" title="Quyền riêng tư" description="HieuY lưu gì, lưu ở đâu, và cách bạn xóa dữ liệu của mình.">
+  <div class="pagehead"><p class="eyebrow">Cập nhật {updated}</p><h1 class="display">Quyền riêng tư</h1><p>HieuY lưu ít nhất có thể, chỉ để sổ tay của bạn đi theo bạn.</p></div>
   <div class="prose">
     <h2>Khi bạn không đăng nhập</h2>
     <p>Mục yêu thích, danh sách, “Câu của tôi” và tiến độ ôn tập chỉ nằm trong trình duyệt trên máy bạn. Chúng không được gửi đi đâu cả.</p>
@@ -35,5 +34,4 @@ const updated = "13/12/2026";
       ? <p>Câu hỏi về quyền riêng tư, hoặc muốn xóa dữ liệu mà không đăng nhập được: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       : <p>Câu hỏi về quyền riêng tư: hãy dùng nút xóa tài khoản ở trên, hoặc liên hệ người vận hành HieuY.</p>}
   </div>
-</div>
 </Base>

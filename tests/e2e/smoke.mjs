@@ -57,35 +57,9 @@ ok("entry: new list created and ticked", await page.isChecked("#sheet input[type
 await page.reload();
 ok("entry: favourite survives reload", (await fav.getAttribute("aria-pressed")) === "true");
 
-// --- lookup screen on a wide window: list on the left, phrase on the right, no reloads
-await page.goto(BASE + "/");
-await page.evaluate(() => (window.__stay = 1));
-await page.click("#results a.er >> nth=1");
-await page.waitForSelector("#detail .entry");
-ok("lookup: picking a phrase shows it without reloading", await page.evaluate(() => window.__stay === 1));
-ok("lookup: address bar shows the phrase's own URL", /\/e\/[a-z0-9-]+$/.test(new URL(page.url()).pathname));
-ok("lookup: title and breadcrumbs follow", (await page.title()).endsWith("nghĩa là gì? · HieuY") && (await page.textContent("#crumbs")).startsWith("Chủ đề"));
-ok("lookup: picked row is marked", (await page.locator("#results a.er[aria-current]").count()) === 1);
-const firstHw = await page.textContent("#detail .hw");
-await page.locator("body").click({ position: { x: 700, y: 740 } });
-await page.keyboard.press("ArrowRight");
-await page.waitForFunction((h) => document.querySelector("#detail .hw").textContent !== h, firstHw);
-ok("lookup: → shows the next phrase in the topic", await page.evaluate(() => window.__stay === 1));
-await page.goBack(); await page.goBack();
-await page.waitForSelector("#detail .welcome");
-ok("lookup: Back returns to the welcome panel", page.url() === BASE + "/" && (await page.title()).startsWith("HieuY"));
-await page.keyboard.press("/");
-ok("lookup: / focuses search", await page.evaluate(() => document.activeElement.id === "q"));
-await page.goto(BASE + "/so-tay");
-await page.keyboard.press("/");
-await page.waitForURL(BASE + "/");
-ok("lookup: / from another page opens search", await page.evaluate(() => document.activeElement.id === "q"));
-await page.goto(BASE + "/chu-de/cafe");
-ok("topic page: list and its first phrase side by side", (await page.locator("#results a.er").count()) === 10 && await page.isVisible("#detail .entry"));
-
 // --- notebook
 await page.goto(BASE + "/so-tay");
-await page.waitForSelector("#book .book-nav");
+await page.waitForSelector("#book .tabs");
 ok("notebook: favourite listed", (await page.textContent("#book .er .hw")) === "No rush.");
 ok("notebook: signed-out notice shown", await page.isVisible("#book .notice"));
 await page.click("#book [data-bt]:has-text('Đi làm')");
@@ -117,8 +91,6 @@ ok("review: answer saved with a due date", Object.values(stored).some((r) => r.b
 await page.keyboard.press("Space");
 await page.keyboard.press("1");
 ok("review: stats line present", stats0.includes("đến hạn"));
-await page.waitForSelector(".side-nav [data-due]:not([hidden])");
-ok("review: badge shows cards due today", (await page.textContent(".side-nav [data-due]")) === "1");
 
 // --- upgrade from the old storage format
 await page.evaluate(() => {
@@ -136,7 +108,7 @@ const label0 = await page.getAttribute("#themeBtn", "aria-label");
 ok("theme: toggle names its action", label0 === "Chuyển sang giao diện tối", label0);
 await page.click("#themeBtn");
 await page.waitForFunction(() => !document.documentElement.classList.contains("theme-switch"));
-const hdr = await page.$eval(".topbar", (el) => getComputedStyle(el).backgroundColor);
+const hdr = await page.$eval(".site-h", (el) => getComputedStyle(el).backgroundColor);
 ok("theme: header is dark", /rgba?\((1\d|2\d|[0-9]),/.test(hdr) || hdr.includes("color(srgb 0.0"), hdr);
 ok("theme: label flips", (await page.getAttribute("#themeBtn", "aria-label")) === "Chuyển sang giao diện sáng");
 ok("theme: browser bar follows", (await page.getAttribute("meta[name=theme-color]", "content")) === "#0b0c10");
@@ -165,33 +137,12 @@ ok("no-JS: entry readable (examples visible)", (await p2.$eval(".exs li", (el) =
 await p2.goto(BASE + "/chu-de/cafe");
 ok("no-JS: category lists entries", (await p2.locator(".er").count()) >= 10);
 
-// --- every page fits one window; only panels inside scroll
-const PAGES = ["/", "/?q=cam%20on", "/e/no-rush", "/chu-de", "/chu-de/cafe", "/so-tay", "/on-tap", "/rieng-tu"];
-for (const [label, size] of [["laptop", { width: 1366, height: 768 }], ["phone", { width: 375, height: 667 }]]) {
-  const c = await browser.newContext({ viewport: size });
-  const pg = await c.newPage();
-  const bad = [];
-  for (const u of PAGES) {
-    await pg.goto(BASE + u); await pg.waitForTimeout(150);
-    const [sh, sw] = await pg.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth]);
-    if (sh > 0 || sw > 0) bad.push(`${u} (${sh}px down, ${sw}px across)`);
-  }
-  ok(`${label}: every page fits the window`, !bad.length, bad.join(", "));
-  await c.close();
-}
-
-// --- phones: tab bar instead of sidebar; list and phrase are separate screens
+// --- mobile layout
 const mob = await browser.newContext({ viewport: { width: 375, height: 760 } });
 const p3 = await mob.newPage();
-await p3.goto(BASE + "/chu-de/cafe");
-ok("phone: tab bar shown, sidebar hidden", await p3.isVisible(".tabbar") && !(await p3.isVisible(".side-nav")));
-ok("phone: topic shows its list only", await p3.isVisible("#results") && !(await p3.isVisible("#detail")));
-await p3.click("#results a.er >> nth=2");
-await p3.waitForURL("**/e/**");
-ok("phone: phrase opens as its own screen", await p3.isVisible("#detail .entry") && !(await p3.isVisible("#results")));
-await p3.click(".tb-back");
-await p3.waitForURL("**/chu-de/cafe");
-ok("phone: back arrow returns to the list", true);
+await p3.goto(BASE + "/e/thats-a-deal-breaker-for-me");
+const overflow = await p3.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+ok("mobile: no sideways scrolling", overflow <= 0, `overflow ${overflow}px`);
 if (SHOTS) await p3.screenshot({ path: `${SHOTS}/entry-mobile.png` });
 
 ok("no JavaScript errors in the console", errors.length === 0, errors.slice(0, 3).join(" | "));

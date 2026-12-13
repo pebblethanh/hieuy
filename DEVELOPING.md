@@ -19,11 +19,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/store.js` | Notebook storage and sync (favourites, lists, "Câu của tôi", review progress). Read the comment at the top. |
 | `src/lib/remote.js` | The Supabase calls the store makes. |
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. |
-| `src/layouts/Base.astro` | The app frame on every page: sidebar (desktop), top bar, tab bar (phones). The window never scrolls; panels inside do. |
-| `src/components/Lookup.astro` | The list + phrase screen used by the home, topic and phrase pages. |
-| `src/lib/views.js` | HTML pieces used both at build time and in the browser (rows, the phrase panel), so both look the same. |
-| `src/scripts/` | Browser code: `lookup.js` (search, list, phrase panel), `book.js`, `review.js`, `legal.js`, plus `core.js` (sign-in, account menu, theme, speech). |
-| `src/styles/global.css` | All styles, in numbered sections listed at the top of the file. |
+| `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). |
 | `src/config.js` | Supabase URL + publishable key, contact email. |
 | `supabase/` | Database schema and migrations. |
 

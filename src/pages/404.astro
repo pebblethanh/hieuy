@@ -2,9 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { empty } from "../lib/views.js";
 ---
-<Base page="404" title="Không tìm thấy trang" noindex crumbs={[{ label: "Không tìm thấy" }]} doc>
-  <div class="doc-in">
-    <div class="pagehead"><p class="eyebrow">404</p><h1>Không có trang này</h1></div>
-    <Fragment set:html={empty('Có thể đường dẫn đã cũ. Thử <a href="/">tra từ điển</a> hoặc xem <a href="/chu-de">các chủ đề</a>.')} />
-  </div>
+<Base page="404" title="Không tìm thấy trang" noindex>
+  <div class="pagehead"><p class="eyebrow">404</p><h1 class="display">Không có trang này</h1></div>
+  <Fragment set:html={empty('Có thể đường dẫn đã cũ. Thử <a href="/">tra từ điển</a> hoặc xem <a href="/chu-de">các chủ đề</a>.')} />
 </Base>

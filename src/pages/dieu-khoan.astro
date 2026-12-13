@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 import { CONTACT_EMAIL } from "../config.js";
 const updated = "13/12/2026";
 ---
-<Base page="legal" crumbs={[{ label: "Điều khoản" }]} doc title="Điều khoản sử dụng" description="Điều khoản khi dùng HieuY.">
-  <div class="doc-in">
-  <div class="pagehead"><p class="eyebrow">Cập nhật {updated}</p><h1>Điều khoản sử dụng</h1></div>
+<Base page="legal" title="Điều khoản sử dụng" description="Điều khoản khi dùng HieuY.">
+  <div class="pagehead"><p class="eyebrow">Cập nhật {updated}</p><h1 class="display">Điều khoản sử dụng</h1></div>
   <div class="prose">
     <h2>Dịch vụ</h2>
     <p>HieuY là từ điển câu nói tiếng Anh miễn phí, dùng để tham khảo và tự học. Nội dung được biên soạn cẩn thận nhưng có thể còn sai sót; hãy cân nhắc khi dùng trong tình huống quan trọng như hợp đồng, thủ tục hay y tế.</p>
@@ -19,5 +18,4 @@ const updated = "13/12/2026";
     <p>HieuY có thể thay đổi, tạm dừng hoặc ngừng một phần dịch vụ. Điều khoản này có thể được cập nhật; ngày cập nhật ghi ở đầu trang.</p>
     {CONTACT_EMAIL && <><h2>Liên hệ</h2><p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></>}
   </div>
-</div>
 </Base>
