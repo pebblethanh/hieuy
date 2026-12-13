@@ -17,6 +17,10 @@
    "name": "Nhắn tin, chat"
   },
   {
+   "id": "goidien",
+   "name": "Gọi điện, video call"
+  },
+  {
    "id": "hoilai",
    "name": "Không hiểu, hỏi lại"
   },
@@ -29,8 +33,16 @@
    "name": "Cảm ơn, xin lỗi"
   },
   {
+   "id": "nhovan",
+   "name": "Nhờ vả, xin phép"
+  },
+  {
    "id": "dongy",
    "name": "Đồng ý, từ chối"
+  },
+  {
+   "id": "henlich",
+   "name": "Hẹn, đổi lịch"
   },
   {
    "id": "banbe",
@@ -39,6 +51,10 @@
   {
    "id": "camxuc",
    "name": "Cảm xúc, phản ứng"
+  },
+  {
+   "id": "dongvien",
+   "name": "Động viên, an ủi"
   },
   {
    "id": "khen",
@@ -51,6 +67,10 @@
   {
    "id": "muasam",
    "name": "Mua sắm, chốt đơn"
+  },
+  {
+   "id": "khieunai",
+   "name": "Phàn nàn, khiếu nại"
   },
   {
    "id": "tien",
@@ -2029,6 +2049,635 @@
    ]
   },
   {
+   "id": "goidien-01",
+   "slug": "can-you-hear-me",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "Can you hear me?",
+   "ipa": "/kən juː ˈhɪr miː/",
+   "vi": "Nghe mình nói không?",
+   "alts": [
+    "nghe rõ không",
+    "nghe được không",
+    "có nghe không",
+    "alo nghe không",
+    "nghe không"
+   ],
+   "use": "Câu đầu tiên của hầu hết các cuộc gọi online, để kiểm tra mic.",
+   "ex": [
+    [
+     "Hi everyone, can you hear me okay?",
+     "Chào mọi người, nghe mình rõ không?"
+    ],
+    [
+     "Can you hear me now? — Yes, loud and clear.",
+     "Giờ nghe được chưa? — Rồi, nghe rõ lắm."
+    ]
+   ],
+   "sim": [
+    "Can everyone hear me?",
+    "Is my mic working?"
+   ]
+  },
+  {
+   "id": "goidien-02",
+   "slug": "youre-on-mute",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "You're on mute.",
+   "ipa": "/jʊr ɑːn ˈmjuːt/",
+   "vi": "Bạn đang tắt mic kìa.",
+   "alts": [
+    "tắt mic",
+    "chưa bật mic",
+    "bật mic lên",
+    "mic tắt",
+    "mute rồi"
+   ],
+   "use": "Nhắc người đang nói mà quên bật mic. Câu quen thuộc nhất của họp online.",
+   "ex": [
+    [
+     "Sorry, you're on mute.",
+     "Xin lỗi, bạn đang tắt mic kìa."
+    ],
+    [
+     "I think you're still on mute.",
+     "Hình như bạn vẫn chưa bật mic."
+    ]
+   ],
+   "sim": [
+    "Unmute yourself.",
+    "We can't hear you."
+   ]
+  },
+  {
+   "id": "goidien-03",
+   "slug": "youre-breaking-up",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "You're breaking up.",
+   "ipa": "/jʊr ˈbreɪ.kɪŋ ˈʌp/",
+   "vi": "Tiếng bạn bị đứt quãng.",
+   "alts": [
+    "tiếng bị rè",
+    "tiếng đứt quãng",
+    "mạng lag",
+    "nghe không rõ",
+    "sóng yếu"
+   ],
+   "use": "Báo tiếng người kia bị ngắt, chập chờn vì mạng yếu. Không phải “chia tay”.",
+   "ex": [
+    [
+     "Sorry, you're breaking up. Can you say that again?",
+     "Xin lỗi, tiếng bạn bị đứt quãng, nói lại được không?"
+    ],
+    [
+     "The connection is bad. You keep breaking up.",
+     "Mạng yếu quá, tiếng bạn cứ bị ngắt."
+    ]
+   ],
+   "sim": [
+    "The connection is bad.",
+    "You're cutting out."
+   ]
+  },
+  {
+   "id": "goidien-04",
+   "slug": "your-screen-is-frozen",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "Your screen is frozen.",
+   "ipa": "/jɚ ˈskriːn ɪz ˈfroʊ.zən/",
+   "vi": "Màn hình bạn bị đứng hình rồi.",
+   "alts": [
+    "đứng hình",
+    "bị đơ",
+    "màn hình đơ",
+    "lag",
+    "treo máy"
+   ],
+   "use": "Báo hình của người kia bị đơ trong cuộc gọi video.",
+   "ex": [
+    [
+     "Hang on, your screen is frozen.",
+     "Khoan, màn hình bạn bị đứng hình rồi."
+    ],
+    [
+     "You froze for a second there.",
+     "Nãy bạn bị đơ một chút."
+    ]
+   ],
+   "sim": [
+    "You froze.",
+    "It's lagging."
+   ]
+  },
+  {
+   "id": "goidien-05",
+   "slug": "sorry-i-was-on-mute",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "Sorry, I was on mute.",
+   "ipa": "/ˈsɑːr.i aɪ wəz ɑːn ˈmjuːt/",
+   "vi": "Xin lỗi, nãy mình tắt mic.",
+   "alts": [
+    "quên bật mic",
+    "nãy tắt mic",
+    "xin lỗi tắt mic",
+    "mic chưa bật"
+   ],
+   "use": "Xin lỗi khi nói nãy giờ mà không ai nghe vì quên bật mic.",
+   "ex": [
+    [
+     "Sorry, I was on mute. As I was saying…",
+     "Xin lỗi, nãy mình tắt mic. Như mình đang nói…"
+    ],
+    [
+     "Oops, I was talking on mute.",
+     "Úi, nãy giờ mình nói mà quên bật mic."
+    ]
+   ],
+   "sim": [
+    "Can you hear me now?",
+    "My bad, I was muted."
+   ]
+  },
+  {
+   "id": "goidien-06",
+   "slug": "sorry-go-ahead",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "Sorry, go ahead.",
+   "ipa": "/ˈsɑːr.i ˌɡoʊ əˈhed/",
+   "vi": "Xin lỗi, bạn nói trước đi.",
+   "alts": [
+    "bạn nói trước",
+    "mời bạn nói",
+    "nói đi",
+    "xin lỗi nói trùng"
+   ],
+   "use": "Khi hai người cùng mở miệng một lúc, nhất là trong cuộc gọi online. Người kia hay đáp “No, you go ahead”.",
+   "ex": [
+    [
+     "Oh, sorry, go ahead.",
+     "Ơ, xin lỗi, bạn nói trước đi."
+    ],
+    [
+     "No, you go first.",
+     "Thôi, bạn nói trước đi."
+    ]
+   ],
+   "sim": [
+    "You go first.",
+    "After you."
+   ]
+  },
+  {
+   "id": "goidien-07",
+   "slug": "can-i-call-you-back",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "Can I call you back?",
+   "ipa": "/kən aɪ ˈkɑːl juː ˈbæk/",
+   "vi": "Lát mình gọi lại nhé?",
+   "alts": [
+    "gọi lại sau",
+    "lát gọi lại",
+    "đang bận gọi lại",
+    "gọi lại nha"
+   ],
+   "use": "Khi đang bận không nói được lâu. Nên nói khi nào sẽ gọi lại.",
+   "ex": [
+    [
+     "I'm driving. Can I call you back in 10 minutes?",
+     "Mình đang chạy xe, 10 phút nữa gọi lại nhé?"
+    ],
+    [
+     "I'll call you back after the meeting.",
+     "Họp xong mình gọi lại."
+    ]
+   ],
+   "sim": [
+    "I'll call you right back.",
+    "Can I give you a call later?"
+   ]
+  },
+  {
+   "id": "goidien-08",
+   "slug": "whos-calling-please",
+   "c": "goidien",
+   "t": "c",
+   "r": 3,
+   "en": "Who's calling, please?",
+   "ipa": "/ˌhuːz ˈkɑː.lɪŋ ˈpliːz/",
+   "vi": "Xin hỏi ai đang gọi ạ?",
+   "alts": [
+    "ai gọi vậy",
+    "xin hỏi ai",
+    "ai đó",
+    "ai đầu dây"
+   ],
+   "use": "Hỏi lịch sự người gọi là ai, thường ở văn phòng. Nói “Who are you?” sẽ nghe rất cộc.",
+   "ex": [
+    [
+     "Good morning, HieuY. Who's calling, please?",
+     "Chào buổi sáng, HieuY xin nghe. Xin hỏi ai đang gọi ạ?"
+    ],
+    [
+     "May I ask who's calling?",
+     "Cho hỏi ai đang gọi ạ?"
+    ]
+   ],
+   "sim": [
+    "May I ask who's calling?",
+    "Who am I speaking with?"
+   ]
+  },
+  {
+   "id": "goidien-09",
+   "slug": "hold-on-let-me-put-you-on-speaker",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "Hold on, let me put you on speaker.",
+   "ipa": "/ˌhoʊld ˈɑːn ˌlet miː ˈpʊt juː ɑːn ˈspiː.kɚ/",
+   "vi": "Chờ chút, mình bật loa ngoài.",
+   "alts": [
+    "bật loa ngoài",
+    "mở loa",
+    "loa ngoài",
+    "để loa ngoài"
+   ],
+   "use": "Báo trước khi bật loa ngoài, nhất là khi có người khác cùng nghe.",
+   "ex": [
+    [
+     "Hold on, let me put you on speaker. Mom's here too.",
+     "Chờ chút, mình bật loa ngoài, có mẹ ở đây nữa."
+    ],
+    [
+     "You're on speaker, by the way.",
+     "À, đang để loa ngoài đó nha."
+    ]
+   ],
+   "sim": [
+    "You're on speaker.",
+    "Let me take you off speaker."
+   ]
+  },
+  {
+   "id": "goidien-10",
+   "slug": "could-you-speak-up-a-little",
+   "c": "goidien",
+   "t": "c",
+   "r": 2,
+   "en": "Could you speak up a little?",
+   "ipa": "/kʊd juː ˌspiːk ˈʌp ə ˈlɪt̬.əl/",
+   "vi": "Bạn nói to lên chút được không?",
+   "alts": [
+    "nói to lên",
+    "nói lớn lên",
+    "nghe nhỏ quá",
+    "to hơn chút"
+   ],
+   "use": "Nhờ người kia nói to hơn vì nghe không rõ. Speak up còn có nghĩa “lên tiếng” về một chuyện.",
+   "ex": [
+    [
+     "Sorry, could you speak up a little? It's noisy here.",
+     "Xin lỗi, nói to lên chút được không? Ở đây ồn quá."
+    ],
+    [
+     "You're very quiet. Can you speak up?",
+     "Nghe nhỏ quá, nói lớn chút được không?"
+    ]
+   ],
+   "sim": [
+    "Could you speak louder?",
+    "I can barely hear you."
+   ]
+  },
+  {
+   "id": "goidien-11",
+   "slug": "i-think-we-got-cut-off",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "I think we got cut off.",
+   "ipa": "/aɪ ˈθɪŋk wiː ˌɡɑːt ˌkʌt ˈɑːf/",
+   "vi": "Hình như nãy bị mất kết nối.",
+   "alts": [
+    "bị rớt cuộc gọi",
+    "mất kết nối",
+    "rớt mạng",
+    "bị ngắt",
+    "cúp máy"
+   ],
+   "use": "Nói khi gọi lại sau khi cuộc gọi tự nhiên bị ngắt.",
+   "ex": [
+    [
+     "Hey, I think we got cut off.",
+     "Alo, hình như nãy bị mất kết nối."
+    ],
+    [
+     "Sorry, the call dropped.",
+     "Xin lỗi, cuộc gọi bị rớt."
+    ]
+   ],
+   "sim": [
+    "The call dropped.",
+    "I lost you there."
+   ]
+  },
+  {
+   "id": "goidien-12",
+   "slug": "sorry-i-missed-your-call",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "Sorry, I missed your call.",
+   "ipa": "/ˈsɑːr.i aɪ ˈmɪst jɚ ˈkɑːl/",
+   "vi": "Xin lỗi, mình lỡ cuộc gọi của bạn.",
+   "alts": [
+    "lỡ cuộc gọi",
+    "gọi nhỡ",
+    "không nghe máy",
+    "không bắt máy",
+    "cuộc gọi nhỡ"
+   ],
+   "use": "Nhắn hoặc gọi lại sau khi không nghe máy kịp.",
+   "ex": [
+    [
+     "Sorry, I missed your call. What's up?",
+     "Xin lỗi, mình lỡ cuộc gọi. Có gì vậy?"
+    ],
+    [
+     "I have three missed calls from you.",
+     "Có ba cuộc gọi nhỡ của bạn."
+    ]
+   ],
+   "sim": [
+    "You called?",
+    "Sorry, I couldn't pick up."
+   ]
+  },
+  {
+   "id": "goidien-13",
+   "slug": "can-you-turn-your-camera-on",
+   "c": "goidien",
+   "t": "c",
+   "r": 2,
+   "en": "Can you turn your camera on?",
+   "ipa": "/kən juː ˈtɝːn jɚ ˈkæm.rə ˈɑːn/",
+   "vi": "Bạn bật camera lên được không?",
+   "alts": [
+    "bật cam",
+    "mở camera",
+    "bật camera",
+    "tắt cam",
+    "bật video"
+   ],
+   "use": "Nhờ bật camera trong cuộc gọi. Tắt là turn off.",
+   "ex": [
+    [
+     "Can you turn your camera on so we can see the demo?",
+     "Bật camera lên để mọi người xem demo nhé?"
+    ],
+    [
+     "Sorry, my camera's off today.",
+     "Xin lỗi, hôm nay mình tắt cam."
+    ]
+   ],
+   "sim": [
+    "Can you switch on your video?",
+    "Cameras on, please."
+   ]
+  },
+  {
+   "id": "goidien-14",
+   "slug": "let-me-share-my-screen",
+   "c": "goidien",
+   "t": "c",
+   "r": 2,
+   "en": "Let me share my screen.",
+   "ipa": "/ˌlet miː ˈʃer maɪ ˈskriːn/",
+   "vi": "Để mình chia sẻ màn hình.",
+   "alts": [
+    "chia sẻ màn hình",
+    "share màn hình",
+    "share screen",
+    "chiếu màn hình"
+   ],
+   "use": "Báo trước khi chia sẻ màn hình trong họp online. Hay theo sau là “Can everyone see my screen?”.",
+   "ex": [
+    [
+     "Let me share my screen and walk you through it.",
+     "Để mình chia sẻ màn hình rồi giải thích nhé."
+    ],
+    [
+     "You can stop sharing now.",
+     "Bạn tắt chia sẻ màn hình được rồi."
+    ]
+   ],
+   "sim": [
+    "Can everyone see my screen?",
+    "I'll put it on the screen."
+   ]
+  },
+  {
+   "id": "goidien-15",
+   "slug": "please-hold",
+   "c": "goidien",
+   "t": "c",
+   "r": 3,
+   "en": "Please hold.",
+   "ipa": "/ˌpliːz ˈhoʊld/",
+   "vi": "Vui lòng giữ máy.",
+   "alts": [
+    "giữ máy",
+    "chờ máy",
+    "đợi chút",
+    "vui lòng chờ"
+   ],
+   "use": "Lễ tân, tổng đài hay dùng khi chuyển máy hoặc đi kiểm tra thông tin.",
+   "ex": [
+    [
+     "Please hold while I transfer you.",
+     "Vui lòng giữ máy, tôi chuyển máy cho anh."
+    ],
+    [
+     "Could you hold for a moment?",
+     "Anh giữ máy một chút được không ạ?"
+    ]
+   ],
+   "sim": [
+    "One moment, please.",
+    "Hold on a second."
+   ]
+  },
+  {
+   "id": "goidien-16",
+   "slug": "you-have-the-wrong-number",
+   "c": "goidien",
+   "t": "c",
+   "r": 2,
+   "en": "You have the wrong number.",
+   "ipa": "/juː ˈhæv ðə ˈrɑːŋ ˈnʌm.bɚ/",
+   "vi": "Bạn gọi nhầm số rồi.",
+   "alts": [
+    "nhầm số",
+    "gọi nhầm",
+    "sai số",
+    "lộn số"
+   ],
+   "use": "Báo người gọi bị nhầm số. Nếu mình gọi nhầm thì nói “Sorry, wrong number”.",
+   "ex": [
+    [
+     "I think you have the wrong number.",
+     "Hình như bạn gọi nhầm số rồi."
+    ],
+    [
+     "Oh, sorry, wrong number.",
+     "Ôi, xin lỗi, nhầm số."
+    ]
+   ],
+   "sim": [
+    "Wrong number.",
+    "There's no one here by that name."
+   ]
+  },
+  {
+   "id": "goidien-17",
+   "slug": "can-i-leave-a-message",
+   "c": "goidien",
+   "t": "c",
+   "r": 2,
+   "en": "Can I leave a message?",
+   "ipa": "/kən aɪ ˈliːv ə ˈmes.ɪdʒ/",
+   "vi": "Mình để lại lời nhắn được không?",
+   "alts": [
+    "để lại lời nhắn",
+    "nhắn lại",
+    "nhắn giùm",
+    "lời nhắn"
+   ],
+   "use": "Khi người cần gặp không có mặt. Người nghe máy sẽ hỏi “Can I take a message?”.",
+   "ex": [
+    [
+     "She's not in right now. — Can I leave a message?",
+     "Chị ấy không có ở đây. — Tôi để lại lời nhắn được không?"
+    ],
+    [
+     "Can I take a message?",
+     "Anh muốn nhắn gì lại không ạ?"
+    ]
+   ],
+   "sim": [
+    "Can you tell her I called?",
+    "Can I take a message?"
+   ]
+  },
+  {
+   "id": "goidien-18",
+   "slug": "is-this-a-good-time-to-talk",
+   "c": "goidien",
+   "t": "c",
+   "r": 2,
+   "en": "Is this a good time to talk?",
+   "ipa": "/ɪz ðɪs ə ˈɡʊd ˈtaɪm tə ˈtɑːk/",
+   "vi": "Giờ bạn nói chuyện tiện không?",
+   "alts": [
+    "tiện nói chuyện không",
+    "có tiện không",
+    "đang rảnh không",
+    "nói chuyện chút được không"
+   ],
+   "use": "Hỏi lịch sự ngay đầu cuộc gọi, nhất là khi gọi bất ngờ.",
+   "ex": [
+    [
+     "Hi, it's Lan. Is this a good time to talk?",
+     "Chào anh, em Lan đây. Giờ anh nói chuyện tiện không ạ?"
+    ],
+    [
+     "Is now a bad time?",
+     "Giờ có bất tiện không?"
+    ]
+   ],
+   "sim": [
+    "Do you have a minute?",
+    "Is now okay?"
+   ]
+  },
+  {
+   "id": "goidien-19",
+   "slug": "theres-an-echo",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "There's an echo.",
+   "ipa": "/ðerz ən ˈek.oʊ/",
+   "vi": "Bị vọng tiếng.",
+   "alts": [
+    "bị vọng",
+    "bị vang",
+    "tiếng vang",
+    "bị hú",
+    "rè"
+   ],
+   "use": "Báo tiếng bị dội lại. Thường do ai đó không đeo tai nghe hoặc hai máy ở gần nhau.",
+   "ex": [
+    [
+     "There's an echo. Can someone mute?",
+     "Bị vọng tiếng, ai tắt mic giúp với?"
+    ],
+    [
+     "I'm getting an echo. Are you on speaker?",
+     "Mình nghe bị vang, bạn đang để loa ngoài à?"
+    ]
+   ],
+   "sim": [
+    "There's feedback.",
+    "I can hear myself."
+   ]
+  },
+  {
+   "id": "goidien-20",
+   "slug": "i-have-to-hop-off",
+   "c": "goidien",
+   "t": "c",
+   "r": 1,
+   "en": "I have to hop off.",
+   "ipa": "/aɪ ˈhæf tə ˌhɑːp ˈɑːf/",
+   "vi": "Mình phải rời cuộc gọi đây.",
+   "alts": [
+    "rời cuộc gọi",
+    "out trước",
+    "thoát trước",
+    "đi trước",
+    "phải đi"
+   ],
+   "use": "Cách nói nhẹ nhàng khi phải rời cuộc gọi hoặc cuộc họp trước.",
+   "ex": [
+    [
+     "Sorry, I have to hop off for another meeting.",
+     "Xin lỗi, mình phải rời để vào cuộc họp khác."
+    ],
+    [
+     "I'll hop off now. Thanks, everyone!",
+     "Mình out trước nhé, cảm ơn mọi người!"
+    ]
+   ],
+   "sim": [
+    "I need to jump off.",
+    "I have to drop off."
+   ]
+  },
+  {
    "id": "hoilai-01",
    "slug": "sorry-could-you-say-that-again",
    "c": "hoilai",
@@ -2952,6 +3601,643 @@
    ]
   },
   {
+   "id": "nhovan-01",
+   "slug": "could-you-do-me-a-favor",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Could you do me a favor?",
+   "ipa": "/kʊd juː ˈduː miː ə ˈfeɪ.vɚ/",
+   "vi": "Bạn giúp mình một việc được không?",
+   "alts": [
+    "nhờ chút việc",
+    "giúp mình với",
+    "nhờ cái này",
+    "nhờ xíu",
+    "làm ơn giúp"
+   ],
+   "use": "Mở lời trước khi nhờ ai. Người nghe thường đáp “Sure, what is it?” rồi bạn mới nói việc cần nhờ.",
+   "ex": [
+    [
+     "Could you do me a favor and water my plants this weekend?",
+     "Cuối tuần bạn tưới cây giúp mình được không?"
+    ],
+    [
+     "Hey, can you do me a quick favor?",
+     "Ê, nhờ bạn xíu được không?"
+    ]
+   ],
+   "sim": [
+    "Can I ask you a favor?",
+    "Could you help me out?"
+   ]
+  },
+  {
+   "id": "nhovan-02",
+   "slug": "would-you-mind",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Would you mind…?",
+   "ipa": "/wʊd juː ˈmaɪnd/",
+   "vi": "Phiền bạn… được không?",
+   "alts": [
+    "phiền bạn",
+    "làm phiền",
+    "có phiền không",
+    "bạn có thể",
+    "nhờ bạn"
+   ],
+   "use": "Nhờ lịch sự. Sau mind là động từ thêm -ing. Nếu đồng ý, người ta đáp “Not at all” hoặc “No problem”, vì câu hỏi là “bạn có thấy phiền không?”.",
+   "ex": [
+    [
+     "Would you mind closing the window?",
+     "Phiền bạn đóng giúp cửa sổ được không?"
+    ],
+    [
+     "Would you mind sending me the file again?",
+     "Phiền anh gửi lại file giúp em được không ạ?"
+    ]
+   ],
+   "sim": [
+    "Could you possibly…?",
+    "Do you mind…?"
+   ]
+  },
+  {
+   "id": "nhovan-03",
+   "slug": "do-you-mind-if-i",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Do you mind if I…?",
+   "ipa": "/duː juː ˈmaɪnd ɪf aɪ/",
+   "vi": "Mình… có được không?",
+   "alts": [
+    "có được không",
+    "cho phép",
+    "xin phép",
+    "được không",
+    "có phiền không nếu"
+   ],
+   "use": "Xin phép làm gì. Cẩn thận: đáp “No” nghĩa là ĐƯỢC (không phiền), “Yes” nghĩa là có phiền. Cho chắc, hay đáp “No, go ahead”.",
+   "ex": [
+    [
+     "Do you mind if I open the window? — No, go ahead.",
+     "Mình mở cửa sổ được không? — Được, cứ mở đi."
+    ],
+    [
+     "Do you mind if I bring a friend?",
+     "Mình dẫn thêm một người bạn được không?"
+    ]
+   ],
+   "sim": [
+    "Is it okay if I…?",
+    "Mind if I…?"
+   ]
+  },
+  {
+   "id": "nhovan-04",
+   "slug": "can-i-ask-you-something",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "Can I ask you something?",
+   "ipa": "/kən aɪ ˈæsk juː ˈsʌm.θɪŋ/",
+   "vi": "Hỏi bạn cái này được không?",
+   "alts": [
+    "hỏi cái này",
+    "cho hỏi",
+    "hỏi xíu",
+    "hỏi chút",
+    "hỏi thật nhé"
+   ],
+   "use": "Báo trước là sắp hỏi một chuyện, thường hơi riêng tư hay khó nói.",
+   "ex": [
+    [
+     "Can I ask you something? Why did you quit?",
+     "Hỏi bạn cái này nhé, sao bạn nghỉ việc vậy?"
+    ],
+    [
+     "Can I ask you something personal?",
+     "Mình hỏi chuyện riêng một chút được không?"
+    ]
+   ],
+   "sim": [
+    "Can I ask you a question?",
+    "Mind if I ask…?"
+   ]
+  },
+  {
+   "id": "nhovan-05",
+   "slug": "i-hate-to-ask-but",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "I hate to ask, but…",
+   "ipa": "/aɪ ˈheɪt tə ˈæsk bʌt/",
+   "vi": "Ngại quá, nhưng…",
+   "alts": [
+    "ngại quá",
+    "ngại ghê",
+    "khó mở lời",
+    "xin lỗi phải nhờ",
+    "ngại nhờ"
+   ],
+   "use": "Mở lời khi nhờ một việc hơi lớn hay phiền, để người kia thấy bạn biết ý.",
+   "ex": [
+    [
+     "I hate to ask, but could you lend me your car?",
+     "Ngại quá, nhưng cho mình mượn xe được không?"
+    ],
+    [
+     "I hate to ask, but can you stay late tonight?",
+     "Ngại quá, nhưng tối nay bạn ở lại trễ chút được không?"
+    ]
+   ],
+   "sim": [
+    "Sorry to ask, but…",
+    "I don't mean to impose, but…"
+   ]
+  },
+  {
+   "id": "nhovan-06",
+   "slug": "could-i-use-your-bathroom",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Could I use your bathroom?",
+   "ipa": "/kʊd aɪ ˈjuːz jɚ ˈbæθ.ruːm/",
+   "vi": "Cho mình đi nhờ nhà vệ sinh được không?",
+   "alts": [
+    "đi vệ sinh",
+    "nhà vệ sinh ở đâu",
+    "toilet",
+    "đi nhờ toilet",
+    "wc"
+   ],
+   "use": "Ở Mỹ nói bathroom hoặc restroom (nơi công cộng). Toilet ở Mỹ thường là cái bồn cầu.",
+   "ex": [
+    [
+     "Sorry, could I use your bathroom?",
+     "Xin lỗi, cho mình đi nhờ nhà vệ sinh được không?"
+    ],
+    [
+     "Excuse me, where's the restroom?",
+     "Xin lỗi, nhà vệ sinh ở đâu ạ?"
+    ]
+   ],
+   "sim": [
+    "Where's the restroom?",
+    "Can I use the bathroom?"
+   ]
+  },
+  {
+   "id": "nhovan-07",
+   "slug": "can-you-give-me-a-hand",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "Can you give me a hand?",
+   "ipa": "/kən juː ˈɡɪv miː ə ˈhænd/",
+   "vi": "Phụ mình một tay được không?",
+   "alts": [
+    "phụ một tay",
+    "giúp một tay",
+    "phụ với",
+    "phụ xíu",
+    "khiêng giùm"
+   ],
+   "use": "Nhờ giúp một việc tay chân hoặc việc nhanh gọn: khiêng đồ, dọn dẹp, sửa gì đó.",
+   "ex": [
+    [
+     "Can you give me a hand with these boxes?",
+     "Phụ mình khiêng mấy thùng này với."
+    ],
+    [
+     "Need a hand?",
+     "Cần phụ không?"
+    ]
+   ],
+   "sim": [
+    "Can you help me with this?",
+    "Need a hand?"
+   ]
+  },
+  {
+   "id": "nhovan-08",
+   "slug": "could-you-keep-an-eye-on-my-stuff",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "Could you keep an eye on my stuff?",
+   "ipa": "/kʊd juː ˈkiːp ən ˈaɪ ɑːn maɪ ˈstʌf/",
+   "vi": "Trông giùm đồ mình chút nhé.",
+   "alts": [
+    "trông đồ",
+    "coi đồ giùm",
+    "giữ đồ",
+    "để ý giùm",
+    "canh đồ"
+   ],
+   "use": "Nhờ người ngồi cạnh trông đồ khi bạn đi đâu đó một lát, như ở quán cà phê hay thư viện.",
+   "ex": [
+    [
+     "Could you keep an eye on my stuff? I'll be right back.",
+     "Trông giùm đồ mình chút nhé, mình quay lại liền."
+    ],
+    [
+     "Can you keep an eye on the kids for a minute?",
+     "Để mắt tới tụi nhỏ giùm mình một lát nhé."
+    ]
+   ],
+   "sim": [
+    "Can you watch my bag?",
+    "I'll be right back."
+   ]
+  },
+  {
+   "id": "nhovan-09",
+   "slug": "can-i-borrow-your-charger",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "Can I borrow your charger?",
+   "ipa": "/kən aɪ ˈbɑːr.oʊ jɚ ˈtʃɑːr.dʒɚ/",
+   "vi": "Cho mình mượn sạc chút.",
+   "alts": [
+    "mượn sạc",
+    "cho mượn",
+    "mượn đồ",
+    "có sạc không",
+    "mượn cục sạc"
+   ],
+   "use": "Borrow là mượn (mình nhận), lend là cho mượn (mình đưa). Đừng nói “Can you borrow me…”.",
+   "ex": [
+    [
+     "Can I borrow your charger? My phone's dying.",
+     "Cho mình mượn sạc chút, điện thoại sắp hết pin."
+    ],
+    [
+     "Could you lend me a pen?",
+     "Cho mình mượn cây bút được không?"
+    ]
+   ],
+   "sim": [
+    "Could you lend me…?",
+    "Do you have a charger?"
+   ]
+  },
+  {
+   "id": "nhovan-10",
+   "slug": "would-it-be-possible-to",
+   "c": "nhovan",
+   "t": "c",
+   "r": 3,
+   "en": "Would it be possible to…?",
+   "ipa": "/wʊd ɪt bi ˈpɑː.sə.bəl tuː/",
+   "vi": "Liệu có thể… được không ạ?",
+   "alts": [
+    "liệu có thể",
+    "có thể nào",
+    "được không ạ",
+    "xin phép",
+    "có khả năng"
+   ],
+   "use": "Hỏi rất lịch sự, hợp với email công việc, khách sạn, cơ quan. Không ép người nghe phải đồng ý.",
+   "ex": [
+    [
+     "Would it be possible to get a late checkout?",
+     "Liệu tôi có thể trả phòng muộn được không ạ?"
+    ],
+    [
+     "Would it be possible to move the meeting to Friday?",
+     "Liệu mình dời cuộc họp sang thứ Sáu được không ạ?"
+    ]
+   ],
+   "sim": [
+    "Is there any way I could…?",
+    "Could I possibly…?"
+   ]
+  },
+  {
+   "id": "nhovan-11",
+   "slug": "i-was-wondering-if-you-could",
+   "c": "nhovan",
+   "t": "c",
+   "r": 3,
+   "en": "I was wondering if you could…",
+   "ipa": "/aɪ wəz ˈwʌn.dɚ.ɪŋ ɪf juː kʊd/",
+   "vi": "Không biết anh/chị có thể… không ạ.",
+   "alts": [
+    "không biết có thể",
+    "cho em hỏi",
+    "nhờ anh chị",
+    "em muốn nhờ",
+    "phiền anh chị"
+   ],
+   "use": "Cách nhờ nhẹ nhàng nhất: dùng thì quá khứ cho lịch sự hơn, dù đang nói chuyện hiện tại. Hợp khi nhờ sếp, thầy cô, người lạ.",
+   "ex": [
+    [
+     "I was wondering if you could take a look at my CV.",
+     "Không biết anh có thể xem giúp CV của em không ạ."
+    ],
+    [
+     "I was wondering if you could help me with something.",
+     "Không biết chị có thể giúp em một việc không ạ."
+    ]
+   ],
+   "sim": [
+    "Would you be able to…?",
+    "I'd really appreciate it if you could…"
+   ]
+  },
+  {
+   "id": "nhovan-12",
+   "slug": "could-you-cover-for-me",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "Could you cover for me?",
+   "ipa": "/kʊd juː ˈkʌv.ɚ fɚ miː/",
+   "vi": "Làm thay mình bữa đó nhé.",
+   "alts": [
+    "làm thay",
+    "trực thay",
+    "đổi ca",
+    "che giùm",
+    "đỡ giùm"
+   ],
+   "use": "Nhờ đồng nghiệp làm ca hay việc thay mình. Cũng có nghĩa là “bao che”, nói đỡ khi mình vắng.",
+   "ex": [
+    [
+     "Could you cover for me on Saturday? I have a wedding.",
+     "Thứ Bảy làm thay mình nhé? Mình đi đám cưới."
+    ],
+    [
+     "If the boss asks, cover for me.",
+     "Sếp có hỏi thì nói đỡ giùm mình nha."
+    ]
+   ],
+   "sim": [
+    "Could you take my shift?",
+    "Can we swap shifts?"
+   ]
+  },
+  {
+   "id": "nhovan-13",
+   "slug": "could-you-put-in-a-good-word-for-me",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Could you put in a good word for me?",
+   "ipa": "/kʊd juː ˌpʊt ɪn ə ˈɡʊd ˈwɝːd fɚ miː/",
+   "vi": "Nói tốt cho mình vài câu nhé.",
+   "alts": [
+    "nói tốt",
+    "giới thiệu giùm",
+    "nói giúp",
+    "nói đỡ",
+    "đánh tiếng giùm"
+   ],
+   "use": "Nhờ ai giới thiệu hoặc khen mình với người có quyền quyết định, thường khi xin việc.",
+   "ex": [
+    [
+     "Could you put in a good word for me with your manager?",
+     "Nói tốt cho mình vài câu với sếp bạn nhé."
+    ],
+    [
+     "I'll put in a good word for you.",
+     "Để mình nói giúp cho."
+    ]
+   ],
+   "sim": [
+    "Could you recommend me?",
+    "Could you refer me?"
+   ]
+  },
+  {
+   "id": "nhovan-14",
+   "slug": "can-you-save-me-a-seat",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "Can you save me a seat?",
+   "ipa": "/kən juː ˈseɪv miː ə ˈsiːt/",
+   "vi": "Giữ giùm mình một chỗ nhé.",
+   "alts": [
+    "giữ chỗ",
+    "giữ ghế",
+    "để dành chỗ",
+    "xí chỗ",
+    "giành chỗ"
+   ],
+   "use": "Nhờ người đến trước giữ chỗ ngồi cho mình ở lớp, rạp phim, quán.",
+   "ex": [
+    [
+     "Can you save me a seat? I'm running late.",
+     "Giữ giùm mình một chỗ nhé, mình tới trễ."
+    ],
+    [
+     "I saved you a seat by the window.",
+     "Mình giữ cho bạn chỗ cạnh cửa sổ rồi."
+    ]
+   ],
+   "sim": [
+    "Can you hold a seat for me?",
+    "Is this seat taken?"
+   ]
+  },
+  {
+   "id": "nhovan-15",
+   "slug": "may-i-come-in",
+   "c": "nhovan",
+   "t": "c",
+   "r": 3,
+   "en": "May I come in?",
+   "ipa": "/meɪ aɪ ˌkʌm ˈɪn/",
+   "vi": "Em vào được không ạ?",
+   "alts": [
+    "xin phép vào",
+    "vào được không",
+    "em vào nhé",
+    "cho vào"
+   ],
+   "use": "Xin phép vào phòng sếp, phòng thầy cô. May lịch sự hơn Can. Thường đáp “Come in” hoặc “Of course”.",
+   "ex": [
+    [
+     "Excuse me, may I come in?",
+     "Dạ, em vào được không ạ?"
+    ],
+    [
+     "Knock knock. May I come in? — Sure, come on in.",
+     "Cốc cốc. Em vào được không ạ? — Ừ, vào đi."
+    ]
+   ],
+   "sim": [
+    "Can I come in?",
+    "Is now a good time?"
+   ]
+  },
+  {
+   "id": "nhovan-16",
+   "slug": "can-you-pick-me-up",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "Can you pick me up?",
+   "ipa": "/kən juː ˌpɪk miː ˈʌp/",
+   "vi": "Qua đón mình được không?",
+   "alts": [
+    "qua đón",
+    "đón mình",
+    "rước",
+    "chở mình",
+    "đón giùm"
+   ],
+   "use": "Nhờ ai đến đón bằng xe. Ngược lại, thả ai xuống là drop off.",
+   "ex": [
+    [
+     "Can you pick me up at the airport?",
+     "Ra sân bay đón mình được không?"
+    ],
+    [
+     "I'll pick you up at seven.",
+     "Bảy giờ mình qua đón nhé."
+    ]
+   ],
+   "sim": [
+    "Can you give me a ride?",
+    "Can you come get me?"
+   ]
+  },
+  {
+   "id": "nhovan-17",
+   "slug": "could-you-double-check-this-for-me",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Could you double-check this for me?",
+   "ipa": "/kʊd juː ˌdʌb.əl ˈtʃek ðɪs fɚ miː/",
+   "vi": "Kiểm tra lại giúp mình nhé.",
+   "alts": [
+    "kiểm tra lại",
+    "xem lại giùm",
+    "check lại",
+    "rà lại",
+    "soát lại"
+   ],
+   "use": "Nhờ người khác xem lại để chắc không sai, thường với tài liệu, số liệu, email trước khi gửi.",
+   "ex": [
+    [
+     "Could you double-check this for me before I send it?",
+     "Kiểm tra lại giúp mình trước khi gửi nhé."
+    ],
+    [
+     "I double-checked the numbers. They're fine.",
+     "Mình soát lại số rồi, ổn hết."
+    ]
+   ],
+   "sim": [
+    "Could you take a look at this?",
+    "Can you proofread this?"
+   ]
+  },
+  {
+   "id": "nhovan-18",
+   "slug": "sorry-to-bother-you-but",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Sorry to bother you, but…",
+   "ipa": "/ˈsɑːr.i tə ˈbɑː.ðɚ juː bʌt/",
+   "vi": "Xin lỗi đã làm phiền, nhưng…",
+   "alts": [
+    "xin lỗi làm phiền",
+    "làm phiền chút",
+    "phiền bạn chút",
+    "xin lỗi cho hỏi"
+   ],
+   "use": "Mở lời khi chen vào lúc người kia đang bận, hoặc nhắn tin cho người không quen lắm.",
+   "ex": [
+    [
+     "Sorry to bother you, but do you know where room 204 is?",
+     "Xin lỗi làm phiền, bạn biết phòng 204 ở đâu không?"
+    ],
+    [
+     "Sorry to bother you again, but I have one more question.",
+     "Xin lỗi lại làm phiền, mình còn một câu hỏi nữa."
+    ]
+   ],
+   "sim": [
+    "Sorry to interrupt, but…",
+    "Excuse me, …"
+   ]
+  },
+  {
+   "id": "nhovan-19",
+   "slug": "no-pressure-if-you-cant",
+   "c": "nhovan",
+   "t": "c",
+   "r": 1,
+   "en": "No pressure if you can't.",
+   "ipa": "/ˌnoʊ ˈpreʃ.ɚ ɪf juː ˈkænt/",
+   "vi": "Không được cũng không sao nhé.",
+   "alts": [
+    "không được cũng không sao",
+    "không sao đâu",
+    "đừng ngại",
+    "tùy bạn",
+    "không ép"
+   ],
+   "use": "Nói thêm sau khi nhờ, để người kia dễ từ chối mà không thấy áy náy.",
+   "ex": [
+    [
+     "Could you help me move on Sunday? No pressure if you can't.",
+     "Chủ nhật phụ mình dọn nhà được không? Không được cũng không sao nhé."
+    ],
+    [
+     "Totally fine if you're busy, no pressure.",
+     "Bận thì thôi nha, không sao đâu."
+    ]
+   ],
+   "sim": [
+    "No worries if not.",
+    "Only if you have time."
+   ]
+  },
+  {
+   "id": "nhovan-20",
+   "slug": "is-anyone-sitting-here",
+   "c": "nhovan",
+   "t": "c",
+   "r": 2,
+   "en": "Is anyone sitting here?",
+   "ipa": "/ɪz ˈen.i.wʌn ˈsɪt̬.ɪŋ ˈhɪr/",
+   "vi": "Chỗ này có ai ngồi chưa?",
+   "alts": [
+    "chỗ này có ai chưa",
+    "ngồi đây được không",
+    "ghế trống không",
+    "có người chưa"
+   ],
+   "use": "Hỏi trước khi ngồi vào chỗ trống ở quán, xe buýt, hội trường.",
+   "ex": [
+    [
+     "Excuse me, is anyone sitting here?",
+     "Xin lỗi, chỗ này có ai ngồi chưa?"
+    ],
+    [
+     "Is this seat taken? — No, go ahead.",
+     "Ghế này có ai chưa? — Chưa, bạn ngồi đi."
+    ]
+   ],
+   "sim": [
+    "Is this seat taken?",
+    "Mind if I sit here?"
+   ]
+  },
+  {
    "id": "dongy-01",
    "slug": "works-for-me",
    "c": "dongy",
@@ -3257,6 +4543,643 @@
     "mỗi người một ý",
     "thôi không cãi nữa",
     "bất đồng quan điểm"
+   ]
+  },
+  {
+   "id": "henlich-01",
+   "slug": "are-you-free-on-saturday",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Are you free on Saturday?",
+   "ipa": "/ɑːr juː ˈfriː ɑːn ˈsæt̬.ɚ.deɪ/",
+   "vi": "Thứ Bảy bạn rảnh không?",
+   "alts": [
+    "rảnh không",
+    "có rảnh không",
+    "thứ bảy rảnh không",
+    "cuối tuần rảnh không",
+    "có bận không"
+   ],
+   "use": "Hỏi lịch trước khi rủ. Đổi Saturday thành ngày khác hoặc tonight, this weekend.",
+   "ex": [
+    [
+     "Are you free on Saturday? Let's go hiking.",
+     "Thứ Bảy rảnh không? Đi leo núi đi."
+    ],
+    [
+     "Are you free for lunch tomorrow?",
+     "Mai trưa rảnh đi ăn không?"
+    ]
+   ],
+   "sim": [
+    "Are you busy this weekend?",
+    "Do you have plans tonight?"
+   ]
+  },
+  {
+   "id": "henlich-02",
+   "slug": "what-time-works-for-you",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "What time works for you?",
+   "ipa": "/ˌwʌt ˈtaɪm ˈwɝːks fɚ juː/",
+   "vi": "Mấy giờ thì tiện cho bạn?",
+   "alts": [
+    "mấy giờ tiện",
+    "giờ nào tiện",
+    "khi nào rảnh",
+    "hẹn mấy giờ",
+    "lúc nào được"
+   ],
+   "use": "Để người kia chọn giờ. Đổi time thành day khi hỏi ngày.",
+   "ex": [
+    [
+     "What time works for you on Friday?",
+     "Thứ Sáu mấy giờ thì tiện cho bạn?"
+    ],
+    [
+     "Any time after 3 works for me.",
+     "Sau 3 giờ lúc nào cũng được."
+    ]
+   ],
+   "sim": [
+    "When are you free?",
+    "When's good for you?"
+   ]
+  },
+  {
+   "id": "henlich-03",
+   "slug": "lets-say-7",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Let's say 7.",
+   "ipa": "/ˌlets ˈseɪ ˈsev.ən/",
+   "vi": "Chốt 7 giờ nhé.",
+   "alts": [
+    "chốt giờ",
+    "chốt 7 giờ",
+    "hẹn 7 giờ",
+    "vậy 7 giờ nha",
+    "chốt kèo"
+   ],
+   "use": "Đề xuất một giờ (hay một nơi) để chốt cho nhanh. Let's say… cũng dùng với nơi gặp.",
+   "ex": [
+    [
+     "When should we meet? — Let's say 7.",
+     "Mấy giờ gặp? — Chốt 7 giờ nhé."
+    ],
+    [
+     "Let's say the café near your office?",
+     "Vậy ở quán cà phê gần công ty bạn nhé?"
+    ]
+   ],
+   "sim": [
+    "How about 7?",
+    "Shall we say 7?"
+   ]
+  },
+  {
+   "id": "henlich-04",
+   "slug": "can-we-reschedule",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "Can we reschedule?",
+   "ipa": "/kən wiː ˌriːˈskedʒ.uːl/",
+   "vi": "Mình dời lịch được không?",
+   "alts": [
+    "dời lịch",
+    "đổi lịch",
+    "dời hẹn",
+    "đổi ngày",
+    "hẹn lại"
+   ],
+   "use": "Xin đổi sang ngày giờ khác. Nói kèm lý do ngắn và đề xuất giờ mới để lịch sự hơn.",
+   "ex": [
+    [
+     "Something came up. Can we reschedule?",
+     "Mình có việc đột xuất, dời lịch được không?"
+    ],
+    [
+     "Can we reschedule for next Monday?",
+     "Mình dời sang thứ Hai tuần sau được không?"
+    ]
+   ],
+   "sim": [
+    "Can we move it to another day?",
+    "Can we do it another time?"
+   ]
+  },
+  {
+   "id": "henlich-05",
+   "slug": "can-i-take-a-rain-check",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Can I take a rain check?",
+   "ipa": "/kən aɪ ˈteɪk ə ˈreɪn ˌtʃek/",
+   "vi": "Để hôm khác nhé?",
+   "alts": [
+    "để hôm khác",
+    "hẹn hôm khác",
+    "để bữa khác",
+    "lần sau nha",
+    "khi khác"
+   ],
+   "use": "Từ chối lời rủ lúc này nhưng vẫn muốn đi dịp khác. Mềm hơn nói thẳng “I can't”.",
+   "ex": [
+    [
+     "Drinks tonight? — I'm exhausted. Can I take a rain check?",
+     "Tối nay đi uống không? — Mình mệt quá, để hôm khác nhé?"
+    ],
+    [
+     "Rain check on lunch? Something came up.",
+     "Bữa trưa để hôm khác nhé? Mình có việc rồi."
+    ]
+   ],
+   "sim": [
+    "Maybe another time?",
+    "Raincheck?"
+   ]
+  },
+  {
+   "id": "henlich-06",
+   "slug": "something-came-up",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Something came up.",
+   "ipa": "/ˈsʌm.θɪŋ ˌkeɪm ˈʌp/",
+   "vi": "Mình có việc đột xuất.",
+   "alts": [
+    "có việc đột xuất",
+    "có việc bận",
+    "bận đột xuất",
+    "kẹt việc",
+    "có chuyện"
+   ],
+   "use": "Lý do chung chung khi phải hủy hay đổi hẹn, không cần kể chi tiết.",
+   "ex": [
+    [
+     "Sorry, something came up. Can we meet tomorrow instead?",
+     "Xin lỗi, mình có việc đột xuất. Mai gặp được không?"
+    ],
+    [
+     "Something came up at work.",
+     "Công ty có việc đột xuất."
+    ]
+   ],
+   "sim": [
+    "I got held up.",
+    "Something's come up."
+   ]
+  },
+  {
+   "id": "henlich-07",
+   "slug": "im-running-late",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "I'm running late.",
+   "ipa": "/aɪm ˈrʌn.ɪŋ ˈleɪt/",
+   "vi": "Mình tới trễ chút.",
+   "alts": [
+    "tới trễ",
+    "đến muộn",
+    "trễ chút",
+    "muộn xíu",
+    "kẹt xe tới trễ"
+   ],
+   "use": "Báo trước là mình sẽ đến muộn. Nên nói thêm muộn bao lâu.",
+   "ex": [
+    [
+     "I'm running 10 minutes late. Sorry!",
+     "Mình trễ 10 phút nha, xin lỗi!"
+    ],
+    [
+     "Running late, start without me.",
+     "Mình tới trễ, mọi người cứ bắt đầu trước."
+    ]
+   ],
+   "sim": [
+    "I'll be a bit late.",
+    "I'm on my way."
+   ]
+  },
+  {
+   "id": "henlich-08",
+   "slug": "ill-be-there-in-10-minutes",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "I'll be there in 10 minutes.",
+   "ipa": "/aɪl bi ˈðer ɪn ˈten ˈmɪn.ɪts/",
+   "vi": "10 phút nữa mình tới.",
+   "alts": [
+    "10 phút nữa tới",
+    "sắp tới",
+    "chút nữa tới",
+    "đang tới",
+    "tới liền"
+   ],
+   "use": "Báo giờ mình đến. In + thời gian là “sau bao lâu nữa”, không phải “trong vòng”.",
+   "ex": [
+    [
+     "Where are you? — I'll be there in 10 minutes.",
+     "Đang ở đâu đó? — 10 phút nữa mình tới."
+    ],
+    [
+     "I'll be there in five.",
+     "Năm phút nữa tới."
+    ]
+   ],
+   "sim": [
+    "Almost there!",
+    "Be there soon."
+   ]
+  },
+  {
+   "id": "henlich-09",
+   "slug": "are-we-still-on-for-tonight",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Are we still on for tonight?",
+   "ipa": "/ɑːr wiː ˈstɪl ˈɑːn fɚ təˈnaɪt/",
+   "vi": "Tối nay vẫn đi chứ?",
+   "alts": [
+    "vẫn đi chứ",
+    "kèo vẫn còn chứ",
+    "vẫn hẹn chứ",
+    "còn đi không",
+    "kèo tối nay"
+   ],
+   "use": "Hỏi lại cho chắc hẹn vẫn giữ nguyên, thường nhắn trước buổi hẹn.",
+   "ex": [
+    [
+     "Are we still on for tonight? — Yep, see you at 8.",
+     "Tối nay vẫn đi chứ? — Ừ, 8 giờ gặp."
+    ],
+    [
+     "Still on for Friday?",
+     "Thứ Sáu vẫn đi nhé?"
+    ]
+   ],
+   "sim": [
+    "Is tonight still happening?",
+    "Still on?"
+   ]
+  },
+  {
+   "id": "henlich-10",
+   "slug": "lets-push-it-back-an-hour",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "Let's push it back an hour.",
+   "ipa": "/ˌlets ˈpʊʃ ɪt ˈbæk ən ˈaʊr/",
+   "vi": "Lùi lại một tiếng nhé.",
+   "alts": [
+    "lùi giờ",
+    "dời trễ hơn",
+    "lùi lại",
+    "để muộn hơn",
+    "hoãn một tiếng"
+   ],
+   "use": "Push back là dời muộn hơn. Dời sớm hơn là move up hoặc bring forward.",
+   "ex": [
+    [
+     "Traffic is bad. Let's push it back an hour.",
+     "Kẹt xe quá, lùi lại một tiếng nhé."
+    ],
+    [
+     "The launch got pushed back to May.",
+     "Ngày ra mắt bị lùi sang tháng Năm."
+    ]
+   ],
+   "sim": [
+    "Can we make it later?",
+    "postpone"
+   ]
+  },
+  {
+   "id": "henlich-11",
+   "slug": "can-we-move-it-up",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "Can we move it up?",
+   "ipa": "/kən wiː ˌmuːv ɪt ˈʌp/",
+   "vi": "Làm sớm hơn được không?",
+   "alts": [
+    "dời sớm hơn",
+    "làm sớm hơn",
+    "đẩy lên sớm",
+    "sớm hơn được không"
+   ],
+   "use": "Đưa lịch lên sớm hơn. Ngược với push back.",
+   "ex": [
+    [
+     "Can we move it up to 2 p.m.?",
+     "Mình dời lên 2 giờ chiều được không?"
+    ],
+    [
+     "The deadline got moved up to Friday.",
+     "Hạn chót bị dời lên thứ Sáu."
+    ]
+   ],
+   "sim": [
+    "Can we bring it forward?",
+    "Can we do it earlier?"
+   ]
+  },
+  {
+   "id": "henlich-12",
+   "slug": "im-booked-up-this-week",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "I'm booked up this week.",
+   "ipa": "/aɪm ˌbʊkt ˈʌp ðɪs ˈwiːk/",
+   "vi": "Tuần này mình kín lịch rồi.",
+   "alts": [
+    "kín lịch",
+    "bận hết tuần",
+    "full lịch",
+    "không còn trống",
+    "lịch kín"
+   ],
+   "use": "Báo là không còn giờ trống. Nên gợi ý thời gian khác để không nghe như từ chối.",
+   "ex": [
+    [
+     "I'm booked up this week, but next Tuesday works.",
+     "Tuần này mình kín lịch rồi, thứ Ba tuần sau thì được."
+    ],
+    [
+     "Sorry, I'm fully booked today.",
+     "Xin lỗi, hôm nay mình kín lịch."
+    ]
+   ],
+   "sim": [
+    "My schedule is full.",
+    "I'm swamped this week."
+   ]
+  },
+  {
+   "id": "henlich-13",
+   "slug": "let-me-check-my-calendar",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "Let me check my calendar.",
+   "ipa": "/ˌlet miː ˈtʃek maɪ ˈkæl.ən.dɚ/",
+   "vi": "Để mình xem lịch đã.",
+   "alts": [
+    "xem lịch",
+    "để xem lịch",
+    "coi lịch đã",
+    "kiểm tra lịch"
+   ],
+   "use": "Chưa hứa ngay, xem lịch rồi trả lời sau.",
+   "ex": [
+    [
+     "Can you make it on the 15th? — Let me check my calendar.",
+     "Ngày 15 bạn đi được không? — Để mình xem lịch đã."
+    ],
+    [
+     "Let me check my calendar and get back to you.",
+     "Để mình xem lịch rồi báo lại nhé."
+    ]
+   ],
+   "sim": [
+    "Let me get back to you.",
+    "I'll check and let you know."
+   ]
+  },
+  {
+   "id": "henlich-14",
+   "slug": "lets-pencil-it-in",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "Let's pencil it in.",
+   "ipa": "/ˌlets ˈpen.səl ɪt ˈɪn/",
+   "vi": "Tạm hẹn vậy nhé, có gì đổi sau.",
+   "alts": [
+    "hẹn tạm",
+    "tạm chốt",
+    "ghi tạm",
+    "dự kiến",
+    "hẹn sơ sơ"
+   ],
+   "use": "Hẹn tạm, chưa chắc chắn, có thể đổi. Giống viết bút chì lên lịch.",
+   "ex": [
+    [
+     "Let's pencil it in for Thursday and confirm later.",
+     "Tạm hẹn thứ Năm nhé, rồi xác nhận sau."
+    ],
+    [
+     "I'll pencil you in for 3 p.m.",
+     "Tôi ghi tạm lịch của bạn lúc 3 giờ chiều."
+    ]
+   ],
+   "sim": [
+    "tentatively",
+    "Let's say Thursday for now."
+   ]
+  },
+  {
+   "id": "henlich-15",
+   "slug": "its-a-date",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "It's a date!",
+   "ipa": "/ɪts ə ˈdeɪt/",
+   "vi": "Chốt kèo nhé!",
+   "alts": [
+    "chốt kèo",
+    "hẹn nhé",
+    "chốt",
+    "quyết vậy đi",
+    "vậy nha"
+   ],
+   "use": "Vui vẻ chốt một cuộc hẹn. Không nhất thiết là hẹn hò, bạn bè cũng nói vậy.",
+   "ex": [
+    [
+     "Pizza on Friday? — It's a date!",
+     "Thứ Sáu ăn pizza nhé? — Chốt kèo!"
+    ],
+    [
+     "Saturday at 10, then. It's a date.",
+     "Vậy 10 giờ thứ Bảy nhé. Chốt."
+    ]
+   ],
+   "sim": [
+    "Deal!",
+    "See you then!"
+   ]
+  },
+  {
+   "id": "henlich-16",
+   "slug": "same-time-next-week",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Same time next week?",
+   "ipa": "/ˌseɪm ˈtaɪm ˌnekst ˈwiːk/",
+   "vi": "Tuần sau giờ này nhé?",
+   "alts": [
+    "tuần sau giờ này",
+    "tuần sau nữa nhé",
+    "hẹn tuần sau",
+    "giờ cũ nhé"
+   ],
+   "use": "Hẹn lặp lại vào cùng giờ, như buổi học, buổi tập, buổi gặp hằng tuần.",
+   "ex": [
+    [
+     "Great session! Same time next week?",
+     "Buổi hôm nay vui ghê! Tuần sau giờ này nhé?"
+    ],
+    [
+     "Same place, same time?",
+     "Chỗ cũ, giờ cũ nhé?"
+    ]
+   ],
+   "sim": [
+    "See you next week.",
+    "Same place, same time?"
+   ]
+  },
+  {
+   "id": "henlich-17",
+   "slug": "lets-play-it-by-ear",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Let's play it by ear.",
+   "ipa": "/ˌlets ˈpleɪ ɪt baɪ ˈɪr/",
+   "vi": "Tới đâu tính tới đó.",
+   "alts": [
+    "tới đâu tính tới đó",
+    "tùy cơ ứng biến",
+    "chưa biết",
+    "tính sau",
+    "để xem"
+   ],
+   "use": "Không lên kế hoạch cứng, để tùy tình hình lúc đó.",
+   "ex": [
+    [
+     "What time should we leave? — Let's play it by ear.",
+     "Mấy giờ mình đi? — Tới đâu tính tới đó."
+    ],
+    [
+     "I don't know if I can come. Let's play it by ear.",
+     "Chưa biết đi được không, để xem tình hình đã."
+    ]
+   ],
+   "sim": [
+    "We'll see.",
+    "Let's wing it."
+   ]
+  },
+  {
+   "id": "henlich-18",
+   "slug": "ill-send-you-a-calendar-invite",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "I'll send you a calendar invite.",
+   "ipa": "/aɪl ˈsend juː ə ˈkæl.ən.dɚ ˈɪn.vaɪt/",
+   "vi": "Mình gửi lời mời qua lịch nhé.",
+   "alts": [
+    "gửi lịch",
+    "gửi invite",
+    "gửi lời mời họp",
+    "đặt lịch",
+    "book lịch"
+   ],
+   "use": "Hay dùng ở công ty: gửi lời mời qua Google Calendar hay Outlook để cả hai cùng có lịch.",
+   "ex": [
+    [
+     "Tuesday at 2 then. I'll send you a calendar invite.",
+     "Vậy 2 giờ thứ Ba nhé, mình gửi lời mời qua lịch."
+    ],
+    [
+     "Did you get my invite?",
+     "Bạn nhận được lời mời chưa?"
+    ]
+   ],
+   "sim": [
+    "I'll send you an invite.",
+    "I'll put it on the calendar."
+   ]
+  },
+  {
+   "id": "henlich-19",
+   "slug": "sorry-i-have-to-cancel",
+   "c": "henlich",
+   "t": "c",
+   "r": 2,
+   "en": "Sorry, I have to cancel.",
+   "ipa": "/ˈsɑːr.i aɪ ˈhæf tə ˈkæn.səl/",
+   "vi": "Xin lỗi, mình phải hủy.",
+   "alts": [
+    "hủy hẹn",
+    "hủy kèo",
+    "không đi được",
+    "phải hủy",
+    "báo hủy"
+   ],
+   "use": "Hủy hẹn đàng hoàng: báo sớm, xin lỗi, và nếu được thì hẹn lại.",
+   "ex": [
+    [
+     "Sorry, I have to cancel tonight. I'm sick.",
+     "Xin lỗi, tối nay mình phải hủy, mình bị ốm."
+    ],
+    [
+     "I'm so sorry to cancel last minute.",
+     "Xin lỗi vì hủy sát giờ."
+    ]
+   ],
+   "sim": [
+    "I can't make it.",
+    "I'll have to bow out."
+   ]
+  },
+  {
+   "id": "henlich-20",
+   "slug": "where-should-we-meet",
+   "c": "henlich",
+   "t": "c",
+   "r": 1,
+   "en": "Where should we meet?",
+   "ipa": "/ˌwer ʃʊd wiː ˈmiːt/",
+   "vi": "Gặp nhau ở đâu?",
+   "alts": [
+    "gặp ở đâu",
+    "hẹn ở đâu",
+    "chỗ nào",
+    "điểm hẹn",
+    "gặp chỗ nào"
+   ],
+   "use": "Hỏi điểm hẹn. Should ở đây mang nghĩa “nên” rất nhẹ, như đang bàn cùng nhau.",
+   "ex": [
+    [
+     "Where should we meet? — How about the bookstore?",
+     "Gặp nhau ở đâu? — Ở nhà sách nhé?"
+    ],
+    [
+     "Let's meet in front of the cinema.",
+     "Gặp nhau trước rạp phim nhé."
+    ]
+   ],
+   "sim": [
+    "Where do you want to meet?",
+    "Let's meet at…"
    ]
   },
   {
@@ -4049,6 +5972,640 @@
     "đau lòng",
     "thấy tủi",
     "chạnh lòng"
+   ]
+  },
+  {
+   "id": "dongvien-01",
+   "slug": "hang-in-there",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Hang in there.",
+   "ipa": "/ˌhæŋ ɪn ˈðer/",
+   "vi": "Cố lên, ráng chút nữa.",
+   "alts": [
+    "cố lên",
+    "ráng lên",
+    "cố gắng lên",
+    "gắng lên",
+    "trụ vững nhé"
+   ],
+   "use": "Động viên ai đang trải qua giai đoạn khó, khuyên họ kiên trì. Không dùng để chúc thi tốt.",
+   "ex": [
+    [
+     "Work is crazy right now. — Hang in there, it'll get better.",
+     "Dạo này công việc điên quá. — Ráng lên, rồi sẽ đỡ."
+    ],
+    [
+     "Hang in there, it's almost Friday!",
+     "Cố lên, sắp tới thứ Sáu rồi!"
+    ]
+   ],
+   "sim": [
+    "Stay strong.",
+    "Keep going."
+   ]
+  },
+  {
+   "id": "dongvien-02",
+   "slug": "youve-got-this",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "You've got this!",
+   "ipa": "/juːv ˈɡɑːt ˈðɪs/",
+   "vi": "Bạn làm được mà!",
+   "alts": [
+    "làm được mà",
+    "cố lên",
+    "tin bạn",
+    "chiến thôi",
+    "bạn ổn mà"
+   ],
+   "use": "Tiếp thêm tự tin trước một việc khó: thi, phỏng vấn, thuyết trình.",
+   "ex": [
+    [
+     "I'm so nervous about the interview. — You've got this!",
+     "Mình run quá. — Bạn làm được mà!"
+    ],
+    [
+     "You've got this. Just breathe.",
+     "Bạn làm được mà, hít thở sâu nào."
+    ]
+   ],
+   "sim": [
+    "You can do it!",
+    "I believe in you."
+   ]
+  },
+  {
+   "id": "dongvien-03",
+   "slug": "im-here-for-you",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "I'm here for you.",
+   "ipa": "/aɪm ˈhɪr fɚ juː/",
+   "vi": "Có mình ở đây.",
+   "alts": [
+    "có mình đây",
+    "luôn ở bên",
+    "mình ở đây",
+    "cần gì cứ nói",
+    "có tui đây"
+   ],
+   "use": "Cho người kia biết họ không một mình, cần thì cứ tìm mình.",
+   "ex": [
+    [
+     "Whatever happens, I'm here for you.",
+     "Có chuyện gì thì cũng có mình ở đây."
+    ],
+    [
+     "Call me anytime. I'm here for you.",
+     "Cứ gọi mình bất cứ lúc nào nhé."
+    ]
+   ],
+   "sim": [
+    "I've got your back.",
+    "You're not alone."
+   ]
+  },
+  {
+   "id": "dongvien-04",
+   "slug": "its-going-to-be-okay",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "It's going to be okay.",
+   "ipa": "/ɪts ˈɡoʊ.ɪŋ tə bi ˌoʊˈkeɪ/",
+   "vi": "Rồi sẽ ổn thôi.",
+   "alts": [
+    "rồi sẽ ổn",
+    "sẽ ổn thôi",
+    "không sao đâu",
+    "mọi chuyện sẽ ổn",
+    "qua thôi mà"
+   ],
+   "use": "Trấn an người đang lo hay buồn. Nói chuyện thường hay rút gọn thành “It's gonna be okay”.",
+   "ex": [
+    [
+     "I failed the test. — Hey, it's going to be okay.",
+     "Mình rớt bài kiểm tra rồi. — Này, rồi sẽ ổn thôi."
+    ],
+    [
+     "Everything's going to be fine.",
+     "Mọi chuyện rồi sẽ ổn."
+    ]
+   ],
+   "sim": [
+    "Everything will be fine.",
+    "It'll work out."
+   ]
+  },
+  {
+   "id": "dongvien-05",
+   "slug": "dont-be-so-hard-on-yourself",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Don't be so hard on yourself.",
+   "ipa": "/ˌdoʊnt bi ˈsoʊ ˈhɑːrd ɑːn jɚˈself/",
+   "vi": "Đừng tự trách mình quá.",
+   "alts": [
+    "đừng tự trách",
+    "đừng khắt khe với bản thân",
+    "đừng tự dằn vặt",
+    "đừng quá áp lực"
+   ],
+   "use": "Khi ai cứ tự trách mình vì một lỗi nhỏ hoặc đòi hỏi bản thân quá cao.",
+   "ex": [
+    [
+     "I should have done better. — Don't be so hard on yourself.",
+     "Lẽ ra mình phải làm tốt hơn. — Đừng tự trách mình quá."
+    ],
+    [
+     "Everyone makes mistakes. Don't be so hard on yourself.",
+     "Ai cũng có lúc sai mà, đừng khắt khe với bản thân."
+    ]
+   ],
+   "sim": [
+    "Go easy on yourself.",
+    "Cut yourself some slack."
+   ]
+  },
+  {
+   "id": "dongvien-06",
+   "slug": "im-so-sorry-for-your-loss",
+   "c": "dongvien",
+   "t": "c",
+   "r": 2,
+   "en": "I'm so sorry for your loss.",
+   "ipa": "/aɪm ˈsoʊ ˈsɑːr.i fɚ jɚ ˈlɑːs/",
+   "vi": "Mình rất tiếc về sự mất mát này.",
+   "alts": [
+    "chia buồn",
+    "thành thật chia buồn",
+    "xin chia buồn",
+    "rất tiếc",
+    "chia buồn cùng gia đình"
+   ],
+   "use": "Câu chia buồn chuẩn khi người kia mất người thân. Ngắn gọn và chân thành là đủ, không cần khuyên gì thêm.",
+   "ex": [
+    [
+     "I heard about your grandmother. I'm so sorry for your loss.",
+     "Mình nghe chuyện bà bạn rồi. Thành thật chia buồn với bạn."
+    ],
+    [
+     "Please accept my condolences.",
+     "Xin gửi lời chia buồn sâu sắc."
+    ]
+   ],
+   "sim": [
+    "My condolences.",
+    "My thoughts are with you."
+   ]
+  },
+  {
+   "id": "dongvien-07",
+   "slug": "that-must-be-really-hard",
+   "c": "dongvien",
+   "t": "c",
+   "r": 2,
+   "en": "That must be really hard.",
+   "ipa": "/ðæt məst bi ˈriː.li ˈhɑːrd/",
+   "vi": "Chắc là khó khăn lắm.",
+   "alts": [
+    "chắc khó khăn lắm",
+    "chắc mệt lắm",
+    "chắc buồn lắm",
+    "hiểu mà",
+    "thương ghê"
+   ],
+   "use": "Thể hiện mình hiểu cảm giác của người kia, thay vì vội đưa lời khuyên.",
+   "ex": [
+    [
+     "My dad is in the hospital again. — That must be really hard.",
+     "Bố mình lại nằm viện. — Chắc là khó khăn lắm."
+    ],
+    [
+     "That sounds really tough.",
+     "Nghe vất vả quá."
+    ]
+   ],
+   "sim": [
+    "That sounds tough.",
+    "I can't imagine how you feel."
+   ]
+  },
+  {
+   "id": "dongvien-08",
+   "slug": "take-all-the-time-you-need",
+   "c": "dongvien",
+   "t": "c",
+   "r": 2,
+   "en": "Take all the time you need.",
+   "ipa": "/ˈteɪk ˈɑːl ðə ˈtaɪm juː ˈniːd/",
+   "vi": "Cứ từ từ, không vội đâu.",
+   "alts": [
+    "cứ từ từ",
+    "không vội",
+    "thong thả",
+    "nghỉ ngơi đi",
+    "cứ thoải mái"
+   ],
+   "use": "Cho người kia thời gian để bình tâm, suy nghĩ hay hồi phục, không thúc ép.",
+   "ex": [
+    [
+     "I need a few days off. — Of course. Take all the time you need.",
+     "Em cần nghỉ vài hôm. — Tất nhiên, cứ nghỉ bao lâu cũng được."
+    ],
+    [
+     "No rush. Take all the time you need.",
+     "Không vội đâu, cứ từ từ."
+    ]
+   ],
+   "sim": [
+    "Take your time.",
+    "There's no rush."
+   ]
+  },
+  {
+   "id": "dongvien-09",
+   "slug": "is-there-anything-i-can-do",
+   "c": "dongvien",
+   "t": "c",
+   "r": 2,
+   "en": "Is there anything I can do?",
+   "ipa": "/ɪz ðer ˈen.i.θɪŋ aɪ kən ˈduː/",
+   "vi": "Mình giúp được gì không?",
+   "alts": [
+    "giúp được gì không",
+    "cần gì không",
+    "có cần giúp không",
+    "mình làm gì được"
+   ],
+   "use": "Hỏi thật lòng khi ai gặp chuyện. Cụ thể hơn còn tốt hơn: “Can I bring you dinner?”.",
+   "ex": [
+    [
+     "I'm so sorry. Is there anything I can do?",
+     "Mình rất tiếc. Mình giúp được gì không?"
+    ],
+    [
+     "Let me know if there's anything I can do.",
+     "Cần gì cứ nói mình nhé."
+    ]
+   ],
+   "sim": [
+    "Let me know if you need anything.",
+    "How can I help?"
+   ]
+  },
+  {
+   "id": "dongvien-10",
+   "slug": "its-not-your-fault",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "It's not your fault.",
+   "ipa": "/ɪts ˌnɑːt jɚ ˈfɑːlt/",
+   "vi": "Không phải lỗi của bạn đâu.",
+   "alts": [
+    "không phải lỗi của bạn",
+    "đâu phải tại bạn",
+    "không phải do bạn",
+    "đừng nhận lỗi"
+   ],
+   "use": "Gỡ cảm giác có lỗi cho người đang tự trách vì chuyện ngoài tầm kiểm soát.",
+   "ex": [
+    [
+     "The project failed because of me. — It's not your fault.",
+     "Dự án hỏng là tại mình. — Không phải lỗi của bạn đâu."
+    ],
+    [
+     "Don't blame yourself. It wasn't your fault.",
+     "Đừng tự trách, đâu phải tại bạn."
+    ]
+   ],
+   "sim": [
+    "Don't blame yourself.",
+    "You couldn't have known."
+   ]
+  },
+  {
+   "id": "dongvien-11",
+   "slug": "keep-your-chin-up",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Keep your chin up.",
+   "ipa": "/ˌkiːp jɚ ˈtʃɪn ˈʌp/",
+   "vi": "Vui lên, đừng nản nhé.",
+   "alts": [
+    "vui lên",
+    "đừng nản",
+    "ngẩng cao đầu",
+    "lạc quan lên",
+    "đừng buồn"
+   ],
+   "use": "Khuyên ai giữ tinh thần lạc quan khi gặp chuyện không vui.",
+   "ex": [
+    [
+     "Keep your chin up. You'll find another job.",
+     "Đừng nản, bạn sẽ tìm được việc khác thôi."
+    ],
+    [
+     "Chin up! Tomorrow's a new day.",
+     "Vui lên! Mai lại là một ngày mới."
+    ]
+   ],
+   "sim": [
+    "Chin up!",
+    "Cheer up!"
+   ]
+  },
+  {
+   "id": "dongvien-12",
+   "slug": "fingers-crossed",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Fingers crossed!",
+   "ipa": "/ˈfɪŋ.ɡɚz ˈkrɑːst/",
+   "vi": "Cầu may nhé!",
+   "alts": [
+    "cầu may",
+    "hy vọng là được",
+    "mong là ổn",
+    "chúc may mắn",
+    "cầu trời"
+   ],
+   "use": "Mong điều tốt sẽ đến, cho mình hoặc cho người khác. Người ta bắt chéo ngón trỏ và ngón giữa khi nói.",
+   "ex": [
+    [
+     "I find out about the job tomorrow. — Fingers crossed!",
+     "Mai mình biết kết quả phỏng vấn. — Cầu may nhé!"
+    ],
+    [
+     "Fingers crossed it doesn't rain.",
+     "Mong là trời không mưa."
+    ]
+   ],
+   "sim": [
+    "I'm keeping my fingers crossed for you.",
+    "Hope it goes well!"
+   ]
+  },
+  {
+   "id": "dongvien-13",
+   "slug": "break-a-leg",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Break a leg!",
+   "ipa": "/ˌbreɪk ə ˈleɡ/",
+   "vi": "Chúc diễn tốt nhé!",
+   "alts": [
+    "chúc may mắn",
+    "chúc diễn tốt",
+    "diễn thật tốt",
+    "cháy hết mình",
+    "thành công nha"
+   ],
+   "use": "Chúc may mắn trước khi lên sân khấu, thuyết trình. Nghĩa đen là “gãy chân”, nhưng là lời chúc tốt.",
+   "ex": [
+    [
+     "Your show is tonight, right? Break a leg!",
+     "Tối nay bạn diễn đúng không? Chúc diễn tốt nhé!"
+    ],
+    [
+     "Break a leg at your presentation!",
+     "Thuyết trình thật tốt nhé!"
+    ]
+   ],
+   "sim": [
+    "Good luck!",
+    "Knock 'em dead!"
+   ]
+  },
+  {
+   "id": "dongvien-14",
+   "slug": "im-proud-of-you",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "I'm proud of you.",
+   "ipa": "/aɪm ˈpraʊd əv juː/",
+   "vi": "Mình tự hào về bạn.",
+   "alts": [
+    "tự hào về bạn",
+    "giỏi lắm",
+    "hãnh diện",
+    "quá đỉnh",
+    "nể bạn"
+   ],
+   "use": "Ghi nhận cố gắng của ai đó, không chỉ kết quả. Rất hay dùng giữa bạn bè, gia đình.",
+   "ex": [
+    [
+     "I finally finished my thesis! — I'm so proud of you.",
+     "Cuối cùng mình xong luận văn rồi! — Tự hào về bạn ghê."
+    ],
+    [
+     "We're all proud of you.",
+     "Cả nhà đều tự hào về con."
+    ]
+   ],
+   "sim": [
+    "Well done!",
+    "You should be proud of yourself."
+   ]
+  },
+  {
+   "id": "dongvien-15",
+   "slug": "you-did-your-best",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "You did your best.",
+   "ipa": "/juː ˈdɪd jɚ ˈbest/",
+   "vi": "Bạn đã cố hết sức rồi.",
+   "alts": [
+    "cố hết sức rồi",
+    "làm hết sức rồi",
+    "vậy là giỏi rồi",
+    "đã cố gắng rồi"
+   ],
+   "use": "An ủi khi kết quả không như mong muốn, ghi nhận nỗ lực.",
+   "ex": [
+    [
+     "We lost the game. — You did your best. That's what matters.",
+     "Thua rồi. — Mọi người đã cố hết sức, vậy là được."
+    ],
+    [
+     "You did your best, and that's enough.",
+     "Bạn đã cố hết sức, vậy là đủ rồi."
+    ]
+   ],
+   "sim": [
+    "You gave it your all.",
+    "That's all you can do."
+   ]
+  },
+  {
+   "id": "dongvien-16",
+   "slug": "let-it-all-out",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Let it all out.",
+   "ipa": "/ˌlet ɪt ˈɑːl ˈaʊt/",
+   "vi": "Cứ khóc đi, xả hết ra.",
+   "alts": [
+    "khóc đi",
+    "xả ra đi",
+    "cứ khóc",
+    "nói hết ra đi",
+    "trút hết ra"
+   ],
+   "use": "Khuyến khích ai đó khóc hay nói ra hết cảm xúc, đừng kìm nén.",
+   "ex": [
+    [
+     "It's okay. Let it all out.",
+     "Không sao, cứ khóc đi."
+    ],
+    [
+     "You can vent to me. Let it all out.",
+     "Cứ kể mình nghe hết đi, xả ra cho nhẹ."
+    ]
+   ],
+   "sim": [
+    "Have a good cry.",
+    "Vent to me."
+   ]
+  },
+  {
+   "id": "dongvien-17",
+   "slug": "do-you-want-to-talk-about-it",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Do you want to talk about it?",
+   "ipa": "/duː juː ˈwɑːnt tə ˈtɑːk əˈbaʊt ɪt/",
+   "vi": "Muốn kể mình nghe không?",
+   "alts": [
+    "kể mình nghe",
+    "muốn tâm sự không",
+    "có chuyện gì vậy",
+    "nói chuyện không"
+   ],
+   "use": "Mở lời nhẹ nhàng khi thấy ai đang buồn, để họ tự chọn có kể hay không.",
+   "ex": [
+    [
+     "You seem down. Do you want to talk about it?",
+     "Trông bạn buồn buồn. Muốn kể mình nghe không?"
+    ],
+    [
+     "We don't have to talk about it if you don't want to.",
+     "Không muốn kể cũng không sao nhé."
+    ]
+   ],
+   "sim": [
+    "What's wrong?",
+    "Wanna talk?"
+   ]
+  },
+  {
+   "id": "dongvien-18",
+   "slug": "better-luck-next-time",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "Better luck next time.",
+   "ipa": "/ˈbet̬.ɚ ˈlʌk ˌnekst ˈtaɪm/",
+   "vi": "Lần sau sẽ may mắn hơn.",
+   "alts": [
+    "lần sau may mắn hơn",
+    "lần sau nhé",
+    "chúc may mắn lần sau",
+    "hên xui"
+   ],
+   "use": "An ủi nhẹ sau một lần thất bại nhỏ như thua trò chơi, trượt vé. Với chuyện lớn thì nghe hơi hời hợt.",
+   "ex": [
+    [
+     "I didn't win the lucky draw. — Better luck next time!",
+     "Mình không trúng thưởng. — Lần sau sẽ may mắn hơn!"
+    ],
+    [
+     "Better luck next time, guys.",
+     "Lần sau gỡ lại nhé mọi người."
+    ]
+   ],
+   "sim": [
+    "Maybe next time.",
+    "You'll get it next time."
+   ]
+  },
+  {
+   "id": "dongvien-19",
+   "slug": "its-their-loss",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "It's their loss.",
+   "ipa": "/ɪts ðer ˈlɑːs/",
+   "vi": "Người ta thiệt chứ không phải bạn.",
+   "alts": [
+    "người ta thiệt",
+    "họ mất bạn mới tiếc",
+    "không đáng",
+    "kệ họ",
+    "họ không xứng"
+   ],
+   "use": "An ủi khi ai bị từ chối (công việc, tình cảm): bên kia mới là người thiệt.",
+   "ex": [
+    [
+     "She dumped me. — Her loss, man.",
+     "Cô ấy đá mình rồi. — Cô ấy thiệt chứ ông có thiệt đâu."
+    ],
+    [
+     "They didn't hire you? It's their loss.",
+     "Họ không nhận bạn à? Họ thiệt thôi."
+    ]
+   ],
+   "sim": [
+    "Their loss.",
+    "You deserve better."
+   ]
+  },
+  {
+   "id": "dongvien-20",
+   "slug": "one-step-at-a-time",
+   "c": "dongvien",
+   "t": "c",
+   "r": 1,
+   "en": "One step at a time.",
+   "ipa": "/ˈwʌn ˈstep ət ə ˈtaɪm/",
+   "vi": "Từ từ, từng bước một thôi.",
+   "alts": [
+    "từng bước một",
+    "từ từ thôi",
+    "chậm mà chắc",
+    "đi từng bước",
+    "từ từ rồi tới"
+   ],
+   "use": "Khuyên ai đang thấy choáng ngợp: chia nhỏ việc ra, làm từng chút một.",
+   "ex": [
+    [
+     "There's so much to do before the wedding! — One step at a time.",
+     "Trước đám cưới còn bao nhiêu việc! — Từ từ, từng bước một thôi."
+    ],
+    [
+     "Just take it one day at a time.",
+     "Cứ sống từng ngày một thôi."
+    ]
+   ],
+   "sim": [
+    "Take it one day at a time.",
+    "Don't rush it."
    ]
   },
   {
@@ -5043,6 +7600,640 @@
    ]
   },
   {
+   "id": "khieunai-01",
+   "slug": "id-like-to-make-a-complaint",
+   "c": "khieunai",
+   "t": "c",
+   "r": 3,
+   "en": "I'd like to make a complaint.",
+   "ipa": "/aɪd ˈlaɪk tə ˌmeɪk ə kəmˈpleɪnt/",
+   "vi": "Tôi muốn khiếu nại.",
+   "alts": [
+    "khiếu nại",
+    "phàn nàn",
+    "báo cáo",
+    "góp ý",
+    "kiện"
+   ],
+   "use": "Mở đầu trang trọng khi gọi tổng đài, nói với lễ tân hay quản lý. Bình tĩnh và rõ ràng thường hiệu quả hơn nóng giận.",
+   "ex": [
+    [
+     "Hello, I'd like to make a complaint about my last order.",
+     "Chào bạn, tôi muốn khiếu nại về đơn hàng vừa rồi."
+    ],
+    [
+     "How do I file a complaint?",
+     "Làm sao để gửi khiếu nại?"
+    ]
+   ],
+   "sim": [
+    "I'd like to report a problem.",
+    "I want to file a complaint."
+   ]
+  },
+  {
+   "id": "khieunai-02",
+   "slug": "this-isnt-what-i-ordered",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "This isn't what I ordered.",
+   "ipa": "/ðɪs ˈɪz.ənt ˌwʌt aɪ ˈɔːr.dɚd/",
+   "vi": "Đây không phải món tôi gọi.",
+   "alts": [
+    "nhầm món",
+    "không phải món này",
+    "giao nhầm",
+    "sai món",
+    "lên nhầm món"
+   ],
+   "use": "Báo nhà hàng mang nhầm món hoặc shop giao nhầm hàng.",
+   "ex": [
+    [
+     "Excuse me, this isn't what I ordered. I asked for the chicken.",
+     "Xin lỗi, đây không phải món tôi gọi, tôi gọi gà mà."
+    ],
+    [
+     "I got the wrong item.",
+     "Tôi nhận nhầm hàng."
+    ]
+   ],
+   "sim": [
+    "I think there's been a mix-up.",
+    "I got the wrong order."
+   ]
+  },
+  {
+   "id": "khieunai-03",
+   "slug": "my-order-hasnt-arrived-yet",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "My order hasn't arrived yet.",
+   "ipa": "/maɪ ˈɔːr.dɚ ˈhæz.ənt əˈraɪvd ˈjet/",
+   "vi": "Đơn của tôi vẫn chưa tới.",
+   "alts": [
+    "chưa nhận hàng",
+    "chưa giao",
+    "đơn chưa tới",
+    "giao lâu",
+    "hàng chưa về"
+   ],
+   "use": "Hỏi shop hoặc bên giao hàng khi quá hạn mà chưa nhận được. Nên đọc kèm mã đơn.",
+   "ex": [
+    [
+     "My order hasn't arrived yet. It's been two weeks.",
+     "Đơn của tôi vẫn chưa tới, đã hai tuần rồi."
+    ],
+    [
+     "Can you check where my package is?",
+     "Kiểm tra giúp tôi kiện hàng đang ở đâu được không?"
+    ]
+   ],
+   "sim": [
+    "Where's my order?",
+    "My package is late."
+   ]
+  },
+  {
+   "id": "khieunai-04",
+   "slug": "it-arrived-damaged",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "It arrived damaged.",
+   "ipa": "/ɪt əˈraɪvd ˈdæm.ɪdʒd/",
+   "vi": "Hàng tới nơi bị hỏng.",
+   "alts": [
+    "hàng bị hỏng",
+    "hàng bị móp",
+    "bể",
+    "vỡ",
+    "hàng lỗi"
+   ],
+   "use": "Báo hàng bị hư khi nhận. Chụp ảnh lại trước khi liên hệ shop.",
+   "ex": [
+    [
+     "The mug arrived damaged. I've attached a photo.",
+     "Cái cốc tới nơi bị vỡ, tôi gửi kèm ảnh."
+    ],
+    [
+     "The box was crushed and the screen is cracked.",
+     "Hộp bị móp và màn hình bị nứt."
+    ]
+   ],
+   "sim": [
+    "It's broken.",
+    "It's defective."
+   ]
+  },
+  {
+   "id": "khieunai-05",
+   "slug": "id-like-a-refund",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "I'd like a refund.",
+   "ipa": "/aɪd ˈlaɪk ə ˈriː.fʌnd/",
+   "vi": "Tôi muốn được hoàn tiền.",
+   "alts": [
+    "hoàn tiền",
+    "trả tiền lại",
+    "refund",
+    "đòi tiền lại",
+    "lấy lại tiền"
+   ],
+   "use": "Đòi lại tiền. Nếu muốn đổi sang món khác thì nói “I'd like an exchange”.",
+   "ex": [
+    [
+     "It doesn't work. I'd like a refund, please.",
+     "Nó không chạy, tôi muốn được hoàn tiền."
+    ],
+    [
+     "Can I get a full refund?",
+     "Tôi được hoàn toàn bộ tiền không?"
+    ]
+   ],
+   "sim": [
+    "Can I get my money back?",
+    "I'd like an exchange."
+   ]
+  },
+  {
+   "id": "khieunai-06",
+   "slug": "can-i-speak-to-the-manager",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "Can I speak to the manager?",
+   "ipa": "/kən aɪ ˈspiːk tə ðə ˈmæn.ə.dʒɚ/",
+   "vi": "Cho tôi gặp quản lý.",
+   "alts": [
+    "gặp quản lý",
+    "gọi quản lý",
+    "gặp người phụ trách",
+    "gặp cấp trên"
+   ],
+   "use": "Khi nhân viên không giải quyết được. Nói lịch sự thôi, câu này dễ nghe gắt.",
+   "ex": [
+    [
+     "I've explained this three times. Can I speak to the manager?",
+     "Tôi giải thích ba lần rồi. Cho tôi gặp quản lý."
+    ],
+    [
+     "Could I speak to someone in charge?",
+     "Cho tôi gặp người phụ trách được không?"
+    ]
+   ],
+   "sim": [
+    "Is there a supervisor I can talk to?",
+    "Can I speak to someone in charge?"
+   ]
+  },
+  {
+   "id": "khieunai-07",
+   "slug": "ive-been-waiting-for-ages",
+   "c": "khieunai",
+   "t": "c",
+   "r": 1,
+   "en": "I've been waiting for ages.",
+   "ipa": "/aɪv bɪn ˈweɪ.t̬ɪŋ fɚ ˈeɪ.dʒɪz/",
+   "vi": "Tôi đợi lâu lắm rồi.",
+   "alts": [
+    "đợi lâu quá",
+    "chờ mãi",
+    "đợi cả buổi",
+    "chờ dài cổ",
+    "lâu quá"
+   ],
+   "use": "For ages là “lâu lắm”, cách nói phóng đại thân mật.",
+   "ex": [
+    [
+     "Excuse me, we've been waiting for ages for our food.",
+     "Xin lỗi, bọn tôi đợi đồ ăn lâu lắm rồi."
+    ],
+    [
+     "Where have you been? I've been waiting for ages!",
+     "Đi đâu vậy? Đợi muốn mọc rễ luôn!"
+    ]
+   ],
+   "sim": [
+    "We've been waiting forever.",
+    "This is taking forever."
+   ]
+  },
+  {
+   "id": "khieunai-08",
+   "slug": "this-is-unacceptable",
+   "c": "khieunai",
+   "t": "c",
+   "r": 3,
+   "en": "This is unacceptable.",
+   "ipa": "/ðɪs ɪz ˌʌn.əkˈsep.tə.bəl/",
+   "vi": "Thế này là không chấp nhận được.",
+   "alts": [
+    "không chấp nhận được",
+    "quá đáng",
+    "không thể chấp nhận",
+    "vô lý"
+   ],
+   "use": "Bày tỏ bất bình mạnh nhưng vẫn lịch sự. Dùng khi đã cố giải quyết mà không được.",
+   "ex": [
+    [
+     "Three hours late with no explanation? This is unacceptable.",
+     "Trễ ba tiếng mà không giải thích gì? Thế này là không chấp nhận được."
+    ],
+    [
+     "That's simply not acceptable.",
+     "Như vậy là không thể chấp nhận."
+    ]
+   ],
+   "sim": [
+    "This isn't good enough.",
+    "I expected better."
+   ]
+  },
+  {
+   "id": "khieunai-09",
+   "slug": "the-wi-fi-isnt-working",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "The Wi-Fi isn't working.",
+   "ipa": "/ðə ˈwaɪ.faɪ ˈɪz.ənt ˈwɝː.kɪŋ/",
+   "vi": "Wi-Fi không vào được.",
+   "alts": [
+    "wifi hỏng",
+    "mất wifi",
+    "không có mạng",
+    "wifi không vào được",
+    "rớt mạng"
+   ],
+   "use": "Mẫu “The … isn't working” dùng cho mọi thứ hỏng: the AC, the shower, the TV.",
+   "ex": [
+    [
+     "Hi, the Wi-Fi in room 305 isn't working.",
+     "Chào bạn, Wi-Fi phòng 305 không vào được."
+    ],
+    [
+     "The air conditioner isn't working.",
+     "Máy lạnh không chạy."
+    ]
+   ],
+   "sim": [
+    "The … is broken.",
+    "The … doesn't work."
+   ]
+  },
+  {
+   "id": "khieunai-10",
+   "slug": "theres-a-problem-with-my-room",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "There's a problem with my room.",
+   "ipa": "/ðerz ə ˈprɑː.bləm wɪð maɪ ˈruːm/",
+   "vi": "Phòng tôi có vấn đề.",
+   "alts": [
+    "phòng có vấn đề",
+    "đổi phòng",
+    "phòng bẩn",
+    "phòng ồn",
+    "phòng hỏng"
+   ],
+   "use": "Báo lễ tân khách sạn rồi nói cụ thể vấn đề. Có thể xin đổi phòng: “Could I change rooms?”.",
+   "ex": [
+    [
+     "Hi, there's a problem with my room. The shower won't turn on.",
+     "Chào bạn, phòng tôi có vấn đề, vòi sen không mở được."
+    ],
+    [
+     "Could I change rooms? It's really noisy.",
+     "Tôi đổi phòng được không? Ồn quá."
+    ]
+   ],
+   "sim": [
+    "Could I change rooms?",
+    "My room hasn't been cleaned."
+   ]
+  },
+  {
+   "id": "khieunai-11",
+   "slug": "i-was-charged-twice",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "I was charged twice.",
+   "ipa": "/aɪ wəz ˈtʃɑːrdʒd ˈtwaɪs/",
+   "vi": "Tôi bị trừ tiền hai lần.",
+   "alts": [
+    "bị trừ tiền hai lần",
+    "trừ tiền 2 lần",
+    "thanh toán 2 lần",
+    "bị tính tiền hai lần"
+   ],
+   "use": "Báo ngân hàng, shop hay app khi một giao dịch bị trừ tiền hai lần.",
+   "ex": [
+    [
+     "I was charged twice for the same order.",
+     "Tôi bị trừ tiền hai lần cho cùng một đơn."
+    ],
+    [
+     "There's a charge I don't recognize.",
+     "Có một khoản trừ tiền tôi không biết."
+    ]
+   ],
+   "sim": [
+    "I was overcharged.",
+    "I was double-charged."
+   ]
+  },
+  {
+   "id": "khieunai-12",
+   "slug": "would-you-mind-keeping-it-down",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "Would you mind keeping it down?",
+   "ipa": "/wʊd juː ˈmaɪnd ˈkiː.pɪŋ ɪt ˈdaʊn/",
+   "vi": "Phiền bạn nói nhỏ lại chút được không?",
+   "alts": [
+    "nói nhỏ lại",
+    "bớt ồn",
+    "giữ trật tự",
+    "ồn quá",
+    "nhỏ tiếng"
+   ],
+   "use": "Nhắc người khác bớt ồn một cách lịch sự, như hàng xóm hay người ngồi cạnh.",
+   "ex": [
+    [
+     "Sorry, would you mind keeping it down? My baby's asleep.",
+     "Xin lỗi, phiền bạn nói nhỏ chút được không? Em bé đang ngủ."
+    ],
+    [
+     "Could you turn the music down a bit?",
+     "Bạn vặn nhỏ nhạc chút được không?"
+    ]
+   ],
+   "sim": [
+    "Could you turn it down?",
+    "It's a bit loud."
+   ]
+  },
+  {
+   "id": "khieunai-13",
+   "slug": "i-think-theres-a-mistake-on-the-bill",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "I think there's a mistake on the bill.",
+   "ipa": "/aɪ ˈθɪŋk ðerz ə mɪˈsteɪk ɑːn ðə ˈbɪl/",
+   "vi": "Hình như hóa đơn bị tính nhầm.",
+   "alts": [
+    "tính nhầm",
+    "hóa đơn sai",
+    "tính dư tiền",
+    "nhầm bill",
+    "sai bill"
+   ],
+   "use": "Mở đầu bằng I think cho mềm, rồi chỉ ra món bị tính sai.",
+   "ex": [
+    [
+     "I think there's a mistake on the bill. We only had two beers.",
+     "Hình như hóa đơn bị nhầm, bọn tôi chỉ uống hai chai bia."
+    ],
+    [
+     "We didn't order this.",
+     "Bọn tôi không gọi món này."
+    ]
+   ],
+   "sim": [
+    "We didn't order this.",
+    "I think we've been overcharged."
+   ]
+  },
+  {
+   "id": "khieunai-14",
+   "slug": "could-you-look-into-it",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "Could you look into it?",
+   "ipa": "/kʊd juː ˈlʊk ˈɪn.tuː ɪt/",
+   "vi": "Bạn kiểm tra giúp tôi được không?",
+   "alts": [
+    "kiểm tra giúp",
+    "xem lại giùm",
+    "xử lý giúp",
+    "tìm hiểu giúp",
+    "check giúp"
+   ],
+   "use": "Look into là xem xét, tìm hiểu nguyên nhân. Dùng khi nhờ bên kia điều tra vấn đề.",
+   "ex": [
+    [
+     "My refund hasn't come through. Could you look into it?",
+     "Tiền hoàn vẫn chưa về, bạn kiểm tra giúp được không?"
+    ],
+    [
+     "We'll look into it and get back to you.",
+     "Chúng tôi sẽ kiểm tra và phản hồi lại anh."
+    ]
+   ],
+   "sim": [
+    "Could you check on that?",
+    "Can you find out what happened?"
+   ]
+  },
+  {
+   "id": "khieunai-15",
+   "slug": "this-is-the-third-time-ive-called",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "This is the third time I've called.",
+   "ipa": "/ðɪs ɪz ðə ˈθɝːd ˈtaɪm aɪv ˈkɑːld/",
+   "vi": "Đây là lần thứ ba tôi gọi rồi.",
+   "alts": [
+    "gọi mấy lần rồi",
+    "lần thứ ba",
+    "gọi hoài",
+    "nhắc mấy lần rồi"
+   ],
+   "use": "Nhấn mạnh mình đã liên hệ nhiều lần mà chưa được giải quyết. Sau This is the … time phải dùng thì hiện tại hoàn thành.",
+   "ex": [
+    [
+     "This is the third time I've called about this.",
+     "Đây là lần thứ ba tôi gọi về chuyện này rồi."
+    ],
+    [
+     "I've already emailed twice.",
+     "Tôi đã gửi email hai lần rồi."
+    ]
+   ],
+   "sim": [
+    "I've already called twice.",
+    "I keep calling about this."
+   ]
+  },
+  {
+   "id": "khieunai-16",
+   "slug": "what-are-you-going-to-do-about-it",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "What are you going to do about it?",
+   "ipa": "/ˌwʌt ɑːr juː ˈɡoʊ.ɪŋ tə ˈduː əˈbaʊt ɪt/",
+   "vi": "Vậy bên bạn xử lý thế nào?",
+   "alts": [
+    "xử lý thế nào",
+    "giải quyết sao",
+    "tính sao",
+    "bên bạn làm gì"
+   ],
+   "use": "Hỏi thẳng hướng giải quyết. Giọng gắt quá thì nghe như gây sự, nên nói bình tĩnh.",
+   "ex": [
+    [
+     "Okay, the package is lost. What are you going to do about it?",
+     "Được rồi, kiện hàng bị thất lạc. Vậy bên bạn xử lý thế nào?"
+    ],
+    [
+     "How can we fix this?",
+     "Mình giải quyết chuyện này sao đây?"
+    ]
+   ],
+   "sim": [
+    "How are you going to fix this?",
+    "What can you do for me?"
+   ]
+  },
+  {
+   "id": "khieunai-17",
+   "slug": "im-not-happy-with-the-service",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "I'm not happy with the service.",
+   "ipa": "/aɪm ˌnɑːt ˈhæp.i wɪð ðə ˈsɝː.vɪs/",
+   "vi": "Tôi không hài lòng với dịch vụ.",
+   "alts": [
+    "không hài lòng",
+    "dịch vụ tệ",
+    "phục vụ kém",
+    "thái độ phục vụ",
+    "chán dịch vụ"
+   ],
+   "use": "Nhận xét chung về dịch vụ, nói nhẹ hơn “The service is terrible”.",
+   "ex": [
+    [
+     "Honestly, I'm not happy with the service today.",
+     "Nói thật, hôm nay tôi không hài lòng với dịch vụ."
+    ],
+    [
+     "I'm not satisfied with the result.",
+     "Tôi không hài lòng với kết quả."
+    ]
+   ],
+   "sim": [
+    "I'm not satisfied.",
+    "The service was disappointing."
+   ]
+  },
+  {
+   "id": "khieunai-18",
+   "slug": "it-stopped-working-after-two-days",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "It stopped working after two days.",
+   "ipa": "/ɪt ˈstɑːpt ˈwɝː.kɪŋ ˈæf.tɚ ˈtuː ˈdeɪz/",
+   "vi": "Mới dùng được hai hôm đã hỏng.",
+   "alts": [
+    "mới mua đã hỏng",
+    "dùng vài ngày đã hư",
+    "hỏng rồi",
+    "không chạy nữa",
+    "hàng kém"
+   ],
+   "use": "Báo hàng hỏng sau thời gian ngắn, thường để đòi đổi hoặc bảo hành.",
+   "ex": [
+    [
+     "I bought this blender last week and it stopped working after two days.",
+     "Tôi mua máy xay tuần trước mà mới dùng hai hôm đã hỏng."
+    ],
+    [
+     "Is it still under warranty?",
+     "Nó còn bảo hành không?"
+    ]
+   ],
+   "sim": [
+    "It's broken already.",
+    "Is it under warranty?"
+   ]
+  },
+  {
+   "id": "khieunai-19",
+   "slug": "id-like-to-cancel-my-order",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "I'd like to cancel my order.",
+   "ipa": "/aɪd ˈlaɪk tə ˈkæn.səl maɪ ˈɔːr.dɚ/",
+   "vi": "Tôi muốn hủy đơn.",
+   "alts": [
+    "hủy đơn",
+    "hủy đơn hàng",
+    "không mua nữa",
+    "bỏ đơn",
+    "cancel đơn"
+   ],
+   "use": "Báo shop hủy đơn đã đặt. Thêm lý do ngắn nếu muốn.",
+   "ex": [
+    [
+     "Hi, I'd like to cancel my order. I found it cheaper elsewhere.",
+     "Chào shop, tôi muốn hủy đơn, tôi tìm được chỗ rẻ hơn rồi."
+    ],
+    [
+     "Is it too late to cancel?",
+     "Giờ hủy còn kịp không?"
+    ]
+   ],
+   "sim": [
+    "Can I cancel my order?",
+    "I changed my mind."
+   ]
+  },
+  {
+   "id": "khieunai-20",
+   "slug": "thanks-for-sorting-it-out",
+   "c": "khieunai",
+   "t": "c",
+   "r": 2,
+   "en": "Thanks for sorting it out.",
+   "ipa": "/ˈθæŋks fɚ ˈsɔːr.t̬ɪŋ ɪt ˈaʊt/",
+   "vi": "Cảm ơn bạn đã giải quyết giúp.",
+   "alts": [
+    "cảm ơn đã giải quyết",
+    "cảm ơn đã xử lý",
+    "cảm ơn đã hỗ trợ",
+    "xong rồi cảm ơn"
+   ],
+   "use": "Kết thúc một lần khiếu nại cho đẹp. Sort out là giải quyết, dàn xếp cho xong.",
+   "ex": [
+    [
+     "Thanks for sorting it out so quickly.",
+     "Cảm ơn bạn đã giải quyết nhanh vậy."
+    ],
+    [
+     "Don't worry, we'll get it sorted.",
+     "Đừng lo, chúng tôi sẽ xử lý xong."
+    ]
+   ],
+   "sim": [
+    "Thanks for your help.",
+    "I appreciate you fixing this."
+   ]
+  },
+  {
    "id": "tien-01",
    "slug": "im-broke",
    "c": "tien",
@@ -5323,6 +8514,390 @@
    "sim": [
     "I'm on a tight budget.",
     "tighten our belts"
+   ]
+  },
+  {
+   "id": "tien-10",
+   "slug": "it-costs-an-arm-and-a-leg",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "It costs an arm and a leg.",
+   "ipa": "/ɪt ˈkɑːsts ən ˈɑːrm ən ə ˈleɡ/",
+   "vi": "Đắt cắt cổ.",
+   "alts": [
+    "đắt cắt cổ",
+    "đắt quá",
+    "giá trên trời",
+    "chát",
+    "mắc quá"
+   ],
+   "use": "Nói quá để nhấn mạnh thứ gì rất đắt.",
+   "ex": [
+    [
+     "I'd love that bag, but it costs an arm and a leg.",
+     "Mình mê cái túi đó lắm, nhưng đắt cắt cổ."
+    ],
+    [
+     "Rent here costs an arm and a leg.",
+     "Thuê nhà ở đây giá trên trời."
+    ]
+   ],
+   "sim": [
+    "It's way too expensive.",
+    "That's pricey."
+   ]
+  },
+  {
+   "id": "tien-11",
+   "slug": "i-splurged-on-this",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "I splurged on this.",
+   "ipa": "/aɪ ˈsplɝːdʒd ɑːn ðɪs/",
+   "vi": "Mình mạnh tay chi cho món này.",
+   "alts": [
+    "vung tay",
+    "chơi lớn",
+    "mạnh tay",
+    "xả láng",
+    "đốt tiền"
+   ],
+   "use": "Chi nhiều tiền cho một thứ mình thích, thường là để tự thưởng.",
+   "ex": [
+    [
+     "I splurged on a nice dinner for my birthday.",
+     "Sinh nhật mình chơi lớn một bữa tối sang."
+    ],
+    [
+     "Treat yourself. Splurge a little!",
+     "Tự thưởng đi, mạnh tay chút!"
+    ]
+   ],
+   "sim": [
+    "treat yourself",
+    "I went all out."
+   ]
+  },
+  {
+   "id": "tien-12",
+   "slug": "thats-a-steal",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "That's a steal!",
+   "ipa": "/ðæts ə ˈstiːl/",
+   "vi": "Hời quá!",
+   "alts": [
+    "hời quá",
+    "rẻ quá",
+    "món hời",
+    "lời quá",
+    "giá hời"
+   ],
+   "use": "Mua được với giá rẻ bất ngờ. Ngược lại là “That's a rip-off!”.",
+   "ex": [
+    [
+     "Only $10 for this jacket? That's a steal!",
+     "Áo khoác này có 10 đô thôi á? Hời quá!"
+    ],
+    [
+     "I got these shoes for a steal.",
+     "Mình mua đôi giày này được giá hời lắm."
+    ]
+   ],
+   "sim": [
+    "What a bargain!",
+    "That's a great deal."
+   ]
+  },
+  {
+   "id": "tien-13",
+   "slug": "i-cant-afford-it",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "I can't afford it.",
+   "ipa": "/aɪ ˈkænt əˈfɔːrd ɪt/",
+   "vi": "Mình không đủ tiền mua.",
+   "alts": [
+    "không đủ tiền",
+    "không mua nổi",
+    "không có tiền",
+    "ngoài tầm với",
+    "không kham nổi"
+   ],
+   "use": "Afford là đủ khả năng chi trả. Cũng dùng với thời gian: I can't afford to wait.",
+   "ex": [
+    [
+     "I'd love to go, but I can't afford it this month.",
+     "Mình muốn đi lắm, nhưng tháng này không đủ tiền."
+    ],
+    [
+     "We can't afford to lose this client.",
+     "Mình không thể để mất khách hàng này."
+    ]
+   ],
+   "sim": [
+    "It's out of my budget.",
+    "It's too expensive for me."
+   ]
+  },
+  {
+   "id": "tien-14",
+   "slug": "where-did-all-my-money-go",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "Where did all my money go?",
+   "ipa": "/ˌwer dɪd ˈɑːl maɪ ˈmʌn.i ˈɡoʊ/",
+   "vi": "Tiền đi đâu hết rồi trời?",
+   "alts": [
+    "tiền đi đâu hết",
+    "hết tiền lúc nào",
+    "tiêu gì mà hết",
+    "tiền bay đâu",
+    "cháy túi"
+   ],
+   "use": "Than thở khi tiền hết nhanh mà không rõ đã tiêu vào đâu.",
+   "ex": [
+    [
+     "It's only the 15th. Where did all my money go?",
+     "Mới ngày 15 mà tiền đi đâu hết rồi trời?"
+    ],
+    [
+     "I have no idea where my salary went.",
+     "Không biết lương mình bay đi đâu mất."
+    ]
+   ],
+   "sim": [
+    "I spent it all.",
+    "Money just disappears."
+   ]
+  },
+  {
+   "id": "tien-15",
+   "slug": "im-in-debt",
+   "c": "tien",
+   "t": "c",
+   "r": 2,
+   "en": "I'm in debt.",
+   "ipa": "/aɪm ɪn ˈdet/",
+   "vi": "Mình đang mắc nợ.",
+   "alts": [
+    "mắc nợ",
+    "nợ nần",
+    "nợ",
+    "vay nợ",
+    "ôm nợ"
+   ],
+   "use": "Debt đọc là /det/, chữ b câm. Trả hết nợ là pay off my debt.",
+   "ex": [
+    [
+     "I'm in debt because of my student loans.",
+     "Mình đang mắc nợ vì khoản vay học phí."
+    ],
+    [
+     "I finally paid off my credit card.",
+     "Cuối cùng mình cũng trả hết nợ thẻ tín dụng."
+    ]
+   ],
+   "sim": [
+    "I owe money.",
+    "I'm paying off my loan."
+   ]
+  },
+  {
+   "id": "tien-16",
+   "slug": "keep-the-change",
+   "c": "tien",
+   "t": "c",
+   "r": 2,
+   "en": "Keep the change.",
+   "ipa": "/ˌkiːp ðə ˈtʃeɪndʒ/",
+   "vi": "Khỏi thối lại.",
+   "alts": [
+    "khỏi thối",
+    "khỏi trả lại",
+    "giữ tiền thừa",
+    "tiền tip",
+    "không cần thối"
+   ],
+   "use": "Nói với tài xế, người phục vụ khi muốn họ giữ tiền thừa, coi như tiền tip.",
+   "ex": [
+    [
+     "Here's twenty. Keep the change.",
+     "Đây hai mươi, khỏi thối lại."
+    ],
+    [
+     "Do you need change? — No, keep it.",
+     "Có cần thối lại không? — Không, anh giữ đi."
+    ]
+   ],
+   "sim": [
+    "Keep it.",
+    "That's for you."
+   ]
+  },
+  {
+   "id": "tien-17",
+   "slug": "do-you-take-cards",
+   "c": "tien",
+   "t": "c",
+   "r": 2,
+   "en": "Do you take cards?",
+   "ipa": "/duː juː ˈteɪk ˈkɑːrdz/",
+   "vi": "Ở đây có quẹt thẻ không?",
+   "alts": [
+    "quẹt thẻ",
+    "trả bằng thẻ",
+    "có nhận thẻ không",
+    "thanh toán thẻ",
+    "cà thẻ"
+   ],
+   "use": "Hỏi cách thanh toán. Hỏi trả tiền mặt thì “Is cash okay?”.",
+   "ex": [
+    [
+     "Do you take cards, or cash only?",
+     "Ở đây có quẹt thẻ không, hay chỉ nhận tiền mặt?"
+    ],
+    [
+     "Can I pay by card?",
+     "Tôi trả bằng thẻ được không?"
+    ]
+   ],
+   "sim": [
+    "Can I pay by card?",
+    "Cash only?"
+   ]
+  },
+  {
+   "id": "tien-18",
+   "slug": "can-i-pay-by-bank-transfer",
+   "c": "tien",
+   "t": "c",
+   "r": 2,
+   "en": "Can I pay by bank transfer?",
+   "ipa": "/kən aɪ ˈpeɪ baɪ ˈbæŋk ˈtræns.fɝː/",
+   "vi": "Mình chuyển khoản được không?",
+   "alts": [
+    "chuyển khoản",
+    "ck",
+    "quét mã",
+    "qr",
+    "trả qua app"
+   ],
+   "use": "Ở Việt Nam chuyển khoản, quét mã QR rất phổ biến. Ở Mỹ người ta hay dùng app như Venmo hoặc Zelle.",
+   "ex": [
+    [
+     "Can I pay by bank transfer? I don't have cash on me.",
+     "Mình chuyển khoản được không? Mình không mang tiền mặt."
+    ],
+    [
+     "Can I scan the QR code?",
+     "Mình quét mã QR được không?"
+    ]
+   ],
+   "sim": [
+    "Can I just transfer it?",
+    "Can I scan to pay?"
+   ]
+  },
+  {
+   "id": "tien-19",
+   "slug": "im-good-for-it",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "I'm good for it.",
+   "ipa": "/aɪm ˈɡʊd fɚ ɪt/",
+   "vi": "Yên tâm, mình không quỵt đâu.",
+   "alts": [
+    "không quỵt đâu",
+    "sẽ trả mà",
+    "tin mình đi",
+    "hứa trả",
+    "có trả mà"
+   ],
+   "use": "Hứa sẽ trả tiền khi mượn. Người nghe hiểu bạn đáng tin, không xù nợ.",
+   "ex": [
+    [
+     "Can you spot me 200k? I'm good for it.",
+     "Cho mình mượn 200 nghìn nhé, mình không quỵt đâu."
+    ],
+    [
+     "Don't worry, he's good for it.",
+     "Đừng lo, ổng trả đàng hoàng mà."
+    ]
+   ],
+   "sim": [
+    "I'll pay you back, I promise.",
+    "You know I'm good for it."
+   ]
+  },
+  {
+   "id": "tien-20",
+   "slug": "it-all-adds-up",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "It all adds up.",
+   "ipa": "/ɪt ˈɑːl ˌædz ˈʌp/",
+   "vi": "Góp gió thành bão đấy.",
+   "alts": [
+    "góp gió thành bão",
+    "tích tiểu thành đại",
+    "cộng dồn",
+    "tiền lẻ cũng nhiều",
+    "từng chút một"
+   ],
+   "use": "Nhiều khoản nhỏ cộng lại thành số lớn, thường nói về chi tiêu vặt.",
+   "ex": [
+    [
+     "It's just one coffee a day, but it all adds up.",
+     "Mỗi ngày một ly cà phê thôi, nhưng góp gió thành bão đấy."
+    ],
+    [
+     "Small savings add up over time.",
+     "Tiết kiệm từng chút, lâu dần cũng thành nhiều."
+    ]
+   ],
+   "sim": [
+    "Every little bit counts.",
+    "Small things add up."
+   ]
+  },
+  {
+   "id": "tien-21",
+   "slug": "i-got-a-raise",
+   "c": "tien",
+   "t": "c",
+   "r": 1,
+   "en": "I got a raise!",
+   "ipa": "/aɪ ˌɡɑːt ə ˈreɪz/",
+   "vi": "Mình được tăng lương rồi!",
+   "alts": [
+    "tăng lương",
+    "lên lương",
+    "được thưởng",
+    "lương tăng",
+    "thăng chức"
+   ],
+   "use": "Raise là khoản tăng lương (tiếng Anh-Anh nói pay rise). Thăng chức là got promoted.",
+   "ex": [
+    [
+     "I got a raise! Dinner's on me.",
+     "Mình được tăng lương rồi! Bữa tối mình bao."
+    ],
+    [
+     "I'm going to ask for a raise.",
+     "Mình định xin tăng lương."
+    ]
+   ],
+   "sim": [
+    "I got promoted!",
+    "a pay rise (Anh)"
    ]
   },
   {
@@ -5888,6 +9463,390 @@
    "sim": [
     "starving",
     "grumpy"
+   ]
+  },
+  {
+   "id": "suckhoe-09",
+   "slug": "i-have-a-splitting-headache",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I have a splitting headache.",
+   "ipa": "/aɪ ˈhæv ə ˈsplɪt̬.ɪŋ ˈhed.eɪk/",
+   "vi": "Đau đầu như búa bổ.",
+   "alts": [
+    "đau đầu",
+    "nhức đầu",
+    "đau đầu như búa bổ",
+    "đau nửa đầu",
+    "nhức đầu quá"
+   ],
+   "use": "Đau đầu rất nặng. Đau thường thì chỉ nói “I have a headache”.",
+   "ex": [
+    [
+     "I have a splitting headache. I'm going to lie down.",
+     "Mình đau đầu như búa bổ, đi nằm chút đây."
+    ],
+    [
+     "Do you have any painkillers? I have a headache.",
+     "Có thuốc giảm đau không? Mình nhức đầu."
+    ]
+   ],
+   "sim": [
+    "My head is killing me.",
+    "I have a migraine."
+   ]
+  },
+  {
+   "id": "suckhoe-10",
+   "slug": "ive-got-a-sore-throat",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I've got a sore throat.",
+   "ipa": "/aɪv ˈɡɑːt ə ˈsɔːr ˈθroʊt/",
+   "vi": "Mình bị đau họng.",
+   "alts": [
+    "đau họng",
+    "viêm họng",
+    "rát họng",
+    "khản tiếng",
+    "đau cổ họng"
+   ],
+   "use": "Sore là đau rát, ê ẩm: sore throat, sore eyes, sore muscles.",
+   "ex": [
+    [
+     "I've got a sore throat, so I can't sing tonight.",
+     "Mình bị đau họng nên tối nay không hát được."
+    ],
+    [
+     "My throat is killing me.",
+     "Họng mình rát kinh khủng."
+    ]
+   ],
+   "sim": [
+    "My throat hurts.",
+    "I lost my voice."
+   ]
+  },
+  {
+   "id": "suckhoe-11",
+   "slug": "i-have-a-runny-nose",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I have a runny nose.",
+   "ipa": "/aɪ ˈhæv ə ˈrʌn.i ˈnoʊz/",
+   "vi": "Mình bị sổ mũi.",
+   "alts": [
+    "sổ mũi",
+    "chảy nước mũi",
+    "nghẹt mũi",
+    "cảm cúm",
+    "hắt hơi"
+   ],
+   "use": "Nghẹt mũi thì nói “I have a stuffy nose”.",
+   "ex": [
+    [
+     "I have a runny nose and a cough.",
+     "Mình bị sổ mũi với ho."
+    ],
+    [
+     "My nose is stuffy, I can't breathe.",
+     "Mũi mình nghẹt, thở không nổi."
+    ]
+   ],
+   "sim": [
+    "I have a stuffy nose.",
+    "I caught a cold."
+   ]
+  },
+  {
+   "id": "suckhoe-12",
+   "slug": "i-think-i-have-a-fever",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I think I have a fever.",
+   "ipa": "/aɪ ˈθɪŋk aɪ ˈhæv ə ˈfiː.vɚ/",
+   "vi": "Hình như mình bị sốt.",
+   "alts": [
+    "bị sốt",
+    "sốt",
+    "nóng người",
+    "ớn lạnh",
+    "sốt cao"
+   ],
+   "use": "Fever là sốt. Ở Mỹ đo nhiệt độ bằng độ F: 100°F là khoảng 38°C.",
+   "ex": [
+    [
+     "I think I have a fever. My head is burning.",
+     "Hình như mình bị sốt, đầu nóng ran."
+    ],
+    [
+     "She's running a high fever.",
+     "Bé đang sốt cao."
+    ]
+   ],
+   "sim": [
+    "I'm running a temperature.",
+    "I feel feverish."
+   ]
+  },
+  {
+   "id": "suckhoe-13",
+   "slug": "im-allergic-to-shrimp",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 2,
+   "en": "I'm allergic to shrimp.",
+   "ipa": "/aɪm əˈlɝː.dʒɪk tə ˈʃrɪmp/",
+   "vi": "Mình bị dị ứng tôm.",
+   "alts": [
+    "dị ứng",
+    "bị dị ứng",
+    "ăn không được",
+    "dị ứng hải sản",
+    "nổi mẩn"
+   ],
+   "use": "Báo cho quán hay chủ nhà biết mình dị ứng gì. Đổi shrimp thành peanuts, seafood, dust…",
+   "ex": [
+    [
+     "I'm allergic to shrimp. Does this dish have any?",
+     "Mình dị ứng tôm, món này có tôm không?"
+    ],
+    [
+     "Do you have any food allergies?",
+     "Bạn có dị ứng món gì không?"
+    ]
+   ],
+   "sim": [
+    "I can't eat…",
+    "I have a food allergy."
+   ]
+  },
+  {
+   "id": "suckhoe-14",
+   "slug": "i-need-to-see-a-doctor",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 2,
+   "en": "I need to see a doctor.",
+   "ipa": "/aɪ ˈniːd tə ˈsiː ə ˈdɑːk.tɚ/",
+   "vi": "Mình cần đi khám bác sĩ.",
+   "alts": [
+    "đi khám",
+    "đi bác sĩ",
+    "đi viện",
+    "khám bệnh",
+    "đặt lịch khám"
+   ],
+   "use": "Đi khám bác sĩ là see a doctor hoặc go to the doctor. Đặt lịch khám là make an appointment.",
+   "ex": [
+    [
+     "This rash isn't going away. I need to see a doctor.",
+     "Chỗ mẩn đỏ này không hết, mình cần đi khám."
+    ],
+    [
+     "I'd like to make an appointment.",
+     "Tôi muốn đặt lịch khám."
+    ]
+   ],
+   "sim": [
+    "I should get it checked out.",
+    "I'd like to make an appointment."
+   ]
+  },
+  {
+   "id": "suckhoe-15",
+   "slug": "do-you-have-anything-for-a-cough",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 2,
+   "en": "Do you have anything for a cough?",
+   "ipa": "/duː juː ˈhæv ˈen.i.θɪŋ fɚ ə ˈkɑːf/",
+   "vi": "Có thuốc gì trị ho không?",
+   "alts": [
+    "mua thuốc",
+    "thuốc ho",
+    "thuốc trị ho",
+    "nhà thuốc",
+    "thuốc cảm"
+   ],
+   "use": "Hỏi ở hiệu thuốc. Đổi a cough thành a headache, a cold, an upset stomach.",
+   "ex": [
+    [
+     "Hi, do you have anything for a cough?",
+     "Chào chị, có thuốc gì trị ho không ạ?"
+    ],
+    [
+     "Is this okay to take with food?",
+     "Thuốc này uống sau ăn được không?"
+    ]
+   ],
+   "sim": [
+    "Can you recommend something for…?",
+    "Do I need a prescription?"
+   ]
+  },
+  {
+   "id": "suckhoe-16",
+   "slug": "how-many-times-a-day-should-i-take-it",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 2,
+   "en": "How many times a day should I take it?",
+   "ipa": "/ˌhaʊ ˈmen.i ˈtaɪmz ə ˈdeɪ ʃʊd aɪ ˈteɪk ɪt/",
+   "vi": "Thuốc này uống ngày mấy lần?",
+   "alts": [
+    "uống mấy lần",
+    "ngày uống mấy lần",
+    "liều dùng",
+    "uống thế nào",
+    "cách uống thuốc"
+   ],
+   "use": "Uống thuốc là take medicine, không dùng drink.",
+   "ex": [
+    [
+     "How many times a day should I take it? — Twice, after meals.",
+     "Ngày uống mấy lần ạ? — Hai lần, sau bữa ăn."
+    ],
+    [
+     "Take one tablet every eight hours.",
+     "Uống một viên mỗi tám tiếng."
+    ]
+   ],
+   "sim": [
+    "What's the dosage?",
+    "Before or after meals?"
+   ]
+  },
+  {
+   "id": "suckhoe-17",
+   "slug": "i-pulled-a-muscle",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I pulled a muscle.",
+   "ipa": "/aɪ ˈpʊld ə ˈmʌs.əl/",
+   "vi": "Mình bị căng cơ rồi.",
+   "alts": [
+    "căng cơ",
+    "chuột rút",
+    "trặc",
+    "bong gân",
+    "đau cơ"
+   ],
+   "use": "Bị căng hoặc giãn cơ khi tập thể thao. Bong gân, trặc chân là sprain.",
+   "ex": [
+    [
+     "I pulled a muscle at the gym yesterday.",
+     "Hôm qua tập gym bị căng cơ."
+    ],
+    [
+     "I think I sprained my ankle.",
+     "Hình như mình bị trặc mắt cá chân."
+    ]
+   ],
+   "sim": [
+    "I sprained my ankle.",
+    "My back is killing me."
+   ]
+  },
+  {
+   "id": "suckhoe-18",
+   "slug": "i-feel-dizzy",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I feel dizzy.",
+   "ipa": "/aɪ ˈfiːl ˈdɪz.i/",
+   "vi": "Mình thấy chóng mặt.",
+   "alts": [
+    "chóng mặt",
+    "hoa mắt",
+    "choáng",
+    "xây xẩm",
+    "muốn xỉu"
+   ],
+   "use": "Chóng mặt, quay cuồng. Buồn nôn là nauseous, muốn xỉu là light-headed hoặc faint.",
+   "ex": [
+    [
+     "I feel dizzy. I need to sit down.",
+     "Mình thấy chóng mặt, phải ngồi xuống chút."
+    ],
+    [
+     "I stood up too fast and felt light-headed.",
+     "Đứng dậy nhanh quá nên bị xây xẩm."
+    ]
+   ],
+   "sim": [
+    "I feel light-headed.",
+    "I feel sick."
+   ]
+  },
+  {
+   "id": "suckhoe-19",
+   "slug": "i-need-to-take-it-easy",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I need to take it easy.",
+   "ipa": "/aɪ ˈniːd tə ˌteɪk ɪt ˈiː.zi/",
+   "vi": "Mình cần nghỉ ngơi cho khỏe.",
+   "alts": [
+    "nghỉ ngơi",
+    "nghỉ cho khỏe",
+    "dưỡng sức",
+    "nghỉ xả hơi",
+    "giữ sức"
+   ],
+   "use": "Nghỉ ngơi, bớt làm việc nặng sau khi ốm hay mệt. “Take it easy!” còn là lời chào tạm biệt kiểu “giữ sức nhé”.",
+   "ex": [
+    [
+     "The doctor said I need to take it easy this week.",
+     "Bác sĩ bảo tuần này mình phải nghỉ ngơi cho khỏe."
+    ],
+    [
+     "Take it easy, don't overdo it.",
+     "Từ từ thôi, đừng làm quá sức."
+    ]
+   ],
+   "sim": [
+    "I need to rest.",
+    "Don't overdo it."
+   ]
+  },
+  {
+   "id": "suckhoe-20",
+   "slug": "im-on-the-mend",
+   "c": "suckhoe",
+   "t": "c",
+   "r": 1,
+   "en": "I'm on the mend.",
+   "ipa": "/aɪm ɑːn ðə ˈmend/",
+   "vi": "Mình đang khỏe dần lại rồi.",
+   "alts": [
+    "đỡ rồi",
+    "khỏe dần",
+    "đang hồi phục",
+    "đỡ nhiều rồi",
+    "sắp khỏi"
+   ],
+   "use": "Báo đang hồi phục sau ốm hay chấn thương. Trả lời khi ai hỏi thăm sức khỏe.",
+   "ex": [
+    [
+     "How are you feeling? — Much better. I'm on the mend.",
+     "Đỡ chưa? — Đỡ nhiều rồi, đang khỏe dần."
+    ],
+    [
+     "Her leg is on the mend.",
+     "Chân cô ấy đang lành dần."
+    ]
+   ],
+   "sim": [
+    "I'm feeling better.",
+    "I'm getting better."
    ]
   },
   {

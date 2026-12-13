@@ -1,3 +1,4 @@
+// BATCH 1 ONLY (already run in Supabase). New batches: scripts/content-add.mjs.
 // Turns the content files in supabase/content/ into one SQL migration for Supabase, and
 // refreshes tests/fixtures/phrases.json (the offline copy used for tests and local builds).
 //   node scripts/content-sql.mjs

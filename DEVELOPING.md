@@ -61,6 +61,17 @@ Vercel by hand after editing.
 fixes to the first 100 entries. `npm run content-sql` checks them and writes
 `supabase/migrations/20261215_everyday_content.sql` (run that in the SQL Editor) and the
 fixture. Fixes only apply where the text is still the original, so your own edits are kept.
+That batch has been run; don't run `content-sql` again.
+
+Later batches use `scripts/content-add.mjs`: a batch file lists new topics (and where each goes)
+and new phrases for any topic, and the script numbers them after the existing ids, refuses any
+English phrase already in the dictionary, and writes one migration plus the fixture. Batch 2
+(December 2026: Gọi điện, Nhờ vả, Hẹn, Động viên, Phàn nàn, and more Sức khỏe and Tiền bạc):
+
+    node scripts/content-add.mjs supabase/content/batch-2.mjs supabase/migrations/20261216_more_phrases.sql
+
+Re-running it after editing the batch is safe: it recognises its own entries by the ids in the
+migration it wrote. `tests/sql/run.sh` applies every migration to a scratch Postgres twice.
 
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.

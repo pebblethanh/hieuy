@@ -1,0 +1,134 @@
+// Adds a batch of phrases to the dictionary: new topics and new entries in existing topics.
+//   node scripts/content-add.mjs supabase/content/batch-2.mjs supabase/migrations/20261216_more_phrases.sql
+//
+// A batch file exports
+//   topics: [[id, name, afterId], ...]   new topics, each placed after an existing (or new) one
+//   add:    { topicId: [entry, ...] }   new entries, same fields as supabase/content/everyday-a.mjs
+//
+// It starts from tests/fixtures/phrases.json (what Supabase holds now), numbers new entries after
+// the last id in each topic (suckhoe-09, suckhoe-10, ...), checks everything, then writes one SQL
+// migration to run in Supabase and refreshes the fixture. Safe to run again: an entry whose English
+// is already in that topic keeps its id, so the output does not change. Fails, writing nothing,
+// on any problem: validator errors, an English phrase that already exists elsewhere, bad fields.
+import { readFile, writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+import path from "node:path";
+import { slugify, norm } from "../src/lib/text.js";
+import { validatePhrases } from "../src/lib/validate.js";
+
+const [batchArg, outArg] = process.argv.slice(2);
+if (!batchArg || !outArg) {
+  console.error("Usage: node scripts/content-add.mjs <batch.mjs> <migration.sql>");
+  process.exit(1);
+}
+const FIXTURE = new URL("../tests/fixtures/phrases.json", import.meta.url);
+const batch = await import(pathToFileURL(path.resolve(batchArg)).href);
+const topics = batch.topics || [];
+const add = batch.add || {};
+const base = JSON.parse(await readFile(FIXTURE, "utf8"));
+const problems = [];
+// Entries an earlier run of this batch added: the ids in the migration it wrote. Only these may be
+// updated or dropped by a re-run; any other phrase already in the dictionary is a duplicate.
+const prevSql = await readFile(path.resolve(outArg), "utf8").catch(() => "");
+const ours = new Set([...prevSql.matchAll(/^\s*\('([a-z0-9]+-\d+)', '/gm)].map((m) => m[1]));
+
+// ---- topics: keep the current order, put each new one after its neighbour
+const order = base.categories.map((c) => ({ ...c }));
+for (const [id, name, after] of topics) {
+  const have = order.find((c) => c.id === id);
+  if (have) { have.name = name; continue; } // already added by an earlier run
+  const at = order.findIndex((c) => c.id === after);
+  if (at < 0) { problems.push(`Topic ${id}: "${after}" (the topic to put it after) doesn't exist.`); continue; }
+  order.splice(at + 1, 0, { id, name });
+}
+const known = new Set(order.map((c) => c.id));
+const newTopics = topics.map(([id]) => id);
+
+// ---- entries
+const entries = base.entries.map((e) => ({ ...e }));
+const slugs = new Set(entries.map((e) => e.slug));
+const enWhere = new Map(entries.map((e) => [norm(e.en), e]));
+const fresh = []; // every entry of this batch, with its id (SQL inserts skip ids that exist)
+const FIELDS = ["t", "r", "en", "ipa", "vi", "alts", "use", "ex", "sim"];
+for (const [cat, list] of Object.entries(add)) {
+  if (!known.has(cat)) { problems.push(`Unknown topic "${cat}" in add (list it in topics first).`); continue; }
+  let last = Math.max(0, ...entries.filter((e) => e.c === cat).map((e) => +(e.id.match(/-(\d+)$/) || [0, 0])[1]));
+  const seen = new Set();
+  for (const x of list) {
+    const key = norm(x.en);
+    const at = `${cat}: "${x.en}"`;
+    if (seen.has(key)) { problems.push(`${at} appears twice in this batch.`); continue; }
+    seen.add(key);
+    for (const k of FIELDS) if (x[k] == null) problems.push(`${at}: missing ${k}.`);
+    if (!Array.isArray(x.alts) || x.alts.length < 2) problems.push(`${at}: give at least 2 Vietnamese alternatives.`);
+    if (!Array.isArray(x.ex) || x.ex.length < 2) problems.push(`${at}: give 2 examples.`);
+    if (!Array.isArray(x.sim) || x.sim.length < 1) problems.push(`${at}: give at least 1 similar phrase.`);
+    const old = enWhere.get(key);
+    let e;
+    if (old && ours.has(old.id) && old.c === cat) e = old; // added by an earlier run of this batch
+    else if (old) { problems.push(`${at} already exists in topic ${old.c} (${old.id}).`); continue; }
+    else {
+      let slug = slugify(x.en), n = 2;
+      while (slugs.has(slug)) slug = `${slugify(x.en)}-${n++}`;
+      slugs.add(slug);
+      e = { id: `${cat}-${String(++last).padStart(2, "0")}`, slug, c: cat };
+      entries.push(e);
+      enWhere.set(key, e);
+    }
+    Object.assign(e, { t: x.t, r: x.r });
+    if (x.adv) e.adv = 1; else delete e.adv;
+    Object.assign(e, { en: x.en, ipa: x.ipa, vi: x.vi, alts: x.alts, use: x.use, ex: x.ex, sim: x.sim });
+    fresh.push(e);
+  }
+}
+
+// An entry an earlier run added but the batch no longer has: take it out of the fixture.
+const keep = new Set(fresh.map((e) => e.id));
+const dropped = entries.filter((e) => ours.has(e.id) && !keep.has(e.id)).map((e) => e.id);
+if (dropped.length) console.warn(`Dropped from the fixture (no longer in the batch): ${dropped.join(", ")}. Delete them in Supabase if the old migration already ran.`);
+entries.splice(0, entries.length, ...entries.filter((e) => !dropped.includes(e.id)));
+const catOrder = new Map(order.map((c, i) => [c.id, i]));
+const num = (e) => +(e.id.match(/-(\d+)$/) || [0, 0])[1];
+const after = {
+  categories: order,
+  entries: entries.slice().sort((a, b) => catOrder.get(a.c) - catOrder.get(b.c) || num(a) - num(b)),
+};
+problems.push(...validatePhrases(after));
+if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
+
+// ---- SQL
+const q = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+const arr = (a) => (a && a.length ? `array[${a.map(q).join(",")}]::text[]` : "'{}'::text[]");
+const rows = (list) => list.join(",\n  ");
+const counts = Object.entries(add).map(([c, l]) => `${c} +${l.length}`).join(", ");
+const sql = `-- HieuY: ${fresh.length} more phrases${newTopics.length ? ` and ${newTopics.length} new topic${newTopics.length > 1 ? "s" : ""} (${newTopics.join(", ")})` : ""}.
+-- Run once in Supabase → SQL Editor. Safe to run again: rows that already exist are left alone.
+-- Generated by scripts/content-add.mjs from ${path.relative(process.cwd(), path.resolve(batchArg))}; edit that, not this file.
+-- ${counts}
+-- The site rebuilds once at the end (if the rebuild trigger is installed).
+
+begin;
+
+-- One rebuild at the end instead of one per statement.
+alter table entries disable trigger user;
+alter table categories disable trigger user;
+
+-- Topics: add the new ones, and renumber all so they show in this order.
+insert into categories (id, name, sort) values
+  ${rows(order.map((c, i) => `(${q(c.id)}, ${q(c.name)}, ${i})`))}
+on conflict (id) do update set sort = excluded.sort;
+
+insert into entries (id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort) values
+  ${rows(fresh.map((e) => `(${[q(e.id), q(e.slug), q(e.c), q(e.t), e.r, e.adv ? "true" : "false", q(e.en), q(e.ipa), q(e.vi), arr(e.alts), q(e.use), q(JSON.stringify(e.ex)) + "::jsonb", arr(e.sim), num(e) * 10].join(", ")})`))}
+on conflict (id) do nothing;
+
+alter table entries enable trigger user;
+alter table categories enable trigger user;
+-- fires the rebuild once (no rows change)
+update entries set sort = sort where false;
+
+commit;
+`;
+await writeFile(path.resolve(outArg), sql);
+await writeFile(FIXTURE, JSON.stringify(after, null, 1) + "\n");
+console.log(`OK: ${after.categories.length} topics, ${after.entries.length} entries (${fresh.length} in this batch: ${counts}). Wrote ${outArg} and the test fixture.`);
