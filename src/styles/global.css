@@ -1,6 +1,6 @@
 /* Plan: a printed pocket dictionary in Hanoi old-quarter colours. Ochre wall yellow and shutter green on cool paper, one seal-red accent. Display: Bricolage Grotesque, condensed and heavy for headwords. Body: Be Vietnam Pro. Labels: JetBrains Mono. Layout: asymmetric editorial grid, rules instead of cards. */
-:root{--paper:#F5F2EA;--sheet:#FFFDF7;--ink:#17201C;--muted:#58635D;--line:#D8D2C3;--green:#17473A;--green-2:#2B6A56;--ochre:#E7B832;--ochre-s:#F6E6AE;--red:#C23F2A;--accent-ink:#FFFDF7;--disp:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--edge:var(--ink);--drop:var(--ink);--drop-pop:var(--green);--brand:#17473A;--tint-green:var(--green);--tint-ochre:var(--ochre);color-scheme:light}
-:root[data-theme="dark"]{--paper:#0b0c10;--sheet:#131519;--ink:#f1f2f0;--muted:#979c99;--line:#24272c;--green:#62d39b;--green-2:#8fe3ba;--ochre:#E7B832;--ochre-s:#2a2211;--red:#f0685f;--edge:#41454e;--drop:#000000a6;--drop-pop:#000000a6;--brand:#2e9a6e;--tint-green:#11281d;--tint-ochre:#272010;--accent-ink:#0b0c10;color-scheme:dark}
+:root{--paper:#F5F2EA;--sheet:#FFFDF7;--ink:#17201C;--muted:#58635D;--line:#D8D2C3;--green:#17473A;--green-2:#2B6A56;--ochre:#E7B832;--ochre-s:#F6E6AE;--red:#C23F2A;--accent-ink:#FFFDF7;--disp:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--edge:var(--ink);--drop:var(--ink);--drop-pop:var(--green);--brand:#17473A;--tint-green:var(--green);--tint-ochre:var(--ochre);--thumb:#c4bba6;--thumb-hover:#9a927f;color-scheme:light}
+:root[data-theme="dark"]{--paper:#0b0c10;--sheet:#131519;--ink:#f1f2f0;--muted:#979c99;--line:#24272c;--green:#62d39b;--green-2:#8fe3ba;--ochre:#E7B832;--ochre-s:#2a2211;--red:#f0685f;--edge:#41454e;--drop:#000000a6;--drop-pop:#000000a6;--brand:#2e9a6e;--tint-green:#11281d;--tint-ochre:#272010;--accent-ink:#0b0c10;--thumb:#2c3037;--thumb-hover:#454a54;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -313,3 +313,13 @@ a.btn{text-decoration:none}
 :root[data-theme="dark"] .pill.adv{border-color:color-mix(in srgb,var(--ochre) 60%,transparent)}
 :root[data-theme="dark"] .notice{border-left-color:var(--ochre)}
 :root[data-theme="dark"] .toast{background:#1d2025;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 12px 30px -12px #000}
+
+/* Scrollbars in the theme's colours (inherited by every scroll area) */
+:root{scrollbar-color:var(--thumb) var(--paper)}
+@supports not (scrollbar-color:auto){
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:var(--paper)}
+  ::-webkit-scrollbar-thumb{background:var(--thumb);border:3px solid var(--paper);border-radius:99px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--thumb-hover)}
+  ::-webkit-scrollbar-corner{background:var(--paper)}
+}
