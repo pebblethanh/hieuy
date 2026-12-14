@@ -478,7 +478,7 @@ a.btn{text-decoration:none}
 .today-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .today .play[aria-pressed="true"]{background:#17473A;border-color:#17473A;color:#FFFDF7}
 .today .play[aria-pressed="true"] path{fill:currentColor}
-.sug{position:absolute;z-index:15;top:calc(100% + 10px);left:-2px;right:-2px;padding:6px;background:var(--sheet);border:2px solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--drop-pop);max-height:min(420px,60vh);overflow:auto}
+.sug{position:absolute;z-index:18;top:calc(100% + 10px);left:-2px;right:-2px;padding:6px;background:var(--sheet);border:2px solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--drop-pop);max-height:min(420px,60vh);overflow:auto}
 .sug[hidden]{display:none}
 .sug-o{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink)}
 .sug-o b{display:block;font-family:var(--disp);font-weight:700;font-stretch:90%;font-size:17px;line-height:1.25}
