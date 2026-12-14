@@ -113,6 +113,9 @@ cooking, groceries, neighbours and landlords, banking, exercise, learning Englis
 
     node scripts/content-add.mjs supabase/content/batch-6.mjs supabase/migrations/20261220_more_everyday.sql
 
+**Planned: collections** (idioms, collocations, slang and seven more). The design, checklist
+and phases are in `docs/collections-plan.md`; nothing is built yet.
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 
