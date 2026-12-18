@@ -136,6 +136,15 @@ Write a new batch file in the usual shape; only the fields below are new.
   `[adj]`, `[N]`. A pattern with slots has no IPA and no headword audio.
 - An example written `A — B` shows as a two-line chat, so don't use ` — ` in other examples.
 
+**Four examples per phrase** (batch 8). An entry page shows the examples beside a side column
+(similar phrases, then "Cùng chủ đề": the next 4 phrases of the topic, or the next 6 of a verb
+family, then a link to the rest; `RELATED` in `src/pages/e/[slug].astro`). Four examples fill
+that column, so give a new phrase four, each in a different situation. Sets are the exception:
+each of their words has its own example, which is plenty. Batch 8 added the missing ones;
+`supabase/content/ex/<topic>.mjs` lists them, and `batch-8.mjs` turns them into fixes:
+
+    node scripts/content-add.mjs supabase/content/batch-8.mjs supabase/migrations/20261222_more_examples.sql
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 

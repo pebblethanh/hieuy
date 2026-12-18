@@ -25,12 +25,16 @@ const list = isPv ? PV.slice().sort((a, b) => pvParts(a.en).verb.localeCompare(p
 const k = list.indexOf(p);
 const prev = list[(k - 1 + list.length) % list.length];
 const next = list[(k + 1) % list.length];
-// "Cùng chủ đề": the next few phrases of the topic (not the whole topic), then a link to it.
-// "Cùng động từ": the whole verb family.
-const RELATED = 6;
-const related = isPv
-  ? g.items.filter((x) => x !== p)
-  : Array.from({ length: Math.min(RELATED, list.length - 1) }, (_, j) => list[(k + 1 + j) % list.length]);
+// "Cùng chủ đề" / "Cùng động từ": the next few phrases of the topic or verb family (not all of
+// it), then a link to the rest. Four (six for a verb family, whose page has less beside them), so
+// the side column is about as tall as four examples (see DEVELOPING.md).
+const RELATED = 4, RELATED_PV = 6;
+// All of a short list in its own order; else the n after this one, wrapping round.
+const after = (arr, n) => {
+  const i = arr.indexOf(p);
+  return arr.length - 1 <= n ? arr.filter((x) => x !== p) : Array.from({ length: n }, (_, j) => arr[(i + 1 + j) % arr.length]);
+};
+const related = isPv ? after(g.items, RELATED_PV) : after(list, RELATED);
 // The topic or collection page, at this entry's subtopic or group.
 const subs = isPv || col ? [] : groupBySub(p.c, byCat(p.c));
 const sub = col ? colGroups.find((x) => x.items.includes(p)) : subs.length > 1 ? subs.find((x) => x.items.includes(p)) : null;
