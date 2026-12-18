@@ -3,8 +3,7 @@
    sign in. The dictionary itself lives at /tu-dien. */
 import Base from "../layouts/Base.astro";
 import { CATS, COLS, PH, PHRASES, PV, byCat, catUrl } from "../lib/content.js";
-import PvFeature from "../components/PvFeature.astro";
-import ColFeature from "../components/ColFeature.astro";
+import ColShelf from "../components/ColShelf.astro";
 import { hoi, row, SPK, HEART, entryUrl, todayIdx, suggestions } from "../lib/views.js";
 import { num } from "../lib/text.js";
 import { SCENES, DEFAULT_SCENE, sceneById } from "../lib/scenes/meta.js";
@@ -129,6 +128,8 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
     </ol>
   </section>
 
+  <ColShelf />
+
   <div class="split">
     <section class="sec">
       <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem cả {CATS.length} chủ đề</a></div>
@@ -137,7 +138,6 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
           <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
         ))}
       </ol>
-      <div class="feats"><PvFeature /><ColFeature /></div>
     </section>
     <section class="sec">
       <div class="sec-h"><h2>Gợi ý hôm nay</h2><a href="/tu-dien">Tra thêm</a></div>

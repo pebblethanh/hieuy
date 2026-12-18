@@ -17,7 +17,15 @@ const description = clip(rawDesc);
 const fullTitle = title ? `${title} · HieuY` : "HieuY: từ điển câu nói tiếng Anh tự nhiên";
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site).href;
 const ogImage = new URL("/icons/og-image.png", Astro.site).href;
-const nav = { dict: "dict", entry: "dict", cats: "cats", pv: "cats", cols: "cats", book: "book", review: "review" }[page];
+/* The main sections. On a phone they become a tab bar at the bottom, with these icons. */
+const NAV = [
+  { id: "dict", href: "/tu-dien", label: "Từ điển", icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>' },
+  { id: "cats", href: "/chu-de", label: "Chủ đề", icon: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>' },
+  { id: "cols", href: "/bo-suu-tap", label: "Bộ sưu tập", icon: '<rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M5.5 6h13M7.5 3h9"/>' },
+  { id: "book", href: "/so-tay", label: "Sổ tay", icon: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>' },
+  { id: "review", href: "/on-tap", label: "Ôn tập", icon: '<rect x="3.5" y="6.5" width="12" height="14" rx="2"/><path d="M8.5 3.5h10a2 2 0 0 1 2 2V17"/>' },
+];
+const nav = { dict: "dict", entry: "dict", cats: "cats", pv: "cols", cols: "cols", book: "book", review: "review" }[page];
 const year = new Date().getFullYear();
 const onVercel = !!process.env.VERCEL;
 ---
@@ -64,10 +72,12 @@ const onVercel = !!process.env.VERCEL;
       <span class="word">Hieu<span class="y">Y</span></span>
     </a>
     <nav class="nav" aria-label="Mục chính">
-      <a href="/tu-dien" aria-current={nav === "dict" ? "page" : undefined}>Từ điển</a>
-      <a href="/chu-de" aria-current={nav === "cats" ? "page" : undefined}>Chủ đề</a>
-      <a href="/so-tay" aria-current={nav === "book" ? "page" : undefined}>Sổ tay</a>
-      <a href="/on-tap" aria-current={nav === "review" ? "page" : undefined}>Ôn tập</a>
+      {NAV.map((n) => (
+        <a href={n.href} aria-current={nav === n.id ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={n.icon} />
+          <span>{n.label}</span>
+        </a>
+      ))}
     </nav>
     <div class="hd-ctrl">
       <button type="button" class="theme-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">

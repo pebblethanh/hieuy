@@ -5,10 +5,7 @@ import { CATS, byCat, catUrl } from "../../lib/content.js";
 import { num } from "../../lib/text.js";
 import { breadcrumbLd } from "../../lib/views.js";
 import { topicIcon } from "../../lib/icons.js";
-import PvFeature from "../../components/PvFeature.astro";
-import ColFeature from "../../components/ColFeature.astro";
-import { COLS } from "../../lib/content.js";
-import { COL_URL, colUrl } from "../../lib/collections.js";
+import ColShelf from "../../components/ColShelf.astro";
 const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,20 +17,10 @@ const jsonLd = {
 ---
 <Base page="cats" jsonLd={jsonLd} title="Chủ đề" description={`${CATS.length} chủ đề câu nói tiếng Anh hằng ngày: ${CATS.map((c) => c.name.split(",")[0]).join(", ")}.`}>
   <PageHead eyebrow="Mục lục" title={`${CATS.length} chủ đề`} lede="Mỗi chủ đề gom những câu bạn hay cần trong một hoàn cảnh cụ thể." />
-  <div class="feats"><PvFeature /><ColFeature /></div>
   <ol class="index">
     {CATS.map((c, i) => (
       <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="ic" set:html={topicIcon(c.id, 22)} /><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
     ))}
   </ol>
-  {COLS.length > 0 && (
-    <section class="sec colidx" aria-labelledby="h-cols">
-      <div class="sec-h"><h2 id="h-cols">Bộ sưu tập</h2><a href={COL_URL}>Xem tất cả</a></div>
-      <ol class="index">
-        {COLS.map((c, i) => (
-          <li data-reveal><a href={colUrl(c)}><span class="no">{num(i)}</span><span class="ic" set:html={topicIcon(c.id, 22)} /><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{c.items.length} mục</span></a></li>
-        ))}
-      </ol>
-    </section>
-  )}
+  <ColShelf title="Ngoài các chủ đề" />
 </Base>

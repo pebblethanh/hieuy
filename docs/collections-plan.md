@@ -243,9 +243,13 @@ Phase 4 can't start before Phase 1, but it can come before 2 or 3 if the owner p
 | | **Total** | **271** | **91** | **362** |
 
 **Answers used for the five questions** (defaults; easy to change):
-1. **Navigation.** The header stays at four items. Bộ sưu tập is reached from the footer, a card
-   and a list on Chủ đề, a card on Từ điển and the homepage, and `/bo-suu-tap`. Collection
-   pages highlight Chủ đề in the header.
+1. **Navigation.** First shipped with the header at four items; the owner found the
+   collections hard to find, so (December 2026) Bộ sưu tập became a fifth header item. On
+   screens up to 860px the five items are a tab bar at the bottom with icons. Cụm động từ pages
+   light up Bộ sưu tập. A shelf of tiles (`src/components/ColShelf.astro`: the 10 collections,
+   Cụm động từ and "Xem tất cả") sits on the welcome page, Từ điển and Chủ đề, and a search that
+   names a collection ("thanh ngu", "slang", "phrasal verb") shows it above the results
+   (`findCols` and each collection's `kw` keywords).
 2. **Review.** Every entry is in Ôn tập, sets included. A set's card shows its words in order
    (`happy → glad → …`, `say vs tell`), and Nghe reads them one after another.
 3. **Homepage count.** "N câu" still counts topic phrases only; a separate figure shows

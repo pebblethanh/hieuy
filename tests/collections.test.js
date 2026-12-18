@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { COLLECTIONS, parseCol, colsOf, inCol, groupByCol, isColHome, hasSlots, slotHtml, slotPlain, sayText, colById } from "../src/lib/collections.js";
+import { COLLECTIONS, parseCol, colsOf, inCol, groupByCol, isColHome, hasSlots, slotHtml, slotPlain, sayText, colById, findCols } from "../src/lib/collections.js";
 import { search } from "../src/lib/search.js";
 import { validatePhrases } from "../src/lib/validate.js";
 
@@ -37,6 +37,18 @@ describe("collections", () => {
     expect(sayText({ en: "say vs tell", items: [{ w: "say" }, { w: "tell" }] })).toBe("say, tell");
     expect(sayText({ en: "I can't help [V-ing]" })).toBe(null);
     expect(sayText({ en: "Fair enough." })).toBe("Fair enough.");
+  });
+  it("finds the collection a search names, with or without accents", () => {
+    const ids = (q) => findCols(q).map((c) => c.id);
+    expect(ids("thành ngữ")).toEqual(["thanhngu"]);
+    expect(ids("thanh ngu")).toEqual(["thanhngu"]);
+    expect(ids("cac thanh ngu hay")).toEqual(["thanhngu"]);
+    expect(ids("slang")).toEqual(["tienglong"]);
+    expect(ids("tu de nham")).toEqual(["denham"]);
+    expect(ids("Synonyms")).toEqual(["dongnghia"]);
+    // short or ordinary queries name no collection
+    for (const q of ["ho", "the", "happy", "ban qua", "khong gap"]) expect(ids(q)).toEqual([]);
+    for (const c of COLLECTIONS) expect(ids(c.name)).toContain(c.id);
   });
 });
 

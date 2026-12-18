@@ -6,8 +6,26 @@ import { isEmpty } from "../lib/store.js";
 import { stats } from "../lib/srs.js";
 import { SCENES, DEFAULT_SCENE, SCENE_KEY, sceneById } from "../lib/scenes/meta.js";
 import { search } from "../lib/search.js";
-import { esc } from "../lib/text.js";
+import { esc, fold } from "../lib/text.js";
+import { findCols, colUrl } from "../lib/collections.js";
+import { topicIcon } from "../lib/icons.js";
 import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager, hwHtml } from "../lib/views.js";
+
+/* Collections the query names ("thanh ngu", "slang", "phrasal verb"…), shown above the results
+   as a way into the whole collection. */
+const PV_KW = ["cum dong tu", "phrasal verb", "phrasal verbs"];
+function colMatches(query) {
+  const q = fold(query).trim();
+  const tiles = findCols(query).map((c) => ({ href: colUrl(c), icon: c.id, name: c.name, en: c.en }));
+  if (q.length >= 3 && PV_KW.some((k) => k.startsWith(q) || ` ${q} `.includes(` ${k} `))) tiles.push({ href: "/cum-dong-tu", icon: "dongtu", name: "Cụm động từ", en: "Phrasal verbs" });
+  return tiles;
+}
+function colShortcuts(query) {
+  const tiles = colMatches(query);
+  if (!tiles.length) return "";
+  return `<ul class="colhits" aria-label="Bộ sưu tập">${tiles.map((t) =>
+    `<li><a class="colhit" href="${t.href}"><span class="st-ic">${topicIcon(t.icon, 20)}</span><span><span class="ch-k">Bộ sưu tập</span><span class="ch-nm">${esc(t.name)}</span><span class="ch-en" lang="en">${esc(t.en)}</span></span><span class="ch-go" aria-hidden="true">→</span></a></li>`).join("")}</ul>`;
+}
 
 export function init() {
   const d = new Date();
@@ -31,9 +49,10 @@ export function init() {
         const add = `/so-tay?add=${encodeURIComponent(query)}`;
         const pg = paginate(hits.length, page);
         const href = (n) => { const u = new URL(location.href); u.searchParams.set("q", query); if (n > 1) u.searchParams.set("trang", n); else u.searchParams.delete("trang"); return u.pathname + u.search; };
-        renderInto(results, `<section class="sec"><div class="sec-h"><h2>${hits.length} kết quả cho “${esc(query)}”</h2></div>` +
-          (hits.length
-            ? `<div class="rows">${hits.slice(pg.start, pg.end).map((p) => row(p)).join("")}</div>${pager(pg.cur, pg.pages, href)}`
+        const cols = colShortcuts(query);
+        renderInto(results, `<section class="sec"><div class="sec-h"><h2>${hits.length || !cols ? `${hits.length} kết quả` : "Kết quả"} cho “${esc(query)}”</h2></div>` + cols +
+          (hits.length || cols
+            ? (hits.length ? `<div class="rows">${hits.slice(pg.start, pg.end).map((p) => row(p)).join("")}</div>${pager(pg.cur, pg.pages, href)}` : "")
             : empty(`Chưa có mục này trong từ điển. <a href="${esc(add)}">Ghi “${esc(query)}” vào Sổ tay</a> để nhớ tìm cách nói sau.`)) +
           "</section>");
         markSaved(results);
@@ -250,7 +269,9 @@ function initSuggest() {
       if (mine !== seq) return;
       const hits = search(entries, query);
       const all = `/tu-dien?q=${encodeURIComponent(query)}`;
-      box.innerHTML = hits.slice(0, 5).map((p, i) =>
+      box.innerHTML = colMatches(query).map((t, i) =>
+        `<a role="option" id="hsug-c${i}" class="sug-o sug-col" href="${t.href}" tabindex="-1">${topicIcon(t.icon, 18)}<b>Bộ sưu tập · ${esc(t.name)}</b><span lang="en">${esc(t.en)}</span></a>`).join("") +
+        hits.slice(0, 5).map((p, i) =>
         `<a role="option" id="hsug-${i}" class="sug-o" href="${entryUrl(p)}" data-hw="${esc(p.id)}" tabindex="-1"><b lang="en">${hwHtml(p)}</b><span>${esc(p.vi)}</span></a>`).join("") +
         `<a role="option" id="hsug-all" class="sug-all" href="${esc(all)}" tabindex="-1">${hits.length
           ? (hits.length > 5 ? `Xem tất cả ${hits.length} kết quả →` : "Mở trong Từ điển →")

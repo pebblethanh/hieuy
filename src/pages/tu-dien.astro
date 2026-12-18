@@ -2,8 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import { CATS, PH, PHRASES, PV, byCat, catUrl } from "../lib/content.js";
-import PvFeature from "../components/PvFeature.astro";
-import ColFeature from "../components/ColFeature.astro";
+import ColShelf from "../components/ColShelf.astro";
 import { row, suggestions } from "../lib/views.js";
 ---
 <Base page="dict" title="Từ điển" description={`Tra ${PHRASES.length} câu nói và ${PV.length} cụm động từ tiếng Anh tự nhiên bằng tiếng Việt, kể cả không dấu.`}>
@@ -16,6 +15,7 @@ import { row, suggestions } from "../lib/views.js";
     <div class="try">Thử: <button type="button" data-q="can loi">cạn lời</button><button type="button" data-q="ban qua">bận quá</button><button type="button" data-q="khong gap">không gấp</button><button type="button" data-q="het tien">hết tiền</button></div>
   </PageHead>
   <div id="results" aria-live="polite">
+    <ColShelf />
     <div class="split" id="browse">
       <section class="sec">
         <div class="sec-h"><h2>Gợi ý hôm nay</h2></div>
@@ -28,7 +28,6 @@ import { row, suggestions } from "../lib/views.js";
             <li><a class="chip" href={catUrl(c)}>{c.name}<span class="ct">{byCat(c.id).length}</span></a></li>
           ))}
         </ul>
-        <div class="feats"><PvFeature /><ColFeature /></div>
       </section>
     </div>
   </div>
