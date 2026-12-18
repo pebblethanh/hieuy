@@ -1,17 +1,41 @@
 ---
-/* A shelf of the collections (Bộ sưu tập): one small tile each, plus Cụm động từ and a "see all"
-   tile. A grid on wide screens, a row you swipe on a phone. Shown on the welcome page, Từ điển
-   and Chủ đề, so the collections are in sight where people already browse. */
+/* A shelf of the collections (Bộ sưu tập): one small tile each, plus a wide Cụm động từ tile that
+   closes the last row with six examples in two columns ("Xem tất cả" is the link beside the
+   heading). A grid on wide screens, a
+   row you swipe on a phone. Shown on the welcome page, Từ điển and Chủ đề, so the collections
+   are in sight where people already browse. */
 import { COLS, PV, PV_URL } from "../lib/content.js";
 import { COL_URL, colUrl } from "../lib/collections.js";
 import { hwHtml } from "../lib/views.js";
 import { topicIcon } from "../lib/icons.js";
+import { esc } from "../lib/text.js";
 
 interface Props { title?: string; id?: string }
 const { title = "Bộ sưu tập", id = "shelf-h" } = Astro.props;
+/* Three examples a tile, one a line: enough to fill the tile, no more. Taken from the
+   collection's own first items (the classic ones), preferring those that fit on one line, in
+   their original order. A long chain (happy → glad → delighted → thrilled) shows its two ends
+   (happy → thrilled), a word family its first two forms (decide → decision); a fill-in slot counts a little wider, as it's drawn with padding. */
+const SAMPLES = 3, FIT = 20;
+const plain = (h) => h.replace(/<i class="slot">/g, "···").replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "x");
+function shortHw(p) {
+  const h = hwHtml(p);
+  if (!p.items || plain(h).length <= FIT) return h;
+  const sep = p.en.includes(" vs ") ? " vs " : " → ";
+  const w = p.en.split(sep);
+  if (w.length <= 2) return h;
+  // a ladder: weakest → strongest; a word family: the word → its next form (decide → decision)
+  return esc(`${w[0]}${sep}${p.items[0]?.pos ? w[1] : w[w.length - 1]}`);
+}
+function samples(list, n = SAMPLES) {
+  const pool = list.map((p, i) => ({ i, h: shortHw(p) }));
+  const fits = pool.filter((x) => plain(x.h).length <= FIT);
+  const pick = (fits.length >= n ? fits : [...fits, ...pool.filter((x) => !fits.includes(x))]).slice(0, n);
+  return pick.sort((a, b) => a.i - b.i).map((x) => x.h);
+}
 const tiles = [
-  ...COLS.map((c) => ({ href: colUrl(c), icon: c.id, name: c.name, en: c.en, ex: hwHtml(c.items[0]), ct: `${c.items.length} mục` })),
-  { href: PV_URL, icon: "dongtu", name: "Cụm động từ", en: "Phrasal verbs", ex: PV[0]?.en || "", ct: `${PV.length} cụm`, pv: true },
+  ...COLS.map((c) => ({ href: colUrl(c), icon: c.id, name: c.name, en: c.en, ex: samples(c.items.filter((p) => p.c === c.id)), ct: `${c.items.length} mục` })),
+  { href: PV_URL, icon: "dongtu", name: "Cụm động từ", en: "Phrasal verbs", ex: samples(PV, 6), ct: `${PV.length} cụm`, pv: true },
 ];
 ---
 {COLS.length > 0 && (
@@ -23,22 +47,16 @@ const tiles = [
     <p class="shelf-lede">Thành ngữ, tiếng lóng, từ dễ nhầm, cấu trúc câu… Mỗi bộ học một kiểu kiến thức, không theo hoàn cảnh.</p>
     <ul class="shelf">
       {tiles.map((t) => (
-        <li>
+        <li class:list={{ wide: t.pv }}>
           <a class:list={["shelf-t", { pv: t.pv }]} href={t.href}>
             <span class="st-ic" set:html={topicIcon(t.icon, 22)} />
             <span class="st-nm">{t.name}</span>
             <span class="st-en" lang="en">{t.en}</span>
-            <span class="st-ex" lang="en" set:html={t.ex} />
+            <span class="st-ex" lang="en">{t.ex.map((h) => <span set:html={h} />)}</span>
             <span class="st-ct">{t.ct}</span>
           </a>
         </li>
       ))}
-      <li>
-        <a class="shelf-t all" href={COL_URL}>
-          <span class="st-nm">Xem tất cả</span>
-          <span class="st-ct">{COLS.length} bộ sưu tập →</span>
-        </a>
-      </li>
     </ul>
   </section>
 )}
