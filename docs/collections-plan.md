@@ -1,9 +1,8 @@
 # Plan: collections (Bộ sưu tập)
 
-**Status: planned, not started.** Build this only when the owner asks ("làm collection", "start
-collections", "do phase 2"…). When that happens, read this whole file first, start at the phase
-they name (or Phase 1), and follow its checklist. Update the status line and the phase table as
-work lands.
+**Status: built (December 2026), all four phases at once, in batch 7.** See "What was built"
+at the end for where it differs from the plan below: there is no `collections` table, and the
+sizes are smaller. To add more, see "Adding to a collection" in `DEVELOPING.md`.
 
 ## Goal
 
@@ -197,15 +196,15 @@ Each phase is one content batch, built the same way as batch 6:
 
 | Phase | What | Rough size | Status |
 |---|---|---|---|
-| 1 | Groundwork (schema, generator, `collections.js`, pages, search, audio script) and the two cheapest collections: **Tiếng lóng** (tag 19, add ~30) and **Cụm diễn đạt** (tag ~40, add ~30) | ~60 new, ~60 tagged | not started |
-| 2 | **Thành ngữ** (~80), **Từ đi cùng nhau** (~120, with `mistakes`), **Từ nối hội thoại** (~45) | ~245 | not started |
-| 3 | **Cấu trúc diễn đạt** (~50, slot styling), **Từ tượng thanh** (~40) | ~90 | not started |
-| 4 | Set-shaped: `items` and the three layouts. **Từ dễ nhầm** (~50), **Cách nói thay thế** (~35 sets), **Họ từ** (~50) | ~135 sets | not started |
+| 1 | Groundwork (schema, generator, `collections.js`, pages, search, audio script) and the two cheapest collections: **Tiếng lóng** (tag 19, add ~30) and **Cụm diễn đạt** (tag ~40, add ~30) | ~60 new, ~60 tagged | done |
+| 2 | **Thành ngữ** (~80), **Từ đi cùng nhau** (~120, with `mistakes`), **Từ nối hội thoại** (~45) | ~245 | done |
+| 3 | **Cấu trúc diễn đạt** (~50, slot styling), **Từ tượng thanh** (~40) | ~90 | done |
+| 4 | Set-shaped: `items` and the three layouts. **Từ dễ nhầm** (~50), **Cách nói thay thế** (~35 sets), **Họ từ** (~50) | ~135 sets | done |
 
 Phase 1 is the hard part. Once the groundwork is in, each later collection is mostly writing.
 Phase 4 can't start before Phase 1, but it can come before 2 or 3 if the owner prefers.
 
-## Questions for the owner (ask when starting)
+## Questions for the owner (answered with defaults; see the end)
 
 1. **Navigation.** Keep the header at four items and reach Bộ sưu tập from the footer, the Chủ
    đề page and a homepage card? Or add a fifth header item? A fifth item may crowd the phone tab
@@ -216,3 +215,49 @@ Phase 4 can't start before Phase 1, but it can come before 2 or 3 if the owner p
    their own figure ("80 thành ngữ")?
 4. **Order.** Which order should collections appear in on the index?
 5. **Rude slang.** Include mild swear words with a warning, or leave them out?
+
+## What was built
+
+**Differences from the plan.**
+- **No `collections` table.** A collection's name, English name, intro, icon and groups live in
+  code, in `src/lib/collections.js`. The database has only the three new entry columns
+  (`cols`, `items`, `mistakes`) and one hidden home category per collection, like `dongtu`.
+  Changing a name or an intro is a code change, not SQL.
+- **All four phases in one batch.** `supabase/content/batch-7.mjs` reads one file per
+  collection from `supabase/content/col/` plus `col/tags.mjs`, and generates
+  `supabase/migrations/20261221_collections.sql` (271 new entries, 91 tags of topic phrases).
+- **Smaller than planned.** Counts below. Each collection can grow with later batches.
+
+| # | Collection | Own items | Tagged topic phrases | On the page |
+|---|---|---|---|---|
+| 1 | Thành ngữ | 45 | 21 | 66 |
+| 2 | Từ đi cùng nhau | 42 | 5 | 47 |
+| 3 | Tiếng lóng | 18 | 27 | 45 |
+| 4 | Cách nói thay thế | 17 ladders | 0 | 17 |
+| 5 | Cụm diễn đạt | 19 | 29 | 48 |
+| 6 | Từ nối hội thoại | 32 | 5 | 37 |
+| 7 | Từ tượng thanh | 29 | 0 | 29 |
+| 8 | Họ từ | 19 families | 0 | 19 |
+| 9 | Từ dễ nhầm | 22 | 0 | 22 |
+| 10 | Cấu trúc diễn đạt | 28 | 4 | 32 |
+| | **Total** | **271** | **91** | **362** |
+
+**Answers used for the five questions** (defaults; easy to change):
+1. **Navigation.** The header stays at four items. Bộ sưu tập is reached from the footer, a card
+   and a list on Chủ đề, a card on Từ điển and the homepage, and `/bo-suu-tap`. Collection
+   pages highlight Chủ đề in the header.
+2. **Review.** Every entry is in Ôn tập, sets included. A set's card shows its words in order
+   (`happy → glad → …`, `say vs tell`), and Nghe reads them one after another.
+3. **Homepage count.** "N câu" still counts topic phrases only; a separate figure shows
+   "10 bộ sưu tập".
+4. **Order.** The order of the owner's list (Idioms first, Idiomatic patterns last).
+5. **Rude slang.** Left out.
+
+**Pages.**
+- `/bo-suu-tap`: a card per collection with three samples, and a last card for Cụm động từ.
+- `/bo-suu-tap/<slug>`: grouped like a topic page, own items first; a topic phrase tagged in
+  shows its topic's name on the row. A pager links to the previous and next collection.
+- Entry pages: a ladder (`ol.ladder`, strength bars), a family (`ol.fam`, coloured part of
+  speech), or a comparison (`.cmp`, side-by-side cards); a "Lỗi hay gặp" list for `mistakes`;
+  slot styling and a key line for patterns; "Có trong bộ sưu tập" chips on tagged phrases.
+- The generator checks a ladder goes from weak to strong (`lvl` never goes down).

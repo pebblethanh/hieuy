@@ -31,10 +31,14 @@ function fields(p) {
   let f = cache.get(p);
   if (!f) {
     const vis = [p.vi].concat(p.alts || []);
-    const text = [p.en, ...vis, ...(p.sim || []), p.use].concat((p.ex || []).map((e) => e.join(" "))).join(" ");
+    // A set (ladder, word family, confused pair) is found by any of its words and their meanings.
+    const items = p.items || [];
+    const more = items.flatMap((x) => [x.vi, x.note, x.rule, ...(x.ex || [])]).concat((p.mistakes || []).flat()).filter(Boolean);
+    const text = [p.en, ...vis, ...(p.sim || []), p.use, ...items.map((x) => x.w), ...more].concat((p.ex || []).map((e) => e.join(" "))).join(" ");
     f = {
       en: norm(p.en), vis: vis.map(norm), sim: (p.sim || []).map(norm).join(" | "),
-      rest: norm([p.use].concat((p.ex || []).map((e) => e.join(" "))).join(" ")),
+      items: items.map((x) => norm(x.w)).join(" | "),
+      rest: norm([p.use, ...more].concat((p.ex || []).map((e) => e.join(" "))).join(" ")),
       toks: [...new Set(tokens(text))].filter(accented).map((t) => [fold(t), marks(t)]),
     };
     f.vi = f.vis.join(" | ");
@@ -47,7 +51,7 @@ const hasPrefix = (hay, w) => (" " + hay).includes(" " + w);
 
 function score(p, q, words, strict) {
   const f = fields(p);
-  const all = f.en + " " + f.vi + " " + f.sim + " " + f.rest;
+  const all = f.en + " " + f.vi + " " + f.sim + " " + f.items + " " + f.rest;
   if (!words.every((w) => all.includes(w))) return 0;
   if (!strict.every(([b, m]) => f.toks.some(([tb, tm]) => tm === m && tb.startsWith(b)))) return 0;
   // the main meaning scores a little above the alternative ways of saying it
@@ -57,6 +61,7 @@ function score(p, q, words, strict) {
   if (f.en.startsWith(q)) return 88;
   if ((s = vi((v) => v.startsWith(q), 84))) return s;
   if (words.every((w) => hasWord(f.en, w))) return 76;
+  if (f.items && words.every((w) => hasWord(f.items, w))) return 74;
   if ((s = vi((v) => words.every((w) => hasWord(v, w)), 72))) return s;
   if (words.every((w) => hasPrefix(f.en, w) || hasPrefix(f.vi, w))) return 64;
   if (f.en.includes(q) || f.vi.includes(q)) return 56;

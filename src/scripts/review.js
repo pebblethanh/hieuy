@@ -3,7 +3,8 @@
 import { store, onState, loadPhrases, renderInto } from "./core.js";
 import { queue, grade, stats, dayStr, NEW_PER_DAY } from "../lib/srs.js";
 import { esc, num } from "../lib/text.js";
-import { REGN, SPK, hoi, empty, entryUrl, kindLabel } from "../lib/views.js";
+import { REGN, SPK, hoi, empty, entryUrl, kindLabel, hwHtml } from "../lib/views.js";
+import { sayText } from "../lib/collections.js";
 
 const NEW_KEY = "hieuy:new-today";
 function newToday() {
@@ -71,7 +72,7 @@ export async function init() {
     h += `<div class="deckwrap"><div class="stage">
       <button type="button" class="card${flipped ? " on" : ""}${enter ? " in" : ""}" id="card">
         <span class="face f" aria-hidden="${flipped}"><span class="eyebrow">${kindLabel(p)} · ${REGN[p.r]}${r ? "" : " · Mới"}</span><span class="q">${esc(p.vi)}</span><span class="eyebrow">Chạm để lật</span></span>
-        <span class="face b" aria-hidden="${!flipped}"><span class="eyebrow">Tiếng Anh</span><span class="h" lang="en">${esc(p.en)}</span><span class="x"><span lang="en">${esc(p.ex[0][0])}</span><span lang="vi">${esc(p.ex[0][1])}</span></span></span>
+        <span class="face b" aria-hidden="${!flipped}"><span class="eyebrow">Tiếng Anh</span><span class="h" lang="en">${hwHtml(p)}</span><span class="x"><span lang="en">${esc(p.ex[0][0])}</span><span lang="vi">${esc(p.ex[0][1])}</span></span></span>
       </button></div>
       <div class="ctrl">
         <span class="prog">${num(pos)} / ${session.length < 10 ? "0" : ""}${session.length}</span>
@@ -79,7 +80,7 @@ export async function init() {
         ${flipped
           ? `<div class="grade"><button type="button" class="btn no" data-grade="0">Chưa nhớ<kbd>1</kbd></button><button type="button" class="btn pri" data-grade="1">Nhớ rồi<kbd>2</kbd></button></div>`
           : '<button type="button" class="btn pri" data-flip>Lật thẻ</button>'}
-        <button type="button" class="btn" data-say="${esc(p.en)}">${SPK}Nghe</button>
+        <button type="button" class="btn" data-say="${esc(sayText(p) || p.ex[0][0])}">${SPK}Nghe</button>
         <a class="btn ghost" href="${entryUrl(p)}">Mở mục này</a>
       </div></div>`;
     renderInto(root, h);

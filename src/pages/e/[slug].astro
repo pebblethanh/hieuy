@@ -1,20 +1,27 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { PH, PV, PHRASES, catOf, byCat, catUrl, groupOf, verbUrl, PV_URL, PV_PAGE_MIN } from "../../lib/content.js";
-import { SPK, HEART, tags, entryUrl, breadcrumbLd } from "../../lib/views.js";
+import { PH, PV, PHRASES, catOf, byCat, catUrl, groupOf, verbUrl, PV_URL, PV_PAGE_MIN, colWith } from "../../lib/content.js";
+import { SPK, HEART, REGN, tags, entryUrl, breadcrumbLd, hwHtml } from "../../lib/views.js";
 import { PV_CAT, pvParts, pvHtml, seenIn, SPLIT_NOTE, splitExample } from "../../lib/phrasal.js";
 import { num, turns } from "../../lib/text.js";
 import { groupBySub } from "../../lib/subs.js";
+import { COL_URL, POS, colById, colUrl, colsOf, groupByCol, hasSlots, slotHtml, slotPlain, sayText } from "../../lib/collections.js";
 
 export function getStaticPaths() {
   return PH.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
-const c = catOf(p.c);
+// Three kinds of entry: a phrasal verb, a collection's own item, or a topic phrase (which may
+// also be tagged into collections).
 const isPv = p.c === PV_CAT;
+const col = colById(p.c) ? colWith(p.c) : null;
+const c = col ? null : catOf(p.c);
 // A phrasal verb belongs to its verb's group; prev/next run through all phrasal verbs by verb.
 const g = isPv ? groupOf(p) : null;
-const list = isPv ? PV.slice().sort((a, b) => pvParts(a.en).verb.localeCompare(pvParts(b.en).verb) || PV.indexOf(a) - PV.indexOf(b)) : groupBySub(p.c, byCat(p.c)).flatMap((x) => x.items); // same order as the topic page
+const colGroups = col ? groupByCol(col, col.items) : [];
+const list = isPv ? PV.slice().sort((a, b) => pvParts(a.en).verb.localeCompare(pvParts(b.en).verb) || PV.indexOf(a) - PV.indexOf(b))
+  : col ? colGroups.flatMap((x) => x.items) // same order as the collection page
+  : groupBySub(p.c, byCat(p.c)).flatMap((x) => x.items); // same order as the topic page
 const k = list.indexOf(p);
 const prev = list[(k - 1 + list.length) % list.length];
 const next = list[(k + 1) % list.length];
@@ -24,23 +31,40 @@ const RELATED = 6;
 const related = isPv
   ? g.items.filter((x) => x !== p)
   : Array.from({ length: Math.min(RELATED, list.length - 1) }, (_, j) => list[(k + 1 + j) % list.length]);
-// The topic page, at this phrase's subtopic.
-const subs = isPv ? [] : groupBySub(p.c, byCat(p.c));
-const sub = subs.length > 1 ? subs.find((x) => x.items.includes(p)) : null;
-const topicHref = isPv ? verbUrl(g) : sub ? `${catUrl(c)}#${sub.id}` : catUrl(c);
+// The topic or collection page, at this entry's subtopic or group.
+const subs = isPv || col ? [] : groupBySub(p.c, byCat(p.c));
+const sub = col ? colGroups.find((x) => x.items.includes(p)) : subs.length > 1 ? subs.find((x) => x.items.includes(p)) : null;
+const homeUrl = col ? colUrl(col) : isPv ? null : catUrl(c);
+const topicHref = isPv ? verbUrl(g) : sub && (col ? colGroups.length > 1 : true) ? `${homeUrl}#${sub.id}` : homeUrl;
+const homeName = col ? col.name : isPv ? null : c.name;
+// Collections a topic phrase (or another collection's item) is also in, each at its group.
+const alsoIn = colsOf(p).filter((x) => !col || x.col.id !== col.id).map((x) => ({ name: x.col.name, href: `${colUrl(x.col)}#${x.g}`, g: x.col.groups.find(([id]) => id === x.g)[1] }));
 // Phrasal verbs: can the object split it, and where else the dictionary uses it.
 const split = isPv ? pvParts(p.en).split : "";
 const splitEx = isPv ? splitExample(p.en) : null;
 const seen = isPv ? seenIn(p.en, PHRASES, 4) : [];
-const setName = isPv ? `HieuY · Cụm động từ với “${g.verb}”` : `HieuY · ${c.name}`;
-const setUrl = isPv ? verbUrl(g).replace(/#.*$/, "") : catUrl(c);
+// Sets of words (a ladder, a word family, words people mix up) and patterns with [slots].
+const shape = col && p.items ? col.shape : "phrase";
+const say = sayText(p);
+const plain = slotPlain(p.en);
+const slot = (p.en.match(/\[([^\]]+)\]/) || [])[1];
+const words = (p.items || []).map((x) => x.w);
+const andList = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} và ${a[a.length - 1]}` : a.join(""));
+const title = shape === "compare" ? `Phân biệt ${andList(words)}`
+  : shape === "family" ? `Họ từ ${words[0]}: ${words.slice(1).join(", ")}`
+  : shape === "ladder" ? `${words.join(", ")}: khác nhau thế nào?`
+  : hasSlots(p.en) ? `Cấu trúc “${plain}”`
+  : `${plain.replace(/[.!?…]+$/, "")} nghĩa là gì?`;
+const setName = isPv ? `HieuY · Cụm động từ với “${g.verb}”` : `HieuY · ${homeName}`;
+const setUrl = isPv ? verbUrl(g).replace(/#.*$/, "") : homeUrl;
 const crumbs = isPv
   ? [["HieuY", "/"], ["Cụm động từ", PV_URL], ...(verbUrl(g).includes("#") ? [] : [[g.verb, verbUrl(g)]]), [p.en, entryUrl(p)]]
+  : col ? [["HieuY", "/"], ["Bộ sưu tập", COL_URL], [col.name, homeUrl], [plain, entryUrl(p)]]
   : [["HieuY", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)], [p.en, entryUrl(p)]];
 const site = Astro.site.href.replace(/\/$/, "");
 const term = {
   "@type": "DefinedTerm",
-  name: p.en,
+  name: plain,
   description: `${p.vi.replace(/[.!?…]+$/, "")}. ${p.use}`,
   inLanguage: "en",
   url: site + entryUrl(p),
@@ -50,20 +74,24 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [term, breadcrumbLd(site, crumbs)],
 };
+const LVL = 5;
 ---
-<Base page="entry" title={`${p.en.replace(/[.!?…]+$/, "")} nghĩa là gì?`} ogType="article" jsonLd={jsonLd}
-  description={`“${p.en}” nghĩa là “${p.vi}”${p.alts && p.alts.length ? ` (${p.alts.slice(0, 3).join(", ")})` : ""}. ${p.use} Ví dụ: ${p.ex[0][0]}`}>
+<Base page="entry" title={title} ogType="article" jsonLd={jsonLd}
+  description={`“${plain}” nghĩa là “${p.vi}”${p.alts && p.alts.length ? ` (${p.alts.slice(0, 3).join(", ")})` : ""}. ${p.use} Ví dụ: ${p.ex[0][0]}`}>
   {isPv
     ? <nav class="crumb" aria-label="Vị trí"><a href={PV_URL}>Cụm động từ</a> / <a href={verbUrl(g)} lang="en">{g.verb}</a></nav>
-    : <nav class="crumb" aria-label="Vị trí"><a href="/chu-de">Chủ đề</a> / <a href={catUrl(c)}>{c.name}</a>{sub && <> / <a href={topicHref}>{sub.name}</a></>}</nav>}
+    : <nav class="crumb" aria-label="Vị trí"><a href={col ? COL_URL : "/chu-de"}>{col ? "Bộ sưu tập" : "Chủ đề"}</a> / <a href={homeUrl}>{homeName}</a>{sub && topicHref !== homeUrl && <> / <a href={topicHref}>{sub.name}</a></>}</nav>}
   <article class="entry" data-id={p.id}>
     <div class="top">
       <div class="tags" set:html={tags(p)} />
-      {isPv ? <h1 class="hw" lang="en" set:html={pvHtml(p.en)} /> : <h1 class="hw" lang="en">{p.en}</h1>}
-      <div class="ipa-row">
-        {p.ipa && <span class="ipa" lang="en-fonipa">{p.ipa}</span>}
-        <button type="button" class="play" data-say={p.en}><Fragment set:html={SPK} />Nghe phát âm</button>
-      </div>
+      <h1 class:list={["hw", { set: shape !== "phrase", pat: !!slot }]} lang="en" set:html={isPv ? pvHtml(p.en) : hwHtml(p)} />
+      {(p.ipa || say) && (
+        <div class="ipa-row">
+          {p.ipa && <span class="ipa" lang="en-fonipa">{p.ipa}</span>}
+          {say && <button type="button" class="play" data-say={say}><Fragment set:html={SPK} />{shape === "phrase" ? "Nghe phát âm" : "Nghe cả nhóm"}</button>}
+        </div>
+      )}
+      {slot && <p class="patkey">Chữ nghiêng như <i class="slot">{slot}</i> là chỗ bạn tự điền.</p>}
     </div>
     <div class="cols">
       <div>
@@ -71,7 +99,69 @@ const jsonLd = {
         {p.alts && p.alts.length > 0 && (
           <p class="alts"><span class="alts-h">Người Việt cũng nói</span>{p.alts.map((a) => <span class="alt">{a}</span>)}</p>
         )}
-        <div class="note"><span class="seal">Dùng khi</span><span>{p.use}</span></div>
+        <div class="note"><span class="seal">{shape === "phrase" ? "Dùng khi" : "Ghi nhớ"}</span><span>{p.use}</span></div>
+        {shape === "ladder" && <>
+          <h2 class="lab">Từ nhẹ tới mạnh</h2>
+          <ol class="ladder">
+            {p.items.map((x) => (
+              <li data-reveal>
+                <span class="lv" role="img" aria-label={`Mức ${x.lvl} trên ${LVL}`}>{Array.from({ length: LVL }, (_, j) => <i class={j < x.lvl ? "on" : undefined} />)}</span>
+                <div class="it">
+                  <p class="it-h"><b lang="en">{x.w}</b>{x.ipa && <span class="ipa" lang="en-fonipa">{x.ipa}</span>}{x.r && x.r !== p.r && <span class="pill">{REGN[x.r]}</span>}</p>
+                  <p class="it-vi">{x.vi}</p>
+                  {x.note && <p class="it-note">{x.note}</p>}
+                  {x.ex && <p class="it-ex"><span lang="en">{x.ex[0]}</span><span>{x.ex[1]}</span></p>}
+                </div>
+                <button type="button" class="play sm" data-say={x.w} aria-label={`Nghe “${x.w}”`}><Fragment set:html={SPK} /></button>
+              </li>
+            ))}
+          </ol>
+        </>}
+        {shape === "family" && <>
+          <h2 class="lab">Các dạng của từ</h2>
+          <ol class="fam">
+            {p.items.map((x) => (
+              <li data-reveal>
+                <span class={`pos pos-${x.pos}`}>{POS[x.pos]}</span>
+                <div class="it">
+                  <p class="it-h"><b lang="en">{x.w}</b>{x.ipa && <span class="ipa" lang="en-fonipa">{x.ipa}</span>}</p>
+                  <p class="it-vi">{x.vi}</p>
+                  {x.ex && <p class="it-ex"><span lang="en">{x.ex[0]}</span><span>{x.ex[1]}</span></p>}
+                </div>
+                <button type="button" class="play sm" data-say={x.w} aria-label={`Nghe “${x.w}”`}><Fragment set:html={SPK} /></button>
+              </li>
+            ))}
+          </ol>
+        </>}
+        {shape === "compare" && <>
+          <h2 class="lab">Đặt cạnh nhau</h2>
+          <div class:list={["cmp", { three: p.items.length > 2 }]}>
+            {p.items.map((x) => (
+              <section class="cmp-c" data-reveal>
+                <p class="it-h"><b lang="en">{x.w}</b><button type="button" class="play sm" data-say={x.w} aria-label={`Nghe “${x.w}”`}><Fragment set:html={SPK} /></button></p>
+                {x.ipa && <p class="ipa" lang="en-fonipa">{x.ipa}</p>}
+                <p class="it-vi">{x.vi}</p>
+                <p class="it-note">{x.rule}</p>
+                {x.ex && <p class="it-ex"><span lang="en">{x.ex[0]}</span><span>{x.ex[1]}</span></p>}
+              </section>
+            ))}
+          </div>
+        </>}
+        {p.mistakes && p.mistakes.length > 0 && <>
+          <h2 class="lab">Lỗi hay gặp</h2>
+          <ul class="mist">
+            {p.mistakes.map(([bad, good, why]) => (
+              <li data-reveal>
+                <p class="m-bad"><span class="m-k" aria-label="Sai">✗</span><s lang="en">{bad}</s></p>
+                <p class="m-good"><span class="m-k" aria-label="Đúng">✓</span><b lang="en">{good}</b><button type="button" class="play sm" data-say={good} aria-label={`Nghe “${good}”`}><Fragment set:html={SPK} /></button></p>
+                <p class="m-why">{why}</p>
+              </li>
+            ))}
+          </ul>
+        </>}
+        {alsoIn.length > 0 && (
+          <p class="incol"><span class="alts-h">Có trong bộ sưu tập</span>{alsoIn.map((x) => <a href={x.href}>{x.name}<span> · {x.g}</span></a>)}</p>
+        )}
         {split && (
           <p class="pvsplit"><span class={`sp sp-${split}`}>{SPLIT_NOTE[split].label}</span><span>{SPLIT_NOTE[split].text}{splitEx && <> Nói <b lang="en">{splitEx[0]}</b>, không nói <s lang="en">{splitEx[1]}</s>.</>}</span></p>
         )}
@@ -103,23 +193,25 @@ const jsonLd = {
         {p.sim.length > 0 && <>
           <h3 class="lab" style="margin-top:22px">Cách nói tương tự</h3>
           <div class="chips">
-            {p.sim.map((s) => <button type="button" class="chip" data-say={s} lang="en"><Fragment set:html={SPK} />{s}</button>)}
+            {p.sim.map((s) => hasSlots(s)
+              ? <span class="chip pat" lang="en" set:html={slotHtml(s)} />
+              : <button type="button" class="chip" data-say={s} lang="en"><Fragment set:html={SPK} />{s}</button>)}
           </div>
         </>}
         {related.length > 0 && <>
-          <h3 class="lab" style="margin-top:22px">{isPv ? <>Cùng động từ “<span lang="en">{g.verb}</span>”</> : "Cùng chủ đề"}</h3>
+          <h3 class="lab" style="margin-top:22px">{isPv ? <>Cùng động từ “<span lang="en">{g.verb}</span>”</> : col ? "Cùng bộ sưu tập" : "Cùng chủ đề"}</h3>
           <ul class="mini">
-            {related.map((x) => <li><a href={entryUrl(x)} data-hw={x.id} lang="en">{x.en}</a></li>)}
+            {related.map((x) => <li><a href={entryUrl(x)} data-hw={x.id} lang="en" set:html={hwHtml(x)} /></li>)}
           </ul>
         </>}
         {isPv
           ? <a class="mini-more" href={g.items.length >= PV_PAGE_MIN ? topicHref : PV_URL}>{g.items.length >= PV_PAGE_MIN ? <>Xem cả {g.items.length} cụm với “<span lang="en">{g.verb}</span>” →</> : <>Xem tất cả {PV.length} cụm động từ →</>}</a>
-          : <a class="mini-more" href={topicHref}>Xem cả {list.length} câu trong “{c.name}” →</a>}
+          : <a class="mini-more" href={topicHref}>{`Xem cả ${list.length} ${col ? "mục" : "câu"} trong “${homeName}” →`}</a>}
       </aside>
     </div>
     <nav class="pager" aria-label="Mục trước và sau">
-      <a href={entryUrl(prev)} data-hw={prev.id}><span>← Trước</span><b lang="en">{prev.en}</b></a>
-      <a href={entryUrl(next)} data-hw={next.id}><span>Tiếp →</span><b lang="en">{next.en}</b></a>
+      <a href={entryUrl(prev)} data-hw={prev.id}><span>← Trước</span><b lang="en" set:html={hwHtml(prev)} /></a>
+      <a href={entryUrl(next)} data-hw={next.id}><span>Tiếp →</span><b lang="en" set:html={hwHtml(next)} /></a>
     </nav>
   </article>
 </Base>

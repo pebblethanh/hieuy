@@ -31,6 +31,9 @@ export function rowToEntry(r) {
   e.ex = r.examples || [];
   e.sim = r.similar_phrases || [];
   if (r.sub) e.s = r.sub;
+  if (Array.isArray(r.cols) && r.cols.length) e.cols = r.cols;
+  if (Array.isArray(r.items) && r.items.length) e.items = r.items;
+  if (Array.isArray(r.mistakes) && r.mistakes.length) e.mistakes = r.mistakes;
   return e;
 }
 
@@ -62,9 +65,10 @@ export async function loadContent({ url = process.env.SUPABASE_URL || SUPABASE.u
   const entOrder = [["sort", { ascending: true, nullsFirst: false }], ["id", { ascending: true }]];
   const [cats, ents] = await Promise.all([
     all(sb, "categories", "id,name,sort", [["sort", { ascending: true }], ["id", { ascending: true }]]),
-    // vi_alts (other Vietnamese ways to say it) and sub (the subtopic) arrived later: build
-    // without whichever the database doesn't have yet, until the migration adding it has run.
-    entriesWith(sb, cols, ["vi_alts", "sub"], entOrder),
+    // vi_alts (other Vietnamese ways to say it), sub (the subtopic) and the collection columns
+    // arrived later: build without whichever the database doesn't have yet, until the migration
+    // adding it has run.
+    entriesWith(sb, cols, ["vi_alts", "sub", "cols", "items", "mistakes"], entOrder),
   ]);
   const order = new Map(cats.map((c, i) => [c.id, i]));
   const data = {

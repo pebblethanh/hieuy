@@ -40,6 +40,14 @@ export function validatePhrases(data) {
     if (!Array.isArray(e.sim)) errs.push(`${at}: sim must be a list (can be empty).`);
     if (e.alts != null && (!Array.isArray(e.alts) || e.alts.some((a) => typeof a !== "string" || !a.trim())))
       errs.push(`${at}: alts must be a list of Vietnamese phrases.`);
+    // Collections (src/lib/collections.js). Unknown collection names are allowed here and simply
+    // not shown, like an unknown subtopic; the content script is the strict one.
+    if (e.cols != null && (!Array.isArray(e.cols) || e.cols.some((x) => typeof x !== "string" || !/^[a-z0-9]+\/[a-z0-9]+$/.test(x))))
+      errs.push(`${at}: cols must be a list like ["thanhngu/de"].`);
+    if (e.items != null && (!Array.isArray(e.items) || e.items.some((x) => !x || typeof x.w !== "string" || !x.w || typeof x.vi !== "string")))
+      errs.push(`${at}: items must be a list of { w, vi, ... }.`);
+    if (e.mistakes != null && (!Array.isArray(e.mistakes) || e.mistakes.some((m) => !Array.isArray(m) || m.length !== 3 || m.some((v) => typeof v !== "string" || !v))))
+      errs.push(`${at}: mistakes must be a list of [wrong, right, why].`);
   });
   return errs;
 }

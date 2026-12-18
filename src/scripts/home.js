@@ -7,8 +7,7 @@ import { stats } from "../lib/srs.js";
 import { SCENES, DEFAULT_SCENE, SCENE_KEY, sceneById } from "../lib/scenes/meta.js";
 import { search } from "../lib/search.js";
 import { esc } from "../lib/text.js";
-import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager } from "../lib/views.js";
-import { PV_CAT } from "../lib/phrasal.js";
+import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager, hwHtml } from "../lib/views.js";
 
 export function init() {
   const d = new Date();
@@ -79,9 +78,11 @@ export function init() {
   }
 
   // The page was built on some earlier day; show today's phrase and suggestions for today.
-  loadPhrases().then(({ entries }) => {
-    // Today's phrase is a sentence, never a bare phrasal verb (the build picks the same way).
-    const phrases = entries.filter((x) => x.c !== PV_CAT);
+  loadPhrases().then(({ entries, categories }) => {
+    // Today's phrase is a topic sentence, never a bare phrasal verb or a collection item (the
+    // build picks the same way). phrases.json lists only the topics as categories.
+    const topics = new Set(categories.map((c) => c.id));
+    const phrases = entries.filter((x) => topics.has(x.c));
     const p = phrases[todayIdx(phrases.length)];
     const card = document.getElementById("today");
     const link = card && card.querySelector("a.hw");
@@ -159,7 +160,7 @@ function initWelcome() {
     me.querySelector("[data-me-count]").textContent = parts.join(" · ");
     const recent = s.fav.slice(-4).reverse().map((id) => byId.get(id)).filter(Boolean);
     renderInto(me.querySelector("[data-me-recent]"), recent.length
-      ? recent.map((p) => `<li><a href="${entryUrl(p)}" data-hw="${esc(p.id)}"><b lang="en">${esc(p.en)}</b><span>${esc(p.vi)}</span></a></li>`).join("")
+      ? recent.map((p) => `<li><a href="${entryUrl(p)}" data-hw="${esc(p.id)}"><b lang="en">${hwHtml(p)}</b><span>${esc(p.vi)}</span></a></li>`).join("")
       : '<li class="me-empty">Chưa lưu câu nào. Mở một câu và bấm “Lưu vào yêu thích”.</li>');
   }
   loadPhrases().then((d) => { byId = d.byId; all = d.entries.map((p) => p.id); paintMe(); }).catch(() => {});
@@ -250,7 +251,7 @@ function initSuggest() {
       const hits = search(entries, query);
       const all = `/tu-dien?q=${encodeURIComponent(query)}`;
       box.innerHTML = hits.slice(0, 5).map((p, i) =>
-        `<a role="option" id="hsug-${i}" class="sug-o" href="${entryUrl(p)}" data-hw="${esc(p.id)}" tabindex="-1"><b lang="en">${esc(p.en)}</b><span>${esc(p.vi)}</span></a>`).join("") +
+        `<a role="option" id="hsug-${i}" class="sug-o" href="${entryUrl(p)}" data-hw="${esc(p.id)}" tabindex="-1"><b lang="en">${hwHtml(p)}</b><span>${esc(p.vi)}</span></a>`).join("") +
         `<a role="option" id="hsug-all" class="sug-all" href="${esc(all)}" tabindex="-1">${hits.length
           ? (hits.length > 5 ? `Xem tất cả ${hits.length} kết quả →` : "Mở trong Từ điển →")
           : `Chưa có “${esc(query)}”. Tra trong Từ điển →`}</a>`;

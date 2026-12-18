@@ -1,0 +1,50 @@
+---
+/* Bộ sưu tập: the collections beside the topics (src/lib/collections.js), one card each. */
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { COLS, COL_ENTRIES, PV, PV_GROUPS, PV_URL, entryUrl } from "../../lib/content.js";
+import { COL_URL, colUrl } from "../../lib/collections.js";
+import { breadcrumbLd, hwHtml } from "../../lib/views.js";
+import { topicIcon } from "../../lib/icons.js";
+import { num } from "../../lib/text.js";
+const site = Astro.site.href.replace(/\/$/, "");
+// A few headwords from each collection: its first own items (the classic examples come first).
+const SAMPLE = 3;
+const sample = (c) => c.items.slice(0, SAMPLE);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", name: "Bộ sưu tập", inLanguage: "vi", url: site + COL_URL,
+      hasPart: COLS.map((c) => ({ "@type": "CollectionPage", name: c.name, url: site + colUrl(c) })) },
+    breadcrumbLd(site, [["HieuY", "/"], ["Bộ sưu tập", COL_URL]]),
+  ],
+};
+---
+<Base page="cols" jsonLd={jsonLd} title="Bộ sưu tập: thành ngữ, tiếng lóng, từ dễ nhầm…"
+  description={`${COLS.length} bộ sưu tập tiếng Anh ngoài các chủ đề: ${COLS.map((c) => c.name.toLocaleLowerCase("vi")).join(", ")}. Có nghĩa tiếng Việt, cách dùng và ví dụ.`}>
+  <PageHead eyebrow="Ngoài các chủ đề" title="Bộ sưu tập" lede={`${COL_ENTRIES.length} mục trong ${COLS.length} bộ: thành ngữ, từ hay đi cùng nhau, tiếng lóng, từ dễ nhầm… Mỗi bộ học một kiểu kiến thức, không theo hoàn cảnh.`} />
+  <ol class="colgrid">
+    {COLS.map((c, i) => (
+      <li data-reveal>
+        <a class="colcard" href={colUrl(c)}>
+          <span class="cc-top"><span class="cc-ic" set:html={topicIcon(c.id, 26)} /><span class="cc-no">{num(i)}</span></span>
+          <span class="cc-nm">{c.name}</span>
+          <span class="cc-en" lang="en">{c.en}</span>
+          <span class="cc-d">{c.intro}</span>
+          <span class="cc-ex" lang="en">{sample(c).map((p) => <span set:html={hwHtml(p)} />)}</span>
+          <span class="cc-ct">{c.items.length} mục · {c.groups.length} nhóm</span>
+        </a>
+      </li>
+    ))}
+    <li data-reveal>
+      <a class="colcard pv" href={PV_URL}>
+        <span class="cc-top"><span class="cc-ic" set:html={topicIcon("dongtu", 26)} /><span class="cc-no">+</span></span>
+        <span class="cc-nm">Cụm động từ</span>
+        <span class="cc-en" lang="en">Phrasal verbs</span>
+        <span class="cc-d">Động từ đi với một giới từ hay trạng từ mà nghĩa đổi hẳn: get up, figure out, pick someone up.</span>
+        <span class="cc-ex" lang="en">{PV.slice(0, SAMPLE).map((p) => <span>{p.en}</span>)}</span>
+        <span class="cc-ct">{PV.length} cụm · {PV_GROUPS.length} động từ</span>
+      </a>
+    </li>
+  </ol>
+</Base>

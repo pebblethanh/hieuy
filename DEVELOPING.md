@@ -113,8 +113,28 @@ cooking, groceries, neighbours and landlords, banking, exercise, learning Englis
 
     node scripts/content-add.mjs supabase/content/batch-6.mjs supabase/migrations/20261220_more_everyday.sql
 
-**Planned: collections** (idioms, collocations, slang and seven more). The design, checklist
-and phases are in `docs/collections-plan.md`; nothing is built yet.
+**Collections** (Bộ sưu tập: idioms, collocations, slang and seven more) came in batch 7. The
+design is in `docs/collections-plan.md`; names, intros, icons and groups are in
+`src/lib/collections.js`. `batch-7.mjs` gathers `supabase/content/col/<collection>.mjs` (new
+entries) and `col/tags.mjs` (topic phrases tagged in):
+
+    node scripts/content-add.mjs supabase/content/batch-7.mjs supabase/migrations/20261221_collections.sql
+
+### Adding to a collection
+
+Write a new batch file in the usual shape; only the fields below are new.
+- **A new entry** goes in the collection's hidden category (`topic: "thanhngu"`). Give it
+  `cols: ["thanhngu/<group>"]`; the group must be in `collections.js`.
+- **A topic phrase** joins a collection with a fix: `{ "mxh-18": { cols: ["tienglong/khen"] } }`.
+  It stays in its topic too.
+- **A set** (Cách nói thay thế, Họ từ, Từ dễ nhầm) has `items` instead of a single headword:
+  - ladder: `{ w, ipa, vi, lvl, note, ex }`, `lvl` 1–5 from weak to strong, never going down;
+  - family: `{ w, pos, ipa, vi, ex }`, `pos` one of `v`, `n`, `adj`, `adv`;
+  - compare: `{ w, ipa, vi, rule, ex }`.
+- **`mistakes`**: `[[wrong, right, why]]`. The wrong form is struck through and never recorded.
+- **A pattern** marks the parts you fill in with brackets: `[S + V]`, `[V-ing]`, `[V]`, `[V3]`,
+  `[adj]`, `[N]`. A pattern with slots has no IPA and no headword audio.
+- An example written `A — B` shows as a two-line chat, so don't use ` — ` in other examples.
 
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.

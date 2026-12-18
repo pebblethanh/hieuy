@@ -1,4 +1,4 @@
-/* A small line drawing for each topic: 24×24, round 1.75px strokes in the text colour.
+/* A small line drawing for each topic and collection: 24×24, round 1.75px strokes in the text colour.
    Decorative only (aria-hidden): the topic's name is always next to it. */
 const D = {
   // two speech bubbles
@@ -53,6 +53,30 @@ const D = {
   hop: '<rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M12 16v3M8.5 21.5 12 19l3.5 2.5"/><path d="m7 12 3-3 2.5 2 4.5-4"/>',
   // a microphone
   phongvan: '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4M8.5 21.5h7"/>',
+
+  /* ---------- phrasal verbs, and collections (src/lib/collections.js) ---------- */
+  // a word with an arrow off it (a verb + particle)
+  dongtu: '<rect x="2.5" y="8" width="9" height="8" rx="2"/><path d="M14 12h7.5M18.5 9l3 3-3 3"/>',
+  // quotation marks (idioms)
+  thanhngu: '<path d="M4 17.5c0-4.6 1.6-8.1 5-10.4"/><circle cx="6.5" cy="15" r="2.5"/><path d="M13 17.5c0-4.6 1.6-8.1 5-10.4"/><circle cx="15.5" cy="15" r="2.5"/>',
+  // two linked chain rings (words that go together)
+  kethop: '<rect x="2.5" y="8.5" width="11" height="7" rx="3.5"/><rect x="10.5" y="8.5" width="11" height="7" rx="3.5"/>',
+  // sunglasses (slang)
+  tienglong: '<path d="M2.5 9h19"/><path d="M4 9l.9 4.7A3 3 0 0 0 7.8 16a3 3 0 0 0 2.9-2.4l.5-2.6h1.6l.5 2.6a3 3 0 0 0 2.9 2.4 3 3 0 0 0 2.9-2.3L20 9"/>',
+  // bars from low to high (weak to strong words)
+  dongnghia: '<path d="M5 19.5v-4M10 19.5v-8M15 19.5v-11.5M20 19.5V4.5"/>',
+  // a speech bubble with dots (expressions)
+  bieudat: '<path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5A1.5 1.5 0 0 1 20 17h-9l-4 3.5V17H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M8 10.8h.01M12 10.8h.01M16 10.8h.01"/>',
+  // a path linking two points (discourse markers)
+  tunoi: '<circle cx="4.8" cy="6" r="2"/><circle cx="19.2" cy="18" r="2"/><path d="M6.8 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h7.2"/>',
+  // a comic "bang" burst (onomatopoeia)
+  tuongthanh: '<path d="M12 2.8l1.9 4.5 4.7-1-2.6 4.1 3.7 3.1-4.8.6.3 4.9L12 16.3 8.8 19l.3-4.9-4.8-.6L8 10.4 5.4 6.3l4.7 1z"/>',
+  // a small family tree (word families)
+  hotu: '<circle cx="12" cy="4.8" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7v9.8M12 11.5H5.8a.8.8 0 0 0-.8.8v4.5M12 11.5h6.2a.8.8 0 0 1 .8.8v4.5"/>',
+  // a "not equal" sign (commonly confused words)
+  denham: '<path d="M4 9.5h16M4 14.5h16M15.5 4.5l-7 15"/>',
+  // brackets around a blank (patterns)
+  cautruc: '<path d="M7.5 4H4.5v16h3M16.5 4h3v16h-3"/><path d="M9 12h1.5M13.5 12H15"/>',
 };
 
 /** The topic's drawing as an inline <svg>, or "" if it has none. */

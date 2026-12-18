@@ -4,7 +4,11 @@
 // A batch file exports
 //   topics: [[id, name, afterId], ...]   new topics, each placed after an existing (or new) one
 //   add:    { topicId: [entry, ...] }   new entries, same fields as supabase/content/everyday-a.mjs,
-//           plus s: the subtopic id from src/lib/subs.js
+//           plus s: the subtopic id from src/lib/subs.js. Optional: cols, the collections it is in
+//           ["thanhngu/de", ...] (src/lib/collections.js), and mistakes [[wrong, right, why], ...].
+//           A collection's own items go under the collection's id (a hidden category, listed in
+//           topics like any other): no s, but cols must name that collection. Set-shaped
+//           collections (ladder, family, compare) also give items: [{ w, ipa, vi, ex, ... }].
 //   fix:    { entryId: { field: value } }  corrections to entries already in the dictionary (same
 //           field names; also slug). Supabase only takes a correction where the field still holds
 //           the value this script saw, so an edit made by hand in the Table Editor is never overwritten.
@@ -20,6 +24,7 @@ import path from "node:path";
 import { slugify, norm } from "../src/lib/text.js";
 import { validatePhrases } from "../src/lib/validate.js";
 import { isSub } from "../src/lib/subs.js";
+import { colById, parseCol, hasSlots } from "../src/lib/collections.js";
 
 const [batchArg, outArg] = process.argv.slice(2);
 if (!batchArg || !outArg) {
@@ -67,7 +72,32 @@ const entries = base.entries.map((e) => ({ ...e }));
 const slugs = new Set(entries.map((e) => e.slug));
 const enWhere = new Map(entries.map((e) => [norm(e.en), e]));
 const fresh = []; // every entry of this batch, with its id (SQL inserts skip ids that exist)
-const FIELDS = ["t", "r", "en", "ipa", "vi", "alts", "use", "ex", "sim"];
+const FIELDS = ["t", "r", "en", "vi", "alts", "use", "ex", "sim"];
+// Fields each member of a set needs, by the collection's shape (see src/lib/collections.js).
+const ITEM_FIELDS = { ladder: ["lvl", "note"], family: ["pos"], compare: ["rule"] };
+function checkCols(at, x, home) {
+  const out = [];
+  if (x.cols != null && !Array.isArray(x.cols)) return [`${at}: cols must be a list like ["thanhngu/de"].`];
+  for (const tag of x.cols || []) if (!parseCol(tag)) out.push(`${at}: "${tag}" is not a collection/group (src/lib/collections.js).`);
+  if (home && !(x.cols || []).some((t) => t.startsWith(home.id + "/"))) out.push(`${at}: cols must name its own collection (${home.id}/<group>).`);
+  const shape = home ? home.shape : "phrase";
+  if (shape === "phrase" && x.items != null) out.push(`${at}: only set-shaped collections have items.`);
+  if (shape !== "phrase") {
+    if (!Array.isArray(x.items) || x.items.length < 2) out.push(`${at}: a ${shape} needs at least 2 items.`);
+    else x.items.forEach((it, j) => {
+      for (const k of ["w", "ipa", "vi", "ex", ...ITEM_FIELDS[shape]]) if (it[k] == null || it[k] === "") out.push(`${at}: item ${j + 1} is missing ${k}.`);
+      if (it.ex && (!Array.isArray(it.ex) || it.ex.length !== 2 || !it.ex[0] || !it.ex[1])) out.push(`${at}: item ${j + 1}: ex must be [English, Tiếng Việt].`);
+      if (shape === "ladder" && !(it.lvl >= 1 && it.lvl <= 5)) out.push(`${at}: item ${j + 1}: lvl must be 1–5.`);
+      if (shape === "ladder" && j && it.lvl < x.items[j - 1].lvl) out.push(`${at}: item ${j + 1}: a ladder goes from weak to strong (lvl ${x.items[j - 1].lvl} before ${it.lvl}).`);
+      if (shape === "family" && !["v", "n", "adj", "adv"].includes(it.pos)) out.push(`${at}: item ${j + 1}: pos must be v, n, adj or adv.`);
+    });
+  }
+  // A headword needs IPA, except a set (each word has its own) or a pattern with [slots].
+  if (!x.ipa && shape === "phrase" && !hasSlots(x.en)) out.push(`${at}: missing ipa.`);
+  if (x.mistakes != null && (!Array.isArray(x.mistakes) || x.mistakes.some((m) => !Array.isArray(m) || m.length !== 3 || m.some((v) => !v))))
+    out.push(`${at}: mistakes must be [[wrong, right, why], ...].`);
+  return out;
+}
 for (const [cat, list] of Object.entries(add)) {
   if (!known.has(cat)) { problems.push(`Unknown topic "${cat}" in add (list it in topics first).`); continue; }
   let last = Math.max(0, ...entries.filter((e) => e.c === cat).map((e) => +(e.id.match(/-(\d+)$/) || [0, 0])[1]));
@@ -81,7 +111,10 @@ for (const [cat, list] of Object.entries(add)) {
     if (!Array.isArray(x.alts) || x.alts.length < 2) problems.push(`${at}: give at least 2 Vietnamese alternatives.`);
     if (!Array.isArray(x.ex) || x.ex.length < 2) problems.push(`${at}: give 2 examples.`);
     if (!Array.isArray(x.sim) || x.sim.length < 1) problems.push(`${at}: give at least 1 similar phrase.`);
-    if (x.s != null && !isSub(cat, x.s)) problems.push(`${at}: "${x.s}" is not a subtopic of ${cat} (src/lib/subs.js).`);
+    const home = colById(cat);
+    if (home && x.s != null) problems.push(`${at}: collection items have no subtopic (s); the group is in cols.`);
+    if (!home && x.s != null && !isSub(cat, x.s)) problems.push(`${at}: "${x.s}" is not a subtopic of ${cat} (src/lib/subs.js).`);
+    problems.push(...checkCols(at, x, home));
     const old = enWhere.get(key);
     let e;
     if (old && ours.has(old.id) && old.c === cat) e = old; // added by an earlier run of this batch
@@ -97,15 +130,17 @@ for (const [cat, list] of Object.entries(add)) {
     Object.assign(e, { t: x.t, r: x.r });
     if (x.adv) e.adv = 1; else delete e.adv;
     Object.assign(e, { en: x.en, ipa: x.ipa, vi: x.vi, alts: x.alts, use: x.use, ex: x.ex, sim: x.sim });
+    if (!x.ipa) delete e.ipa;
     if (x.s) e.s = x.s; else delete e.s;
+    for (const k of ["cols", "items", "mistakes"]) { if (x[k] && x[k].length) e[k] = x[k]; else delete e[k]; }
     fresh.push(e);
   }
 }
 
 // ---- corrections to entries already in the dictionary
 const COL = { slug: "slug", t: "kind", r: "register", adv: "advanced", en: "en", ipa: "ipa", vi: "vi", alts: "vi_alts",
-  use: "use_note", ex: "examples", sim: "similar_phrases", s: "sub" };
-const colValue = (e, k) => (k === "adv" ? !!e.adv : k === "alts" ? e.alts || [] : e[k] ?? null);
+  use: "use_note", ex: "examples", sim: "similar_phrases", s: "sub", cols: "cols", items: "items", mistakes: "mistakes" };
+const colValue = (e, k) => (k === "adv" ? !!e.adv : k === "alts" || k === "cols" ? e[k] || [] : e[k] ?? null);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const fixRows = [];
 for (const [id, change] of Object.entries(fix)) {
@@ -126,7 +161,13 @@ for (const [id, change] of Object.entries(fix)) {
       if (v !== slugify(v) || entries.some((x) => x !== e && x.slug === v)) { problems.push(`fix ${id}: bad or taken slug "${v}".`); continue; }
     }
     if (k === "s" && !isSub(e.c, v)) { problems.push(`fix ${id}: "${v}" is not a subtopic of ${e.c}.`); continue; }
-    if (k === "adv") { if (v) e.adv = 1; else delete e.adv; } else e[k] = v;
+    if (k === "cols") {
+      const bad = checkCols(`fix ${id}`, { ...e, cols: v }, colById(e.c));
+      if (bad.length) { problems.push(...bad); continue; }
+    }
+    if (k === "adv") { if (v) e.adv = 1; else delete e.adv; }
+    else if (["cols", "items", "mistakes"].includes(k) && !(v && v.length)) delete e[k];
+    else e[k] = v;
     fixRows.push({ id, col: COL[k], old, new: v });
   }
 }
@@ -155,6 +196,7 @@ const counts = Object.entries(add).map(([c, l]) => `${c} +${l.length}`).join(", 
 const payload = fresh.map((e) => ({
   id: e.id, slug: e.slug, category_id: e.c, kind: e.t, register: e.r, advanced: !!e.adv, en: e.en, ipa: e.ipa,
   vi: e.vi, vi_alts: e.alts || [], use_note: e.use, examples: e.ex, similar_phrases: e.sim, sort: num(e) * 10, sub: e.s || null,
+  cols: e.cols || [], items: e.items || null, mistakes: e.mistakes || null,
 }));
 const b64of = (x) => Buffer.from(JSON.stringify(x), "utf8").toString("base64").match(/.{1,100}/g).join("\n");
 const b64 = b64of(payload);
@@ -177,6 +219,9 @@ update entries e set advanced = (f.new #>> '{}')::boolean from hieuy_fix f where
 update entries e set vi_alts = array(select jsonb_array_elements_text(f.new)) from hieuy_fix f where f.id = e.id and f.col = 'vi_alts' and to_jsonb(e.vi_alts) = f.old;
 update entries e set similar_phrases = array(select jsonb_array_elements_text(f.new)) from hieuy_fix f where f.id = e.id and f.col = 'similar_phrases' and to_jsonb(e.similar_phrases) = f.old;
 update entries e set examples = f.new from hieuy_fix f where f.id = e.id and f.col = 'examples' and e.examples = f.old;
+update entries e set cols = array(select jsonb_array_elements_text(f.new)) from hieuy_fix f where f.id = e.id and f.col = 'cols' and to_jsonb(e.cols) = f.old;
+update entries e set items = nullif(f.new, 'null') from hieuy_fix f where f.id = e.id and f.col = 'items' and coalesce(e.items, 'null') = f.old;
+update entries e set mistakes = nullif(f.new, 'null') from hieuy_fix f where f.id = e.id and f.col = 'mistakes' and coalesce(e.mistakes, 'null') = f.old;
 `;
 const idLines = fresh.map((e) => e.id).join(" ").match(/.{1,96}(\s|$)/g).map((l) => `-- entry ids: ${l.trim()}`).join("\n");
 const sql = `-- HieuY: ${fresh.length} more phrases${fixRows.length ? `, corrections to ${fixIds.length}` : ""}${newTopics.length ? ` and ${newTopics.length} new topic${newTopics.length > 1 ? "s" : ""} (${newTopics.join(", ")})` : ""}.
@@ -191,6 +236,11 @@ begin;
 
 -- Each entry's subtopic (see src/lib/subs.js); added December 2026, harmless to repeat.
 alter table entries add column if not exists sub text;
+-- Collections (see src/lib/collections.js): the collections an entry is in, the words of a set,
+-- and common mistakes. Added December 2026, harmless to repeat.
+alter table entries add column if not exists cols text[] not null default '{}';
+alter table entries add column if not exists items jsonb;
+alter table entries add column if not exists mistakes jsonb;
 
 -- One rebuild at the end instead of one per statement.
 alter table entries disable trigger user;
@@ -201,12 +251,12 @@ insert into categories (id, name, sort) values
   ${rows(order.map((c, i) => `(${q(c.id)}, ${q(c.name)}, ${i})`))}
 on conflict (id) do update set sort = excluded.sort;
 
-insert into entries (id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort, sub)
-select id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort, sub
+insert into entries (id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort, sub, cols, items, mistakes)
+select id, slug, category_id, kind, register, advanced, en, ipa, vi, vi_alts, use_note, examples, similar_phrases, sort, sub, cols, nullif(items, 'null'), nullif(mistakes, 'null')
 from jsonb_to_recordset(convert_from(decode('
 ${b64}
 ', 'base64'), 'UTF8')::jsonb) as x(id text, slug text, category_id text, kind text, register int, advanced boolean, en text, ipa text,
-  vi text, vi_alts text[], use_note text, examples jsonb, similar_phrases text[], sort int, sub text)
+  vi text, vi_alts text[], use_note text, examples jsonb, similar_phrases text[], sort int, sub text, cols text[], items jsonb, mistakes jsonb)
 on conflict (id) do nothing;
 ${fixSql}
 alter table entries enable trigger user;

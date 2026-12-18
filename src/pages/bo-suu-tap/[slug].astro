@@ -1,0 +1,51 @@
+---
+/* One collection's entries, grouped like a topic page. Its own items and the topic phrases
+   tagged into it are listed together. */
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { COLS, catOf } from "../../lib/content.js";
+import { COL_URL, colUrl, groupByCol } from "../../lib/collections.js";
+import { row, breadcrumbLd } from "../../lib/views.js";
+import { topicIcon } from "../../lib/icons.js";
+import { num } from "../../lib/text.js";
+
+export function getStaticPaths() {
+  return COLS.map((c, i) => ({ params: { slug: c.slug }, props: { c, i } }));
+}
+const { c, i } = Astro.props;
+const groups = groupByCol(c, c.items);
+const k = COLS.indexOf(c);
+const prev = COLS[(k - 1 + COLS.length) % COLS.length];
+const next = COLS[(k + 1) % COLS.length];
+const site = Astro.site.href.replace(/\/$/, "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", name: c.name, alternateName: c.en, inLanguage: "vi", url: site + colUrl(c), isPartOf: { "@type": "WebSite", name: "HieuY", url: site + "/" } },
+    breadcrumbLd(site, [["HieuY", "/"], ["Bộ sưu tập", COL_URL], [c.name, colUrl(c)]]),
+  ],
+};
+---
+<Base page="cols" jsonLd={jsonLd} title={`${c.name} (${c.en})`} description={`${c.name} tiếng Anh: ${c.items.length} mục, như ${c.items.slice(0, 3).map((p) => `“${p.en.replace(/\[([^\]]+)\]/g, "$1")}”`).join(", ")}… ${c.intro}`}>
+  <PageHead crumbs={[{ label: "Bộ sưu tập", href: COL_URL }, { label: `${num(i)} / ${String(COLS.length).padStart(2, "0")}` }]} title={c.name} icon={topicIcon(c.id, 44)} lede={c.intro}>
+    <p class="col-en"><span lang="en">{c.en}</span> · {c.items.length} mục{groups.length > 1 ? `, ${groups.length} nhóm` : ""}</p>
+  </PageHead>
+  {groups.length > 1 && (
+    <nav class="pvjump subjump" aria-label="Nhóm trong bộ sưu tập">
+      <span class="pvjump-h">Nhóm</span>
+      <ul class="tchips">
+        {groups.map((g) => <li><a class="chip" href={`#${g.id}`}>{g.name}<span class="ct">{g.items.length}</span></a></li>)}
+      </ul>
+    </nav>
+  )}
+  {groups.map((g) => (
+    <section class="subsec" id={g.id} aria-labelledby={groups.length > 1 ? `h-${g.id}` : undefined}>
+      {groups.length > 1 && <h2 class="sub-h" id={`h-${g.id}`}>{g.name}<span class="ct">{g.items.length}</span></h2>}
+      <div class="rows" set:html={g.items.map((p) => row(p, false, p.c === c.id ? "" : catOf(p.c)?.name || "")).join("")} />
+    </section>
+  ))}
+  <nav class="pager colpager" aria-label="Bộ sưu tập trước và sau">
+    <a href={colUrl(prev)}><span>← Bộ trước</span><b>{prev.name}</b></a>
+    <a href={colUrl(next)}><span>Bộ tiếp →</span><b>{next.name}</b></a>
+  </nav>
+</Base>

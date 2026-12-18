@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { SUBS, isSub, subName, groupBySub } from "../src/lib/subs.js";
+import { isColHome } from "../src/lib/collections.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/phrases.json", import.meta.url), "utf8"));
 
@@ -25,9 +26,11 @@ describe("subtopics", () => {
   });
   it("has unique ids, and every topic phrase in the fixture has a valid subtopic", () => {
     for (const list of Object.values(SUBS)) expect(new Set(list.map(([id]) => id)).size).toBe(list.length);
-    const bad = fx.entries.filter((e) => e.c !== "dongtu" && !isSub(e.c, e.s)).map((e) => e.id);
+    // Phrasal verbs and collection items are grouped another way (by verb, by cols).
+    const topic = (id) => id !== "dongtu" && !isColHome(id);
+    const bad = fx.entries.filter((e) => topic(e.c) && !isSub(e.c, e.s)).map((e) => e.id);
     expect(bad).toEqual([]);
-    for (const c of fx.categories) if (c.id !== "dongtu") expect(SUBS[c.id], c.id).toBeTruthy();
+    for (const c of fx.categories) if (topic(c.id)) expect(SUBS[c.id], c.id).toBeTruthy();
   });
 });
 
@@ -41,8 +44,8 @@ describe("decorations", () => {
     expect(turns("Let's dive in — tell us more.", "Vào chuyện luôn, kể thêm đi.")).toBe(null);
     expect(turns("Hello.", "Chào.")).toBe(null);
   });
-  it("has a drawing for every topic", () => {
-    for (const c of fx.categories) if (c.id !== "dongtu") expect(ICON_IDS, c.id).toContain(c.id);
+  it("has a drawing for every topic, collection and the phrasal verbs", () => {
+    for (const c of fx.categories) expect(ICON_IDS, c.id).toContain(c.id);
     expect(topicIcon("cafe")).toMatch(/^<svg [^>]*aria-hidden="true"/);
     expect(topicIcon("nope")).toBe("");
   });

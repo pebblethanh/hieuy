@@ -46,11 +46,28 @@ def load_phrases(source):
     return data["entries"] if isinstance(data, dict) else data
 
 
+def head_text(e):
+    """Same as sayText() in src/lib/collections.js: a set reads its words, a pattern with [slots]
+    has nothing to read."""
+    items = e.get("items") or []
+    if items:
+        return ", ".join(x.get("w", "") for x in items)
+    return None if re.search(r"\[[^\]]+\]", e.get("en") or "") else e.get("en")
+
+
 def sentences(entries):
-    """Every sentence a play button can read: the phrase, its examples, its similar phrases."""
+    """Every sentence a play button can read: the phrase (or a set's words), its examples, its
+    similar phrases, each word of a set with its example, and the right form of a mistake (never
+    the wrong one)."""
     seen, out = set(), []
     for e in entries:
-        for t in [e.get("en")] + [x[0] for x in e.get("ex") or [] if x] + list(e.get("sim") or []):
+        items = e.get("items") or []
+        texts = [head_text(e)] + [x[0] for x in e.get("ex") or [] if x] + list(e.get("sim") or [])
+        texts += [x.get("w") for x in items] + [(x.get("ex") or [None])[0] for x in items]
+        texts += [m[1] for m in e.get("mistakes") or [] if len(m) == 3]
+        for t in texts:
+            if t and re.search(r"\[[^\]]+\]", t):
+                continue
             t = spoken(t or "")
             if t and t not in seen:
                 seen.add(t)

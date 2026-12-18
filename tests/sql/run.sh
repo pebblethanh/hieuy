@@ -22,6 +22,8 @@ check "content: existing entry gets slug from the old file" "$(q -c "select slug
 check "content: existing entry gets IPA" "$(q -c "select ipa is not null from entries where id='chao-01'")" "t"
 # Every entry in the test fixture (what Supabase should hold after all migrations), each with a slug.
 check "content: all entries present with slugs" "$(q -c "select count(*) from entries where slug ~ '^[a-z0-9-]+\$'")" "$(node -p 'require("./tests/fixtures/phrases.json").entries.length')"
+check "collections: a set keeps its words, a pattern has no IPA" "$(q -c "select jsonb_array_length(items) || ',' || (select (ipa is null)::text from entries where id='cautruc-01') from entries where id='denham-01'")" "2,true"
+check "collections: topic phrase tagged into a collection" "$(q -c "select array_to_string(cols, ',') from entries where id='mxh-18'")" "tienglong/khen"
 check "everyday: new topics added, everyday life first" "$(q -c "select string_agg(id, ',' order by sort) from (select * from categories order by sort limit 3) c")" "doithuong,phanung,mxh"
 check "everyday: new entry has its Vietnamese alternatives" "$(q -c "select 'toang' = any(vi_alts) from entries where id='mxh-02'")" "t"
 check "everyday: existing entry gets alternatives" "$(q -c "select 'bận quá' = any(vi_alts) from entries where id='congso-06'")" "t"

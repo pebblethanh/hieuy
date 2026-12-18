@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
 import data from "./fixtures/phrases.json";
 import { spoken, fnv64, clipKey, clipUrl } from "../src/lib/audio.js";
+import { sayText } from "../src/lib/collections.js";
 
 // The browser and scripts/tts/generate.py must name clips identically, or no clip is ever found.
 const py = (code, input) =>
@@ -22,12 +23,17 @@ describe("audio clip names", () => {
     const lines = out.trim().split("\n").map((l) => l.split("\t"));
     expect(lines.length).toBeGreaterThan(data.entries.length * 2);
     for (const [key, text] of lines) expect(clipKey("af_heart", text)).toBe(key);
-    // Every phrase and example is covered.
+    // Every play button has a clip: the headword (a set reads its words; a pattern with [slots]
+    // has none), the examples, a set's words and examples, and the right form of each mistake.
     const keys = new Set(lines.map((l) => l[0]));
+    const has = (t) => expect(keys.has(clipKey("af_heart", t)), t).toBe(true);
     for (const e of data.entries) {
-      expect(keys.has(clipKey("af_heart", e.en))).toBe(true);
-      for (const x of e.ex) expect(keys.has(clipKey("af_heart", x[0]))).toBe(true);
+      if (sayText(e)) has(sayText(e));
+      for (const x of e.ex) has(x[0]);
+      for (const it of e.items || []) { has(it.w); has(it.ex[0]); }
+      for (const m of e.mistakes || []) has(m[1]);
     }
+    expect(lines.some(([, t]) => /\[/.test(t))).toBe(false);
   });
   it("matches Python on accents, dashes, ellipses and odd spacing", () => {
     const samples = ["Café — naïve…", "I'm  over\tthe moon!", "é decomposed", "“Quotes” and ‘ticks’", "Nói tiếng Việt", "😀 emoji"];
