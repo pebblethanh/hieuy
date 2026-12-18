@@ -18,7 +18,7 @@
 // migration to run in Supabase and refreshes the fixture. Safe to run again: an entry whose English
 // is already in that topic keeps its id, so the output does not change. Fails, writing nothing,
 // on any problem: validator errors, an English phrase that already exists elsewhere, bad fields.
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir, unlink } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { slugify, norm } from "../src/lib/text.js";
@@ -40,7 +40,13 @@ const base = JSON.parse(await readFile(FIXTURE, "utf8"));
 const problems = [];
 // Entries an earlier run of this batch added: the ids in the migration it wrote. Only these may be
 // updated or dropped by a re-run; any other phrase already in the dictionary is a duplicate.
-const prevSql = await readFile(path.resolve(outArg), "utf8").catch(() => "");
+// A large batch was written in parts (name-1.sql, name-2.sql…; see PART_MAX below): read them all.
+const outDir = path.dirname(path.resolve(outArg)), outName = path.basename(outArg).replace(/\.sql$/, "");
+const prevFiles = (await readdir(outDir).catch(() => []))
+  .filter((f) => f === `${outName}.sql` || new RegExp(`^${outName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-\\d+\\.sql$`).test(f))
+  .sort((x, y) => (+x.match(/-(\d+)\.sql$/)?.[1] || 0) - (+y.match(/-(\d+)\.sql$/)?.[1] || 0))
+  .map((f) => path.join(outDir, f));
+const prevSql = (await Promise.all(prevFiles.map((f) => readFile(f, "utf8")))).join("\n");
 // Newer files list them in a "-- entry ids:" comment; older ones have them in the insert rows.
 const ours = new Set([
   ...[...prevSql.matchAll(/^\s*\('([a-z0-9]+-\d+)', '/gm)].map((m) => m[1]),
@@ -203,14 +209,22 @@ const b64 = b64of(payload);
 const fixIds = [...new Set(fixRows.map((r) => r.id))];
 // The value of a field as JSON, to compare with a correction's old and new values.
 const now = `case f.col ${Object.values(COL).map((c) => `when '${c}' then coalesce(to_jsonb(e.${c}), 'null')`).join(" ")} end`;
-const fixSql = !fixRows.length ? "" : `
--- Corrections (${fixRows.length} fields in ${fixIds.length} entries). Each field changes only if it still
+// A large batch goes out in numbered parts (name-1.sql, name-2.sql…): the Supabase SQL Editor
+// refuses a query much over about 1 MB, and batch 8 was 1.3 MB. Each part is a transaction of
+// its own with its own check row; the new entries and topics go in part 1, the corrections are
+// shared out, and only the last part fires the rebuild. A batch that fits stays one file.
+const PART_MAX = 400_000;
+const fixSqlOf = (fixes) => {
+  if (!fixes.length) return "";
+  const ids = new Set(fixes.map((r) => r.id)).size;
+  return `
+-- Corrections (${fixes.length} fields in ${ids} entries). Each field changes only if it still
 -- holds the value this was written against, so your own edits in the Table Editor stay.
 drop table if exists hieuy_fix;
 create temp table hieuy_fix as
 -- A JSON null comes out of jsonb_to_recordset as SQL NULL; keep it as JSON 'null' so it compares.
 select id, col, coalesce(old, 'null') as old, coalesce(new, 'null') as new from jsonb_to_recordset(convert_from(decode('
-${b64of(fixRows)}
+${b64of(fixes)}
 ', 'base64'), 'UTF8')::jsonb) as x(id text, col text, old jsonb, new jsonb);
 ${["slug", "kind", "en", "ipa", "vi", "use_note", "sub"].map((c) => `
 update entries e set ${c} = f.new #>> '{}' from hieuy_fix f where f.id = e.id and f.col = '${c}' and coalesce(to_jsonb(e.${c}), 'null') = f.old;`).join("")}
@@ -223,19 +237,25 @@ update entries e set cols = array(select jsonb_array_elements_text(f.new)) from 
 update entries e set items = nullif(f.new, 'null') from hieuy_fix f where f.id = e.id and f.col = 'items' and coalesce(e.items, 'null') = f.old;
 update entries e set mistakes = nullif(f.new, 'null') from hieuy_fix f where f.id = e.id and f.col = 'mistakes' and coalesce(e.mistakes, 'null') = f.old;
 `;
+};
 // A batch of fixes alone (batch 8) has no new entries, so no id lines.
 const idLines = (fresh.map((e) => e.id).join(" ").match(/.{1,96}(\s|$)/g) || []).map((l) => `-- entry ids: ${l.trim()}`).join("\n");
 // `id in ()` is a syntax error, so a batch with no new entries counts none.
 const inBatch = fresh.length ? `id in (${fresh.map((e) => q(e.id)).join(", ")})` : "false";
 const head = [fresh.length ? `${fresh.length} more phrases` : "", fixRows.length ? `corrections to ${fixIds.length}` : ""].filter(Boolean).join(", ");
-const sql = `-- HieuY: ${head}${newTopics.length ? ` and ${newTopics.length} new topic${newTopics.length > 1 ? "s" : ""} (${newTopics.join(", ")})` : ""}.
--- Run once in Supabase → SQL Editor. Safe to run again: rows that already exist are left alone.
+/** One SQL file: part `part` of `parts` (1 of 1 for a batch that fits), with these corrections. */
+const build = (fixes, part, parts) => {
+  const first = part === 1, last = part === parts, n = fresh.length && first ? fresh.length : 0;
+  return `-- HieuY: ${head}${newTopics.length ? ` and ${newTopics.length} new topic${newTopics.length > 1 ? "s" : ""} (${newTopics.join(", ")})` : ""}${parts > 1 ? `, part ${part} of ${parts}` : ""}.
+${parts > 1 ? `-- Run the ${parts} parts in order, each once, in Supabase → SQL Editor (one file is too large for it).
+-- Each is safe to run again: rows that already exist are left alone.` : `-- Run once in Supabase → SQL Editor. Safe to run again: rows that already exist are left alone.`}
 -- Generated by scripts/content-add.mjs from ${path.relative(process.cwd(), path.resolve(batchArg))}; edit that, not this file.
-${fresh.length ? `-- ${counts}
+${fresh.length && first ? `-- ${counts}
 -- The entries are in the base64 block below (JSON); the batch file above is the readable copy.
+` : fresh.length ? `-- The new entries are in part 1; this part has corrections only.
 ` : `-- No new entries: only corrections, each applied where the field still holds its old value.
-`}-- The site rebuilds once at the end (if the rebuild trigger is installed).
-${idLines}
+`}-- The site rebuilds once at the end${parts > 1 ? " of the last part" : ""} (if the rebuild trigger is installed).
+${first ? idLines : ""}
 
 begin;
 
@@ -250,7 +270,7 @@ alter table entries add column if not exists mistakes jsonb;
 -- One rebuild at the end instead of one per statement.
 alter table entries disable trigger user;
 alter table categories disable trigger user;
-
+${first ? `
 -- Topics: add the new ones, and renumber all so they show in this order.
 insert into categories (id, name, sort) values
   ${rows(order.map((c, i) => `(${q(c.id)}, ${q(c.name)}, ${i})`))}
@@ -263,24 +283,43 @@ ${b64}
 ', 'base64'), 'UTF8')::jsonb) as x(id text, slug text, category_id text, kind text, register int, advanced boolean, en text, ipa text,
   vi text, vi_alts text[], use_note text, examples jsonb, similar_phrases text[], sort int, sub text, cols text[], items jsonb, mistakes jsonb)
 on conflict (id) do nothing;
-${fixSql}
+` : ""}${fixSqlOf(fixes)}
 alter table entries enable trigger user;
 alter table categories enable trigger user;
--- fires the rebuild once (no rows change)
+${last ? `-- fires the rebuild once (no rows change)
 update entries set sort = sort where false;
-
+` : `-- (the last part fires the rebuild)
+`}
 commit;
 
-${fixRows.length ? `-- Check: should say ${fresh.length}, ${fixRows.length} and ${fixRows.length}. If fixes_applied is lower, some
+${fixes.length ? `-- Check: should say ${n}, ${fixes.length} and ${fixes.length}. If fixes_applied is lower, some
 -- fields had been edited by hand since and were left as they are.
-select (select count(*) from entries where ${inBatch}) as phrases_in_this_batch,
+select (select count(*) from entries where ${first ? inBatch : "false"}) as phrases_in_this_batch,
   (select count(*) from hieuy_fix f join entries e on e.id = f.id where ${now} = f.new) as fixes_applied,
   (select count(*) from hieuy_fix) as fixes_total;
-` : `-- Check: should say ${fresh.length}.
-select count(*) as phrases_in_this_batch from entries where ${inBatch};
+` : `-- Check: should say ${n}.
+select count(*) as phrases_in_this_batch from entries where ${first ? inBatch : "false"};
 `}`;
-const stray = sql.split("\n").filter((l) => !l.startsWith("--") && /;./.test(l));
-if (stray.length) { console.error(`Semicolon inside a statement:\n${stray[0].slice(0, 120)}`); process.exit(1); }
-await writeFile(path.resolve(outArg), sql);
+};
+// Share the corrections out so each part stays under PART_MAX (part 1 also carries the entries).
+let chunks = [fixRows];
+if (Buffer.byteLength(build(fixRows, 1, 1)) > PART_MAX) {
+  chunks = [[]];
+  for (const r of fixRows) {
+    const cur = chunks[chunks.length - 1];
+    if (cur.length && Buffer.byteLength(build([...cur, r], chunks.length, 2)) > PART_MAX) chunks.push([r]);
+    else cur.push(r);
+  }
+}
+const outBase = path.resolve(outArg).replace(/\.sql$/, "");
+const outFiles = chunks.length === 1 ? [path.resolve(outArg)] : chunks.map((_, i) => `${outBase}-${i + 1}.sql`);
+const sqls = chunks.map((c, i) => build(c, i + 1, chunks.length));
+for (const sql of sqls) {
+  const stray = sql.split("\n").filter((l) => !l.startsWith("--") && /;./.test(l));
+  if (stray.length) { console.error(`Semicolon inside a statement:\n${stray[0].slice(0, 120)}`); process.exit(1); }
+}
+// Remove what an earlier run wrote that this one doesn't (the single file, or extra parts).
+for (const f of prevFiles) if (!outFiles.includes(f)) await unlink(f);
+for (let i = 0; i < sqls.length; i++) await writeFile(outFiles[i], sqls[i]);
 await writeFile(FIXTURE, JSON.stringify(after, null, 1) + "\n");
-console.log(`OK: ${after.categories.length} topics, ${after.entries.length} entries (${fresh.length} in this batch${fresh.length ? `: ${counts}` : ""}; ${fixRows.length} corrected fields in ${fixIds.length} entries). Wrote ${outArg} and the test fixture.`);
+console.log(`OK: ${after.categories.length} topics, ${after.entries.length} entries (${fresh.length} in this batch${fresh.length ? `: ${counts}` : ""}; ${fixRows.length} corrected fields in ${fixIds.length} entries). Wrote ${outFiles.map((f) => path.relative(process.cwd(), f)).join(", ")} and the test fixture.`);

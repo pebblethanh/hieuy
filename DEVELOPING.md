@@ -145,6 +145,11 @@ each of their words has its own example, which is plenty. Batch 8 added the miss
 
     node scripts/content-add.mjs supabase/content/batch-8.mjs supabase/migrations/20261222_more_examples.sql
 
+That batch is too large for the Supabase SQL Editor in one file (it refuses a query of about
+1 MB), so the generator wrote it as `20261222_more_examples-1.sql` … `-4.sql`. Any batch whose
+SQL comes out over 400 KB is split like that: run the parts in order, each once. Each part is a
+transaction with its own check row, and only the last fires the site rebuild.
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 
