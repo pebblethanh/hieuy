@@ -37,9 +37,11 @@ jobs:
       - name: System tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
 
+      # torch is pinned: 2.16 dropped torch.jit.script, which a spaCy add-on that Kokoro
+      # loads still uses, and the run fails before recording anything. Raise it once that's fixed.
       - name: Kokoro
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r scripts/tts/requirements.txt
 
       - name: Cache the voice model
