@@ -23,9 +23,10 @@ async function run() {
   const res = await sb.from("learning_stats").select("days,goal,best,sound,set_at").eq("user_id", u.id).maybeSingle();
   if (res.error) { if (MISSING_TABLE.has(res.error.code)) missing = true; return null; }
   const remote = res.data ? clean({ ...res.data, setAt: Number(res.data.set_at) || 0 }) : null;
-  const local = load();
+  const local = load(u.id);
   const merged = merge(local, remote);
-  if (!sameStats(merged, local)) save({ ...load(), ...pick(merged) });
+  if (currentUser()?.id !== u.id) return null; // signed out meanwhile: keep nothing
+  if (!sameStats(merged, local)) save({ ...load(u.id), ...pick(merged) }, u.id);
   if (!sameStats(merged, remote)) {
     const up = await sb.from("learning_stats").upsert({
       user_id: u.id, days: merged.days, goal: merged.goal, best: merged.best, sound: merged.sound,
@@ -33,7 +34,7 @@ async function run() {
     });
     if (up.error && MISSING_TABLE.has(up.error.code)) missing = true;
   }
-  return load();
+  return currentUser() && currentUser().id === u.id ? load(u.id) : null;
 }
 // only what the account holds; `speak` stays as this device has it
 const pick = ({ days, goal, best, sound, setAt }) => ({ days, goal, best, sound, setAt });

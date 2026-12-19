@@ -1,7 +1,7 @@
 /* Câu hôm nay (welcome page) and Gợi ý hôm nay (welcome page), in the browser.
    The build drew both for the day it ran; here they follow the visitor's own date and state.
    Which phrase and which picks: src/lib/daily.js. Their HTML: src/lib/daily-views.js. */
-import { loadPhrases, renderInto, toast, store, onState } from "./core.js";
+import { loadPhrases, renderInto, toast, store, onState, currentUser, needLogin } from "./core.js";
 import { phraseOn, picksFor, isTopic } from "../lib/daily.js";
 import { todayCard, picksHtml, dayLabel, PAST_DAYS } from "../lib/daily-views.js";
 import { stats, dayStr } from "../lib/srs.js";
@@ -31,7 +31,7 @@ export function initDaily() {
   function paintCardState() {
     const id = current();
     if (!id) return;
-    const s = store.state, fav = s.fav.includes(id), rev = !!s.review[id];
+    const s = store.state, fav = s.fav.includes(id), rev = !!currentUser() && !!s.review[id];
     const f = card.querySelector("[data-today-fav]"), r = card.querySelector("[data-today-rev]");
     f.setAttribute("aria-pressed", String(fav)); f.querySelector("span").textContent = fav ? "Đã lưu" : "Lưu";
     r.setAttribute("aria-pressed", String(rev)); r.querySelector("span").textContent = rev ? "Đang ôn" : "Ôn tập";
@@ -43,7 +43,7 @@ export function initDaily() {
     if (!picks) {
       const s = store.state;
       // The welcome page shows reviews due in its own "Ôn tập hôm nay" card.
-      const due = document.getElementById("me") ? 0 : stats(Object.keys(s.review), s.review).due;
+      const due = document.getElementById("me") || !currentUser() ? 0 : stats(Object.keys(s.review), s.review).due;
       picks = picksHtml(picksFor(data.entries, phraseOn(data.entries), { names, saved: savedAtLoad, round }), due);
     }
     renderInto(box, picks);
@@ -74,6 +74,7 @@ export function initDaily() {
     } else if (d.todayFav != null) {
       toggleFav(id);
     } else if (d.todayRev != null) {
+      if (!currentUser()) return needLogin("Ôn tập gắn với tài khoản, để tiến độ là của riêng bạn và theo bạn sang máy khác. Đăng nhập rồi bấm lại nút này nhé.");
       if (store.state.review[id]) return toast("Câu này đã có trong Ôn tập");
       // Box 0, due today: it joins today's review session.
       store.apply({ t: "rev", e: id, b: 0, d: dayStr() });

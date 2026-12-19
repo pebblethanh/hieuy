@@ -16,7 +16,7 @@ export function init() {
       card.innerHTML = `${hoiHtml("wave")}
         <p class="eyebrow">Chỉ một bước</p>
         <button type="button" class="btn pri" data-google>Tiếp tục với Google</button>
-        <p class="hint">Những gì bạn đã lưu trên máy này sẽ được gộp vào tài khoản.</p>
+        <p class="hint">Cần tài khoản để ôn tập. Nếu máy này có câu đã lưu khi chưa đăng nhập, HieuRoi sẽ hỏi bạn có muốn thêm vào tài khoản không.</p>
         <div class="or"><span>hoặc</span></div>
         <a class="btn" href="${esc(next || "/tu-dien")}">Dùng tiếp, không cần đăng nhập</a>`;
       return;

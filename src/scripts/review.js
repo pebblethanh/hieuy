@@ -2,27 +2,30 @@
    favourites, a list, a topic, a collection) and shows the next lesson; a lesson runs its
    exercises (src/lib/lesson.js) one at a time with an answer bar, brings missed ones back at the
    end, and feeds each phrase's result into spaced repetition (src/lib/srs.js), which is what
-   syncs to the account. XP, the daily goal and the streak (src/lib/progress.js) stay on this
-   device. Keys: 1–4 answer, Enter checks or continues, Space replays the sound,
+   syncs to the account. XP, the daily goal and the streak (src/lib/progress.js) belong to the
+   account too. Ôn tập needs sign-in: signed out, the page offers Google sign-in and one trial
+   lesson that saves nothing. Keys: 1–4 answer, Enter checks or continues, Space replays the sound,
    Backspace takes back the last tile, Esc leaves. */
-import { store, onState, onAuth, loadPhrases, renderInto, speak, ask, toast } from "./core.js";
+import { store, onState, onAuth, currentUser, signIn, loadPhrases, renderInto, speak, ask, toast } from "./core.js";
 import { grade, stats, dayStr, NEW_PER_DAY } from "../lib/srs.js";
 import { empty } from "../lib/views.js";
 import { colById, COLLECTIONS } from "../lib/collections.js";
 import { PV_CAT } from "../lib/phrasal.js";
 import { nextPhrases, practicePhrases, buildLesson, lessonContext, isRight, typedMatch, deckIds, shuffle, rng, LESSON_SIZE } from "../lib/lesson.js";
-import { deckHtml, hubHtml, todayHtml, pathHtml, lessonFrame, exerciseHtml, footHtml, endHtml } from "../lib/lesson-views.js";
+import { deckHtml, hubHtml, todayHtml, pathHtml, lessonFrame, exerciseHtml, footHtml, endHtml, gateHtml } from "../lib/lesson-views.js";
 import { load as loadProgress, save as saveProgress, addXp, lessonXp, streak, atRisk, week, setting, GOALS } from "../lib/progress.js";
 import { sfx, setSound } from "./sfx.js";
 import { canSpeak, hear } from "./mic.js";
 import { syncProgress } from "./progress-sync.js";
 
-const NEW_KEY = "hieuy:new-today";
+// new phrases started today, per account (removed on sign-out with the rest)
+const uidNow = () => currentUser()?.id || null;
+const newKey = () => `hieuy:new-today:${uidNow()}`;
 function newToday() {
-  try { const v = JSON.parse(localStorage.getItem(NEW_KEY) || "null"); return v && v.d === dayStr() ? v.n : 0; } catch { return 0; }
+  try { const v = JSON.parse(localStorage.getItem(newKey()) || "null"); return v && v.d === dayStr() ? v.n : 0; } catch { return 0; }
 }
 function countNew() {
-  try { localStorage.setItem(NEW_KEY, JSON.stringify({ d: dayStr(), n: newToday() + 1 })); } catch { /* ignore */ }
+  try { localStorage.setItem(newKey(), JSON.stringify({ d: dayStr(), n: newToday() + 1 })); } catch { /* ignore */ }
 }
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -39,8 +42,9 @@ export async function init() {
     { key: "pv", name: "Cụm động từ", group: "pv" },
     ...COLLECTIONS.map((c) => ({ key: `c:${c.id}`, name: c.name, group: "col" })),
   ].map((u) => ({ ...u, ids: deckIds(u.key, store.state, entries, byId) || [] })).filter((u) => u.ids.length);
-  let prog = loadProgress();
+  let prog = loadProgress(uidNow());
   setSound(prog.sound);
+  let who; // the signed-in user, null when signed out, undefined until known
   let menuOpen = false, pathAll = false, setOpen = false;
 
   let src = "all";
@@ -75,6 +79,8 @@ export async function init() {
   function hub() {
     view = "hub";
     document.body.classList.remove("in-lesson");
+    if (who === undefined) return; // the loading placeholder stays until sign-in is known
+    if (!who) { menuOpen = false; return renderInto(root, gateHtml()); }
     const s = store.state, ids = sourceIds(), today = dayStr();
     const st = stats(ids, s.review, today);
     const next = nextPhrases(ids, s.review, today, Math.max(0, NEW_PER_DAY - newToday()));
@@ -89,6 +95,8 @@ export async function init() {
   /* ---------- a lesson ---------- */
   let L = null; // { items, pos, total, st, right, answered, missed, left, phrases, started, praise }
   function start(mode) {
+    if (mode === "trial") return startTrial();
+    if (!who) return hub();
     const s = store.state, ids = sourceIds(), today = dayStr();
     let pick;
     if (mode === "practice") pick = practicePhrases(shuffle(ids, rng()), s.review);
@@ -98,13 +106,21 @@ export async function init() {
     else pick = nextPhrases(ids, s.review, today, Math.max(0, NEW_PER_DAY - newToday()));
     if (!pick.length) pick = practicePhrases(ids, s.review);
     if (!pick.length) return hub();
+    run(pick, { fresh: (id) => !s.review[id], box: (id) => (s.review[id] ? s.review[id].b : -1), speak: prog.speak && canSpeak() });
+  }
+  /** Signed out: one lesson of everyday phrases, all of them new, saving nothing. */
+  function startTrial() {
+    const first = units[0] ? units[0].ids : entries.map((p) => p.id);
+    run(shuffle(first, rng()).slice(0, LESSON_SIZE), { fresh: () => true }, true);
+  }
+  function run(pick, opts, trial = false) {
     const phrases = pick.map((id) => byId.get(id)).filter(Boolean);
-    const items = buildLesson(phrases, ctx, { fresh: (id) => !s.review[id], box: (id) => (s.review[id] ? s.review[id].b : -1), speak: prog.speak && canSpeak() });
+    const items = buildLesson(phrases, ctx, opts);
     // how many graded exercises each phrase still has in the main run; at 0 its result is saved
     const left = new Map(phrases.map((p) => [p.id, 0]));
     // the "Câu mới" card and Nói thử are not graded
     items.forEach((x) => (x.es || (x.kind === "learn" || x.extra ? [] : [x.e])).forEach((id) => left.set(id, left.get(id) + 1)));
-    L = { items, main: items.length, pos: 0, st: fresh(), right: 0, answered: 0, missed: new Set(), left, phrases, started: Date.now(), praise: Math.floor(Math.random() * 5), combo: 0, cleanMatch: 0 };
+    L = { trial, items, main: items.length, pos: 0, st: fresh(), right: 0, answered: 0, missed: new Set(), left, phrases, started: Date.now(), praise: Math.floor(Math.random() * 5), combo: 0, cleanMatch: 0 };
     view = "lesson";
     document.body.classList.add("in-lesson");
     scrollTo({ top: 0 });
@@ -160,6 +176,7 @@ export async function init() {
   }
   /** A phrase's lesson result goes into spaced repetition once its last main exercise is done. */
   function save(id) {
+    if (L.trial) return; // a trial lesson keeps nothing
     const r = store.state.review[id];
     if (!r) countNew();
     const next = grade(r, !L.missed.has(id));
@@ -177,11 +194,17 @@ export async function init() {
     view = "end";
     document.body.classList.remove("in-lesson");
     const secs = Math.round((Date.now() - L.started) / 1000);
+    if (L.trial) {
+      sfx("done");
+      renderInto(root, endHtml({ right: L.right, total: L.answered, secs, phrases: L.phrases, missed: L.missed, trial: true }));
+      root.querySelector(".ls-end [data-login]")?.focus({ preventScroll: true });
+      return scrollTo({ top: 0 });
+    }
     const got = lessonXp({ right: L.right, cleanMatch: L.cleanMatch, perfect: L.missed.size === 0 });
-    prog = loadProgress(); // another tab may have added XP meanwhile
+    prog = loadProgress(uidNow()); // another tab may have added XP meanwhile
     const r = addXp(prog, got);
     prog = r.p;
-    saveProgress(prog);
+    saveProgress(prog, uidNow());
     sfx(r.goalHit ? "goal" : "done");
     const xp = { got, today: r.today, goal: prog.goal, streak: r.streak, streakUp: r.streakUp, goalHit: r.goalHit };
     renderInto(root, endHtml({ right: L.right, total: L.answered, secs, phrases: L.phrases, missed: L.missed, xp }));
@@ -258,8 +281,8 @@ export async function init() {
       body: "Cuối mỗi bài sẽ có một câu để bạn nói thử. Để chuyển giọng nói thành chữ, trình duyệt gửi đoạn ghi âm tới dịch vụ nhận dạng của nó (với Chrome là Google). HieuRoi không ghi lại hay lưu giọng nói của bạn. Bạn tắt lúc nào cũng được.",
       ok: "Bật luyện nói", cancel: "Để sau", mood: "happy",
     }))) return;
-    prog = { ...loadProgress(), speak: !prog.speak };
-    saveProgress(prog);
+    prog = { ...loadProgress(uidNow()), speak: !prog.speak };
+    saveProgress(prog, uidNow());
     hub();
     root.querySelector("[data-speak-set]")?.focus();
   }
@@ -302,9 +325,10 @@ export async function init() {
     if (d.menu != null) { menuOpen = !menuOpen; hub(); return root.querySelector(menuOpen ? '#rv-menu [aria-pressed="true"], #rv-menu .bk-chip' : "[data-menu]")?.focus(); }
     if (d.unit) { setDeck(d.unit); return start("lesson"); }
     if (d.pathAll != null) { const n = root.querySelectorAll(".units .unit").length; pathAll = true; hub(); return root.querySelectorAll(".units .unit")[n]?.querySelector("button")?.focus(); }
-    if (d.goal) { prog = setting(loadProgress(), { goal: Number(d.goal) }); saveProgress(prog); synced(); return hub(); }
-    if (d.sound != null) { prog = setting(loadProgress(), { sound: !prog.sound }); saveProgress(prog); setSound(prog.sound); synced(); hub(); if (prog.sound) sfx("right"); return root.querySelector("[data-sound]")?.focus(); }
+    if (d.goal) { prog = setting(loadProgress(uidNow()), { goal: Number(d.goal) }); saveProgress(prog, uidNow()); synced(); return hub(); }
+    if (d.sound != null) { prog = setting(loadProgress(uidNow()), { sound: !prog.sound }); saveProgress(prog, uidNow()); setSound(prog.sound); synced(); hub(); if (prog.sound) sfx("right"); return root.querySelector("[data-sound]")?.focus(); }
     if (d.speakSet != null) return toggleSpeak();
+    if (d.login != null) return signIn();
     if (d.start) return start(d.start);
     if (d.home != null) { L = null; hub(); return scrollTo({ top: 0 }); }
     if (!L || view !== "lesson") return;
@@ -354,6 +378,17 @@ export async function init() {
   function synced() {
     syncProgress().then((p) => { if (p) { prog = p; setSound(prog.sound); if (view === "hub") hub(); } });
   }
-  onAuth((u) => { if (u) synced(); });
+  onAuth((u) => {
+    const was = who;
+    who = u;
+    prog = loadProgress(u ? u.id : null);
+    setSound(prog.sound);
+    // signed out in another tab, or a different account: a running lesson (not a trial) ends
+    if (L && !L.trial && (!u || (was && was.id !== u.id))) L = null;
+    if (view !== "lesson" || !L) hub();
+    if (u) synced();
+  });
+  // this device's old progress was just added to the account
+  addEventListener("hieuy-progress", () => { prog = loadProgress(uidNow()); if (view === "hub") hub(); synced(); });
   hub();
 }

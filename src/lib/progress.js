@@ -1,11 +1,14 @@
-/* Ôn tập progress kept on this device: XP per day, the daily goal, the streak, the sound switch.
-   Stored as one JSON value (`hieuy:progress`): { days: { "YYYY-MM-DD": xp }, goal, best, sound,
-   speak, setAt }. Pure functions; the page reads and writes it with load()/save(). Signed in, it
-   is also kept in the account (src/scripts/progress-sync.js, table learning_stats), merged with
-   merge(). `speak` (Nói thử, which sends the voice to the browser's recogniser) stays on the device. */
+/* Ôn tập progress: XP per day, the daily goal, the streak, the sound switch. Ôn tập needs an
+   account, so progress belongs to one: stored per account on the device (`hieuy:progress:u:<id>`,
+   removed on sign-out) as { days: { "YYYY-MM-DD": xp }, goal, best, sound, speak, setAt }, and
+   kept in the account too (src/scripts/progress-sync.js, table learning_stats), merged with
+   merge(). `speak` (Nói thử, which sends the voice to the browser's recogniser) stays on the
+   device. Before accounts were required it was one value per device (`hieuy:progress`); that is
+   offered to the next account that signs in there (see core.js), never added silently. */
 import { dayStr, addDays } from "./srs.js";
 
-export const KEY = "hieuy:progress";
+export const LEGACY_KEY = "hieuy:progress";
+export const keyOf = (uid) => `hieuy:progress:u:${uid}`;
 export const GOALS = [
   { xp: 20, name: "Thong thả", note: "khoảng 1 bài một ngày" },
   { xp: 50, name: "Đều đặn", note: "khoảng 3 bài" },
@@ -76,12 +79,23 @@ export function week(p, today = dayStr()) {
   });
 }
 
-export function load(storage = globalThis.localStorage) {
-  try { return clean(JSON.parse(storage.getItem(KEY) || "null")); } catch { return blank(); }
+/** The account's progress on this device (blank when not signed in). */
+export function load(uid, storage = globalThis.localStorage) {
+  if (!uid) return blank();
+  try { return clean(JSON.parse(storage.getItem(keyOf(uid)) || "null")); } catch { return blank(); }
 }
-export function save(p, storage = globalThis.localStorage) {
-  try { storage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode: progress lives for this page only */ }
+export function save(p, uid, storage = globalThis.localStorage) {
+  if (!uid) return; // no account, nothing kept
+  try { storage.setItem(keyOf(uid), JSON.stringify(p)); } catch { /* private mode: progress lives for this page only */ }
 }
+/** Progress saved before accounts were required, or null when there is none worth offering. */
+export function loadLegacy(storage = globalThis.localStorage) {
+  let p;
+  try { p = clean(JSON.parse(storage.getItem(LEGACY_KEY) || "null")); } catch { return null; }
+  return Object.keys(p.days).length || p.best ? p : null;
+}
+/** XP on all kept days. */
+export const totalXp = (p) => Object.values(p.days).reduce((a, n) => a + n, 0);
 
 /** Change a setting (goal, sound), noting when, so the newest choice wins across devices. */
 export const setting = (p, change, now = Date.now()) => ({ ...p, ...change, setAt: now });

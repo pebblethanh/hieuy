@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import data from "./fixtures/phrases.json";
 import { rng, shuffle, nextPhrases, practicePhrases, sameWords, exercisesFor, lessonContext, buildLesson, isRight, typedMatch, speakEx, deckIds, LESSON_SIZE } from "../src/lib/lesson.js";
-import { exerciseHtml, footHtml, endHtml, hubHtml } from "../src/lib/lesson-views.js";
+import { exerciseHtml, footHtml, endHtml, hubHtml, gateHtml } from "../src/lib/lesson-views.js";
 import { PV_CAT } from "../src/lib/phrasal.js";
 
 const PH = data.entries;
@@ -214,6 +214,19 @@ describe("lesson screens", () => {
     expect(html).toContain("80%");
     expect(html).toContain("2:05");
     expect(html).toContain("Ôn lại sớm");
+  });
+  it("ends a trial lesson without XP, offering sign-in", () => {
+    const html = endHtml({ right: 9, total: 10, secs: 60, phrases: PH.slice(0, 2), missed: new Set(), trial: true });
+    expect(html).toContain("data-login");
+    expect(html).toContain('data-start="trial"');
+    expect(html).toContain("không được lưu");
+    expect(html).not.toContain('class="xp"');
+  });
+  it("asks guests to sign in before Ôn tập, with a trial lesson", () => {
+    const html = gateHtml();
+    expect(html).toContain("rv-gate");
+    expect(html).toContain("data-login");
+    expect(html).toContain('data-start="trial"');
   });
   it("offers a lesson on the hub", () => {
     const html = hubHtml({ st: { total: 10, seen: 0, learned: 0, due: 0, unseen: 10 }, next: 5, dueN: 0, newN: 5, practice: [] });

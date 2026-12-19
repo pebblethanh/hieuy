@@ -1,7 +1,7 @@
 /* Sổ tay: what you saved (favourites, your lists) and "Câu của tôi" (sentences you want to learn to
    say). A summary strip on top; chips pick the part; each saved phrase can be heard, added to a
    list or removed (with undo) right in its row. The HTML and the rules live in lib/book-views.js. */
-import { store, onState, onAuth, currentUser, loadPhrases, renderInto, toast, ask } from "./core.js";
+import { store, onState, onAuth, currentUser, loadPhrases, renderInto, toast, ask, skippedDevice, adoptDevice } from "./core.js";
 import { uuid, isEmpty } from "../lib/store.js";
 import { dayStr } from "../lib/srs.js";
 import { esc } from "../lib/text.js";
@@ -61,8 +61,11 @@ export async function init() {
     if (tab !== "fav" && tab !== "mine" && !curList()) tab = "fav";
     if (lform && lform !== "new" && !s.lists.some((l) => l.id === lform)) lform = null;
     let h = "";
-    if (!currentUser() && !isEmpty(s)) h += '<p class="notice">Sổ tay này đang lưu trên máy này. <a href="/dang-nhap?next=%2Fso-tay">Đăng nhập</a> để giữ nó trên mọi máy.</p>';
-    if (!isEmpty(s)) h += summaryHtml(overview(s, today, (id) => byId.has(id)));
+    const guest = !currentUser();
+    if (guest && !isEmpty(s)) h += '<p class="notice">Sổ tay này đang lưu trên máy này. <a href="/dang-nhap?next=%2Fso-tay">Đăng nhập</a> để giữ nó trên mọi máy và để ôn tập.</p>';
+    const left = guest ? null : skippedDevice();
+    if (left) h += `<p class="notice">Máy này còn ${left.fav + left.lists + left.mine + left.review} mục lưu khi chưa đăng nhập, chưa thuộc tài khoản này. <button type="button" class="linkish" data-adopt>Thêm vào tài khoản</button></p>`;
+    if (!isEmpty(s)) h += summaryHtml({ ...overview(s, today, (id) => byId.has(id)), guest });
     const count = (ids) => ids.filter((id) => byId.has(id)).length;
     const tabs = [["fav", "Yêu thích", count(s.fav)]]
       .concat(s.lists.map((l) => [l.id, l.name, count(l.items)]))
@@ -89,7 +92,7 @@ export async function init() {
     page = pg.cur;
     const lists = s.lists;
     h += `<ul class="bk-rows">${items.slice(pg.start, pg.end).map((p) =>
-      rowHtml(p, stateOf(s.review[p.id], today), { where: title, pop: pop === p.id ? popHtml(p, lists) : null })).join("")}</ul>`;
+      rowHtml(p, currentUser() ? stateOf(s.review[p.id], today) : null, { where: title, pop: pop === p.id ? popHtml(p, lists) : null })).join("")}</ul>`;
     return h + pager(pg.cur, pg.pages);
   }
 
@@ -188,6 +191,7 @@ export async function init() {
     const b = e.target.closest("button");
     if (!b || !root.contains(b)) return;
     const d = b.dataset;
+    if (d.adopt != null) { adoptDevice(); return toast("Đã thêm vào tài khoản"); }
     if (d.bt) return setTab(d.bt);
     if (d.newlist != null) { lform = lform === "new" ? null : "new"; paint(); root.querySelector("#bk-lname")?.focus(); return; }
     if (d.rename != null) { const l = curList(); lform = lform === l?.id ? null : l?.id || null; paint(); root.querySelector("#bk-lname")?.select(); return; }

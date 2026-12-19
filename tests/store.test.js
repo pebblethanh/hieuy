@@ -126,6 +126,40 @@ describe("sign-in", () => {
   });
 });
 
+describe("sign-in on a shared device", () => {
+  it("keeps the guest record apart when the person says it is not theirs", async () => {
+    store.apply({ t: "fav+", e: "chao-01" });
+    store.apply({ t: "rev", e: "chao-01", b: 2, d: "2026-12-20" });
+    await store.setUser(A, { merge: false });
+    expect(store.state.fav).toEqual([]);
+    expect(store.state.review).toEqual({});
+    expect(server.db.favorites.size).toBe(0);
+    expect(store.guestData().fav).toEqual(["chao-01"]); // still on the device
+    store.forget("user-a");
+    expect(store.state.fav).toEqual(["chao-01"]); // signed out: the guest notebook again
+  });
+  it("adds the guest record later when asked, once", async () => {
+    store.apply({ t: "fav+", e: "chao-01" });
+    store.apply({ t: "list+", id: "L1", name: "Đi làm" });
+    await store.setUser(A, { merge: false });
+    store.adopt();
+    store.adopt();
+    await store.flush();
+    expect([...server.db.favorites]).toEqual(["user-a|chao-01"]);
+    expect(server.db.lists.size).toBe(1);
+    expect(store.guestData().fav).toEqual([]);
+  });
+  it("never puts one account's data into another's", async () => {
+    await store.setUser(A);
+    store.apply({ t: "fav+", e: "chao-01" });
+    await store.flush();
+    store.forget("user-a");
+    await store.setUser(B);
+    expect(store.state.fav).toEqual([]);
+    expect(server.db.favorites.has("user-b|chao-01")).toBe(false);
+  });
+});
+
 describe("offline and failures", () => {
   it("keeps failed changes and sends them when the connection returns", async () => {
     await store.setUser(A);

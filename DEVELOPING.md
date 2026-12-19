@@ -4,7 +4,7 @@ Static site built with [Astro](https://astro.build), deployed on Vercel, with Su
 Google sign-in and notebook sync.
 
 The site was called HieuY before. Internal names keep that spelling on purpose: browser storage
-keys (`hieuy:guest`, `hieuy:progress`, `hieuy-theme`…, renaming them would lose what people
+keys (`hieuy:guest`, `hieuy:progress:u:<id>`, `hieuy-theme`…, renaming them would lose what people
 saved), `HIEUY_CONTENT_FILE`, the npm package and the repository.
 
 ```bash
@@ -27,7 +27,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/daily.js`, `daily-views.js`, `src/scripts/daily.js` | Câu hôm nay and Gợi ý hôm nay (welcome page): which phrase and picks for a date, their HTML, and the browser side. See "Câu hôm nay" below. |
 | `src/lib/book-views.js`, `src/scripts/book.js` | Sổ tay: the rules (saved count, learning state, sort orders, dictionary matches for "Câu của tôi") and their HTML, and the browser side. See "Sổ tay" below. |
 | `src/lib/lesson.js`, `lesson-views.js`, `src/scripts/review.js` | Ôn tập lessons: which phrases a lesson covers, the exercises for each (no DOM, tested), their HTML, and the lesson runner. See "Ôn tập" below. |
-| `src/lib/progress.js`, `src/scripts/sfx.js` | Ôn tập XP, daily goal and streak (kept on the device, tested), and the small sounds made in the browser. |
+| `src/lib/progress.js`, `src/scripts/sfx.js` | Ôn tập XP, daily goal and streak (kept per account on the device, tested), and the small sounds made in the browser. |
 | `src/scripts/progress-sync.js`, `src/scripts/mic.js` | Keeping XP and streak in the account (`learning_stats`), and the browser's speech recognition for Nói thử. |
 | `src/lib/col-views.js`, `src/scripts/colpage.js` | Collection pages (`bo-suu-tap/[slug].astro`): the HTML for each layout, and the group chips. See "How a collection page looks" below. |
 | `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
@@ -94,6 +94,10 @@ on Từ điển and the welcome page they jump to that page's own box.
   shows the entry with its IPA and sound. Untied sentences without English show suggestions
   with "Dùng câu này". A filter shows those still without English.
 - **Sao chép** copies the part on screen as text, one `English — Vietnamese` line a phrase.
+- **Signed out**, Sổ tay works on the device (`hieuy:guest`) and shows no Ôn tập states, only
+  the saved and "Câu của tôi" counts, with a note that an account keeps them and is needed for
+  Ôn tập. Signed in with guest data the person chose to keep on the device (see "Accounts on a
+  shared device"), a note offers "Thêm vào tài khoản".
 
 ## Adding or editing entries
 
@@ -258,6 +262,13 @@ They are safe to run twice.
 Short lessons instead of flashcards. Scheduling is still `srs.js` (boxes and due dates); a lesson
 is how a phrase gets asked.
 
+- **Needs an account.** Several people may share one phone, and progress kept only on the
+  device can't say whose it is, so Ôn tập is for signed-in people. Signed out, `/on-tap` shows
+  a gate (`gateHtml()` in `lesson-views.js`): sign in with Google, or "Thử một bài" — a trial
+  lesson of the first unit that grades nothing and saves nothing (no XP, no boxes, no streak);
+  its end screen offers sign-in or another trial. The Câu hôm nay "Ôn tập" button and the
+  home page review card ask guests to sign in first (`needLogin()` in `core.js`).
+
 - **Deck** (`?bo=`, kept for the tab in `sessionStorage`): `all`, `fav`, a list id, `t:<topic>`,
   `pv` (phrasal verbs), `c:<collection>`. An unknown key falls back to everything.
 - **A lesson** takes up to 5 phrases (due first, then new, at most 10 new a day). For each:
@@ -294,7 +305,8 @@ is how a phrase gets asked.
   from the recogniser are compared with `typedMatch`, and either way the sentence is shown and
   read out. "Không nói được lúc này" skips it; a blocked microphone skips it with a note. The
   switch is kept per device. The site's `Permissions-Policy` allows the microphone for itself.
-- **XP, goal, streak** (`progress.js`, `localStorage` key `hieuy:progress`):
+- **XP, goal, streak** (`progress.js`, `localStorage` key `hieuy:progress:u:<user id>`, removed
+  on sign-out):
   1 XP a right answer, 2 for a match round with no slip, 5 for finishing, 3 more with nothing
   missed. Goals 20 / 50 / 100 XP a day. The streak counts days in a row with any XP, ending
   today or yesterday (then the start screen and the welcome page ask to keep it). The end
@@ -306,6 +318,13 @@ is how a phrase gets asked.
   switch changed last (`setAt`). Created by `supabase/migrations/20261224_learning_stats.sql`,
   which has to be run once in the Supabase SQL Editor. Until then the site keeps progress on the
   device and stops asking after the first "table missing" answer.
+- **Accounts on a shared device** (`signedIn()` in `core.js`): on sign-in, if the device holds
+  guest notebook data or progress from before accounts were required (the old `hieuy:progress`
+  key), HieuRoi asks "Thêm dữ liệu trên máy này vào tài khoản?" and lists what it found.
+  "Thêm vào tài khoản" merges it (`adoptDevice()` → `store.adopt()`); "Không, để lại trên máy"
+  keeps it on the device and remembers the answer for that exact data (`hieuy:u:<id>:skip`), so
+  it is not asked again until the data changes; Sổ tay still offers to add it later. Nothing is
+  merged without asking, and the sign-in page itself never asks (the page it returns to does).
 - **Sounds and reactions**: `sfx.js` plays short tones made with Web Audio (right, wrong, end,
   goal) and a light buzz on phones for a wrong answer; all off with the sound switch. The spoken
   answer waits for the chime. Hỏi hops on a right answer, tilts on a wrong one, waves after 3
@@ -324,5 +343,7 @@ is how a phrase gets asked.
   behind Supabase's REST API). Skipped unless `SUPABASE_TEST_URL` is set; `tests/sql/it-db.sh`
   builds the database it needs.
 - `tests/e2e/smoke.mjs`: drives the built site in Chromium (search, quick search, Câu hôm nay, entry page, notebook,
-  a full Ôn tập lesson, old links, no-JavaScript, mobile). Run `npm run build && npm run preview`, then
+  the Ôn tập gate and trial, sign-in and the merge question, a full Ôn tập lesson, a shared device, old links,
+  no-JavaScript, mobile). Signed-in parts use `tests/e2e/fake-supabase.mjs`, an in-memory stand-in for
+  Supabase's REST and auth answers, so no real account or network is needed. Run `npm run build && npm run preview`, then
   `node tests/e2e/smoke.mjs`.

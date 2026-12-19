@@ -1199,6 +1199,13 @@ html[data-scene="none"] .scene-off{display:none}
 .rv-kinds{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0}
 .rv-kinds li{font-family:var(--mono);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .rv-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.linkish{font:inherit;font-weight:650;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* signed out: the sign-in invitation */
+.rv-gate .rv-gate-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.rv-gate .rv-gate-list li{position:relative;padding-left:26px;color:var(--ink)}
+.rv-gate .rv-gate-list li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+.rv-gate .hint{margin-top:14px;font-size:14px}
+.ls-news.trial{max-width:560px;margin:18px auto 0}
 .rv-acts .btn{width:auto;padding:13px 22px}
 .rv-go{font-size:16.5px;padding:15px 30px!important}
 

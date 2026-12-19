@@ -1,8 +1,10 @@
 // Browser smoke test against a built site: `npm run build && npx astro preview` then
 //   BASE=http://localhost:4321 node tests/e2e/smoke.mjs [screenshot-dir]
-// Exercises the guest flows end to end (sign-in needs a real Google account, so the sync
-// engine is covered by tests/store.test.js instead).
+// Exercises the guest flows end to end, then signs in against a stand-in Supabase
+// (tests/e2e/fake-supabase.mjs) for Ôn tập, which needs an account. The sync engine itself is
+// covered by tests/store.test.js.
 import { createRequire } from "node:module";
+import { fakeSupabase } from "./fake-supabase.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright"); // the globally installed copy
 
 const BASE = process.env.BASE || "http://localhost:4321";
@@ -131,8 +133,8 @@ await page.press("#bk-lname", "Enter");
 await page.waitForSelector("#book [data-bt]:has-text('Công việc')");
 ok("notebook: a list can be renamed", (await page.textContent("#book .bk-head h2")).startsWith("Công việc"));
 await page.click("#book .bk-tools a[href^='/on-tap?bo=']");
-await page.waitForSelector(".bk-chip[data-ds][aria-pressed=true]");
-ok("notebook: Ôn danh sách này opens Ôn tập on that list", (await page.textContent(".bk-chip[data-ds][aria-pressed=true]")) === "Công việc");
+await page.waitForSelector(".rv-gate");
+ok("notebook: Ôn danh sách này asks a guest to sign in first", await page.isVisible(".rv-gate [data-login]"));
 await page.goto(BASE + "/so-tay");
 await page.waitForSelector("#book .bk-row");
 // remove from the list, then undo
@@ -177,6 +179,42 @@ ok("notebook: a sentence tied to the dictionary links to the entry", await page.
 await page.click("#book [data-mf='todo']");
 ok("notebook: filter shows sentences still without English", (await page.locator("#book .mine").count()) === 0);
 
+// --- review signed out: an invitation to sign in, and a trial lesson that keeps nothing
+await page.goto(BASE + "/on-tap");
+await page.waitForSelector(".rv-gate");
+ok("review: signed out, Ôn tập asks to sign in", (await page.textContent(".rv-gate h2")).includes("Đăng nhập") && !(await page.$("[data-start='lesson']")));
+const guestRev0 = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("hieuy:guest") || "{}").review || {}));
+await page.click(".rv-gate [data-start='trial']");
+await page.waitForSelector(".ls-body");
+ok("review: the trial lesson starts with new phrases", (await page.textContent(".ls-k")).trim() === "Câu mới");
+for (let n = 0; n < 80 && !(await page.$(".ls-end")); n++) {
+  if (await page.$(".mt")) {
+    for (const e of await page.$$eval(".mt[data-mt=l]", (xs) => xs.map((x) => x.dataset.e))) { await page.click(`.mt[data-mt=l][data-e="${e}"]`); await page.click(`.mt[data-mt=r][data-e="${e}"]`); }
+  } else if (await page.$(".ls-foot [data-skip]")) await page.click(".ls-foot [data-skip]");
+  else { await page.click("[data-next]"); continue; }
+  await page.waitForSelector(".ls-fb.ok, .ls-fb.no");
+  await page.click("[data-next]");
+}
+await page.waitForSelector(".ls-end");
+ok("review: the trial's end says nothing was kept and offers sign-in", (await page.textContent(".ls-end")).includes("không được lưu") && await page.isVisible(".ls-end [data-login]") && !(await page.$(".ls-score .xp")));
+ok("review: the trial saved no progress", await page.evaluate((g0) => !Object.keys(localStorage).some((k) => k.startsWith("hieuy:progress")) &&
+  JSON.stringify(JSON.parse(localStorage.getItem("hieuy:guest") || "{}").review || {}) === g0, guestRev0));
+
+// --- signing in: what the guest saved is offered to the account, not added silently
+const sb = await fakeSupabase(ctx);
+const UID = "aaaaaaaa-0000-4000-8000-00000000000a";
+await sb.signIn(page, { id: UID });
+await page.goto(BASE + "/so-tay");
+await page.waitForSelector("dialog.ask");
+ok("sign-in: asks before adding this device's notebook to the account", (await page.textContent("dialog.ask")).includes("câu yêu thích") && sb.db.favorites.length === 0);
+await page.click("dialog.ask [value='yes']");
+const until = async (fn, ms = 4000) => { for (const t = Date.now(); Date.now() - t < ms; await page.waitForTimeout(100)) if (fn()) return true; return fn(); };
+ok("sign-in: said yes, the notebook goes to the account", await until(() => sb.db.favorites.some((r) => r.user_id === UID)));
+ok("sign-in: the guest copy is cleared", await page.evaluate(() => localStorage.getItem("hieuy:guest") === null));
+/** The account's review progress, as the server has it. */
+const accountReview = () => Object.fromEntries(sb.db.review_progress.filter((r) => r.user_id === UID).map((r) => [r.entry_id, { b: r.box, d: r.due }]));
+const PROG = `hieuy:progress:u:${UID}`;
+
 // --- review: a lesson from start to end
 await page.goto(BASE + "/on-tap?bo=all");
 await page.waitForSelector("[data-start='lesson']");
@@ -206,12 +244,13 @@ await page.waitForSelector(".ls-end");
 ok("review: a lesson reaches the end screen", steps < 80, `${steps} steps`);
 ok("review: a lesson mixes exercise kinds", kinds.size >= 3, [...kinds].join(", "));
 ok("review: a skipped answer shows the right one", wrongSeen);
-const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:guest")).review);
+await until(() => Object.keys(accountReview()).length === 5);
+const stored = accountReview();
 ok("review: missed phrases saved, due again today", Object.keys(stored).length === 5 && Object.values(stored).every((r) => r.b === 0 && /^\d{4}-\d\d-\d\d$/.test(r.d)), JSON.stringify(stored));
 ok("review: missed phrases marked to come back soon", (await page.locator(".ls-done li").count()) === 5);
 ok("review: the end screen shows XP earned", /^\+\d+$/.test((await page.textContent(".ls-score .xp b")).trim()));
 ok("review: the first lesson of the day starts a streak", (await page.textContent(".ls-news.streak")).includes("Chuỗi 1 ngày"));
-const prog = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:progress")));
+const prog = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), PROG);
 ok("review: XP kept on the device for today", Object.values(prog.days).length === 1 && Object.values(prog.days)[0] > 0, JSON.stringify(prog));
 await page.click(".ls-end [data-home]");
 await page.waitForSelector("[data-start]");
@@ -220,7 +259,8 @@ ok("review: streak shown on the start screen", (await page.textContent(".rv-stre
 // daily goal
 await page.click(".rv-set summary");
 await page.click("[data-goal='50']");
-ok("review: daily goal can be changed", (await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:progress")).goal)) === 50 && (await page.textContent(".rv-goal .ring-in small")).includes("/50"));
+ok("review: XP and streak kept in the account", await until(() => sb.db.learning_stats.some((r) => r.user_id === UID && Object.values(r.days)[0] === Object.values(prog.days)[0])));
+ok("review: daily goal can be changed", (await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).goal, PROG)) === 50 && (await page.textContent(".rv-goal .ring-in small")).includes("/50"));
 // topic and collection panel in the site's style (no native select)
 ok("review: no native select for decks", !(await page.$("#review select")));
 await page.click("[data-menu]");
@@ -257,11 +297,9 @@ async function seenDeck(bo) {
     const d = await (await fetch("/phrases.json")).json();
     return bo === "c:dongnghia" ? d.entries.filter((p) => p.items && p.items.some((x) => x.lvl)).map((p) => p.id) : d.entries.filter((p) => p.c === bo.slice(2)).map((p) => p.id);
   }, bo);
-  await page.evaluate((ids) => {
-    const g = JSON.parse(localStorage.getItem("hieuy:guest"));
-    for (const id of ids) g.review[id] = { b: 3, d: "2099-01-01" };
-    localStorage.setItem("hieuy:guest", JSON.stringify(g));
-  }, ids);
+  // on the server: the page picks it up when it reloads
+  sb.db.review_progress = sb.db.review_progress.filter((r) => !(r.user_id === UID && ids.includes(r.entry_id)))
+    .concat(ids.map((id) => ({ user_id: UID, entry_id: id, box: 3, due: "2099-01-01" })));
   await page.reload();
   await page.waitForSelector("[data-start='practice']");
 }
@@ -347,8 +385,8 @@ await page.waitForSelector("dialog.ask");
 ok("review: turning on speaking says where the voice goes", (await page.textContent("dialog.ask")).includes("Google"));
 await page.click("dialog.ask [value='yes']");
 await page.waitForSelector("[data-speak-set][aria-pressed='true']");
-ok("review: speaking practice kept on this device", (await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:progress")).speak)) === true);
-const before = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("hieuy:guest")).review));
+ok("review: speaking practice kept on this device", (await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).speak, PROG)) === true);
+const before = JSON.stringify(accountReview());
 let spoke = 0, speakNoPenalty = false;
 await page.evaluate(() => { window.__heard = "something else entirely"; });
 await play(async (k) => {
@@ -361,7 +399,7 @@ await play(async (k) => {
 }, "lesson");
 ok("review: Nói thử comes once at the end of a lesson", spoke === 1, `${spoke}`);
 ok("review: a missed Nói thử shows the sentence without a penalty", speakNoPenalty);
-const after = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:guest")).review);
+const after = accountReview();
 ok("review: Nói thử does not change what is due", Object.values(after).every((r) => r.b >= 0) && Object.keys(after).length >= Object.keys(JSON.parse(before)).length);
 await page.click(".ls-end [data-home]");
 await page.waitForSelector("[data-start]");
@@ -369,6 +407,37 @@ if (!(await page.isVisible("[data-speak-set]"))) await page.click(".rv-set summa
 await page.click("[data-speak-set]");
 await page.waitForSelector("[data-speak-set][aria-pressed='false']");
 ok("review: speaking practice turns off without asking", !(await page.$("dialog.ask")));
+
+// --- signing out leaves nothing of the account on the device
+await page.goto(BASE + "/so-tay");
+await page.waitForSelector("[data-accttoggle]");
+await page.click("[data-accttoggle]");
+await page.click("[data-signout]");
+await page.waitForSelector("#acct a[href^='/dang-nhap']");
+ok("sign-out: the account's notebook and progress leave the device", await page.evaluate((uid) =>
+  !Object.keys(localStorage).some((k) => k.includes(uid)), UID));
+
+// --- a shared device: someone else's notebook and XP stay out of this account
+const UID2 = "bbbbbbbb-0000-4000-8000-00000000000b";
+await page.evaluate(() => {
+  const d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  localStorage.setItem("hieuy:guest", JSON.stringify({ fav: ["chao-01"], lists: [], mine: [], review: {} }));
+  localStorage.setItem("hieuy:progress", JSON.stringify({ days: { [t]: 9 }, goal: 20, best: 1, sound: true })); // the old, per-device kind
+});
+await sb.signIn(page, { id: UID2, name: "Minh Test" });
+await page.goto(BASE + "/on-tap");
+await page.waitForSelector("dialog.ask");
+ok("shared device: the question lists what is on the device", /1 câu yêu thích.*9 XP/.test(await page.textContent("dialog.ask")));
+await page.click("dialog.ask [value='no']");
+await page.waitForSelector(".rv-today");
+await page.waitForFunction((k) => localStorage.getItem(k), `hieuy:u:${UID2}:skip`); // the answer is kept once the dialog has closed
+ok("shared device: said no, nothing goes to the account", !sb.db.favorites.some((r) => r.user_id === UID2) && (await page.textContent(".rv-goal .ring-in b")).trim() === "0");
+await page.goto(BASE + "/so-tay");
+await page.waitForSelector("#book [data-adopt]");
+ok("shared device: not asked again, Sổ tay offers to add it later", !(await page.$("dialog.ask")));
+await page.click("#book [data-adopt]");
+ok("shared device: added after all when asked", await until(() => sb.db.favorites.some((r) => r.user_id === UID2 && r.entry_id === "chao-01")) &&
+  (await page.evaluate((k) => Object.values(JSON.parse(localStorage.getItem(k)).days)[0], `hieuy:progress:u:${UID2}`)) === 9);
 
 // --- upgrade from the old storage format
 await page.evaluate(() => {

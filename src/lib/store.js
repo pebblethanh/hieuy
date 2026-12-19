@@ -10,7 +10,9 @@
    - Failed sends stay in the outbox and are retried with backoff and when the browser comes
      back online. Only errors the server will never accept (e.g. a deleted entry) are dropped.
    - On sign-in, guest data is merged into the account (union, lists matched by name), never
-     overwritten, and the guest record is cleared. Sign-out deletes the account's copy from
+     overwritten, and the guest record is cleared, but only when the person said yes
+     (setUser(user, { merge })): on a shared device it may be someone else's. Said no, the guest
+     record stays on the device, apart from the account. Sign-out deletes the account's copy from
      this device, so the next person on a shared computer starts empty.
 
    Nothing here touches the DOM or Supabase directly: storage and remote are passed in,
@@ -223,31 +225,45 @@ export function createStore({ storage, remote, onChange = () => {}, onNotice = (
     }
   }
 
-  async function start(user) {
+  /** What a guest saved on this device (with the old format folded in), for the sign-in question. */
+  function guestData() {
+    const guest = sane(read(GUEST, null));
+    const v1 = read(V1_KEY, null);
+    return v1 ? applyAll(guest, mergeOps(guest, fromV1(v1, { signedIn: true }))) : guest;
+  }
+
+  async function start(user, merge) {
     const forUid = user.id;
     uid = forUid;
     pulled = false;
     recompute();                          // cached copy first: instant, works offline
     const ok = await pull();
     if (uid !== forUid) return;
-    // Anything made while signed out joins the account.
-    const guest = sane(read(GUEST, null));
-    const v1 = read(V1_KEY, null);
-    const extra = v1 ? applyAll(guest, mergeOps(guest, fromV1(v1, { signedIn: true }))) : guest;
-    if (!isEmpty(extra)) {
-      const ops = mergeOps(state, extra).map((op) => ({ ...op, k: uuid() }));
-      if (ops.length) write(obKey(forUid), outbox().concat(ops));
-      if (ops.some((o) => o.t === "fav+" || o.t === "list+" || o.t === "mine+")) onNotice("merged", ops.length);
-    }
-    drop(GUEST);
-    if (v1) drop(V1_KEY);
+    if (merge) adopt(forUid);
     recompute();
     await flush();
     if (!ok && uid === forUid) onNotice("offline");
   }
 
-  /** Called with the signed-in user, or null. Safe to call repeatedly with the same user. */
-  function setUser(user) {
+  /** Add what was saved on this device while signed out to the account, and clear it here. */
+  function adopt(forUid = uid) {
+    if (!forUid || uid !== forUid) return;
+    const extra = guestData();
+    if (!isEmpty(extra)) {
+      // read again now: another tab may have added the same things meanwhile
+      const ops = mergeOps(applyAll(base(), outbox()), extra).map((op) => ({ ...op, k: uuid() }));
+      if (ops.length) write(obKey(forUid), outbox().concat(ops));
+      if (ops.some((o) => o.t === "fav+" || o.t === "list+" || o.t === "mine+")) onNotice("merged", ops.length);
+    }
+    drop(GUEST);
+    drop(V1_KEY);
+    recompute();
+    flush();
+  }
+
+  /** Called with the signed-in user, or null. Safe to call repeatedly with the same user.
+      `merge`: add this device's guest data to the account (asked first, see core.js). */
+  function setUser(user, { merge = true } = {}) {
     const next = user && user.id ? user.id : null;
     if (starting && starting.uid === next) return starting.promise;
     if (next === uid && (next === null || starting === null)) return Promise.resolve();
@@ -259,7 +275,7 @@ export function createStore({ storage, remote, onChange = () => {}, onNotice = (
       recompute();
       return Promise.resolve();
     }
-    const promise = start(user).finally(() => { if (starting && starting.promise === promise) starting = null; });
+    const promise = start(user, merge).finally(() => { if (starting && starting.promise === promise) starting = null; });
     starting = { uid: next, promise };
     return promise;
   }
@@ -298,6 +314,7 @@ export function createStore({ storage, remote, onChange = () => {}, onNotice = (
     get state() { return state; },
     get uid() { return uid; },
     get pending() { return outbox().length; },
+    guestData, adopt,
     get synced() { return pulled; },
     apply, flush, pull, setUser, settle, forget, migrateGuestV1, onStorage,
     hasV1: () => read(V1_KEY, null) != null,

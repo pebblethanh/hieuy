@@ -1,6 +1,6 @@
 /* Ôn tập progress on the device: XP, daily goal, streak (src/lib/progress.js). */
 import { describe, it, expect } from "vitest";
-import { blank, clean, streak, atRisk, addXp, week, lessonXp, load, save, merge, setting, sameStats, KEY, XP } from "../src/lib/progress.js";
+import { blank, clean, streak, atRisk, addXp, week, lessonXp, load, save, merge, setting, sameStats, keyOf, LEGACY_KEY, loadLegacy, totalXp, XP } from "../src/lib/progress.js";
 import { todayHtml, pathHtml, deckHtml, endHtml } from "../src/lib/lesson-views.js";
 import data from "./fixtures/phrases.json";
 
@@ -68,13 +68,24 @@ describe("stored value", () => {
     expect(clean({ speak: true, setAt: 99 })).toMatchObject({ speak: true, setAt: 99 });
     expect(clean(null)).toEqual(blank());
   });
-  it("loads and saves through the given storage", () => {
+  it("keeps each account's progress apart, and nothing without one", () => {
     const m = new Map();
-    const st = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
-    save({ ...blank(), goal: 50, days: { [T]: 7 } }, st);
-    expect(JSON.parse(m.get(KEY)).goal).toBe(50);
-    expect(load(st).days[T]).toBe(7);
-    expect(load({ getItem: () => "{oops" })).toEqual(blank());
+    const st = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+    save({ ...blank(), goal: 50, days: { [T]: 7 } }, "a", st);
+    expect(JSON.parse(m.get(keyOf("a"))).goal).toBe(50);
+    expect(load("a", st).days[T]).toBe(7);
+    expect(load("b", st)).toEqual(blank());
+    save({ ...blank(), days: { [T]: 3 } }, null, st);
+    expect(m.size).toBe(1);
+    expect(load(null, st)).toEqual(blank());
+    expect(load("a", { getItem: () => "{oops" })).toEqual(blank());
+  });
+  it("offers progress saved before accounts were required, if there is any", () => {
+    const m = new Map([[LEGACY_KEY, JSON.stringify({ days: { [T]: 12, "2026-12-18": 4 }, best: 2 })]]);
+    const st = { getItem: (k) => m.get(k) ?? null };
+    expect(totalXp(loadLegacy(st))).toBe(16);
+    expect(loadLegacy({ getItem: () => JSON.stringify(blank()) })).toBe(null);
+    expect(loadLegacy({ getItem: () => null })).toBe(null);
   });
 });
 

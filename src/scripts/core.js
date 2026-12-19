@@ -1,5 +1,6 @@
 /* Shared browser code: the notebook store, sign-in, account menu, theme, speech, toasts. */
-import { createStore } from "../lib/store.js";
+import { createStore, isEmpty } from "../lib/store.js";
+import { load as loadProgress, save as saveProgress, loadLegacy, merge as mergeProgress, totalXp, LEGACY_KEY, keyOf as progressKey } from "../lib/progress.js";
 import { createRemote } from "../lib/remote.js";
 import { SUPABASE } from "../config.js";
 import { esc } from "../lib/text.js";
@@ -69,9 +70,66 @@ function setUser(u) {
     }
   }
   if (!u) store.migrateGuestV1();
-  store.setUser(u).finally(paintAcct);
+  (u ? signedIn(u) : store.setUser(null)).finally(paintAcct);
   paintAcct();
   authSubs.forEach((fn) => fn(u));
+}
+
+/* ---------- what a guest saved on this device ----------
+   On a shared device it may belong to someone else, so it joins an account only when the person
+   signing in says so. Said no, it stays on the device (as the guest notebook) and is not asked
+   about again until it changes. */
+const skipKey = (uid) => `hieuy:u:${uid}:skip`;
+/** This device's guest data: counts for the question, or null when there is nothing. */
+export function deviceData() {
+  const g = store.guestData(), legacy = loadLegacy();
+  if (isEmpty(g) && !legacy) return null;
+  return {
+    fav: g.fav.length, lists: g.lists.length, mine: g.mine.length, review: Object.keys(g.review).length,
+    xp: legacy ? totalXp(legacy) : 0,
+    sig: JSON.stringify([g, legacy]),
+  };
+}
+function deviceSummary(d) {
+  return [
+    d.fav && `${d.fav} câu yêu thích`, d.lists && `${d.lists} danh sách`, d.mine && `${d.mine} câu của tôi`,
+    d.review && `${d.review} câu đang ôn`, d.xp && `${d.xp} XP`,
+  ].filter(Boolean).join(", ");
+}
+/** Add this device's guest data to the signed-in account (after asking, or when asked to). */
+export function adoptDevice(uid = user && user.id) {
+  if (!uid) return;
+  const legacy = loadLegacy();
+  if (legacy) {
+    saveProgress(mergeProgress(loadProgress(uid), { ...legacy, setAt: 0 }), uid);
+    try { localStorage.removeItem(LEGACY_KEY); } catch { /* ignore */ }
+  }
+  try { localStorage.removeItem(skipKey(uid)); } catch { /* ignore */ }
+  store.adopt(uid);
+  if (legacy) dispatchEvent(new Event("hieuy-progress")); // Ôn tập and the welcome page repaint and sync it
+}
+/** Guest data this account said no to (shown in Sổ tay, with a way to add it after all). */
+export function skippedDevice() {
+  const d = user && deviceData();
+  if (!d) return null;
+  try { return localStorage.getItem(skipKey(user.id)) === d.sig ? d : null; } catch { return null; }
+}
+async function signedIn(u) {
+  // the sign-in page is about to send the visitor on: ask on the page they land on
+  try { if (document.body.dataset.page === "login" && sessionStorage.getItem("hieuy-next") !== null) return; } catch { /* ignore */ }
+  const d = deviceData();
+  let skipped = false;
+  try { skipped = !!d && localStorage.getItem(skipKey(u.id)) === d.sig; } catch { /* ignore */ }
+  if (!d || skipped) return store.setUser(u, { merge: false });
+  const yes = await ask({
+    title: "Thêm dữ liệu trên máy này vào tài khoản?",
+    body: `Máy này có ${deviceSummary(d)}, lưu khi chưa đăng nhập. Nếu là của bạn, hãy thêm vào tài khoản. Nếu là của người khác dùng chung máy, chọn “Không”: dữ liệu vẫn để lại trên máy, không vào tài khoản của bạn.`,
+    ok: "Thêm vào tài khoản", cancel: "Không, để lại trên máy", mood: "think",
+  });
+  if (!user || user.id !== u.id) return;
+  if (!yes) { try { localStorage.setItem(skipKey(u.id), d.sig); } catch { /* ignore */ } }
+  await store.setUser(u, { merge: false });
+  if (yes) adoptDevice(u.id);
 }
 /* Supabase is about 60 KB of script that a guest never uses. Load it at start only when there may be a
    session: one saved by an earlier sign-in, a return from Google, or the sign-in page itself. A guest
@@ -115,7 +173,7 @@ export async function signOut() {
   const left = await store.settle();
   if (left && !(await ask({ title: "Vẫn đăng xuất?", body: `Còn ${left} thay đổi chưa đồng bộ được (có thể do mất mạng). Đăng xuất bây giờ sẽ mất các thay đổi này.`, ok: "Vẫn đăng xuất", cancel: "Ở lại", danger: true }))) return;
   await sb.auth.signOut().catch(() => {});
-  store.forget(uid);
+  forgetDevice(uid);
   setUser(null);
   toast("Đã đăng xuất");
 }
@@ -130,9 +188,20 @@ export async function deleteAccount() {
     return false;
   }
   await sb.auth.signOut({ scope: "local" }).catch(() => {});
-  store.forget(uid);
+  forgetDevice(uid);
   setUser(null);
   return true;
+}
+
+/** For a guest pressing something that needs an account (Ôn tập): say why, offer Google sign-in. */
+export async function needLogin(body) {
+  if (await ask({ title: "Đăng nhập để ôn tập", body, ok: "Đăng nhập bằng Google", cancel: "Để sau", mood: "wave" })) signIn();
+}
+
+/** After signing out: nothing of this account stays on the device. */
+function forgetDevice(uid) {
+  store.forget(uid);
+  for (const k of [progressKey(uid), skipKey(uid), `hieuy:new-today:${uid}`]) { try { localStorage.removeItem(k); } catch { /* ignore */ } }
 }
 
 /* ---------- account menu (a disclosure: button + panel) ---------- */

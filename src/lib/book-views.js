@@ -75,8 +75,10 @@ const ICON = {
   x: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 };
 
+/** `o.guest`: signed out, so there is no Ôn tập progress to show. */
 export function summaryHtml(o) {
   const tile = (n, label) => `<div class="bk-st"><b>${n}</b><span>${label}</span></div>`;
+  if (o.guest) return `<section class="bk-sum" aria-label="Tổng quan sổ tay">` + tile(o.saved, "câu đã lưu") + tile(o.mine, "câu của tôi") + `</section>`;
   const due = o.due
     ? `<a class="bk-st hot" href="/on-tap?bo=all"><b>${o.due}</b><span>cần ôn hôm nay</span><i aria-hidden="true"><span class="w">Ôn ngay </span>→</i></a>`
     : tile(0, "cần ôn hôm nay");
@@ -114,7 +116,7 @@ export function rowHtml(p, st, { where, pop = null }) {
   const say = sayText(p);
   return `<li class="bk-row${pop ? " open" : ""}" data-row="${esc(p.id)}">
     <a class="bk-main" href="${entryUrl(p)}" data-hw="${esc(p.id)}"><span class="hw" lang="en">${hwHtml(p)}</span><span class="mn">${esc(p.vi)}</span></a>
-    <span class="bk-mark m-${st}">${STATE_LABEL[st]}</span>
+    ${st ? `<span class="bk-mark m-${st}">${STATE_LABEL[st]}</span>` : ""}
     <span class="bk-acts">` +
     (say ? `<button type="button" class="ib" data-say="${esc(say)}" aria-label="Nghe: ${esc(say)}">${SPK}</button>` : "") +
     `<button type="button" class="ib" data-pop="${esc(p.id)}" aria-expanded="${!!pop}" aria-label="Thêm “${esc(p.en)}” vào danh sách">${ICON.list}</button>` +

@@ -154,11 +154,16 @@ function initWelcome() {
     if (me.hidden) return;
     const st = stats(all, s.review);
     const due = me.querySelector("[data-me-due]"), go = me.querySelector("[data-me-go]");
-    if (st.due) { due.textContent = `${st.due} câu đến hạn`; go.textContent = "Ôn ngay"; }
+    if (!currentUser()) {
+      // Ôn tập needs an account: say so instead of counting a guest's reviews
+      due.textContent = "Đăng nhập để ôn tập";
+      go.textContent = "Xem Ôn tập";
+      me.querySelector("[data-me-learned]").textContent = "Bài học vài phút mỗi ngày, XP và chuỗi ngày học theo tài khoản của bạn. Có bài thử không cần đăng nhập.";
+    } else if (st.due) { due.textContent = `${st.due} câu đến hạn`; go.textContent = "Ôn ngay"; }
     else if (!st.seen) { due.textContent = "Chưa ôn câu nào"; go.textContent = "Bắt đầu ôn"; }
     else { due.textContent = "Xong rồi, hôm nay hết câu đến hạn"; go.textContent = "Học thêm câu mới"; }
-    const prog = loadProgress(), days = streak(prog);
-    me.querySelector("[data-me-learned]").textContent = (st.seen
+    const prog = loadProgress(currentUser()?.id), days = streak(prog);
+    if (currentUser()) me.querySelector("[data-me-learned]").textContent = (st.seen
       ? `Đã thuộc ${st.learned} câu · đã học ${st.seen} câu`
       : "Vài phút mỗi ngày, câu nào nhớ rồi sẽ quay lại thưa dần.") +
       (days ? ` · chuỗi ${days} ngày${atRisk(prog) ? ", học một bài để giữ chuỗi" : ""}` : "");
@@ -174,6 +179,7 @@ function initWelcome() {
   loadPhrases().then((d) => { byId = d.byId; all = d.entries.map((p) => p.id); paintMe(); }).catch(() => {});
   onState(paintMe);
   onAuth((u) => { paintMe(); if (u) syncProgress().then((p) => p && paintMe()); });
+  addEventListener("hieuy-progress", () => { paintMe(); syncProgress().then((p) => p && paintMe()); });
 }
 
 /* The cartoon above "Câu hôm nay": Hỏi types a line in Vietnamese, then Ý answers with the

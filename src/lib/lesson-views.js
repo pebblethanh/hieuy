@@ -215,8 +215,9 @@ export function footHtml(ex, st, praiseIndex = 0, combo = 0) {
 
 /* ---------- end ---------- */
 
-/** `xp`: { got, today, goal, streak, streakUp, goalHit } from src/lib/progress.js. */
-export function endHtml({ right, total, secs, phrases, missed, xp }) {
+/** `xp`: { got, today, goal, streak, streakUp, goalHit } from src/lib/progress.js.
+    `trial`: a lesson done signed out, which kept nothing. */
+export function endHtml({ right, total, secs, phrases, missed, xp, trial = false }) {
   const acc = total ? Math.round((right / total) * 100) : 100;
   const t = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   const party = xp && (xp.goalHit || xp.streakUp);
@@ -229,8 +230,21 @@ export function endHtml({ right, total, secs, phrases, missed, xp }) {
     <div class="ls-score">${xp ? `<div class="xp"><b>+${xp.got}</b><span>XP</span></div>` : ""}<div><b>${acc}%</b><span>chính xác</span></div><div><b>${phrases.length}</b><span>câu đã ôn</span></div><div><b>${t}</b><span>thời gian</span></div></div>
     ${news}
     <ul class="ls-done">${phrases.map((p) => `<li><a href="${entryUrl(p)}" lang="en">${hwHtml(p)}</a><span class="mn">${esc(p.vi)}</span>
-      <span class="bk-mark ${missed.has(p.id) ? "m-due" : "m-known"}">${missed.has(p.id) ? "Ôn lại sớm" : "Nhớ rồi"}</span></li>`).join("")}</ul>
-    <div class="rv-acts"><button type="button" class="btn pri" data-start="lesson">Học tiếp</button><button type="button" class="btn" data-home>Về trang Ôn tập</button></div></div>`;
+      <span class="bk-mark ${missed.has(p.id) ? "m-due" : "m-known"}">${missed.has(p.id) ? (trial ? "Còn vấp" : "Ôn lại sớm") : "Nhớ rồi"}</span></li>`).join("")}</ul>
+    ${trial ? `<p class="ls-news trial"><span><b>Bài thử không được lưu.</b> Đăng nhập để HieuRoi nhớ câu nào bạn đã thuộc, nhắc lại câu sắp quên, và giữ XP cùng chuỗi ngày học trên mọi thiết bị.</span></p>
+    <div class="rv-acts"><button type="button" class="btn pri" data-login>Đăng nhập bằng Google</button><button type="button" class="btn" data-start="trial">Thử bài khác</button></div></div>` : `
+    <div class="rv-acts"><button type="button" class="btn pri" data-start="lesson">Học tiếp</button><button type="button" class="btn" data-home>Về trang Ôn tập</button></div></div>`}`;
+}
+/** Signed out: Ôn tập needs an account, so each person's progress is theirs alone. */
+export function gateHtml() {
+  return `<div class="rv-hub rv-gate">${hoi("wave")}<div class="rv-hub-t">
+    <p class="eyebrow">Ôn tập cần tài khoản</p>
+    <h2>Đăng nhập để bắt đầu học</h2>
+    <p>Tiến độ, XP và chuỗi ngày học gắn với tài khoản của bạn: dùng chung máy với người khác cũng không lẫn, và đổi sang điện thoại hay máy tính khác vẫn học tiếp được.</p>
+    <ul class="rv-gate-list"><li>Bài học 5 câu, nhiều kiểu bài tập: chọn, nghe, điền, xếp câu, ghép cặp</li><li>Câu sắp quên tự quay lại đúng lúc</li><li>XP, mục tiêu mỗi ngày và chuỗi ngày học</li></ul>
+    <div class="rv-acts"><button type="button" class="btn pri" data-login>Đăng nhập bằng Google</button><button type="button" class="btn" data-start="trial">Thử một bài, không cần đăng nhập</button></div>
+    <p class="hint">Bài thử không lưu lại gì. Tra từ điển và Sổ tay vẫn dùng được khi chưa đăng nhập.</p>
+  </div></div>`;
 }
 /** Paper bits in our colours, falling once (hidden when motion is reduced). */
 function confetti() {
