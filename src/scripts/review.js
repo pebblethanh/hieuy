@@ -122,7 +122,8 @@ export async function init() {
       if (ok) L.praise++;
     }
     repaint("[data-next]");
-    if (ok && ex.say && ex.kind !== "listen" && ex.kind !== "match") speak(ex.say, root.querySelector(".ls-foot .play"));
+    // hear the right answer, whether it was yours or not (a listen exercise has its own big button)
+    if (ex.say && ex.kind !== "listen" && ex.kind !== "match") speak(ex.say, null);
   }
   /** A phrase's lesson result goes into spaced repetition once its last main exercise is done. */
   function save(id) {

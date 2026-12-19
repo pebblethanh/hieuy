@@ -265,7 +265,8 @@ is how a phrase gets asked.
   phrase's meaning or alternatives once accents, punctuation and closing particles (à, hả,
   nhé…) are set aside.
 - **Grading**: a phrase is graded once all its exercises are done, "knew it" only with nothing
-  missed. Missed exercises come back once at the end of the lesson.
+  missed. Missed exercises come back once at the end of the lesson. After checking, the right
+  answer is read out (right or wrong), so the feedback bar has no sound button.
 - **Keys**: 1–9 pick, Enter checks or continues, Space replays the sound, Backspace takes back a
   tile, Esc leaves (asks first once something is answered). The bottom tab bar, page title and
   footer are hidden during a lesson.

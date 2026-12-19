@@ -129,7 +129,7 @@ export function footHtml(ex, st, praiseIndex = 0) {
   const msg = st.ok
     ? `<b class="ls-say">${PRAISE[praiseIndex % PRAISE.length]}</b>${ex.kind === "listen" ? `<span lang="en">${esc(ex.en)}</span>` : ex.kind === "match" ? "" : ex.note && ex.kind !== "choose" ? `<span>${esc(ex.note)}</span>` : ""}`
     : `<b class="ls-say">${ex.kind === "match" ? "Có cặp ghép nhầm" : "Chưa đúng. Đáp án:"}</b>${right ? `<span lang="en" class="ls-right">${esc(right)}</span>` : ""}${ex.note && ex.kind !== "listen" ? `<span>${esc(ex.note)}</span>` : ""}`;
-  return `<div class="ls-fb ${st.ok ? "ok" : "no"}" role="status"><div class="ls-msg">${hoi(st.ok ? "happy" : "think")}<div>${msg}</div>${ex.say ? sayBtn(ex.say, "Nghe", "sm") : ""}</div>
+  return `<div class="ls-fb ${st.ok ? "ok" : "no"}" role="status"><div class="ls-msg">${hoi(st.ok ? "happy" : "think")}<div>${msg}</div></div>
     <button type="button" class="btn pri ls-next" data-next>${st.ok ? "Tiếp tục" : "Đã hiểu"}</button></div>`;
 }
 

@@ -1212,8 +1212,6 @@ body.in-lesson main.wrap{padding-bottom:0}
 .ls-fb.ok .ls-say{color:var(--green)}
 .ls-fb.no .ls-say{color:var(--red)}
 .ls-right{font-weight:700}
-.ls-msg .play.sm{flex:none;align-self:center}
-.ls-msg .play.sm span{display:none}
 .ls-skip{color:var(--muted)}
 
 /* the end */
