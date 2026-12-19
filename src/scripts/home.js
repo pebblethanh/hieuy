@@ -93,7 +93,9 @@ export function init() {
       };
       if (push) write(); else urlTimer = setTimeout(write, 400);
     }
-    input.addEventListener("input", () => setQuery(input.value));
+    // At most one search per frame: fast typing (or a held key) doesn't queue up repaints.
+    let frame = 0;
+    input.addEventListener("input", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setQuery(input.value)); });
     input.addEventListener("focus", () => loadPhrases().catch(() => {}), { once: true });
     input.form.addEventListener("submit", (e) => { e.preventDefault(); setQuery(input.value, { push: true }); if (input.value.trim()) addRecent(input.value.trim()); input.blur(); });
     document.querySelector(".try")?.addEventListener("click", (e) => {

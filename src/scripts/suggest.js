@@ -91,7 +91,8 @@ export function attachSuggest({ input, box, form, id, max = 5, inline = false })
     if (input.value.trim()) addRecent(input.value.trim());
     if (!e) location.href = el.href;
   }
-  input.addEventListener("input", update);
+  let frame = 0; // at most one update per frame while typing
+  input.addEventListener("input", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); });
   input.addEventListener("focus", update);
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {

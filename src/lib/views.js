@@ -68,7 +68,8 @@ function altHit(p, words) {
 /** A result row: like row(), with the search's words marked and the matching alternative shown. */
 export function hitRow(p, words) {
   const alt = altHit(p, words);
-  return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}" lang="en">${markWords(hwHtml(p), words)}</span><span class="mn">${markWords(esc(p.vi), words)}${alt ? ` <span class="mn-alt">· cũng nói “${markWords(esc(alt), words)}”</span>` : ""}</span><span class="tg">${`<span class="pill">${esc(kindLabel(p, true))}</span>`}</span></a>`;
+  // No data-reveal: live results must show at once, not fade in after every keystroke.
+  return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}"><span class="hw" data-hwid="${esc(p.id)}" lang="en">${markWords(hwHtml(p), words)}</span><span class="mn">${markWords(esc(p.vi), words)}${alt ? ` <span class="mn-alt">· cũng nói “${markWords(esc(alt), words)}”</span>` : ""}</span><span class="tg">${`<span class="pill">${esc(kindLabel(p, true))}</span>`}</span></a>`;
 }
 
 /** The best match, large: meaning, the other ways to say it, an example, and Nghe / Lưu. */
