@@ -20,13 +20,13 @@ page.on("pageerror", (e) => errors.push(String(e)));
 // --- welcome page
 await page.goto(BASE + "/");
 ok("welcome: today's date filled in", /\d+\/\d+/.test(await page.textContent("[data-today-date]")));
-ok("welcome: how-it-works, topics and sign-in invitation", (await page.locator(".steps li").count()) === 3 && (await page.locator(".index li").count()) === 8 && /Xem cả \d+ chủ đề/.test(await page.textContent(".sec-h a[href='/chu-de']")) && await page.isVisible(".band a[href='/dang-nhap']"));
-await page.waitForSelector("#today [data-td-reveal]");
-ok("welcome: Câu hôm nay asks you to guess first", await page.isVisible("#today .td-ask") && !(await page.isVisible("#today .td-ans .hw")));
-await page.click("#today [data-td-reveal]");
-ok("welcome: 'Xem cách nói' shows the English", await page.isVisible("#today .td-ans .hw"));
+ok("welcome: how-it-works, topics and sign-in invitation", (await page.locator(".steps li").count()) === 3 && (await page.locator(".index li").count()) === 9 && /Xem cả \d+ chủ đề/.test(await page.textContent(".sec-h a[href='/chu-de']")) && await page.isVisible(".band a[href='/dang-nhap']"));
+await page.waitForSelector("#today .hw");
+ok("welcome: Câu hôm nay shows the phrase straight away", await page.isVisible("#today .hw") && await page.isVisible("#today blockquote"));
+const tdH = await page.$eval("#today", (e) => e.offsetHeight);
 await page.click("#today [data-td-day='1']");
 ok("welcome: ‹ goes to yesterday's phrase", (await page.textContent("#today [data-td-label]")) === "Câu hôm qua");
+ok("welcome: the card keeps its size between days", (await page.$eval("#today", (e) => e.offsetHeight)) === tdH);
 await page.waitForFunction(() => document.querySelectorAll("#picks .pick").length === 5);
 const picks0 = await page.$$eval("#picks .pick .hw", (a) => a.map((x) => x.textContent).join("|"));
 await page.click("[data-picks-shuffle]");
@@ -192,7 +192,7 @@ const p2 = await nojs.newPage();
 await p2.goto(BASE + "/e/no-rush");
 ok("no-JS: entry readable (examples visible)", (await p2.$eval(".exs li", (el) => getComputedStyle(el).opacity)) === "1");
 await p2.goto(BASE + "/");
-ok("no-JS: Câu hôm nay shows its English", await p2.isVisible("#today .td-ans .hw"));
+ok("no-JS: Câu hôm nay shows its English", await p2.isVisible("#today .hw"));
 await p2.goto(BASE + "/chu-de/cafe");
 ok("no-JS: category lists entries", (await p2.locator(".er").count()) >= 10);
 

@@ -896,44 +896,20 @@ html[data-scene="none"] .scene-off{display:none}
 /* ---------- Câu hôm nay + Gợi ý hôm nay (src/lib/daily-views.js, src/scripts/daily.js) ---------- */
 .td-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .td-top .eyebrow{margin:0}
-.td-nav,.td-exnav{display:flex;align-items:center;gap:4px}
+.td-nav{display:flex;align-items:center;gap:4px}
 .td-arr{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:99px;border:1.5px solid rgba(23,32,28,.28);background:transparent;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}
 .td-arr:hover:not(:disabled){background:rgba(255,253,247,.55);border-color:rgba(23,32,28,.6)}
 .td-arr:disabled{opacity:.3;cursor:default}
-.td-vi{margin:12px 0 0;font-size:19px;font-weight:700;line-height:1.35}
-.td-ask{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;border:1.5px dashed rgba(23,32,28,.35);background:rgba(255,253,247,.35)}
-.td-ask p{margin:0;font-size:15px;color:#4B4320}
-.td-ask-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px}
 .td-link{padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:650;color:inherit;opacity:.75;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .td-link:hover{opacity:1}
 .sec-h .td-link{font-size:15px;font-weight:600;opacity:1;text-decoration:none;border-bottom:2px solid var(--ochre)}
-.td-quiz .today:not(.open) .td-ask{display:block}
-.td-quiz .today:not(.open) .td-ans{display:none}
-.td-quiz .today.open .td-ans{animation:td-in .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes td-in{from{opacity:0;transform:translateY(6px)}}
-.today .td-ans .hw{margin-top:8px}
 .td-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 0}
 .td-ipa{font-family:var(--mono);font-size:14px;color:#4B4320}
 .td-reg{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid rgba(23,32,28,.3)}
-.td-use,.td-alts{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#2E3A33}
-.td-use{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.td-use b,.td-alts b{font-weight:700;color:#17201C}
-.td-ex{margin-top:14px;padding-top:12px;border-top:1.5px solid rgba(23,32,28,.25)}
-.today .td-ex blockquote{margin:0;padding:0;border:0;min-height:3.1em}
-.td-exnav{margin-top:8px;font-family:var(--mono);font-size:12.5px;gap:8px}
-.td-exnav .td-arr{width:26px;height:26px}
 .today .play.sm{width:42px;height:42px}
-.td-mode{display:block;margin-top:14px;font-size:13px}
-.td-quiz .td-mode{display:none}
 :root[data-theme="dark"] .td-arr{border-color:var(--line)}
 :root[data-theme="dark"] .td-arr:hover:not(:disabled){background:var(--sheet);border-color:var(--muted)}
-:root[data-theme="dark"] .td-ask{border-color:color-mix(in srgb,var(--ochre) 45%,transparent);background:color-mix(in srgb,var(--paper) 40%,transparent)}
-:root[data-theme="dark"] :is(.td-ask p,.td-ipa){color:var(--muted)}
-:root[data-theme="dark"] :is(.td-use,.td-alts){color:color-mix(in srgb,var(--ink) 80%,transparent)}
-:root[data-theme="dark"] :is(.td-use b,.td-alts b){color:var(--ink)}
 :root[data-theme="dark"] .td-reg{border-color:var(--line)}
-:root[data-theme="dark"] .td-ex{border-top-color:var(--line)}
-@media (prefers-reduced-motion:reduce){.td-quiz .today.open .td-ans{animation:none}}
 
 .picks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);transition:background .2s}
@@ -962,3 +938,18 @@ html[data-scene="none"] .scene-off{display:none}
 .today .play{padding:8px 13px 8px 10px;font-size:14px;gap:6px}
 .today .play.sm{width:38px;height:38px;padding:0}
 .td-slow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em}
+
+/* Câu hôm nay keeps one size: the parts stack, the buttons sit at the bottom, long text is
+   clamped, so ‹ › between days never moves the page. */
+.today{display:flex;flex-direction:column;min-height:392px}
+@media (max-width:560px){.today{min-height:500px}}
+.today .hw{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:12px}
+.today .mean{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px}
+.today blockquote span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.today .today-acts{margin-top:auto;padding-top:16px}
+:root[data-theme="dark"] .td-ipa{color:var(--muted)}
+.today .hw.td-long{font-size:clamp(26px,2.5vw,32px);line-height:1.08}
+.today .td-meta{flex-wrap:nowrap;min-width:0}
+.today .td-ipa{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today .td-reg{flex:none}
+.today blockquote span[lang="en"]{color:inherit;font-size:16px;margin-bottom:2px}

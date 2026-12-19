@@ -56,14 +56,13 @@ on Từ điển and the welcome page they jump to that page's own box.
 ## Câu hôm nay and Gợi ý hôm nay
 
 - **Which phrase**: `src/lib/daily.js` keeps a pool of good daily phrases (a full sentence from an
-  everyday topic, with IPA and 2+ examples, no templates), orders it by a hash of each id and
+  everyday topic, with IPA and 2+ examples, short enough for the card, no templates), orders it by a hash of each id and
   spreads it so two days in a row never share a topic. A phrase repeats only after the whole pool.
   The build and the browser get the same phrase for the same date; the browser uses the visitor's.
-- **The card** asks you to guess first: the Vietnamese shows, the English waits behind "Xem cách
-  nói". `public/boot.js` sets the root class `td-quiz` before paint from two localStorage keys,
-  `hieuy-td-mode` ("show" turns guessing off) and `hieuy-td-open` (the day you last opened it).
-  Without JavaScript the answer simply shows. ‹ › go back up to 6 days; "Ôn tập" adds the phrase
-  to today's review (box 0, due today); 0.7× plays it slowly.
+- **The card** shows the phrase, how it sounds, its meaning and its shortest example, and keeps
+  one height whatever the phrase (the pool only takes phrases that fit, CSS clamps the rest), so
+  ‹ › between the last 7 days never moves the page. "Ôn tập" adds the phrase to today's review
+  (box 0, due today); 0.7× plays it slowly.
 - **The picks**: two more from today's topic, a phrasal verb, a collection entry and one from
   another topic. Saved entries are left out (as they were when the page loaded, so saving one
   doesn't make it vanish); "Đổi gợi ý" draws another set; on Từ điển, reviews due take the first slot.

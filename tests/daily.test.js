@@ -42,11 +42,11 @@ describe("Câu hôm nay", () => {
     expect(dayLabel(day(2026, 12, 19), 1)).toEqual(["Câu hôm qua", " · 18/12"]);
     expect(dayLabel(day(2026, 1, 1), 3)).toEqual(["Câu ngày", " 29/12"]);
   });
-  it("card: the answer, an example counter and no 'next day' on today", () => {
+  it("card: phrase, meaning, an example, and no 'next day' on today", () => {
     const p = phraseOn(PH, day(2026, 12, 19));
-    const h = todayCard(p, { d: day(2026, 12, 19), ex: 1 });
-    expect(h).toContain('class="td-ans"');
-    expect(h).toContain(`2/${p.ex.length}`);
+    const h = todayCard(p, { d: day(2026, 12, 19) });
+    expect(h).toContain(p.vi);
+    expect(h).toContain("<blockquote>");
     expect(h).toMatch(/data-td-day="-1"[^>]*disabled/);
     expect(h).not.toMatch(/data-td-day="1"[^>]*disabled/);
   });

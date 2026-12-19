@@ -2,8 +2,8 @@
    browser call them with the same entries and get the same answer for the same date.
 
    - The daily phrase comes from a pool of good "phrase of the day" entries: a full sentence from
-     an everyday topic, with pronunciation and at least two examples, short enough to say in one breath,
-     never a fill-in template. The pool is put in a fixed order (by a hash of each id, so adding
+     an everyday topic, with pronunciation and at least two examples, short enough to say in one breath
+     and to fit the card, never a fill-in template. The pool is put in a fixed order (by a hash of each id, so adding
      entries later doesn't reshuffle the days already seen much) and then spread so that two days
      in a row never come from the same topic. A phrase comes back only after the whole pool.
    - The picks are a mix built around today's phrase: two more from its topic, one phrasal verb,
@@ -32,7 +32,9 @@ export const isTopic = (c) => c !== PV_CAT && !colById(c);
 /** Is this entry a good phrase of the day? */
 export function goodDaily(p) {
   return isTopic(p.c) && !!p.ipa && Array.isArray(p.ex) && p.ex.length >= 2 &&
-    p.en.length <= 42 && /^[A-Z]/.test(p.en) && !GENERIC.test(p.en) && !hasSlots(p.en) && !p.adv;
+    p.en.length <= 32 && /^[A-Z]/.test(p.en) && !GENERIC.test(p.en) && !hasSlots(p.en) && !p.adv &&
+    // Short enough for the card's one fixed size: the meaning and the shortest example.
+    p.vi.length <= 48 && p.ex.some(([en, vi]) => en.length <= 56 && vi.length <= 56);
 }
 // "do someone a favor" is a pattern to learn, not a line to say today.
 const GENERIC = /\b(someone|something|somebody|sb|sth|one's)\b/i;

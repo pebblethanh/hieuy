@@ -131,7 +131,7 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
     <section class="sec">
       <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem cả {CATS.length} chủ đề</a></div>
       <ol class="index one">
-        {CATS.slice(0, 8).map((c, i) => (
+        {CATS.slice(0, 9).map((c, i) => (
           <li data-reveal><a href={catUrl(c)}><span class="no">{num(i)}</span><span class="nm">{c.name}</span><span class="dots"></span><span class="ct">{byCat(c.id).length} mục</span></a></li>
         ))}
       </ol>
