@@ -8,8 +8,6 @@
     // Welcome-page scene (see src/lib/scenes): known names only.
     var s = localStorage.getItem("hieuy-scene");
     if (/^(hanoi|hoian|paris|newyork|london|none)$/.test(s || "")) d.dataset.scene = s;
-    // The welcome page's scene sketches itself in once a visit (home.js); hide it until then.
-    if (location.pathname === "/" && !sessionStorage.getItem("hieuy-sketched") && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("sk-pre");
   } catch (e) {}
   // browser toolbar colour matches the page (updated again on every switch, in core.js)
   if (d.dataset.theme === "dark") {

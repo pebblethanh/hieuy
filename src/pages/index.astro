@@ -8,8 +8,7 @@ import { hoi, row, SPK, HEART, entryUrl, todayIdx, suggestions } from "../lib/vi
 import { num } from "../lib/text.js";
 import { SCENES, DEFAULT_SCENE, sceneById } from "../lib/scenes/meta.js";
 import { sceneSvg } from "../lib/scenes/art.js";
-import { TOON_LINES, TOON_BOIL } from "../lib/toon.js";
-import { pixelHoi, pixelY, PX_HEART, PX_Q } from "../lib/pixel.js";
+import { TOON_LINES, TOON_Q, TOON_HEART, toonHoi, toonY } from "../lib/toon.js";
 
 // Built once; the browser swaps in the right "today" if the day has changed since the build.
 const today = PHRASES[todayIdx(PHRASES.length)];
@@ -31,7 +30,6 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
 ---
 <Base page="welcome" jsonLd={jsonLd}>
   <script is:inline slot="head" src="/legacy.js"></script>
-  <Fragment set:html={TOON_BOIL} />
   <section class="hero">
     <div>
       <p class="eyebrow">Từ điển câu nói · Anh – Việt</p>
@@ -51,10 +49,10 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
       {toon.length > 0 && (
         <div class="toon" id="toon" data-lines={JSON.stringify(toon)}>
           <div class="toon-stage" aria-hidden="true">
-            <div class="tn-who tn-a" set:html={pixelHoi()} />
-            <div class="tn-who tn-b" set:html={pixelY()} />
-            <span class="tn-q" set:html={PX_Q} />
-            <span class="tn-heart" set:html={PX_HEART} />
+            <div class="tn-who tn-a" set:html={toonHoi()} />
+            <div class="tn-who tn-b" set:html={toonY()} />
+            <span class="tn-q" set:html={TOON_Q} />
+            <span class="tn-heart" set:html={TOON_HEART} />
             <p class="tn-bub tn-ba on"><span class="tn-t" lang="vi">{toon[0].vi}</span></p>
             <p class="tn-bub tn-bb on"><a class="tn-t" lang="en" href={toon[0].href} tabindex="-1">{toon[0].en}</a></p>
           </div>
