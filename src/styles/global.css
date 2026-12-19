@@ -964,34 +964,18 @@ html[data-scene="none"] .scene-off{display:none}
 }
 
 /* ---------- collection pages (src/lib/col-views.js, src/scripts/colpage.js) ---------- */
-/* The bar under the page title: filter box and group chips, stuck under the header. */
-.colbar{position:sticky;top:var(--hd,70px);z-index:12;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:6px 0 28px;padding:10px 0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.colfilter{display:flex;align-items:center;gap:8px;flex:0 1 260px;height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--muted)}
-:root:not(.js) .colfilter{display:none}
-.colfilter:focus-within{border-color:var(--ink);color:var(--ink)}
-.colfilter input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;outline:none;color:var(--ink)}
-.colchips{flex:1 1 400px;min-width:0}
+/* The bar under the page title: the group chips, stuck under the header. */
+.colbar{position:sticky;top:var(--hd,70px);z-index:12;margin:6px 0 28px;padding:10px 0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .colchips .tchips{margin:0;gap:8px}
 .colchips .chip{font-size:14px;padding:5px 6px 5px 12px}
 .colchips .chip[aria-current]{background:var(--green);border-color:var(--green);color:var(--accent-ink)}
 .colchips .chip[aria-current] .ct{background:color-mix(in srgb,#fff 22%,transparent);color:inherit}
-.colchips li[hidden]{display:none}
-.colempty{margin:0 0 24px;color:var(--muted)}
-.colbody [hidden]{display:none!important}
-.colbody .subsec,.colbody .pvcard{scroll-margin-top:calc(var(--hd,70px) + var(--cb,100px) + 14px)}
+.colbody .subsec{scroll-margin-top:calc(var(--hd,70px) + var(--cb,100px) + 14px)}
 
-/* A: grid of group cards */
-.colgrid{columns:3 300px;column-gap:34px}
-.colcard h2{font-size:22px;line-height:1.15}
-.colcard li{display:flex;align-items:center;gap:6px;border-bottom:1px dotted color-mix(in srgb,var(--muted) 45%,transparent)}
-.colcard li:last-child{border-bottom:0}
-.colcard li a{flex:1;min-width:0;border-bottom:0}
-.colcard .mn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.colcard .anchor{color:var(--green-2);font-weight:800;background:linear-gradient(transparent 62%,var(--ochre-s) 62%)}
 .play.xs{flex:none;width:32px;height:32px;padding:0;justify-content:center;border-width:1.5px}
 .play.xs svg{width:16px;height:16px}
 
-/* B: two columns of compact rows */
+/* Two columns of compact rows (most collections) */
 .col2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
 .col2 li{border-bottom:1px solid var(--line)}
 .ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:11px 4px;text-decoration:none;color:var(--ink);transition:background .15s}
@@ -999,9 +983,11 @@ html[data-scene="none"] .scene-off{display:none}
 .ci .hw{font-family:var(--disp);font-weight:700;font-stretch:88%;font-size:19px;letter-spacing:-.01em;line-height:1.2}
 .ci .mn{grid-column:1;color:var(--muted);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ci .pill{grid-column:2;grid-row:1 / span 2;align-self:center}
+.col2 li.say{display:flex;align-items:center;gap:10px}
+.col2 li.say .ci{flex:1;min-width:0}
 .colbody .subsec + .subsec{margin-top:30px}
 
-/* C1: Họ từ, a table */
+/* Họ từ, a table */
 .fam{width:100%;border-collapse:collapse;table-layout:fixed}
 .fam th{padding:8px 10px;text-align:left;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1.5px solid var(--edge)}
 .fam th:last-child,.fam td:last-child{width:70px}
@@ -1015,7 +1001,7 @@ html[data-scene="none"] .scene-off{display:none}
 .fam-go a{font-weight:700;font-size:14px;color:var(--green-2);text-decoration:none;white-space:nowrap}
 .fam-go a:hover{text-decoration:underline}
 
-/* C2: Từ dễ nhầm, cards */
+/* Từ dễ nhầm, cards */
 .cmps,.lads{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cmp,.lad{display:flex;flex-direction:column;gap:8px;height:100%;padding:16px 18px;border:1.5px solid var(--line);border-radius:6px 16px 6px 6px;background:var(--sheet);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 .cmp:hover,.lad:hover{border-color:var(--ink);transform:translateY(-2px)}
@@ -1025,7 +1011,7 @@ html[data-scene="none"] .scene-off{display:none}
 .cmp-r{display:grid;gap:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;line-height:1.45;color:var(--muted)}
 .cmp-r b{color:var(--ink)}
 
-/* C3: Cách nói thay thế, a scale */
+/* Cách nói thay thế, a scale */
 .lad-ws{display:flex;flex-wrap:wrap;gap:6px}
 .lad-w{font-weight:700;font-size:15.5px;padding:5px 11px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--green) calc(var(--lv) * 18%),var(--line));background:color-mix(in srgb,var(--green) calc((var(--lv) - 1) * 9%),var(--sheet));color:var(--ink)}
 .lad-w[style*="--lv:4"]{background:color-mix(in srgb,var(--green) 78%,var(--sheet));border-color:var(--green);color:var(--accent-ink)}
@@ -1036,15 +1022,13 @@ html[data-scene="none"] .scene-off{display:none}
  .colbar{top:var(--hd,66px)}
 }
 @media (max-width:640px){
- .colbar{flex-direction:column;align-items:stretch;margin-right:-16px;padding-right:16px}
- .colfilter{flex:none}
- .colchips{flex:none;min-width:0;margin-right:-16px;contain:inline-size}
+ .colbar{margin-right:-16px;padding-right:16px}
+ .colchips{min-width:0;margin-right:-16px;contain:inline-size}
  .colchips .tchips{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;padding:2px 16px 4px 2px;scrollbar-width:none}
  .colchips .tchips::-webkit-scrollbar{display:none}
  .colchips .tchips .chip{width:auto;border-radius:99px}
  .colchips .chip{white-space:nowrap}
  .col2,.cmps,.lads{grid-template-columns:1fr}
- .colgrid{columns:1}
  .fam thead{display:none}
  .fam,.fam tbody,.fam tr,.fam td{display:block;width:auto!important}
  .fam tr{padding:10px 0;border-bottom:1px solid var(--line)}

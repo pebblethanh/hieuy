@@ -187,20 +187,10 @@ if (SHOTS) {
   await page.screenshot({ path: `${SHOTS}/notebook.png` });
 }
 
-// --- collection pages: layout per collection, filter box, group chips
+// --- collection pages: a layout per kind of collection, group chips
 await page.goto(BASE + "/bo-suu-tap/tu-di-cung-nhau");
-ok("collection: short phrases sit in group cards", (await page.$$(".colgrid .colcard")).length >= 5);
-ok("collection: the shared verb is marked", (await page.textContent(".colcard .anchor")).toLowerCase() === "make");
-const allItems = (await page.$$("[data-colpage] li[data-f]")).length;
-await page.fill("[data-colfilter]", "take");
-await page.waitForFunction((n) => [...document.querySelectorAll("[data-colpage] li[data-f]")].filter((l) => !l.hidden).length < n, allItems);
-const left = await page.$$eval("[data-colpage] li[data-f]", (ls) => ls.filter((l) => !l.hidden).map((l) => l.textContent));
-ok("collection: the filter narrows the list", left.length > 3 && left.length < allItems && left.some((t) => t.includes("take a break")));
-await page.fill("[data-colfilter]", "zzzz");
-await page.waitForSelector("[data-colempty]:not([hidden])");
-await page.locator("[data-colclear]").click();
-await page.waitForFunction((n) => [...document.querySelectorAll("[data-colpage] li[data-f]")].filter((l) => !l.hidden).length === n, allItems);
-ok("collection: Xoá lọc brings every item back", true);
+ok("collection: phrases in two columns of rows", (await page.$$(".col2 .ci")).length > 100);
+ok("collection: no filter box (search lives on the welcome page and Từ điển)", !(await page.$("[data-colfilter]")));
 await page.locator('[data-chip="take"]').click();
 await page.waitForTimeout(800);
 ok("collection: a chip jumps to its group, below the sticky bar", await page.evaluate(() => {
@@ -208,7 +198,7 @@ ok("collection: a chip jumps to its group, below the sticky bar", await page.eva
   return g >= bar && g < bar + 80 && document.querySelector('[data-chip="take"]').hasAttribute("aria-current");
 }));
 await page.goto(BASE + "/bo-suu-tap/tu-tuong-thanh");
-ok("collection: sound words have a listen button", (await page.$$(".colcard button[data-say]")).length > 20);
+ok("collection: sound words have a listen button", (await page.$$(".col2 li.say button[data-say]")).length > 20);
 await page.goto(BASE + "/bo-suu-tap/ho-tu");
 ok("collection: word families are a table by part of speech", (await page.$$("table.fam tbody tr")).length > 20 && (await page.$$("table.fam th")).length >= 4);
 await page.goto(BASE + "/bo-suu-tap/tu-de-nham");

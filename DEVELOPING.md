@@ -21,7 +21,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/remote.js` | The Supabase calls the store makes. |
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. See "How search works" below. |
 | `src/lib/daily.js`, `daily-views.js`, `src/scripts/daily.js` | Câu hôm nay and Gợi ý hôm nay (welcome page): which phrase and picks for a date, their HTML, and the browser side. See "Câu hôm nay" below. |
-| `src/lib/col-views.js`, `src/scripts/colpage.js` | Collection pages (`bo-suu-tap/[slug].astro`): the HTML for each layout, and the filter box and group chips. See "How a collection page looks" below. |
+| `src/lib/col-views.js`, `src/scripts/colpage.js` | Collection pages (`bo-suu-tap/[slug].astro`): the HTML for each layout, and the group chips. See "How a collection page looks" below. |
 | `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
 | `src/lib/audio.js`, `scripts/tts/` | Recorded audio: clips in `public/audio`, made with Kokoro. See `scripts/tts/README.md`. |
@@ -166,23 +166,18 @@ entries) and `col/tags.mjs` (topic phrases tagged in):
 
 ### How a collection page looks
 
-`layoutOf()` in `src/lib/col-views.js` picks the layout from the collection:
-- **grid**: collections of short phrases (`layout: "grid"` in `collections.js`: Từ đi cùng nhau,
-  Tiếng lóng, Từ nối hội thoại, Từ tượng thanh). Group cards in columns, like Cụm động từ.
-  In Từ đi cùng nhau the shared verb (make, do, take, have/get) is underlined; Từ tượng thanh
-  has a listen button on every word.
+`layoutOf()` in `src/lib/col-views.js` picks the layout from the collection's shape:
 - **family** (Họ từ): a table with động từ / danh từ / tính từ / trạng từ columns; on a phone
   each family stacks its forms.
 - **compare** (Từ dễ nhầm): one card per set, with each word's rule.
 - **ladder** (Cách nói thay thế): the words as pills from mild to strong, darker as they get
   stronger.
-- **list**: everything else (longer phrases). Two columns of headword and meaning.
+- **list**: every other collection. Two columns of headword and meaning; Từ tượng thanh adds
+  a listen button to each row.
 
-On every collection page the filter box and the group chips stay under the header while you
-scroll. The filter matches every word typed against the phrase, its meaning, alternatives and
-set words (accents ignored). The chips mark the group in view; in the grid, where groups sit
-side by side, they mark every group on screen. A new collection gets the list layout unless
-you give it `layout: "grid"` or its entries are sets.
+The group chips stay under the header while you scroll and mark the group in view
+(`src/scripts/colpage.js`). There is no filter box here on purpose: searching is the welcome
+page's and Từ điển's job.
 
 ### Adding to a collection
 
