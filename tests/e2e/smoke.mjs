@@ -36,15 +36,29 @@ await page.goto(BASE + "/tu-dien");
 ok("dictionary: nav marks Từ điển", (await page.getAttribute(".nav a[aria-current=page]", "href")) === "/tu-dien");
 await page.fill("#q", "khong gap");
 await page.waitForSelector("#results .er");
-ok("search: accent-free Vietnamese finds 'No rush.' first", (await page.textContent("#results .er .hw")) === "No rush.");
+// The top hit is the "Khớp nhất" card when it clearly wins, else the first row.
+const top = () => page.textContent("#results :is(.best-hw, .er .hw)");
+ok("search: accent-free Vietnamese finds 'No rush.' first", (await top()).trim() === "No rush.");
+ok("search: a clear winner gets the best-match card", await page.isVisible("#results .best"));
 await page.waitForFunction(() => location.search.includes("q="));
 ok("search: query kept in the address bar", page.url().includes("q=khong+gap"));
 await page.goto(BASE + "/tu-dien?q=got%20it");
 await page.waitForSelector("#results .er");
-ok("search: ?q= link opens with results", (await page.textContent("#results .er .hw")) === "Got it.");
+ok("search: ?q= link opens with results", (await top()).trim() === "Got it.");
 await page.fill("#q", "zzzqqq");
 await page.waitForSelector("#results .empty");
 ok("search: no result offers to save to notebook", (await page.getAttribute("#results .empty a", "href")).startsWith("/so-tay?add="));
+await page.goto(BASE + "/tu-dien?q=khong%20gpa");
+await page.waitForSelector("#results .fixed");
+ok("search: a typo is corrected and said so", (await page.textContent("#results .fixed")).includes("khong gap"));
+await page.goto(BASE + "/chu-de");
+await page.keyboard.press("/");
+await page.waitForSelector("#qs[open] input");
+await page.keyboard.type("cạn lời");
+await page.waitForSelector("#qs-sug .sug-o[data-hw]");
+ok("quick search: '/' opens it on any page, with live results", (await page.textContent("#qs-sug .sug-o[data-hw] b")).includes("speechless"));
+await page.keyboard.press("Escape");
+ok("quick search: Esc closes it", !(await page.$eval("#qs", (d) => d.open)));
 
 // --- old #hash links
 await page.goto(BASE + "/#e-nhan-03");

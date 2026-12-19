@@ -1,8 +1,8 @@
 /* HTML pieces used both at build time (Astro pages, via set:html) and in the browser
    (search results, notebook, review), so both always look the same. */
-import { esc } from "./text.js";
+import { esc, markWords, norm } from "./text.js";
 import { PV_CAT } from "./phrasal.js";
-import { colById, slotHtml } from "./collections.js";
+import { colById, slotHtml, sayText } from "./collections.js";
 
 export const REGN = ["", "Thân mật", "Trung tính", "Trang trọng"];
 export const entryUrl = (p) => `/e/${p.slug}`;
@@ -49,6 +49,40 @@ export function tags(p) {
     `pill` replaces the kind label; "" shows none (a collection page needn't repeat its own name). */
 export function row(p, saved = false, pill = kindLabel(p, true)) {
   return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}" lang="en">${hwHtml(p)}</span><span class="mn">${esc(p.vi)}</span><span class="tg">${saved ? '<span class="saved-dot" title="Đã lưu"></span>' : ""}${pill ? `<span class="pill">${esc(pill)}</span>` : ""}</span></a>`;
+}
+
+/* ---------- search results ---------- */
+/** Which results tab an entry goes under: a topic phrase, a phrasal verb or a collection entry. */
+export const KINDS = [["all", "Tất cả"], ["cau", "Câu nói"], ["pv", "Cụm động từ"], ["bst", "Bộ sưu tập"]];
+export const kindOf = (p) => (p.c === PV_CAT ? "pv" : colById(p.c) ? "bst" : "cau");
+
+/** The other way of saying it that the search found, when the meaning itself doesn't show it. */
+function altHit(p, words) {
+  const ws = (words || []).filter((w) => w.length > 1);
+  if (!ws.length || !p.alts) return null;
+  const has = (s) => ws.every((w) => (" " + norm(s)).includes(" " + w));
+  if (has(p.vi) || has(p.en)) return null;
+  return p.alts.find(has) || null;
+}
+
+/** A result row: like row(), with the search's words marked and the matching alternative shown. */
+export function hitRow(p, words) {
+  const alt = altHit(p, words);
+  return `<a class="er" href="${entryUrl(p)}" data-hw="${esc(p.id)}" data-reveal><span class="hw" data-hwid="${esc(p.id)}" lang="en">${markWords(hwHtml(p), words)}</span><span class="mn">${markWords(esc(p.vi), words)}${alt ? ` <span class="mn-alt">· cũng nói “${markWords(esc(alt), words)}”</span>` : ""}</span><span class="tg">${`<span class="pill">${esc(kindLabel(p, true))}</span>`}</span></a>`;
+}
+
+/** The best match, large: meaning, the other ways to say it, an example, and Nghe / Lưu. */
+export function bestCard(p, words) {
+  const say = sayText(p), ex = (p.ex || [])[0], alts = (p.alts || []).slice(0, 4);
+  return `<article class="best" aria-label="Khớp nhất">
+<p class="eyebrow">Khớp nhất · ${esc(kindLabel(p))}</p>
+<a class="best-hw" href="${entryUrl(p)}" data-hw="${esc(p.id)}"><span data-hwid="${esc(p.id)}" lang="en">${markWords(hwHtml(p), words)}</span></a>
+${p.ipa ? `<p class="best-ipa" lang="en">${esc(p.ipa)}</p>` : ""}
+<p class="best-vi">${markWords(esc(p.vi), words)}</p>
+${alts.length ? `<p class="best-alt">Cũng nói: ${alts.map((a) => markWords(esc(a), words)).join(" · ")}</p>` : ""}
+${ex ? `<blockquote><span lang="en">${esc(ex[0])}</span><span class="vi">${esc(ex[1])}</span></blockquote>` : ""}
+<div class="best-acts">${say ? `<button type="button" class="play" data-say="${esc(say)}">${SPK}Nghe</button>` : ""}<button type="button" class="play" data-best-fav="${esc(p.id)}" aria-pressed="false">${HEART}<span>Lưu</span></button><a class="best-go" href="${entryUrl(p)}" data-hw="${esc(p.id)}">Xem chi tiết →</a></div>
+</article>`;
 }
 
 /* ---------- pagination ----------

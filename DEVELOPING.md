@@ -19,12 +19,38 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/components/PageHead.astro` | The header every page starts with: label or breadcrumbs, big title, one line. |
 | `src/lib/store.js` | Notebook storage and sync (favourites, lists, "Câu của tôi", review progress). Read the comment at the top. |
 | `src/lib/remote.js` | The Supabase calls the store makes. |
-| `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. |
+| `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. See "How search works" below. |
+| `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
 | `src/lib/audio.js`, `scripts/tts/` | Recorded audio: clips in `public/audio`, made with Kokoro. See `scripts/tts/README.md`. |
 | `src/lib/scenes/` | Welcome-page scenes (Hà Nội, Hội An, Paris, New York, London): `meta.js` lists them, `art.js` draws them, served as `/scenes/<id>.svg`. Each has a day and a night (dark theme) look. |
 | `src/config.js` | Supabase URL + publishable key, contact email. |
 | `supabase/` | Database schema and migrations. |
+
+## How search works
+
+`src/lib/search.js` ranks entries for a query, typed with or without accents:
+
+- **Words match from their start**, never mid-word ("qua" finds "quá", not "quan"). Only the
+  last word may be unfinished (you are still typing it); earlier words must be whole.
+- **Score tiers** (`tier()`): the English or Vietnamese equal to the query beats one that starts
+  with it, which beats all the words in the headline, then in the Vietnamese, then in notes, then
+  only in examples. With 5+ good results, example-only matches are dropped.
+- **Filler words** ("đang", "quá", "mình", "nhé", "I'm", "the", ...) may be missing from a match,
+  so "đang buồn quá" still finds "bummed"; a filler that is present nudges the entry up.
+- **Typos**: with no results and an unknown word, `searchPlus()` swaps it for the nearest known
+  word (one or two slips, swapped letters count once, same accents preferred) and says so:
+  "Đang hiện kết quả cho …". Still nothing: the closest partial matches ("Gần giống").
+- A few synonym pairs (đến/tới, muộn/trễ, ...) are tried when results are thin.
+
+`tests/search-quality.test.js` holds real queries and the entry each must find (a leading `!`
+means it must be first). When you change ranking, run it; when a query gives a bad result, add
+it there first.
+
+On screen: Từ điển (`src/scripts/home.js`) shows a "Khớp nhất" card for a clear winner,
+filter tabs by kind, and highlights the matched words (`markWords` in `src/lib/text.js`). The
+header's Tra nhanh button, `/` or Ctrl/⌘ K opens a quick search panel on any page (`core.js`);
+on Từ điển and the welcome page they jump to that page's own box.
 
 ## Adding or editing entries
 
@@ -178,6 +204,6 @@ They are safe to run twice.
 - `tests/remote.int.test.js`: the real Supabase client against a local PostgREST (the server
   behind Supabase's REST API). Skipped unless `SUPABASE_TEST_URL` is set; `tests/sql/it-db.sh`
   builds the database it needs.
-- `tests/e2e/smoke.mjs`: drives the built site in Chromium (search, entry page, notebook,
+- `tests/e2e/smoke.mjs`: drives the built site in Chromium (search, quick search, entry page, notebook,
   review, old links, no-JavaScript, mobile). Run `npm run build && npm run preview`, then
   `node tests/e2e/smoke.mjs`.

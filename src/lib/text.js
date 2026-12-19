@@ -14,6 +14,29 @@ export function norm(s) {
   return fold(s).replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+/** Wrap the search's words in <mark> wherever a word starts with one, accents ignored ("gap"
+    marks "gấp"). Takes and returns HTML: tags and entities are left alone. Words are folded;
+    one-letter words are skipped (they would mark every "a"). */
+export function markWords(html, words) {
+  const ws = [...new Set(words || [])].filter((w) => w && w.length > 1).sort((a, b) => b.length - a.length);
+  if (!ws.length) return html;
+  const isW = (c) => /[a-z0-9]/.test(c);
+  return String(html).split(/(<[^>]*>|&[#\w]+;)/).map((seg, i) => {
+    if (i % 2 || !seg) return seg;
+    const ch = [...seg];
+    const fc = ch.map((c) => fold(c)[0] || " ");
+    let out = "";
+    for (let j = 0; j < ch.length;) {
+      if (isW(fc[j]) && (j === 0 || !isW(fc[j - 1]))) {
+        const w = ws.find((x) => fc.slice(j, j + x.length).join("") === x);
+        if (w) { out += `<mark>${ch.slice(j, j + w.length).join("")}</mark>`; j += w.length; continue; }
+      }
+      out += ch[j++];
+    }
+    return out;
+  }).join("");
+}
+
 export function slugify(s) {
   return norm(s).replace(/ /g, "-").slice(0, 60).replace(/-+$/, "");
 }

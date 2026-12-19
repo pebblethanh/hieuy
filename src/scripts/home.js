@@ -5,21 +5,13 @@ import { loadPhrases, renderInto, markSaved, toast, store, onState, onAuth, curr
 import { isEmpty } from "../lib/store.js";
 import { stats } from "../lib/srs.js";
 import { SCENES, DEFAULT_SCENE, SCENE_KEY, sceneById } from "../lib/scenes/meta.js";
-import { search } from "../lib/search.js";
-import { esc, fold } from "../lib/text.js";
-import { findCols, colUrl } from "../lib/collections.js";
+import { searchPlus } from "../lib/search.js";
+import { esc } from "../lib/text.js";
 import { topicIcon } from "../lib/icons.js";
-import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager, hwHtml } from "../lib/views.js";
+import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager, hwHtml, hitRow, bestCard, kindOf, KINDS } from "../lib/views.js";
+import { addRecent } from "../lib/recent.js";
+import { attachSuggest, colMatches } from "./suggest.js";
 
-/* Collections the query names ("thanh ngu", "slang", "phrasal verb"…), shown above the results
-   as a way into the whole collection. */
-const PV_KW = ["cum dong tu", "phrasal verb", "phrasal verbs"];
-function colMatches(query) {
-  const q = fold(query).trim();
-  const tiles = findCols(query).map((c) => ({ href: colUrl(c), icon: c.id, name: c.name, en: c.en }));
-  if (q.length >= 3 && PV_KW.some((k) => k.startsWith(q) || ` ${q} `.includes(` ${k} `))) tiles.push({ href: "/cum-dong-tu", icon: "dongtu", name: "Cụm động từ", en: "Phrasal verbs" });
-  return tiles;
-}
 function colShortcuts(query) {
   const tiles = colMatches(query);
   if (!tiles.length) return "";
@@ -39,26 +31,56 @@ export function init() {
   if (document.getElementById("hq")) initWelcome();
 
   function initSearch() {
-    let urlTimer = null;
+    let urlTimer = null, kind = "all";
+    /* The results: a "did you mean" line when a typo was fixed, tabs by kind, the best match as a
+       card, then the rest; with nothing found, near misses and a way to note the phrase down. */
     function paint() {
       const query = q.trim();
       if (!query) { renderInto(results, browseHtml); markSaved(results); return; }
       loadPhrases().then(({ entries }) => {
         if (q.trim() !== query) return;
-        const hits = search(entries, query);
+        const r = searchPlus(entries, query);
         const add = `/so-tay?add=${encodeURIComponent(query)}`;
-        const pg = paginate(hits.length, page);
+        const counts = { all: r.hits.length, cau: 0, pv: 0, bst: 0 };
+        r.hits.forEach((p) => counts[kindOf(p)]++);
+        if (kind !== "all" && !counts[kind]) kind = "all";
+        const list = kind === "all" ? r.hits : r.hits.filter((p) => kindOf(p) === kind);
+        // A clear winner gets the big card, on the first page of "Tất cả".
+        const best = kind === "all" && page === 1 && r.scores[0] >= 62 && (r.scores.length < 2 || r.scores[0] > r.scores[1] || r.scores[0] >= 94) ? r.hits[0] : null;
+        const rest = best ? list.slice(1) : list;
+        const pg = paginate(rest.length, page);
         const href = (n) => { const u = new URL(location.href); u.searchParams.set("q", query); if (n > 1) u.searchParams.set("trang", n); else u.searchParams.delete("trang"); return u.pathname + u.search; };
         const cols = colShortcuts(query);
-        renderInto(results, `<section class="sec"><div class="sec-h"><h2>${hits.length || !cols ? `${hits.length} kết quả` : "Kết quả"} cho “${esc(query)}”</h2></div>` + cols +
-          (hits.length || cols
-            ? (hits.length ? `<div class="rows">${hits.slice(pg.start, pg.end).map((p) => row(p)).join("")}</div>${pager(pg.cur, pg.pages, href)}` : "")
-            : empty(`Chưa có mục này trong từ điển. <a href="${esc(add)}">Ghi “${esc(query)}” vào Sổ tay</a> để nhớ tìm cách nói sau.`)) +
-          "</section>");
+        const fixed = r.fixed ? `<p class="fixed">Không có “${esc(query)}”. Đang hiện kết quả cho <a href="/tu-dien?q=${encodeURIComponent(r.fixed)}" data-fix="${esc(r.fixed)}">“${esc(r.fixed)}”</a>.</p>` : "";
+        const shown = Object.values(counts).slice(1).filter(Boolean).length;
+        const tabs = shown > 1 ? `<div class="rtabs" role="group" aria-label="Lọc kết quả">${KINDS.filter(([k]) => counts[k]).map(([k, label]) =>
+          `<button type="button" class="rtab" data-kind="${k}" aria-pressed="${k === kind}">${label}<span>${counts[k]}</span></button>`).join("")}</div>` : "";
+        let body;
+        if (r.hits.length) {
+          body = (best ? bestCard(best, r.words) : "") +
+            (rest.length ? `<div class="rows">${rest.slice(pg.start, pg.end).map((p) => hitRow(p, r.words)).join("")}</div>${pager(pg.cur, pg.pages, href)}` : "");
+        } else if (r.near.length) {
+          body = `<p class="near-h">Chưa có câu nào khớp đủ “${esc(query)}”. Gần giống:</p><div class="rows">${r.near.map((p) => hitRow(p, r.words)).join("")}</div>` +
+            `<p class="near-add">Vẫn chưa đúng ý? <a href="${esc(add)}">Ghi “${esc(query)}” vào Sổ tay</a> để nhớ tìm cách nói sau.</p>`;
+        } else if (!cols) {
+          body = empty(`Chưa có mục này trong từ điển. Thử gõ ngắn hơn, hoặc <a href="${esc(add)}">ghi “${esc(query)}” vào Sổ tay</a> để nhớ tìm cách nói sau.`);
+        } else body = "";
+        const title = r.hits.length ? `${r.hits.length} kết quả cho “${esc(r.fixed || query)}”` : `Kết quả cho “${esc(query)}”`;
+        renderInto(results, `<section class="sec"><div class="sec-h"><h2>${title}</h2></div>${fixed}${cols}${tabs}${body}</section>`);
         markSaved(results);
+        paintBestFav();
       }).catch(() => toast("Không tải được từ điển. Kiểm tra kết nối mạng"));
     }
+    function paintBestFav() {
+      const b = results.querySelector("[data-best-fav]");
+      if (!b) return;
+      const on = store.state.fav.includes(b.dataset.bestFav);
+      b.setAttribute("aria-pressed", String(on));
+      b.querySelector("span").textContent = on ? "Đã lưu" : "Lưu";
+    }
+    onState(paintBestFav);
     function setQuery(v, { push = false, fromUrl = false, pg = 1 } = {}) {
+      if (v.trim() !== q.trim()) kind = "all";
       q = v; page = pg;
       if (input.value !== v) input.value = v;
       paint();
@@ -74,10 +96,25 @@ export function init() {
     }
     input.addEventListener("input", () => setQuery(input.value));
     input.addEventListener("focus", () => loadPhrases().catch(() => {}), { once: true });
-    input.form.addEventListener("submit", (e) => { e.preventDefault(); setQuery(input.value, { push: true }); input.blur(); });
+    input.form.addEventListener("submit", (e) => { e.preventDefault(); setQuery(input.value, { push: true }); if (input.value.trim()) addRecent(input.value.trim()); input.blur(); });
     document.querySelector(".try")?.addEventListener("click", (e) => {
       const b = e.target.closest("[data-q]");
       if (b) setQuery(b.dataset.q, { push: true });
+    });
+    results.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-kind]");
+      if (tab) { kind = tab.dataset.kind; page = 1; paint(); return; }
+      const fav = e.target.closest("[data-best-fav]");
+      if (fav) {
+        const id = fav.dataset.bestFav, on = store.state.fav.includes(id);
+        store.apply({ t: on ? "fav-" : "fav+", e: id });
+        toast(on ? "Đã bỏ khỏi yêu thích" : "Đã lưu vào yêu thích");
+        return;
+      }
+      const fix = e.target.closest("[data-fix]");
+      if (fix && !e.metaKey && !e.ctrlKey) { e.preventDefault(); setQuery(fix.dataset.fix, { push: true }); return; }
+      // Opening a result: remember the search.
+      if (e.target.closest("a[data-hw]") && q.trim()) addRecent(q.trim());
     });
     // Page links in the results: change page without reloading, then bring the list into view.
     results.addEventListener("click", (e) => {
@@ -245,57 +282,11 @@ function initToon() {
   sync();
 }
 
-/* Live suggestions under the welcome page's search box (an ARIA combobox). Enter with nothing
-   picked, or "Xem tất cả", goes to the full results in Từ điển. */
+/* Live suggestions under the welcome page's search box (suggest.js). Enter with nothing picked,
+   or "Xem tất cả", goes to the full results in Từ điển. */
 function initSuggest() {
-  const input = document.getElementById("hq"), box = document.getElementById("hsug"), form = input.form;
-  let active = -1, seq = 0;
-  const opts = () => [...box.querySelectorAll("[role=option]")];
-  function close() {
-    box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1;
-  }
-  function setActive(i) {
-    const o = opts();
-    if (!o.length) return;
-    active = (i + o.length) % o.length;
-    o.forEach((el, k) => el.classList.toggle("on", k === active));
-    input.setAttribute("aria-activedescendant", o[active].id);
-    o[active].scrollIntoView({ block: "nearest" });
-  }
-  function update() {
-    const query = input.value.trim(), mine = ++seq;
-    if (!query) return close();
-    loadPhrases().then(({ entries }) => {
-      if (mine !== seq) return;
-      const hits = search(entries, query);
-      const all = `/tu-dien?q=${encodeURIComponent(query)}`;
-      box.innerHTML = colMatches(query).map((t, i) =>
-        `<a role="option" id="hsug-c${i}" class="sug-o sug-col" href="${t.href}" tabindex="-1">${topicIcon(t.icon, 18)}<b>Bộ sưu tập · ${esc(t.name)}</b><span lang="en">${esc(t.en)}</span></a>`).join("") +
-        hits.slice(0, 5).map((p, i) =>
-        `<a role="option" id="hsug-${i}" class="sug-o" href="${entryUrl(p)}" data-hw="${esc(p.id)}" tabindex="-1"><b lang="en">${hwHtml(p)}</b><span>${esc(p.vi)}</span></a>`).join("") +
-        `<a role="option" id="hsug-all" class="sug-all" href="${esc(all)}" tabindex="-1">${hits.length
-          ? (hits.length > 5 ? `Xem tất cả ${hits.length} kết quả →` : "Mở trong Từ điển →")
-          : `Chưa có “${esc(query)}”. Tra trong Từ điển →`}</a>`;
-      active = -1; input.removeAttribute("aria-activedescendant");
-      box.hidden = false; input.setAttribute("aria-expanded", "true");
-    }).catch(() => close());
-  }
-  input.addEventListener("input", update);
-  input.addEventListener("focus", () => { if (input.value.trim()) update(); });
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      if (box.hidden) { update(); return; }
-      e.preventDefault(); setActive(active + (e.key === "ArrowDown" ? 1 : -1));
-    } else if (e.key === "Enter" && !box.hidden && active >= 0) {
-      e.preventDefault(); location.href = opts()[active].href;
-    } else if (e.key === "Escape" && !box.hidden) {
-      e.preventDefault(); close();
-    }
-  });
-  // Keep focus in the box while clicking a suggestion; close when focus leaves the form.
-  box.addEventListener("mousedown", (e) => e.preventDefault());
-  form.addEventListener("focusout", () => setTimeout(() => { if (!form.contains(document.activeElement)) close(); }, 0));
-  document.addEventListener("click", (e) => { if (!form.contains(e.target)) close(); });
+  const input = document.getElementById("hq");
+  const s = attachSuggest({ input, box: document.getElementById("hsug"), form: input.form, id: "hsug" });
   // "Thử" chips show their suggestions here instead of leaving the page.
   document.querySelector(".hero .try")?.addEventListener("click", (e) => {
     const a = e.target.closest("[data-q]");
@@ -303,7 +294,7 @@ function initSuggest() {
     e.preventDefault();
     input.value = a.dataset.q;
     input.focus();
-    update();
+    s.update();
   });
 }
 

@@ -377,6 +377,45 @@ export function loadPhrases() {
   return phrasesP;
 }
 
+/* ---------- quick search: the header button, "/" and Ctrl/⌘ K ----------
+   On a page with its own search box (Từ điển, the welcome page) they go to that box; anywhere
+   else they open a search panel with live suggestions (suggest.js, loaded on first use). */
+const QS_HTML = `<dialog class="qs" id="qs" aria-label="Tra nhanh">
+<form class="search qs-form" role="search" action="/tu-dien" method="get">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Tra nhanh: gõ tiếng Việt hoặc tiếng Anh" aria-label="Tra nhanh" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="qs-sug">
+<button type="button" class="qs-x" data-qs-close aria-label="Đóng">Esc</button>
+</form>
+<div class="sug qs-sug" id="qs-sug" role="listbox" aria-label="Gợi ý"></div>
+<p class="qs-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> chọn</span><span><kbd>Enter</kbd> mở</span><span><kbd>Esc</kbd> đóng</span><span><kbd>/</kbd> mở lại</span></p>
+</dialog>`;
+let qs = null;
+function openQuickSearch() {
+  const own = document.getElementById("q") || document.getElementById("hq");
+  if (own) {
+    own.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    own.focus({ preventScroll: true });
+    own.select();
+    return;
+  }
+  if (!qs) {
+    document.body.insertAdjacentHTML("beforeend", QS_HTML);
+    const dlg = document.getElementById("qs"), input = dlg.querySelector("input");
+    qs = { dlg, input, ready: import("./suggest.js").then(({ attachSuggest }) => {
+      qs.s = attachSuggest({ input, box: dlg.querySelector(".qs-sug"), form: dlg.querySelector("form"), id: "qs", max: 7, inline: true });
+    }) };
+    // A click on the dim backdrop (the dialog itself, outside its box) closes it.
+    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-qs-close]")) dlg.close(); });
+    // Esc closes at once (a search box would otherwise spend the first press clearing itself).
+    dlg.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); dlg.close(); } });
+    loadPhrases().catch(() => {});
+  }
+  qs.input.value = "";
+  if (!qs.dlg.open) qs.dlg.showModal();
+  qs.input.focus();
+  qs.ready.then(() => qs.s.update());
+}
+
 /* ---------- global wiring ---------- */
 export function initCore() {
   paintThemeBtn();
@@ -413,7 +452,12 @@ export function initCore() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && acctOpen) setAcctOpen(false, true);
+    // "/" anywhere you aren't typing, or Ctrl/⌘ K anywhere: search.
+    const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
+    if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); openQuickSearch(); }
+    else if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && !document.querySelector("dialog[open]")) { e.preventDefault(); openQuickSearch(); }
   });
+  document.getElementById("qsBtn")?.addEventListener("click", openQuickSearch);
   addEventListener("pageshow", (e) => {
     if (e.persisted) document.querySelectorAll("[data-hwid]").forEach((x) => (x.style.viewTransitionName = ""));
   });
