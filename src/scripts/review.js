@@ -22,6 +22,13 @@ export async function init() {
   const { entries, byId } = data;
 
   let src = sessionStorage.getItem("hieuy-deck") || "all";
+  // /on-tap?bo=<fav|list id|all>: Sổ tay's "Ôn danh sách này" picks the deck.
+  const bo = new URL(location.href).searchParams.get("bo");
+  if (bo) {
+    src = bo;
+    try { sessionStorage.setItem("hieuy-deck", bo); } catch { /* ignore */ }
+    history.replaceState({}, "", "/on-tap");
+  }
   let session = [], pos = 0, flipped = false, done = 0, mode = "due";
   // Motion: the graded card leaves (left for "Chưa nhớ", right for "Nhớ rồi"), the next one comes
   // in, the bar fills from where it was. paint() redraws everything, so each of these starts from

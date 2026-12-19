@@ -252,13 +252,18 @@ export function ask({ title, body = "", ok = "Đồng ý", cancel = "Hủy", dan
 
 /* ---------- toast ---------- */
 let tt = null;
-export function toast(msg) {
+/** A short message at the bottom. With `action` (e.g. "Hoàn tác") it carries a button that runs
+    `onAction`, and stays up longer so there is time to press it. */
+export function toast(msg, { action, onAction } = {}) {
   const t = document.getElementById("toast");
   if (!t) return;
-  t.innerHTML = hoi("happy") + "<span>" + esc(msg) + "</span>";
+  t.innerHTML = hoi("happy") + "<span>" + esc(msg) + "</span>" + (action ? `<button type="button" class="toast-act">${esc(action)}</button>` : "");
+  t.classList.toggle("act", !!action);
   t.classList.add("show");
+  const hide = () => t.classList.remove("show", "act");
+  if (action) t.querySelector(".toast-act").addEventListener("click", () => { hide(); onAction?.(); }, { once: true });
   clearTimeout(tt);
-  tt = setTimeout(() => t.classList.remove("show"), 2200);
+  tt = setTimeout(hide, action ? 6000 : 2200);
 }
 
 /* ---------- speech: pick the best English voice the device has ---------- */

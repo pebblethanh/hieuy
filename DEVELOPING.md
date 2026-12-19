@@ -21,6 +21,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/remote.js` | The Supabase calls the store makes. |
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. See "How search works" below. |
 | `src/lib/daily.js`, `daily-views.js`, `src/scripts/daily.js` | Câu hôm nay and Gợi ý hôm nay (welcome page): which phrase and picks for a date, their HTML, and the browser side. See "Câu hôm nay" below. |
+| `src/lib/book-views.js`, `src/scripts/book.js` | Sổ tay: the rules (saved count, learning state, sort orders, dictionary matches for "Câu của tôi") and their HTML, and the browser side. See "Sổ tay" below. |
 | `src/lib/col-views.js`, `src/scripts/colpage.js` | Collection pages (`bo-suu-tap/[slug].astro`): the HTML for each layout, and the group chips. See "How a collection page looks" below. |
 | `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
@@ -69,6 +70,23 @@ on Từ điển and the welcome page they jump to that page's own box.
   doesn't make it vanish); "Đổi gợi ý" draws another set. They show on the welcome page only.
 
 `tests/daily.test.js` checks these rules.
+
+## Sổ tay
+
+- **Summary strip**: phrases saved (favourites and lists, each once), due for review today (a link
+  to `/on-tap?bo=all`), known (box 4+), "Câu của tôi". Hidden while the notebook is empty.
+- **Chips** pick Yêu thích, a list or Câu của tôi; "+ Danh sách mới" makes a list. A list can be
+  renamed (the `list+` operation with the same id, an upsert) or deleted.
+- **Rows**: listen, add to lists (a panel under the row), remove with "Hoàn tác" in the toast
+  (`toast(msg, { action, onAction })` in `core.js`). Each shows its Ôn tập state: Mới, Cần ôn,
+  Đang nhớ, Đã thuộc. Sort: newest saved, A–Z, needs review first.
+- **Ôn danh sách này** opens `/on-tap?bo=<list id|fav|all>`; Ôn tập takes the deck from `bo`.
+- **Câu của tôi**: while typing the Vietnamese, strong search hits are offered; picking one fills
+  the English and ties the sentence to that entry by storing the entry's address
+  (`<origin>/e/<slug>`) in its `link` field, so no database change was needed. A tied sentence
+  shows the entry with its IPA and sound. Untied sentences without English show suggestions
+  with "Dùng câu này". A filter shows those still without English.
+- **Sao chép** copies the part on screen as text, one `English — Vietnamese` line a phrase.
 
 ## Adding or editing entries
 

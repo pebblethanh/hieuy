@@ -117,11 +117,43 @@ ok("every page opens with the shared page header", !heads.length, heads.join(", 
 
 // --- notebook
 await page.goto(BASE + "/so-tay");
-await page.waitForSelector("#book .tabs");
-ok("notebook: favourite listed", (await page.textContent("#book .er .hw")) === "No rush.");
+await page.waitForSelector("#book .bk-chips");
+ok("notebook: favourite listed", (await page.textContent("#book .bk-row .hw")) === "No rush.");
 ok("notebook: signed-out notice shown", await page.isVisible("#book .notice"));
+ok("notebook: summary strip counts what is saved", (await page.textContent(".bk-sum .bk-st b")) === "1");
 await page.click("#book [data-bt]:has-text('Đi làm')");
-ok("notebook: list tab shows its entry", (await page.textContent("#book .er .hw")) === "No rush.");
+ok("notebook: list tab shows its entry", (await page.textContent("#book .bk-row .hw")) === "No rush.");
+ok("notebook: a list can be reviewed on its own", (await page.getAttribute("#book .bk-tools a", "href")).startsWith("/on-tap?bo="));
+// rename the list
+await page.click("#book [data-rename]");
+await page.fill("#bk-lname", "Công việc");
+await page.press("#bk-lname", "Enter");
+await page.waitForSelector("#book [data-bt]:has-text('Công việc')");
+ok("notebook: a list can be renamed", (await page.textContent("#book .bk-head h2")).startsWith("Công việc"));
+await page.click("#book .bk-tools a[href^='/on-tap?bo=']");
+await page.waitForSelector(".tab[data-ds][aria-pressed=true]");
+ok("notebook: Ôn danh sách này opens Ôn tập on that list", (await page.textContent(".tab[data-ds][aria-pressed=true]")) === "Công việc");
+await page.goto(BASE + "/so-tay");
+await page.waitForSelector("#book .bk-row");
+// remove from the list, then undo
+await page.click("#book .bk-row [data-rm]");
+await page.waitForSelector("#book .empty");
+ok("notebook: a row can be removed", (await page.locator("#book .bk-row").count()) === 0);
+await page.click("#toast .toast-act");
+await page.waitForSelector("#book .bk-row");
+ok("notebook: Hoàn tác puts it back", (await page.textContent("#book .bk-row .hw")) === "No rush.");
+// a new list from the chips, then add a favourite to it from its row
+await page.click("#book [data-newlist]");
+await page.fill("#bk-lname", "Du lịch");
+await page.press("#bk-lname", "Enter");
+await page.waitForSelector("#book [data-bt][aria-pressed=true]:has-text('Du lịch')");
+ok("notebook: + Danh sách mới creates and opens a list", (await page.locator("#book .empty").count()) === 1);
+await page.click("#book [data-bt='fav']");
+await page.click("#book .bk-row [data-pop]");
+await page.check("#book .bk-pop label:has-text('Du lịch') input");
+await page.waitForFunction(() => /Du lịch\s*1/.test(document.querySelector("#book").textContent));
+ok("notebook: a row adds its phrase to a list", true);
+// Câu của tôi
 await page.goto(BASE + "/so-tay?add=" + encodeURIComponent("trễ hẹn rồi"));
 await page.waitForSelector("#addf");
 ok("notebook: ?add= opens the form prefilled", (await page.inputValue("#addf [name=vi]")) === "trễ hẹn rồi");
@@ -134,9 +166,19 @@ await page.click("#addf button[type=submit]");
 await page.waitForSelector("#book .mine .en");
 ok("notebook: phrase edited", (await page.textContent("#book .mine .en")) === "I'm running late.");
 ok("notebook: only one copy after edit", (await page.locator("#book .mine").count()) === 1);
+await page.click("#book [data-add]");
+await page.fill("#addf [name=vi]", "không gấp đâu");
+await page.waitForSelector("#addf [data-pick]");
+await page.click("#addf [data-pick]:has-text('No rush')");
+ok("notebook: the form suggests the dictionary phrase and fills the English", (await page.inputValue("#addf [name=en]")) === "No rush.");
+await page.click("#addf button[type=submit]");
+await page.waitForSelector("#book .mine-e a[href='/e/no-rush']");
+ok("notebook: a sentence tied to the dictionary links to the entry", await page.isVisible("#book .mine-e [data-say]"));
+await page.click("#book [data-mf='todo']");
+ok("notebook: filter shows sentences still without English", (await page.locator("#book .mine").count()) === 0);
 
 // --- review
-await page.goto(BASE + "/on-tap");
+await page.goto(BASE + "/on-tap?bo=all");
 await page.waitForSelector("#card");
 const stats0 = await page.textContent(".rv-stats");
 await page.keyboard.press("Space");
@@ -156,8 +198,8 @@ await page.evaluate(() => {
   localStorage.setItem("hieuy-v1", JSON.stringify({ fav: ["chao-01"], lists: [{ id: "l1", name: "Cũ", items: ["chao-02"] }], mine: [] }));
 });
 await page.goto(BASE + "/so-tay");
-await page.waitForSelector("#book .er");
-ok("upgrade: old notebook carried over", (await page.textContent("#book .er .hw")) === "How's it going?");
+await page.waitForSelector("#book .bk-row");
+ok("upgrade: old notebook carried over", (await page.textContent("#book .bk-row .hw")) === "How's it going?");
 ok("upgrade: old key removed", (await page.evaluate(() => localStorage.getItem("hieuy-v1"))) === null);
 
 // --- theme toggle
