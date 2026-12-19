@@ -20,7 +20,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/store.js` | Notebook storage and sync (favourites, lists, "Câu của tôi", review progress). Read the comment at the top. |
 | `src/lib/remote.js` | The Supabase calls the store makes. |
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. See "How search works" below. |
-| `src/lib/daily.js`, `daily-views.js`, `src/scripts/daily.js` | Câu hôm nay and Gợi ý hôm nay: which phrase and picks for a date, their HTML, and the browser side. See "Câu hôm nay" below. |
+| `src/lib/daily.js`, `daily-views.js`, `src/scripts/daily.js` | Câu hôm nay and Gợi ý hôm nay (welcome page): which phrase and picks for a date, their HTML, and the browser side. See "Câu hôm nay" below. |
 | `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
 | `src/lib/audio.js`, `scripts/tts/` | Recorded audio: clips in `public/audio`, made with Kokoro. See `scripts/tts/README.md`. |
@@ -65,7 +65,7 @@ on Từ điển and the welcome page they jump to that page's own box.
   (box 0, due today); 0.7× plays it slowly.
 - **The picks**: two more from today's topic, a phrasal verb, a collection entry and one from
   another topic. Saved entries are left out (as they were when the page loaded, so saving one
-  doesn't make it vanish); "Đổi gợi ý" draws another set; on Từ điển, reviews due take the first slot.
+  doesn't make it vanish); "Đổi gợi ý" draws another set. They show on the welcome page only.
 
 `tests/daily.test.js` checks these rules.
 

@@ -1,4 +1,4 @@
-/* Câu hôm nay (welcome page) and Gợi ý hôm nay (welcome page, Từ điển), in the browser.
+/* Câu hôm nay (welcome page) and Gợi ý hôm nay (welcome page), in the browser.
    The build drew both for the day it ran; here they follow the visitor's own date and state.
    Which phrase and which picks: src/lib/daily.js. Their HTML: src/lib/daily-views.js. */
 import { loadPhrases, renderInto, toast, store, onState } from "./core.js";
@@ -6,7 +6,7 @@ import { phraseOn, picksFor, isTopic } from "../lib/daily.js";
 import { todayCard, picksHtml, dayLabel, PAST_DAYS } from "../lib/daily-views.js";
 import { stats, dayStr } from "../lib/srs.js";
 
-/** Returns { repaint } for Từ điển, which puts the picks back after a search is cleared. */
+/** Fills in Câu hôm nay and Gợi ý hôm nay on the welcome page. */
 export function initDaily() {
   const card = document.getElementById("today");
   let data = null, names = new Map(), back = 0, round = 0, picks = null, savedAtLoad = [];
@@ -100,6 +100,4 @@ export function initDaily() {
     paintCard();
     paintPicks();
   }).catch(() => {});
-
-  return { repaint: paintPicks };
 }

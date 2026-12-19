@@ -1,6 +1,6 @@
 /* Welcome page and Từ điển page.
    - Từ điển: live search; the query is kept in the address bar as ?q=.
-   - Both: today's phrase and suggestions (daily.js) follow the visitor's date, not the build date. */
+   - Welcome page: today's phrase and suggestions (daily.js) follow the visitor's date, not the build date. */
 import { loadPhrases, renderInto, markSaved, toast, store, onState, onAuth, currentUser } from "./core.js";
 import { isEmpty } from "../lib/store.js";
 import { stats } from "../lib/srs.js";
@@ -21,7 +21,7 @@ function colShortcuts(query) {
 }
 
 export function init() {
-  const daily = initDaily();
+  initDaily();
   const results = document.getElementById("results");
   let browseHtml = results ? results.innerHTML : "";
   let q = "", page = 1;
@@ -35,7 +35,7 @@ export function init() {
        card, then the rest; with nothing found, near misses and a way to note the phrase down. */
     function paint() {
       const query = q.trim();
-      if (!query) { renderInto(results, browseHtml); markSaved(results); daily.repaint(); return; }
+      if (!query) { renderInto(results, browseHtml); markSaved(results); return; }
       loadPhrases().then(({ entries }) => {
         if (q.trim() !== query) return;
         const r = searchPlus(entries, query);

@@ -1,10 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import { CATS, PH, PHRASES, PV, byCat, catUrl } from "../lib/content.js";
+import { CATS, PHRASES, PV } from "../lib/content.js";
 import ColShelf from "../components/ColShelf.astro";
-import { phraseOn, picksFor } from "../lib/daily.js";
-import { picksHtml } from "../lib/daily-views.js";
 ---
 <Base page="dict" title="Từ điển" description={`Tra ${PHRASES.length} câu nói và ${PV.length} cụm động từ tiếng Anh tự nhiên bằng tiếng Việt, kể cả không dấu.`}>
   <PageHead eyebrow="Từ điển câu nói · Anh – Việt" title="Tra câu nói" lede={`Gõ điều bạn muốn nói bằng tiếng Việt, có dấu hay không dấu đều được. ${PHRASES.length} câu trong ${CATS.length} chủ đề, cùng ${PV.length} cụm động từ.`}>
@@ -17,19 +15,5 @@ import { picksHtml } from "../lib/daily-views.js";
   </PageHead>
   <div id="results" aria-live="polite">
     <ColShelf />
-    <div class="split" id="browse">
-      <section class="sec">
-        <div class="sec-h"><h2>Gợi ý hôm nay</h2><button type="button" class="td-link" data-picks-shuffle>Đổi gợi ý</button></div>
-        <div id="picks" set:html={picksHtml(picksFor(PH, phraseOn(PH), { names: new Map(CATS.map((c) => [c.id, c.name])) }))} />
-      </section>
-      <section class="sec">
-        <div class="sec-h"><h2>Chủ đề</h2><a href="/chu-de">Xem dạng danh sách</a></div>
-        <ul class="tchips">
-          {CATS.map((c) => (
-            <li><a class="chip" href={catUrl(c)}>{c.name}<span class="ct">{byCat(c.id).length}</span></a></li>
-          ))}
-        </ul>
-      </section>
-    </div>
   </div>
 </Base>
