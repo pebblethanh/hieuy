@@ -143,7 +143,7 @@ function initWelcome() {
   initScene();
   initToon();
 
-  // For people who have used HieuY before: their review and notebook first, no "how it works".
+  // For people who have used HieuRoi before: their review and notebook first, no "how it works".
   const me = document.getElementById("me"), how = document.getElementById("how-sec");
   let byId = null, all = [];
   function paintMe() {

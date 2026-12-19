@@ -1,5 +1,5 @@
 ---
-/* Welcome page: what HieuY is, today's phrase, how it works, the topics, and an invitation to
+/* Welcome page: what HieuRoi is, today's phrase, how it works, the topics, and an invitation to
    sign in. The dictionary itself lives at /tu-dien. */
 import Base from "../layouts/Base.astro";
 import { CATS, COLS, PH, PHRASES, PV, byCat, catUrl } from "../lib/content.js";
@@ -19,7 +19,7 @@ const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "HieuY",
+  name: "HieuRoi",
   url: site + "/",
   inLanguage: "vi",
   potentialAction: { "@type": "SearchAction", target: site + "/tu-dien?q={search_term_string}", "query-input": "required name=search_term_string" },
@@ -102,12 +102,12 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
   </section>
 
   <section class="sec" aria-labelledby="how" id="how-sec">
-    <div class="sec-h"><h2 id="how">Học với HieuY</h2><a href="/gioi-thieu">Tìm hiểu thêm</a></div>
+    <div class="sec-h"><h2 id="how">Học với HieuRoi</h2><a href="/gioi-thieu">Tìm hiểu thêm</a></div>
     <ol class="steps">
       <li>
         <span class="no">01</span>
         <h3>Tra theo ý</h3>
-        <p>Gõ điều bạn muốn nói bằng tiếng Việt, có dấu hay không đều được. HieuY tìm câu tiếng Anh người ta thật sự dùng.</p>
+        <p>Gõ điều bạn muốn nói bằng tiếng Việt, có dấu hay không đều được. HieuRoi tìm câu tiếng Anh người ta thật sự dùng.</p>
         <a href="/tu-dien">Mở từ điển →</a>
       </li>
       <li>
@@ -145,7 +145,7 @@ const tries = [["can loi", "cạn lời"], ["ban qua", "bận quá"], ["khong ga
   <section class="band" aria-labelledby="band-h" data-guest-only>
     <div>
       <h2 id="band-h">Sổ tay đi theo bạn</h2>
-      <p>Không cần tài khoản để dùng HieuY. Đăng nhập bằng Google khi bạn muốn giữ sổ tay và tiến độ ôn tập trên mọi máy.</p>
+      <p>Không cần tài khoản để dùng HieuRoi. Đăng nhập bằng Google khi bạn muốn giữ sổ tay và tiến độ ôn tập trên mọi máy.</p>
       <div class="band-acts"><a class="btn pri" href="/dang-nhap">Đăng nhập bằng Google</a><a class="btn" href="/tu-dien">Dùng ngay, không cần đăng nhập</a></div>
     </div>
     <div class="band-art" set:html={hoi("happy")} />

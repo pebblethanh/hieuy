@@ -1,8 +1,8 @@
-# HieuY
+# HieuRoi
 
 Từ điển câu nói tiếng Anh tự nhiên cho người Việt. Tra bằng tiếng Việt, kể cả không dấu — mỗi mục có nghĩa, lúc dùng, ví dụ thật, phát âm và cách nói tương tự.
 
-Ngoài tra cứu, HieuY còn có:
+Ngoài tra cứu, HieuRoi còn có:
 
 - **Sổ tay** — lưu mục yêu thích, gom vào danh sách tự đặt tên, ghi lại câu tiếng Việt bạn muốn tìm cách nói.
 - **Ôn tập** — thẻ ghi nhớ (flashcard) lật từ nghĩa sang câu tiếng Anh.

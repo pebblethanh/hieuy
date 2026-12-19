@@ -16,8 +16,8 @@ const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "CollectionPage", name: c.name, inLanguage: "vi", url: site + catUrl(c), isPartOf: { "@type": "WebSite", name: "HieuY", url: site + "/" } },
-    breadcrumbLd(site, [["HieuY", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)]]),
+    { "@type": "CollectionPage", name: c.name, inLanguage: "vi", url: site + catUrl(c), isPartOf: { "@type": "WebSite", name: "HieuRoi", url: site + "/" } },
+    breadcrumbLd(site, [["HieuRoi", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)]]),
   ],
 };
 ---

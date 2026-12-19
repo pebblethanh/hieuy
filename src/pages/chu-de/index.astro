@@ -11,7 +11,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "CollectionPage", name: "Chủ đề", inLanguage: "vi", url: site + "/chu-de", hasPart: CATS.map((c) => ({ "@type": "CollectionPage", name: c.name, url: site + catUrl(c) })) },
-    breadcrumbLd(site, [["HieuY", "/"], ["Chủ đề", "/chu-de"]]),
+    breadcrumbLd(site, [["HieuRoi", "/"], ["Chủ đề", "/chu-de"]]),
   ],
 };
 ---

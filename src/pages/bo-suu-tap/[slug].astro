@@ -23,8 +23,8 @@ const site = Astro.site.href.replace(/\/$/, "");
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "CollectionPage", name: c.name, alternateName: c.en, inLanguage: "vi", url: site + colUrl(c), isPartOf: { "@type": "WebSite", name: "HieuY", url: site + "/" } },
-    breadcrumbLd(site, [["HieuY", "/"], ["Bộ sưu tập", COL_URL], [c.name, colUrl(c)]]),
+    { "@type": "CollectionPage", name: c.name, alternateName: c.en, inLanguage: "vi", url: site + colUrl(c), isPartOf: { "@type": "WebSite", name: "HieuRoi", url: site + "/" } },
+    breadcrumbLd(site, [["HieuRoi", "/"], ["Bộ sưu tập", COL_URL], [c.name, colUrl(c)]]),
   ],
 };
 ---

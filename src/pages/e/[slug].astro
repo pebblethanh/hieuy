@@ -59,12 +59,12 @@ const title = shape === "compare" ? `Phân biệt ${andList(words)}`
   : shape === "ladder" ? `${words.join(", ")}: khác nhau thế nào?`
   : hasSlots(p.en) ? `Cấu trúc “${plain}”`
   : `${plain.replace(/[.!?…]+$/, "")} nghĩa là gì?`;
-const setName = isPv ? `HieuY · Cụm động từ với “${g.verb}”` : `HieuY · ${homeName}`;
+const setName = isPv ? `HieuRoi · Cụm động từ với “${g.verb}”` : `HieuRoi · ${homeName}`;
 const setUrl = isPv ? verbUrl(g).replace(/#.*$/, "") : homeUrl;
 const crumbs = isPv
-  ? [["HieuY", "/"], ["Cụm động từ", PV_URL], ...(verbUrl(g).includes("#") ? [] : [[g.verb, verbUrl(g)]]), [p.en, entryUrl(p)]]
-  : col ? [["HieuY", "/"], ["Bộ sưu tập", COL_URL], [col.name, homeUrl], [plain, entryUrl(p)]]
-  : [["HieuY", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)], [p.en, entryUrl(p)]];
+  ? [["HieuRoi", "/"], ["Cụm động từ", PV_URL], ...(verbUrl(g).includes("#") ? [] : [[g.verb, verbUrl(g)]]), [p.en, entryUrl(p)]]
+  : col ? [["HieuRoi", "/"], ["Bộ sưu tập", COL_URL], [col.name, homeUrl], [plain, entryUrl(p)]]
+  : [["HieuRoi", "/"], ["Chủ đề", "/chu-de"], [c.name, catUrl(c)], [p.en, entryUrl(p)]];
 const site = Astro.site.href.replace(/\/$/, "");
 const term = {
   "@type": "DefinedTerm",

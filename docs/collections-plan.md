@@ -9,7 +9,7 @@ Batch 9 added 417 entries and tagged 37 more topic phrases. The collections now 
 
 ## Goal
 
-Beyond topic phrases (Chủ đề) and phrasal verbs (Cụm động từ), give HieuY ten collections of
+Beyond topic phrases (Chủ đề) and phrasal verbs (Cụm động từ), give HieuRoi ten collections of
 other things worth knowing:
 
 | # | Collection | Vietnamese name | Id | Shape |

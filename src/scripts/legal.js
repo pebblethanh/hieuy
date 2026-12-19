@@ -12,7 +12,7 @@ export function init() {
   area.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-delete-account]");
     if (!b) return;
-    if (!(await ask({ title: "Xóa vĩnh viễn tài khoản?", body: "Tài khoản HieuY, toàn bộ sổ tay và tiến độ ôn tập sẽ bị xóa. Không khôi phục được.", ok: "Xóa tài khoản", danger: true }))) return;
+    if (!(await ask({ title: "Xóa vĩnh viễn tài khoản?", body: "Tài khoản HieuRoi, toàn bộ sổ tay và tiến độ ôn tập sẽ bị xóa. Không khôi phục được.", ok: "Xóa tài khoản", danger: true }))) return;
     b.disabled = true;
     b.textContent = "Đang xóa…";
     if (await deleteAccount()) {

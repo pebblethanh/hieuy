@@ -82,7 +82,7 @@ ok("legacy: /#chu-de → /chu-de", page.url().endsWith("/chu-de"));
 // --- entry page
 await page.goto(BASE + "/e/no-rush");
 ok("entry: has IPA", (await page.textContent(".ipa")).startsWith("/"));
-ok("entry: title", (await page.title()) === "No rush nghĩa là gì? · HieuY");
+ok("entry: title", (await page.title()) === "No rush nghĩa là gì? · HieuRoi");
 const fav = page.locator("[data-fav]");
 await fav.focus();
 await page.keyboard.press("Enter");

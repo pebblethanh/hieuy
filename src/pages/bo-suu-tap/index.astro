@@ -16,7 +16,7 @@ const jsonLd = {
   "@graph": [
     { "@type": "CollectionPage", name: "Bộ sưu tập", inLanguage: "vi", url: site + COL_URL,
       hasPart: COLS.map((c) => ({ "@type": "CollectionPage", name: c.name, url: site + colUrl(c) })) },
-    breadcrumbLd(site, [["HieuY", "/"], ["Bộ sưu tập", COL_URL]]),
+    breadcrumbLd(site, [["HieuRoi", "/"], ["Bộ sưu tập", COL_URL]]),
   ],
 };
 ---

@@ -255,7 +255,7 @@ export async function init() {
   async function toggleSpeak() {
     if (!prog.speak && !(await ask({
       title: "Bật luyện nói?",
-      body: "Cuối mỗi bài sẽ có một câu để bạn nói thử. Để chuyển giọng nói thành chữ, trình duyệt gửi đoạn ghi âm tới dịch vụ nhận dạng của nó (với Chrome là Google). HieuY không ghi lại hay lưu giọng nói của bạn. Bạn tắt lúc nào cũng được.",
+      body: "Cuối mỗi bài sẽ có một câu để bạn nói thử. Để chuyển giọng nói thành chữ, trình duyệt gửi đoạn ghi âm tới dịch vụ nhận dạng của nó (với Chrome là Google). HieuRoi không ghi lại hay lưu giọng nói của bạn. Bạn tắt lúc nào cũng được.",
       ok: "Bật luyện nói", cancel: "Để sau", mood: "happy",
     }))) return;
     prog = { ...loadProgress(), speak: !prog.speak };

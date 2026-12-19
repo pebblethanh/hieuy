@@ -1,6 +1,6 @@
 /* Nói thử: the browser's speech recognition, where there is one (Chrome, Edge, Safari).
    Chrome sends the recording to Google to turn it into text, so the learner switches this on
-   themselves in Ôn tập, after being told. Nothing is recorded or kept by HieuY. */
+   themselves in Ôn tập, after being told. Nothing is recorded or kept by HieuRoi. */
 const Rec = () => window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canSpeak = () => typeof window !== "undefined" && !!Rec();
 

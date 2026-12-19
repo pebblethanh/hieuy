@@ -29,7 +29,7 @@ export const store = createStore({
   locks: navigator.locks || null,
   onChange: (s) => subs.forEach((fn) => { try { fn(s); } catch (e) { console.error(e); } }),
   onNotice: (kind, info) => {
-    if (kind === "drop") { console.warn("HieuY: server refused a change", info); toast("Một thay đổi không lưu lên máy chủ được"); }
+    if (kind === "drop") { console.warn("HieuRoi: server refused a change", info); toast("Một thay đổi không lưu lên máy chủ được"); }
     if (kind === "merged") toast("Đã gộp sổ tay trên máy này vào tài khoản");
     if (kind === "offline") toast("Đang ngoại tuyến. Thay đổi sẽ đồng bộ khi có mạng");
     paintAcct();

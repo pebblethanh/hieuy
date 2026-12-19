@@ -11,8 +11,9 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .site-h .in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .word{font-family:var(--disp);font-weight:800;font-size:27px;letter-spacing:-.03em;font-stretch:90%;line-height:1;color:var(--green);position:relative}
-.word .y{position:relative;display:inline-block}
-.word .y::before{content:"";position:absolute;left:52%;top:-7px;width:7px;height:7px;background:var(--red);transform:skewX(-28deg) rotate(-20deg);border-radius:1px}
+/* "Rồi": a red grave accent over the o */
+.word .o{position:relative;display:inline-block}
+.word .o::before{content:"";position:absolute;left:24%;top:-7px;width:7px;height:7px;background:var(--red);transform:skewX(28deg) rotate(20deg);border-radius:1px}
 .nav{display:flex;gap:4px}
 .nav a{font-weight:600;font-size:15px;white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:99px;display:flex;align-items:center;gap:7px;transition:background .2s}
 .nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
@@ -23,6 +24,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .site-h .in{padding:10px 16px}
  .site-h .in{flex-wrap:wrap;gap:8px}
 }
+/* small phones: keep the logo and the header buttons on one line */
+@media (max-width:380px){.brand{gap:7px}.brand svg{width:38px;height:38px}.word{font-size:23px}}
 @media (max-width:860px){
  /* the main sections become a tab bar at the bottom of the screen (thumb reach, 5 even slots).
     The header's blur would trap a fixed child inside it, so the phone header is plain. */
@@ -451,7 +454,7 @@ a.btn{text-decoration:none}
 .btn.danger:hover{box-shadow:3px 3px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){.ask[open]{animation:none}}
 
-/* ---------- welcome: facts, live suggestions, today's save, "your HieuY" ---------- */
+/* ---------- welcome: facts, live suggestions, today's save, "your HieuRoi" ---------- */
 .facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .facts b{color:var(--ink);font-weight:700}
 .facts span+span::before{content:"·";margin-right:18px;color:var(--line)}

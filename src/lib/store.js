@@ -1,4 +1,4 @@
-/* HieuY notebook store: favourites, lists, "Câu của tôi" and review progress.
+/* HieuRoi notebook store: favourites, lists, "Câu của tôi" and review progress.
 
    How it stays correct:
    - Signed out, everything lives in one "guest" record on this device.

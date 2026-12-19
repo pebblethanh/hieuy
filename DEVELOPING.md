@@ -1,7 +1,11 @@
-# Developing HieuY
+# Developing HieuRoi
 
 Static site built with [Astro](https://astro.build), deployed on Vercel, with Supabase for
 Google sign-in and notebook sync.
+
+The site was called HieuY before. Internal names keep that spelling on purpose: browser storage
+keys (`hieuy:guest`, `hieuy:progress`, `hieuy-theme`…, renaming them would lose what people
+saved), `HIEUY_CONTENT_FILE`, the npm package and the repository.
 
 ```bash
 npm install
@@ -285,7 +289,7 @@ is how a phrase gets asked.
   the goal and the sound switch.
 - **Nói thử** (`mic.js`, off by default, only where the browser has speech recognition):
   switched on in the today card's settings, after a note that the browser sends the recording
-  to its own recogniser (Google, in Chrome) and HieuY keeps nothing. Then each lesson ends with
+  to its own recogniser (Google, in Chrome) and HieuRoi keeps nothing. Then each lesson ends with
   one phrase to say. It is never graded and never counts against the phrase: up to 5 guesses
   from the recogniser are compared with `typedMatch`, and either way the sentence is shown and
   read out. "Không nói được lúc này" skips it; a blocked microphone skips it with a note. The
