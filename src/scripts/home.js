@@ -345,7 +345,29 @@ function initScene() {
     if (want !== id) return;
     art.innerHTML = html;
     art.dataset.art = id;
-    requestAnimationFrame(() => art.classList.remove("loading"));
+    requestAnimationFrame(() => { art.classList.remove("loading"); sketch(); });
+  }
+  /* The scene draws itself like a sketch: each ink line is traced, left to right across what is
+     on screen, then coloured in, with the hand-drawn wobble on while it draws. Once a visit (and
+     on every change of scene); never for people who ask for reduced motion. */
+  let sketchT = 0;
+  function sketch() {
+    root.classList.remove("sk-pre");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const svg = art.querySelector("svg"), frame = art.getBoundingClientRect();
+    if (!svg || !frame.width) return;
+    svg.querySelectorAll(".ink :is(path,rect,circle,ellipse,polygon,polyline,line)").forEach((el) => {
+      el.setAttribute("pathLength", "1");
+      const r = el.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (r.left + r.width / 2 - frame.left) / frame.width));
+      el.style.setProperty("--sk", `${(x * 2 + Math.random() * 0.25).toFixed(2)}s`);
+    });
+    art.classList.remove("sketch");
+    void art.offsetWidth; // restart the animations
+    art.classList.add("sketch");
+    clearTimeout(sketchT);
+    sketchT = setTimeout(() => art.classList.remove("sketch"), 4200);
+    try { sessionStorage.setItem("hieuy-sketched", "1"); } catch { /* ignore */ }
   }
   function choose(id) {
     try { localStorage.setItem(SCENE_KEY, id); } catch { /* ignore */ }
@@ -360,6 +382,17 @@ function initScene() {
 
   const saved = root.dataset.scene;
   show(SCENES.some((x) => x.id === saved) || saved === "none" ? saved : DEFAULT_SCENE);
+  // First visit this session: sketch the built-in scene when it comes into view.
+  if (root.classList.contains("sk-pre")) {
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) { root.classList.remove("sk-pre"); return; }
+        io.disconnect();
+        sketch();
+      }, { threshold: 0.25 });
+      io.observe(art);
+    } else root.classList.remove("sk-pre");
+  }
 
   btn.addEventListener("click", () => open(menu.hidden));
   menu.addEventListener("click", (e) => {
