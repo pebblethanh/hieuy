@@ -53,7 +53,7 @@ jobs:
       - name: Record new sentences
         env:
           # The live site's dictionary. Set a repository variable SITE_URL if the address changes.
-          PHRASES_URL: ${{ vars.SITE_URL || 'https://hieuy.vercel.app' }}/phrases.json
+          PHRASES_URL: ${{ vars.SITE_URL || 'https://hieuroi.vercel.app' }}/phrases.json
           TTS_VOICE: ${{ inputs.voice || 'af_heart' }}
         run: python scripts/tts/generate.py --prune
 

@@ -46,7 +46,7 @@ describe("learning state and sorting", () => {
 
 describe("Câu của tôi and the dictionary", () => {
   it("recognises a link to one of our own entries, on any host", () => {
-    expect(linkedEntry(`https://hieuy.vercel.app/e/${a.slug}`, bySlug)).toBe(a);
+    expect(linkedEntry(`https://hieuroi.vercel.app/e/${a.slug}`, bySlug)).toBe(a);
     expect(linkedEntry(`http://localhost:4321/e/${a.slug}`, bySlug)).toBe(a);
     expect(linkedEntry("https://youtube.com/watch?v=1", bySlug)).toBe(null);
     expect(linkedEntry("", bySlug)).toBe(null);

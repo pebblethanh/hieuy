@@ -13,7 +13,7 @@ Needs: Python 3.10-3.12, ffmpeg, espeak-ng, and `pip install kokoro` (see script
 """
 import argparse, json, os, re, subprocess, sys, tempfile, unicodedata, urllib.request
 
-DEFAULT_SOURCE = "https://hieuy.vercel.app/phrases.json"
+DEFAULT_SOURCE = "https://hieuroi.vercel.app/phrases.json"
 SAMPLE_RATE = 24000
 
 
