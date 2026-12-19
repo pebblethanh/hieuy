@@ -11,9 +11,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .site-h .in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .word{font-family:var(--disp);font-weight:800;font-size:27px;letter-spacing:-.03em;font-stretch:90%;line-height:1;color:var(--green);position:relative}
-/* "Rồi": a red grave accent over the o */
-.word .o{position:relative;display:inline-block}
-.word .o::before{content:"";position:absolute;left:24%;top:-7px;width:7px;height:7px;background:var(--red);transform:skewX(28deg) rotate(20deg);border-radius:1px}
+/* "Roi" in red, its o a chat bubble: drawn to the font's own o (height, width, weight), on the
+   baseline, with the tail tucked under the R */
+.word .r{color:var(--red)}
+.word .o{display:inline-block;width:.616em;height:.78em;margin:0 -.05em 0 -.045em;vertical-align:-.185em}
+.word .o svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor}
 .nav{display:flex;gap:4px}
 .nav a{font-weight:600;font-size:15px;white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:99px;display:flex;align-items:center;gap:7px;transition:background .2s}
 .nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
@@ -25,7 +27,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  .site-h .in{flex-wrap:wrap;gap:8px}
 }
 /* small phones: keep the logo and the header buttons on one line */
-@media (max-width:380px){.brand{gap:7px}.brand svg{width:38px;height:38px}.word{font-size:23px}}
+@media (max-width:380px){.brand{gap:7px}.brand > svg{width:38px;height:38px}.word{font-size:23px}}
 @media (max-width:860px){
  /* the main sections become a tab bar at the bottom of the screen (thumb reach, 5 even slots).
     The header's blur would trap a fixed child inside it, so the phone header is plain. */
