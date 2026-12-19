@@ -1166,6 +1166,8 @@ html[data-scene="none"] .scene-off{display:none}
 .rv-snd{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:14px;font-weight:600;padding:6px 12px 6px 10px;border-radius:99px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .rv-snd[aria-pressed="false"]{color:var(--muted)}
 .rv-snd:hover{border-color:var(--ink)}
+.rv-nospeak{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.rv-nospeak svg{flex:none;width:18px;height:18px;margin-top:1px;opacity:.7}
 /* the path */
 .rv-path{margin-top:40px}
 .rv-path-h h2{margin:0;font-family:var(--disp);font-weight:800;font-stretch:88%;font-size:28px;letter-spacing:-.02em;color:var(--green)}

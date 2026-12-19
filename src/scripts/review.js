@@ -264,7 +264,7 @@ export async function init() {
         if (!L || L.st !== st) return;
         st.listening = false;
         if (err === "not-allowed" || err === "service-not-allowed") {
-          toast("Trình duyệt chưa cho dùng micro. Bài nói được bỏ qua.");
+          toast("Trình duyệt đang chặn micro. Bấm biểu tượng ổ khóa cạnh địa chỉ web, cho phép Micro, rồi thử lại ở bài sau. Lần này bỏ qua bài nói.");
           return noSpeak();
         }
         st.heard = "";

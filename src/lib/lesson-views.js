@@ -60,10 +60,11 @@ export function todayHtml(t) {
       <div><p class="eyebrow">Hôm nay</p><p class="rv-goal-m">${msg}</p></div></div>
     <div class="rv-streak${t.streak ? "" : " zero"}">${FLAME}<div><p><b>${t.streak}</b> ngày liên tiếp</p>${t.best > t.streak ? `<small>Kỷ lục ${t.best} ngày</small>` : ""}</div></div>
     <ol class="rv-week" aria-label="7 ngày qua">${t.week.map((d) => `<li class="${d.hit ? "hit" : d.xp ? "some" : ""}${d.today ? " now" : ""}" title="${d.xp} XP"><span>${d.label}</span><i></i><span class="sr-only">${d.xp ? `${d.xp} XP${d.hit ? ", đạt mục tiêu" : ""}` : "chưa học"}</span></li>`).join("")}</ol>
-    <details class="rv-set"${t.setOpen ? " open" : ""}><summary>Mục tiêu <b>${t.goal} XP</b>/ngày · Âm thanh ${t.sound ? "bật" : "tắt"}</summary><div class="rv-goals" role="group" aria-label="Mục tiêu mỗi ngày">${t.goals.map((g) =>
+    <details class="rv-set"${t.setOpen ? " open" : ""}><summary>Mục tiêu <b>${t.goal} XP</b>/ngày · Âm thanh ${t.sound ? "bật" : "tắt"}${t.canSpeak ? ` · Luyện nói ${t.speak ? "bật" : "tắt"}` : ""}</summary><div class="rv-goals" role="group" aria-label="Mục tiêu mỗi ngày">${t.goals.map((g) =>
       `<button type="button" class="rv-g" data-goal="${g.xp}" aria-pressed="${g.xp === t.goal}" title="${esc(g.note)}"><b>${g.xp} XP</b><span>${esc(g.name)}</span></button>`).join("")}</div>
       <button type="button" class="rv-snd" data-sound aria-pressed="${t.sound}">${t.sound ? SPK : MUTE}<span>Âm thanh: ${t.sound ? "bật" : "tắt"}</span></button>${t.canSpeak ? `
-      <button type="button" class="rv-snd" data-speak-set aria-pressed="${!!t.speak}">${MIC}<span>Luyện nói: ${t.speak ? "bật" : "tắt"}</span></button>` : ""}</details>
+      <button type="button" class="rv-snd" data-speak-set aria-pressed="${!!t.speak}">${MIC}<span>Luyện nói: ${t.speak ? "bật" : "tắt"}</span></button>` : `
+      <p class="rv-nospeak">${MIC}<span>Luyện nói cần trình duyệt nhận dạng giọng nói: Chrome, Edge hoặc Safari. Trình duyệt này (hoặc trình duyệt trong app như Facebook, Zalo) chưa hỗ trợ.</span></p>`}</details>
   </section>`;
 }
 const MUTE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
