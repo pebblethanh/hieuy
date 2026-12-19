@@ -12,6 +12,7 @@ import { empty, entryUrl, paginate, pager, hwHtml, hitRow, bestCard, kindOf, KIN
 import { initDaily } from "./daily.js";
 import { addRecent } from "../lib/recent.js";
 import { attachSuggest, colMatches } from "./suggest.js";
+import { load as loadProgress, streak, atRisk } from "../lib/progress.js";
 
 function colShortcuts(query) {
   const tiles = colMatches(query);
@@ -155,9 +156,11 @@ function initWelcome() {
     if (st.due) { due.textContent = `${st.due} câu đến hạn`; go.textContent = "Ôn ngay"; }
     else if (!st.seen) { due.textContent = "Chưa ôn câu nào"; go.textContent = "Bắt đầu ôn"; }
     else { due.textContent = "Xong rồi, hôm nay hết câu đến hạn"; go.textContent = "Học thêm câu mới"; }
-    me.querySelector("[data-me-learned]").textContent = st.seen
+    const prog = loadProgress(), days = streak(prog);
+    me.querySelector("[data-me-learned]").textContent = (st.seen
       ? `Đã thuộc ${st.learned} câu · đã học ${st.seen} câu`
-      : "Vài phút mỗi ngày, câu nào nhớ rồi sẽ quay lại thưa dần.";
+      : "Vài phút mỗi ngày, câu nào nhớ rồi sẽ quay lại thưa dần.") +
+      (days ? ` · chuỗi ${days} ngày${atRisk(prog) ? ", học một bài để giữ chuỗi" : ""}` : "");
     const parts = [`${s.fav.length} câu yêu thích`];
     if (s.lists.length) parts.push(`${s.lists.length} danh sách`);
     if (s.mine.length) parts.push(`${s.mine.length} câu của tôi`);

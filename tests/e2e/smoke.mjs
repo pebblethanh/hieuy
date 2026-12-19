@@ -209,8 +209,31 @@ ok("review: a skipped answer shows the right one", wrongSeen);
 const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:guest")).review);
 ok("review: missed phrases saved, due again today", Object.keys(stored).length === 5 && Object.values(stored).every((r) => r.b === 0 && /^\d{4}-\d\d-\d\d$/.test(r.d)), JSON.stringify(stored));
 ok("review: missed phrases marked to come back soon", (await page.locator(".ls-done li").count()) === 5);
+ok("review: the end screen shows XP earned", /^\+\d+$/.test((await page.textContent(".ls-score .xp b")).trim()));
+ok("review: the first lesson of the day starts a streak", (await page.textContent(".ls-news.streak")).includes("Chuỗi 1 ngày"));
+const prog = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:progress")));
+ok("review: XP kept on the device for today", Object.values(prog.days).length === 1 && Object.values(prog.days)[0] > 0, JSON.stringify(prog));
 await page.click(".ls-end [data-home]");
 await page.waitForSelector("[data-start]");
+ok("review: today's ring shows the XP", (await page.textContent(".rv-goal .ring-in b")).trim() === String(Object.values(prog.days)[0]));
+ok("review: streak shown on the start screen", (await page.textContent(".rv-streak")).includes("1 ngày liên tiếp"));
+// daily goal
+await page.click(".rv-set summary");
+await page.click("[data-goal='50']");
+ok("review: daily goal can be changed", (await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:progress")).goal)) === 50 && (await page.textContent(".rv-goal .ring-in small")).includes("/50"));
+// topic and collection panel in the site's style (no native select)
+ok("review: no native select for decks", !(await page.$("#review select")));
+await page.click("[data-menu]");
+await page.waitForSelector("#rv-menu");
+ok("review: the panel lists topics, phrasal verbs and collections", (await page.locator("#rv-menu [data-ds^='t:']").count()) > 5 && (await page.locator("#rv-menu [data-ds='pv']").count()) === 1 && (await page.locator("#rv-menu [data-ds^='c:']").count()) >= 10);
+await page.keyboard.press("Escape");
+await page.waitForSelector("#rv-menu", { state: "detached" });
+await page.click("[data-menu]");
+await page.click("#rv-menu [data-ds='c:kethop']");
+await page.waitForSelector(".rv-more.on");
+ok("review: picking a collection names the button", (await page.textContent(".rv-more")).includes("Từ đi cùng nhau"));
+ok("review: the path lists units with a start button", (await page.locator(".units .unit [data-unit]").count()) >= 4);
+await page.click(".rv-chips [data-ds='all']");
 ok("review: back on the hub, 5 fewer phrases left to learn", Number(await page.textContent(".rv-stats span:nth-child(2) b")) === unseen0 - 5);
 // Esc on a fresh lesson leaves without asking
 await page.click("[data-start='lesson']");

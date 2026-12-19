@@ -23,6 +23,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/daily.js`, `daily-views.js`, `src/scripts/daily.js` | Câu hôm nay and Gợi ý hôm nay (welcome page): which phrase and picks for a date, their HTML, and the browser side. See "Câu hôm nay" below. |
 | `src/lib/book-views.js`, `src/scripts/book.js` | Sổ tay: the rules (saved count, learning state, sort orders, dictionary matches for "Câu của tôi") and their HTML, and the browser side. See "Sổ tay" below. |
 | `src/lib/lesson.js`, `lesson-views.js`, `src/scripts/review.js` | Ôn tập lessons: which phrases a lesson covers, the exercises for each (no DOM, tested), their HTML, and the lesson runner. See "Ôn tập" below. |
+| `src/lib/progress.js`, `src/scripts/sfx.js` | Ôn tập XP, daily goal and streak (kept on the device, tested), and the small sounds made in the browser. |
 | `src/lib/col-views.js`, `src/scripts/colpage.js` | Collection pages (`bo-suu-tap/[slug].astro`): the HTML for each layout, and the group chips. See "How a collection page looks" below. |
 | `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
@@ -267,6 +268,23 @@ is how a phrase gets asked.
 - **Grading**: a phrase is graded once all its exercises are done, "knew it" only with nothing
   missed. Missed exercises come back once at the end of the lesson. After checking, the right
   answer is read out (right or wrong), so the feedback bar has no sound button.
+- **Start screen**: deck chips (Tất cả, Yêu thích, lists) and "Chủ đề, bộ sưu tập", which opens
+  a panel of every topic, phrasal verbs and the collections in the chip style (no native
+  select). Then the next lesson with "Học tiếp", "Ôn hôm nay" (only due phrases) and "Luyện
+  câu hay sai" (seen phrases in box 0–1); the path (Lộ trình): every topic, phrasal verbs,
+  then the collections, each with a ring of phrases learned and "Bài k/n" (5 phrases a
+  lesson). Started units, the chosen one and the next new one show; the rest behind "Xem toàn
+  bộ lộ trình". The today card: XP ring toward the daily goal, streak, last 7 days, and (folded)
+  the goal and the sound switch.
+- **XP, goal, streak** (`progress.js`, `localStorage` key `hieuy:progress`, this device only):
+  1 XP a right answer, 2 for a match round with no slip, 5 for finishing, 3 more with nothing
+  missed. Goals 20 / 50 / 100 XP a day. The streak counts days in a row with any XP, ending
+  today or yesterday (then the start screen and the welcome page ask to keep it). The end
+  screen shows XP earned and celebrates a goal reached or a longer streak.
+- **Sounds and reactions**: `sfx.js` plays short tones made with Web Audio (right, wrong, end,
+  goal) and a light buzz on phones for a wrong answer; all off with the sound switch. The spoken
+  answer waits for the chime. Hỏi hops on a right answer, tilts on a wrong one, waves after 3
+  right in a row ("3 câu đúng liền"). Animations follow the reduced-motion setting.
 - **Keys**: 1–9 pick, Enter checks or continues, Space replays the sound, Backspace takes back a
   tile, Esc leaves (asks first once something is answered). The bottom tab bar, page title and
   footer are hidden during a lesson.

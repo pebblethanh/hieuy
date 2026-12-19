@@ -2,15 +2,18 @@
    favourites, a list, a topic, a collection) and shows the next lesson; a lesson runs its
    exercises (src/lib/lesson.js) one at a time with an answer bar, brings missed ones back at the
    end, and feeds each phrase's result into spaced repetition (src/lib/srs.js), which is what
-   syncs to the account. Keys: 1–4 answer, Enter checks or continues, Space replays the sound,
+   syncs to the account. XP, the daily goal and the streak (src/lib/progress.js) stay on this
+   device. Keys: 1–4 answer, Enter checks or continues, Space replays the sound,
    Backspace takes back the last tile, Esc leaves. */
 import { store, onState, loadPhrases, renderInto, speak, ask } from "./core.js";
 import { grade, stats, dayStr, NEW_PER_DAY } from "../lib/srs.js";
 import { empty } from "../lib/views.js";
-import { colById } from "../lib/collections.js";
+import { colById, COLLECTIONS } from "../lib/collections.js";
 import { PV_CAT } from "../lib/phrasal.js";
 import { nextPhrases, practicePhrases, buildLesson, lessonContext, isRight, deckIds, shuffle, rng, LESSON_SIZE } from "../lib/lesson.js";
-import { deckHtml, hubHtml, lessonFrame, exerciseHtml, footHtml, endHtml } from "../lib/lesson-views.js";
+import { deckHtml, hubHtml, todayHtml, pathHtml, lessonFrame, exerciseHtml, footHtml, endHtml } from "../lib/lesson-views.js";
+import { load as loadProgress, save as saveProgress, addXp, lessonXp, streak, atRisk, week, GOALS } from "../lib/progress.js";
+import { sfx, setSound } from "./sfx.js";
 
 const NEW_KEY = "hieuy:new-today";
 function newToday() {
@@ -27,8 +30,16 @@ export async function init() {
   try { data = await loadPhrases(); }
   catch { root.innerHTML = empty("Không tải được từ điển. Kiểm tra kết nối mạng rồi tải lại trang."); return; }
   const { entries, byId } = data;
-  const topics = (data.categories || []).filter((c) => c.id !== PV_CAT && !colById(c.id));
   const ctx = lessonContext(entries);
+  // the path: every topic in order (phrases.json lists only topics), then phrasal verbs, then the collections
+  const units = [
+    ...(data.categories || []).filter((c) => c.id !== PV_CAT && !colById(c.id)).map((c) => ({ key: `t:${c.id}`, name: c.name, group: "topic" })),
+    { key: "pv", name: "Cụm động từ", group: "pv" },
+    ...COLLECTIONS.map((c) => ({ key: `c:${c.id}`, name: c.name, group: "col" })),
+  ].map((u) => ({ ...u, ids: deckIds(u.key, store.state, entries, byId) || [] })).filter((u) => u.ids.length);
+  let prog = loadProgress();
+  setSound(prog.sound);
+  let menuOpen = false, pathAll = false, setOpen = false;
 
   let src = "all";
   try { src = sessionStorage.getItem("hieuy-deck") || "all"; } catch { /* ignore */ }
@@ -39,7 +50,16 @@ export async function init() {
     try { sessionStorage.setItem("hieuy-deck", bo); } catch { /* ignore */ }
     history.replaceState({}, "", "/on-tap");
   }
-  const setDeck = (k) => { src = k; try { sessionStorage.setItem("hieuy-deck", k); } catch { /* ignore */ } };
+  const setDeck = (k) => { src = k; menuOpen = false; try { sessionStorage.setItem("hieuy-deck", k); } catch { /* ignore */ } };
+  function deckName() {
+    if (src === "fav") return "Yêu thích";
+    const l = store.state.lists.find((x) => x.id === src);
+    if (l) return l.name;
+    const u = units.find((x) => x.key === src);
+    return u ? u.name : "Tất cả";
+  }
+  /** Seen phrases last answered wrong or only just recovered (box 0–1), weakest first. */
+  const weakIds = (ids, review) => ids.filter((id) => review[id] && review[id].b <= 1).sort((a, b) => review[a].b - review[b].b || (review[a].d < review[b].d ? -1 : 1));
 
   function sourceIds() {
     const ids = deckIds(src, store.state, entries, byId);
@@ -57,7 +77,11 @@ export async function init() {
     const st = stats(ids, s.review, today);
     const next = nextPhrases(ids, s.review, today, Math.max(0, NEW_PER_DAY - newToday()));
     const dueN = next.filter((id) => s.review[id]).length;
-    renderInto(root, deckHtml(src, s.lists, topics) + hubHtml({ st, next: next.length, dueN, newN: next.length - dueN, practice: st.seen > 0 }));
+    const t = { xp: prog.days[today] || 0, goal: prog.goal, streak: streak(prog, today), best: prog.best, risk: atRisk(prog, today), week: week(prog, today), sound: prog.sound, goals: GOALS, setOpen };
+    const path = units.map((u) => { const x = stats(u.ids, s.review, today); return { key: u.key, name: u.name, total: x.total, seen: x.seen, learned: x.learned }; });
+    renderInto(root, deckHtml(src, s.lists, units, menuOpen) +
+      `<div class="rv-home"><div class="rv-main">${hubHtml({ st, next: next.length, dueN, newN: next.length - dueN, practice: st.seen > 0, deck: deckName(), due: st.due, weak: weakIds(ids, s.review).length, mood: t.xp ? "happy" : "wave" })}
+      ${pathHtml(path, src, pathAll)}</div>${todayHtml(t)}</div>`);
   }
 
   /* ---------- a lesson ---------- */
@@ -66,6 +90,8 @@ export async function init() {
     const s = store.state, ids = sourceIds(), today = dayStr();
     let pick;
     if (mode === "practice") pick = practicePhrases(shuffle(ids, rng()), s.review);
+    else if (mode === "due") pick = nextPhrases(ids, s.review, today, 0);
+    else if (mode === "weak") pick = weakIds(ids, s.review).slice(0, LESSON_SIZE);
     else if (mode === "extra") pick = ids.filter((id) => !s.review[id]).slice(0, LESSON_SIZE);
     else pick = nextPhrases(ids, s.review, today, Math.max(0, NEW_PER_DAY - newToday()));
     if (!pick.length) pick = practicePhrases(ids, s.review);
@@ -75,7 +101,7 @@ export async function init() {
     // how many graded exercises each phrase still has in the main run; at 0 its result is saved
     const left = new Map(phrases.map((p) => [p.id, 0]));
     items.forEach((x) => (x.es || (x.kind === "learn" ? [] : [x.e])).forEach((id) => left.set(id, left.get(id) + 1)));
-    L = { items, main: items.length, pos: 0, st: fresh(), right: 0, answered: 0, missed: new Set(), left, phrases, started: Date.now(), praise: Math.floor(Math.random() * 5) };
+    L = { items, main: items.length, pos: 0, st: fresh(), right: 0, answered: 0, missed: new Set(), left, phrases, started: Date.now(), praise: Math.floor(Math.random() * 5), combo: 0, cleanMatch: 0 };
     view = "lesson";
     document.body.classList.add("in-lesson");
     scrollTo({ top: 0 });
@@ -86,7 +112,7 @@ export async function init() {
 
   function show(entering = false) {
     const ex = cur();
-    renderInto(root, lessonFrame(Math.min(L.pos, L.items.length), L.items.length, exerciseHtml(ex, L.st), footHtml(ex, L.st, L.praise)));
+    renderInto(root, lessonFrame(Math.min(L.pos, L.items.length), L.items.length, exerciseHtml(ex, L.st), footHtml(ex, L.st, L.praise, L.combo)));
     if (entering && !calm()) root.querySelector(".ls-body")?.classList.add("in");
     if (entering && ex.kind === "listen") {
       const big = root.querySelector(".ls-big");
@@ -98,7 +124,7 @@ export async function init() {
   function repaint(focusSel) {
     const ex = cur();
     renderInto(root.querySelector("#ls-body"), exerciseHtml(ex, L.st));
-    renderInto(root.querySelector("#ls-foot"), footHtml(ex, L.st, L.praise));
+    renderInto(root.querySelector("#ls-foot"), footHtml(ex, L.st, L.praise, L.combo));
     if (focusSel) root.querySelector(focusSel)?.focus({ preventScroll: true });
   }
 
@@ -120,10 +146,14 @@ export async function init() {
       // missed: ask it again at the end (a match round is not repeated; its phrases come back in the recall round)
       if (!ok && ex.kind !== "match" && !ex.again) L.items.push({ ...ex, again: true, options: ex.options && shuffle(ex.options, rng()), tiles: ex.tiles && shuffle(ex.tiles, rng()) });
       if (ok) L.praise++;
+      L.combo = ok ? L.combo + 1 : 0;
+      if (ok && ex.kind === "match") L.cleanMatch++;
+      sfx(ok ? "right" : "wrong");
     }
     repaint("[data-next]");
-    // hear the right answer, whether it was yours or not (a listen exercise has its own big button)
-    if (ex.say && ex.kind !== "listen" && ex.kind !== "match") speak(ex.say, null);
+    // hear the right answer, whether it was yours or not (a listen exercise has its own big button),
+    // after the chime
+    if (ex.say && ex.kind !== "listen" && ex.kind !== "match") setTimeout(() => speak(ex.say, null), prog.sound ? 380 : 0);
   }
   /** A phrase's lesson result goes into spaced repetition once its last main exercise is done. */
   function save(id) {
@@ -143,7 +173,14 @@ export async function init() {
     view = "end";
     document.body.classList.remove("in-lesson");
     const secs = Math.round((Date.now() - L.started) / 1000);
-    renderInto(root, endHtml({ right: L.right, total: L.answered, secs, phrases: L.phrases, missed: L.missed }));
+    const got = lessonXp({ right: L.right, cleanMatch: L.cleanMatch, perfect: L.missed.size === 0 });
+    prog = loadProgress(); // another tab may have added XP meanwhile
+    const r = addXp(prog, got);
+    prog = r.p;
+    saveProgress(prog);
+    sfx(r.goalHit ? "goal" : "done");
+    const xp = { got, today: r.today, goal: prog.goal, streak: r.streak, streakUp: r.streakUp, goalHit: r.goalHit };
+    renderInto(root, endHtml({ right: L.right, total: L.answered, secs, phrases: L.phrases, missed: L.missed, xp }));
     root.querySelector(".ls-end [data-start]")?.focus({ preventScroll: true });
     scrollTo({ top: 0 });
   }
@@ -199,9 +236,14 @@ export async function init() {
     const b = e.target.closest("button");
     if (!b || !root.contains(b)) return;
     const d = b.dataset;
-    if (d.ds) { setDeck(d.ds); return hub(); }
+    if (d.ds) { setDeck(d.ds); hub(); return root.querySelector(".rv-go, [data-start]")?.focus({ preventScroll: true }); }
+    if (d.menu != null) { menuOpen = !menuOpen; hub(); return root.querySelector(menuOpen ? '#rv-menu [aria-pressed="true"], #rv-menu .bk-chip' : "[data-menu]")?.focus(); }
+    if (d.unit) { setDeck(d.unit); return start("lesson"); }
+    if (d.pathAll != null) { const n = root.querySelectorAll(".units .unit").length; pathAll = true; hub(); return root.querySelectorAll(".units .unit")[n]?.querySelector("button")?.focus(); }
+    if (d.goal) { prog = { ...loadProgress(), goal: Number(d.goal) }; saveProgress(prog); return hub(); }
+    if (d.sound != null) { prog = { ...loadProgress(), sound: !prog.sound }; saveProgress(prog); setSound(prog.sound); hub(); if (prog.sound) sfx("right"); return root.querySelector("[data-sound]")?.focus(); }
     if (d.start) return start(d.start);
-    if (d.home != null) { L = null; return hub(); }
+    if (d.home != null) { L = null; hub(); return scrollTo({ top: 0 }); }
     if (!L || view !== "lesson") return;
     if (d.quit != null) return quit();
     if (d.next != null) return next();
@@ -212,11 +254,14 @@ export async function init() {
     if (d.unplace != null) { if (L.st.phase === "ask") { L.st.placed = L.st.placed.filter((i) => i !== +d.unplace); repaint(`[data-place="${d.unplace}"]`); } return; }
     if (d.mt) return matchTap(d.mt, d.e);
   });
-  root.addEventListener("change", (e) => {
-    if (e.target.dataset.dsel != null && e.target.value) { setDeck(e.target.value); hub(); root.querySelector("[data-dsel]")?.focus(); }
+  root.addEventListener("toggle", (e) => { if (e.target.matches?.(".rv-set")) setOpen = e.target.open; }, true);
+  // the topic panel closes on Esc or a click elsewhere
+  document.addEventListener("click", (e) => {
+    if (menuOpen && view === "hub" && !e.target.closest("#rv-menu, [data-menu]")) { menuOpen = false; hub(); }
   });
 
   document.addEventListener("keydown", (e) => {
+    if (view === "hub" && menuOpen && e.key === "Escape") { menuOpen = false; hub(); return root.querySelector("[data-menu]")?.focus(); }
     if (view !== "lesson" || !L || e.metaKey || e.ctrlKey || e.altKey) return;
     if (document.querySelector("dialog[open]")) return;
     const ex = cur(), st = L.st;
