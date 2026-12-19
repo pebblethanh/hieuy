@@ -953,3 +953,12 @@ html[data-scene="none"] .scene-off{display:none}
 .today .td-ipa{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .today .td-reg{flex:none}
 .today blockquote span[lang="en"]{color:inherit;font-size:16px;margin-bottom:2px}
+/* The welcome hero fits one laptop screen (about 890px of page) with Câu hôm nay in full. */
+@media (min-width:861px){
+ .hero{padding-top:32px;padding-bottom:36px}
+ .toon{height:176px}
+ .today{padding:22px 24px 20px;min-height:344px}
+ .today .hw{margin-top:8px}
+ .today blockquote{margin-top:12px;padding-top:12px}
+ .today .today-acts{padding-top:12px}
+}
