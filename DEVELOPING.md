@@ -248,6 +248,16 @@ other collection/group in `also`):
 
 It comes out as `20261223_more_collections-1.sql` and `-2.sql`.
 
+**Batch 10** (December 2026): 122 everyday expressions and current slang people looked for and
+didn't find: "make the most of it", "locked in", "Just a heads-up…", "It's been a minute.",
+"in a nutshell" and more. Topic phrases are in `batch-10a.mjs` (with `s`); the collections' own
+items in `batch-10b.mjs`, one list per collection, each item with its group as `g` (phrasal verbs
+under `dongtu`, without one). Before writing a batch like this, check each phrase against
+`tests/fixtures/phrases.json` (English and `sim`), since the generator only refuses the exact
+same English:
+
+    node scripts/content-add.mjs supabase/content/batch-10.mjs supabase/migrations/20261225_batch10_expressions.sql
+
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
 
