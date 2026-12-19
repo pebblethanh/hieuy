@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { hoi } from "../lib/views.js";
+import { CONTACT_EMAIL } from "../config.js";
 
 interface Props {
   title?: string;          // page title; " · HieuY" is added
@@ -117,6 +118,7 @@ const onVercel = !!process.env.VERCEL;
       <a href="/gioi-thieu">Giới thiệu</a>
       <a href="/rieng-tu">Quyền riêng tư</a>
       <a href="/dieu-khoan">Điều khoản</a>
+      {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`} title={CONTACT_EMAIL}>Liên hệ</a>}
     </nav>
     <p class="foot-bottom">© {year} HieuY · Miễn phí, không quảng cáo.</p>
   </footer>

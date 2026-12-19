@@ -6,7 +6,7 @@ export const SUPABASE = {
   anonKey: "sb_publishable_aLW0-CujZofj--JgOWXZ6w_VROHisja",
 };
 
-/* Shown on the privacy and terms pages as the way to reach you. Fill it in before launch. */
-export const CONTACT_EMAIL = "";
+/* How to reach the person running HieuY: shown on the about, privacy and terms pages and in the footer. */
+export const CONTACT_EMAIL = "tienthanh.se@gmail.com";
 
 export const SITE_NAME = "HieuY";
