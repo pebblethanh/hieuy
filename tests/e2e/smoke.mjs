@@ -65,8 +65,9 @@ await page.goto(BASE + "/chu-de");
 await page.keyboard.press("/");
 await page.waitForSelector("#qs[open] input");
 await page.keyboard.type("cạn lời");
-await page.waitForSelector("#qs-sug .sug-o[data-hw]");
-ok("quick search: '/' opens it on any page, with live results", (await page.textContent("#qs-sug .sug-o[data-hw] b")).includes("speechless"));
+// Suggestions update once per frame while typing, so wait for the ones for the whole query.
+const qsHit = await page.waitForFunction(() => document.querySelector("#qs-sug .sug-o[data-hw] b")?.textContent.includes("speechless"), null, { timeout: 4000 }).then(() => true, () => false);
+ok("quick search: '/' opens it on any page, with live results", qsHit);
 await page.keyboard.press("Escape");
 ok("quick search: Esc closes it", !(await page.$eval("#qs", (d) => d.open)));
 
@@ -185,6 +186,35 @@ if (SHOTS) {
   await page.goto(BASE + "/so-tay"); await page.waitForTimeout(400);
   await page.screenshot({ path: `${SHOTS}/notebook.png` });
 }
+
+// --- collection pages: layout per collection, filter box, group chips
+await page.goto(BASE + "/bo-suu-tap/tu-di-cung-nhau");
+ok("collection: short phrases sit in group cards", (await page.$$(".colgrid .colcard")).length >= 5);
+ok("collection: the shared verb is marked", (await page.textContent(".colcard .anchor")).toLowerCase() === "make");
+const allItems = (await page.$$("[data-colpage] li[data-f]")).length;
+await page.fill("[data-colfilter]", "take");
+await page.waitForFunction((n) => [...document.querySelectorAll("[data-colpage] li[data-f]")].filter((l) => !l.hidden).length < n, allItems);
+const left = await page.$$eval("[data-colpage] li[data-f]", (ls) => ls.filter((l) => !l.hidden).map((l) => l.textContent));
+ok("collection: the filter narrows the list", left.length > 3 && left.length < allItems && left.some((t) => t.includes("take a break")));
+await page.fill("[data-colfilter]", "zzzz");
+await page.waitForSelector("[data-colempty]:not([hidden])");
+await page.locator("[data-colclear]").click();
+await page.waitForFunction((n) => [...document.querySelectorAll("[data-colpage] li[data-f]")].filter((l) => !l.hidden).length === n, allItems);
+ok("collection: Xoá lọc brings every item back", true);
+await page.locator('[data-chip="take"]').click();
+await page.waitForTimeout(800);
+ok("collection: a chip jumps to its group, below the sticky bar", await page.evaluate(() => {
+  const g = document.getElementById("take").getBoundingClientRect().top, bar = document.querySelector("[data-colbar]").getBoundingClientRect().bottom;
+  return g >= bar && g < bar + 80 && document.querySelector('[data-chip="take"]').hasAttribute("aria-current");
+}));
+await page.goto(BASE + "/bo-suu-tap/tu-tuong-thanh");
+ok("collection: sound words have a listen button", (await page.$$(".colcard button[data-say]")).length > 20);
+await page.goto(BASE + "/bo-suu-tap/ho-tu");
+ok("collection: word families are a table by part of speech", (await page.$$("table.fam tbody tr")).length > 20 && (await page.$$("table.fam th")).length >= 4);
+await page.goto(BASE + "/bo-suu-tap/tu-de-nham");
+ok("collection: confused words are compare cards", (await page.textContent(".cmp .cmp-h")).includes("↔"));
+await page.goto(BASE + "/bo-suu-tap/cach-noi-thay-the");
+ok("collection: alternatives run from mild to strong", (await page.$$(".lad .lad-w")).length > 60);
 
 // --- works without JavaScript (search engines, slow phones)
 const nojs = await browser.newContext({ javaScriptEnabled: false });

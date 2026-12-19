@@ -21,12 +21,12 @@ export const COLLECTIONS = [
     groups: [["de", "Dễ, khó, cố gắng"], ["tien", "Tiền bạc, công việc"], ["nguoi", "Tính cách, cảm xúc"], ["thoi", "Thời gian, cơ hội"], ["noi", "Nói chuyện, bí mật"], ["quanhe", "Quan hệ, ứng xử"], ["suckhoe", "Sức khỏe, trạng thái"]],
   },
   {
-    id: "kethop", slug: "tu-di-cung-nhau", name: "Từ đi cùng nhau", en: "Collocations", label: "Kết hợp từ", shape: "phrase", kw: ["tu di cung nhau", "ket hop tu", "collocation", "collocations"],
+    id: "kethop", layout: "grid", slug: "tu-di-cung-nhau", name: "Từ đi cùng nhau", en: "Collocations", label: "Kết hợp từ", shape: "phrase", kw: ["tu di cung nhau", "ket hop tu", "collocation", "collocations"],
     intro: "Những từ người bản xứ hay ghép với nhau: make a decision chứ không phải do a decision. Học theo cụm để khỏi dịch từng chữ từ tiếng Việt.",
     groups: [["make", "Đi với make"], ["do", "Đi với do"], ["take", "Đi với take"], ["have", "Đi với have, get"], ["dong", "Động từ + danh từ khác"], ["tinh", "Tính từ + danh từ"], ["trang", "Trạng từ + tính từ"]],
   },
   {
-    id: "tienglong", slug: "tieng-long", name: "Tiếng lóng", en: "Slang", label: "Tiếng lóng", shape: "phrase", kw: ["tieng long", "slang", "gen z", "genz"],
+    id: "tienglong", layout: "grid", slug: "tieng-long", name: "Tiếng lóng", en: "Slang", label: "Tiếng lóng", shape: "phrase", kw: ["tieng long", "slang", "gen z", "genz"],
     intro: "Từ lóng người trẻ dùng trên mạng và ngoài đời. Mỗi từ có ai hay nói, thân mật tới đâu, và khi nào nên tránh.",
     groups: [["khen", "Khen, chê, đánh giá"], ["camxuc", "Cảm xúc, thái độ"], ["ban", "Bạn bè, hẹn hò"], ["mang", "Trên mạng, drama"], ["noi", "Nói chuyện hằng ngày"]],
   },
@@ -41,12 +41,12 @@ export const COLLECTIONS = [
     groups: [["dong", "Đồng tình, công nhận"], ["tuy", "Tùy, phân vân, phản bác"], ["hieu", "Hiểu ra, thì ra"], ["nghe", "Lắng nghe, mời nói"], ["choqua", "Cho qua, kết lại"]],
   },
   {
-    id: "tunoi", slug: "tu-noi-hoi-thoai", name: "Từ nối hội thoại", en: "Discourse markers", label: "Từ nối", shape: "phrase", kw: ["tu noi", "discourse marker", "discourse markers", "linking words"],
+    id: "tunoi", layout: "grid", slug: "tu-noi-hoi-thoai", name: "Từ nối hội thoại", en: "Discourse markers", label: "Từ nối", shape: "phrase", kw: ["tu noi", "discourse marker", "discourse markers", "linking words"],
     intro: "Những từ giúp câu chuyện trôi: mở đầu, thêm ý, chuyển ý, phản bác nhẹ và kết lại. Actually, by the way, anyway, to be honest…",
     groups: [["mo", "Mở đầu"], ["them", "Thêm ý"], ["chuyen", "Chuyển ý"], ["doilap", "Đối lập, nhượng bộ"], ["giai", "Giải thích, nói rõ"], ["giu", "Ngập ngừng, giữ lượt"], ["ket", "Tóm lại, kết thúc"]],
   },
   {
-    id: "tuongthanh", slug: "tu-tuong-thanh", name: "Từ tượng thanh", en: "Onomatopoeia", label: "Tượng thanh", shape: "phrase", kw: ["tuong thanh", "onomatopoeia", "am thanh", "sound words"],
+    id: "tuongthanh", layout: "grid", slug: "tu-tuong-thanh", name: "Từ tượng thanh", en: "Onomatopoeia", label: "Tượng thanh", shape: "phrase", kw: ["tuong thanh", "onomatopoeia", "am thanh", "sound words"],
     intro: "Những từ mô phỏng âm thanh: buzz, splash, crunch… Nhiều từ còn dùng như động từ, gặp hoài trong truyện, phim và tin nhắn.",
     groups: [["nuoc", "Nước"], ["vacham", "Va chạm, đổ vỡ"], ["dongvat", "Động vật"], ["may", "Máy móc, xe cộ"], ["nguoi", "Con người"], ["tunhien", "Gió, lửa, thiên nhiên"]],
   },

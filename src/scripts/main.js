@@ -10,5 +10,6 @@ const load = {
   book: () => import("./book.js"),
   review: () => import("./review.js"),
   legal: () => import("./legal.js"),
+  cols: () => import("./colpage.js"),
 }[page];
 if (load) load().then((m) => m.init()).catch((e) => console.error(e));
