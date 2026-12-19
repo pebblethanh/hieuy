@@ -22,6 +22,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/search.js`, `srs.js` | Search ranking; spaced-repetition scheduling. See "How search works" below. |
 | `src/lib/daily.js`, `daily-views.js`, `src/scripts/daily.js` | Câu hôm nay and Gợi ý hôm nay (welcome page): which phrase and picks for a date, their HTML, and the browser side. See "Câu hôm nay" below. |
 | `src/lib/book-views.js`, `src/scripts/book.js` | Sổ tay: the rules (saved count, learning state, sort orders, dictionary matches for "Câu của tôi") and their HTML, and the browser side. See "Sổ tay" below. |
+| `src/lib/lesson.js`, `lesson-views.js`, `src/scripts/review.js` | Ôn tập lessons: which phrases a lesson covers, the exercises for each (no DOM, tested), their HTML, and the lesson runner. See "Ôn tập" below. |
 | `src/lib/col-views.js`, `src/scripts/colpage.js` | Collection pages (`bo-suu-tap/[slug].astro`): the HTML for each layout, and the group chips. See "How a collection page looks" below. |
 | `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
@@ -246,6 +247,29 @@ branch it makes. Until then those sentences use the device's voice.
 in name order. For the live project, run each new migration once in Supabase → SQL Editor.
 They are safe to run twice.
 
+## Ôn tập
+
+Short lessons instead of flashcards. Scheduling is still `srs.js` (boxes and due dates); a lesson
+is how a phrase gets asked.
+
+- **Deck** (`?bo=`, kept for the tab in `sessionStorage`): `all`, `fav`, a list id, `t:<topic>`,
+  `pv` (phrasal verbs), `c:<collection>`. An unknown key falls back to everything.
+- **A lesson** takes up to 5 phrases (due first, then new, at most 10 new a day). For each:
+  a "Câu mới" card if it was never studied, one *recognise* exercise (pick the English, or hear
+  it and pick the meaning) and one *recall* exercise, picked from what the entry has: the
+  natural version (from `mistakes`), the missing particle of a phrasal verb, the verb of a
+  collocation (Từ đi cùng nhau), a word from a Từ dễ nhầm / Họ từ set in a real example, or the
+  sentence built from word tiles. With 3+ phrases there is a match-the-pairs round in between.
+- **Wrong options** come from the same topic, close in length, never another way to say the same
+  thing: same English, listed as similar (`sim`), or a Vietnamese meaning that matches the
+  phrase's meaning or alternatives once accents, punctuation and closing particles (à, hả,
+  nhé…) are set aside.
+- **Grading**: a phrase is graded once all its exercises are done, "knew it" only with nothing
+  missed. Missed exercises come back once at the end of the lesson.
+- **Keys**: 1–9 pick, Enter checks or continues, Space replays the sound, Backspace takes back a
+  tile, Esc leaves (asks first once something is answered). The bottom tab bar, page title and
+  footer are hidden during a lesson.
+
 ## Tests
 
 - `npm test`: unit tests, no setup needed.
@@ -256,5 +280,5 @@ They are safe to run twice.
   behind Supabase's REST API). Skipped unless `SUPABASE_TEST_URL` is set; `tests/sql/it-db.sh`
   builds the database it needs.
 - `tests/e2e/smoke.mjs`: drives the built site in Chromium (search, quick search, Câu hôm nay, entry page, notebook,
-  review, old links, no-JavaScript, mobile). Run `npm run build && npm run preview`, then
+  a full Ôn tập lesson, old links, no-JavaScript, mobile). Run `npm run build && npm run preview`, then
   `node tests/e2e/smoke.mjs`.

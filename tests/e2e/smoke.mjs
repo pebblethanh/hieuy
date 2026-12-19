@@ -131,8 +131,8 @@ await page.press("#bk-lname", "Enter");
 await page.waitForSelector("#book [data-bt]:has-text('Công việc')");
 ok("notebook: a list can be renamed", (await page.textContent("#book .bk-head h2")).startsWith("Công việc"));
 await page.click("#book .bk-tools a[href^='/on-tap?bo=']");
-await page.waitForSelector(".tab[data-ds][aria-pressed=true]");
-ok("notebook: Ôn danh sách này opens Ôn tập on that list", (await page.textContent(".tab[data-ds][aria-pressed=true]")) === "Công việc");
+await page.waitForSelector(".bk-chip[data-ds][aria-pressed=true]");
+ok("notebook: Ôn danh sách này opens Ôn tập on that list", (await page.textContent(".bk-chip[data-ds][aria-pressed=true]")) === "Công việc");
 await page.goto(BASE + "/so-tay");
 await page.waitForSelector("#book .bk-row");
 // remove from the list, then undo
@@ -177,20 +177,47 @@ ok("notebook: a sentence tied to the dictionary links to the entry", await page.
 await page.click("#book [data-mf='todo']");
 ok("notebook: filter shows sentences still without English", (await page.locator("#book .mine").count()) === 0);
 
-// --- review
+// --- review: a lesson from start to end
 await page.goto(BASE + "/on-tap?bo=all");
-await page.waitForSelector("#card");
-const stats0 = await page.textContent(".rv-stats");
-await page.keyboard.press("Space");
-await page.waitForSelector("[data-grade]");
-ok("review: Space flips the card", await page.isVisible("[data-grade='1']"));
-await page.keyboard.press("2");
-await page.waitForFunction(() => document.querySelector(".prog") && document.querySelector(".prog").textContent.startsWith("02"));
+await page.waitForSelector("[data-start='lesson']");
+ok("review: stats line present", (await page.textContent(".rv-stats")).includes("đến hạn"));
+const unseen0 = Number(await page.textContent(".rv-stats span:nth-child(2) b"));
+await page.click("[data-start='lesson']");
+await page.waitForSelector(".ls-body");
+ok("review: a new phrase is shown before it is asked", (await page.textContent(".ls-k")).trim() === "Câu mới");
+ok("review: the bottom tab bar is out of the way", !(await page.isVisible(".nav")) || (await page.viewportSize()).width > 860);
+await page.keyboard.press("Enter");
+await page.waitForFunction(() => !/Câu mới/.test(document.querySelector(".ls-k")?.textContent || ""));
+let kinds = new Set(), steps = 0, wrongSeen = false;
+while (steps++ < 80 && !(await page.$(".ls-end"))) {
+  kinds.add((await page.textContent(".ls-k")).trim());
+  if (await page.$(".mt")) {
+    // match every pair right: same entry on both sides
+    for (const e of await page.$$eval(".mt[data-mt=l]", (xs) => xs.map((x) => x.dataset.e))) {
+      await page.click(`.mt[data-mt=l][data-e="${e}"]`); await page.click(`.mt[data-mt=r][data-e="${e}"]`);
+    }
+  } else if (await page.$(".ls-foot [data-skip]")) await page.click(".ls-foot [data-skip]");
+  else { await page.click("[data-next]"); continue; }
+  await page.waitForSelector(".ls-fb.ok, .ls-fb.no");
+  if (await page.$(".ls-fb.no")) wrongSeen = wrongSeen || (await page.textContent(".ls-fb.no")).length > 10;
+  await page.click("[data-next]");
+}
+await page.waitForSelector(".ls-end");
+ok("review: a lesson reaches the end screen", steps < 80, `${steps} steps`);
+ok("review: a lesson mixes exercise kinds", kinds.size >= 3, [...kinds].join(", "));
+ok("review: a skipped answer shows the right one", wrongSeen);
 const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:guest")).review);
-ok("review: answer saved with a due date", Object.values(stored).some((r) => r.b === 1 && /^\d{4}-\d\d-\d\d$/.test(r.d)));
-await page.keyboard.press("Space");
-await page.keyboard.press("1");
-ok("review: stats line present", stats0.includes("đến hạn"));
+ok("review: missed phrases saved, due again today", Object.keys(stored).length === 5 && Object.values(stored).every((r) => r.b === 0 && /^\d{4}-\d\d-\d\d$/.test(r.d)), JSON.stringify(stored));
+ok("review: missed phrases marked to come back soon", (await page.locator(".ls-done li").count()) === 5);
+await page.click(".ls-end [data-home]");
+await page.waitForSelector("[data-start]");
+ok("review: back on the hub, 5 fewer phrases left to learn", Number(await page.textContent(".rv-stats span:nth-child(2) b")) === unseen0 - 5);
+// Esc on a fresh lesson leaves without asking
+await page.click("[data-start='lesson']");
+await page.waitForSelector(".ls-body");
+await page.keyboard.press("Escape");
+await page.waitForSelector(".rv-hub");
+ok("review: Esc leaves a lesson not yet started", !(await page.$(".ls")));
 
 // --- upgrade from the old storage format
 await page.evaluate(() => {
@@ -221,10 +248,10 @@ if (SHOTS) {
   await page.screenshot({ path: `${SHOTS}/home.png` });
   await page.goto(BASE + "/e/no-rush"); await page.waitForTimeout(600);
   await page.screenshot({ path: `${SHOTS}/entry.png`, fullPage: true });
-  await page.goto(BASE + "/on-tap"); await page.waitForSelector("#card");
+  await page.goto(BASE + "/on-tap"); await page.waitForSelector("[data-start]");
   await page.screenshot({ path: `${SHOTS}/review.png` });
-  await page.click("#card"); await page.waitForTimeout(700);
-  await page.screenshot({ path: `${SHOTS}/review-back.png` });
+  await page.click("[data-start]"); await page.waitForSelector(".ls-body"); await page.waitForTimeout(500);
+  await page.screenshot({ path: `${SHOTS}/review-lesson.png` });
   await page.goto(BASE + "/so-tay"); await page.waitForTimeout(400);
   await page.screenshot({ path: `${SHOTS}/notebook.png` });
 }
