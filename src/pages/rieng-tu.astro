@@ -2,7 +2,7 @@
 import PageHead from "../components/PageHead.astro";
 import Base from "../layouts/Base.astro";
 import { CONTACT_EMAIL } from "../config.js";
-const updated = "13/12/2026";
+const updated = "19/12/2026";
 ---
 <Base page="legal" title="Quyền riêng tư" description="HieuY lưu gì, lưu ở đâu, và cách bạn xóa dữ liệu của mình.">
   <PageHead eyebrow={`Cập nhật ${updated}`} title="Quyền riêng tư" lede="HieuY lưu ít nhất có thể, chỉ để sổ tay của bạn đi theo bạn." />
@@ -13,7 +13,7 @@ const updated = "13/12/2026";
     <h2>Khi bạn đăng nhập bằng Google</h2>
     <ul>
       <li>Google cho HieuY biết <b>tên, email và ảnh đại diện</b> của bạn. HieuY không nhận mật khẩu Google của bạn.</li>
-      <li>Sổ tay của bạn được lưu trên <b>Supabase</b> (dịch vụ đăng nhập và cơ sở dữ liệu mà HieuY dùng) để đồng bộ giữa các máy. Chỉ tài khoản của bạn đọc và sửa được dữ liệu này.</li>
+      <li>Sổ tay của bạn, cùng tiến độ Ôn tập (XP mỗi ngày, chuỗi ngày học, mục tiêu), được lưu trên <b>Supabase</b> (dịch vụ đăng nhập và cơ sở dữ liệu mà HieuY dùng) để đồng bộ giữa các máy. Chỉ tài khoản của bạn đọc và sửa được dữ liệu này.</li>
       <li>Những gì bạn lưu trước khi đăng nhập trên máy đó sẽ được gộp vào tài khoản.</li>
       <li>Khi bạn đăng xuất, bản sao sổ tay trên máy đó bị xóa. Người dùng chung máy sau bạn sẽ không thấy.</li>
     </ul>
@@ -22,6 +22,7 @@ const updated = "13/12/2026";
     <ul>
       <li><b>Vercel</b> phục vụ trang web và đếm lượt xem trang ẩn danh (Vercel Web Analytics, không dùng cookie, không nhận diện từng người).</li>
       <li><b>Google Fonts</b> cung cấp phông chữ; Google nhận địa chỉ IP của bạn khi tải phông.</li>
+      <li>“Luyện nói” trong Ôn tập tắt sẵn. Nếu bạn bật, trình duyệt dùng dịch vụ nhận dạng giọng nói của nó để chuyển câu bạn nói thành chữ (Chrome gửi đoạn ghi âm tới Google). HieuY chỉ nhận lại dòng chữ để so với đáp án, không ghi âm và không lưu gì.</li>
       <li>Nút “Nghe” dùng giọng đọc có sẵn trong trình duyệt. Một số trình duyệt (ví dụ Chrome) dùng giọng đọc trực tuyến của nhà sản xuất trình duyệt, khi đó câu được đọc sẽ gửi tới họ.</li>
     </ul>
     <p>HieuY không bán dữ liệu, không chạy quảng cáo, và không chia sẻ dữ liệu của bạn với ai ngoài các dịch vụ trên.</p>

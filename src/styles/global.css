@@ -1256,6 +1256,22 @@ body.in-lesson main.wrap{padding-bottom:0}
 .ls-line.no{border-color:var(--red)}
 .ls-ph{align-self:center;color:var(--muted);font-size:15px}
 .ls-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+/* phase 3: order, dictate, speak */
+.ls-line.ord{gap:8px 30px}
+.ls-line.ord .tile{position:relative}
+.ls-line.ord .tile + .tile::before{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.ls-type{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:clamp(19px,2.4vw,22px);font-weight:600;padding:14px 16px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--sheet);color:var(--ink);outline:none}
+.ls-type:focus{border-color:var(--green)}
+.ls-type::placeholder{color:var(--muted);font-weight:500}
+.ls-type.ok{border-color:var(--green);color:var(--green)}
+.ls-type.no{border-color:var(--red);color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.ls-type:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.ls-mic.ing{background:var(--red);border-color:var(--edge)}
+.ls-mic.ing{animation-name:ls-pulse-r}
+@keyframes ls-pulse-r{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 22%,transparent)}}
+.ls-mic:disabled{cursor:default;opacity:.55}
+.rv-snd svg{width:18px;height:18px;flex:none}
+.rv-snd + .rv-snd{margin-left:6px}
 .tile{font:inherit;font-weight:650;font-size:17px;padding:9px 14px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--sheet);color:var(--ink);cursor:pointer;transition:transform .1s}
 .tile:hover:not(:disabled){border-color:var(--ink)}
 .tile:active:not(:disabled){transform:translateY(2px)}

@@ -13,6 +13,7 @@ import { initDaily } from "./daily.js";
 import { addRecent } from "../lib/recent.js";
 import { attachSuggest, colMatches } from "./suggest.js";
 import { load as loadProgress, streak, atRisk } from "../lib/progress.js";
+import { syncProgress } from "./progress-sync.js";
 
 function colShortcuts(query) {
   const tiles = colMatches(query);
@@ -172,7 +173,7 @@ function initWelcome() {
   }
   loadPhrases().then((d) => { byId = d.byId; all = d.entries.map((p) => p.id); paintMe(); }).catch(() => {});
   onState(paintMe);
-  onAuth(paintMe);
+  onAuth((u) => { paintMe(); if (u) syncProgress().then((p) => p && paintMe()); });
 }
 
 /* The cartoon above "Câu hôm nay": Hỏi types a line in Vietnamese, then Ý answers with the

@@ -24,6 +24,7 @@ npm test           # unit tests (sync engine, search, review scheduling, data ch
 | `src/lib/book-views.js`, `src/scripts/book.js` | Sổ tay: the rules (saved count, learning state, sort orders, dictionary matches for "Câu của tôi") and their HTML, and the browser side. See "Sổ tay" below. |
 | `src/lib/lesson.js`, `lesson-views.js`, `src/scripts/review.js` | Ôn tập lessons: which phrases a lesson covers, the exercises for each (no DOM, tested), their HTML, and the lesson runner. See "Ôn tập" below. |
 | `src/lib/progress.js`, `src/scripts/sfx.js` | Ôn tập XP, daily goal and streak (kept on the device, tested), and the small sounds made in the browser. |
+| `src/scripts/progress-sync.js`, `src/scripts/mic.js` | Keeping XP and streak in the account (`learning_stats`), and the browser's speech recognition for Nói thử. |
 | `src/lib/col-views.js`, `src/scripts/colpage.js` | Collection pages (`bo-suu-tap/[slug].astro`): the HTML for each layout, and the group chips. See "How a collection page looks" below. |
 | `src/scripts/suggest.js`, `src/lib/recent.js` | The live suggestion list under a search box (welcome page, quick search) and the recent searches kept on the device. |
 | `src/scripts/` | Browser code, one file per page plus `core.js` (sign-in, account menu, speech). `core.js` loads the Supabase library only when there may be a session (a saved one, a return from Google, the sign-in page) or the visitor presses sign in, so guests never download it. |
@@ -261,6 +262,12 @@ is how a phrase gets asked.
   natural version (from `mistakes`), the missing particle of a phrasal verb, the verb of a
   collocation (Từ đi cùng nhau), a word from a Từ dễ nhầm / Họ từ set in a real example, or the
   sentence built from word tiles. With 3+ phrases there is a match-the-pairs round in between.
+  More recall kinds: **Chọn sắc thái** (two phrases of the same meaning from `sim`, different
+  formality `r`: which is more casual / more formal), **Xếp từ nhẹ tới mạnh** (a Cách nói thay
+  thế scale: 3–4 of its words with distinct `lvl`, put in order) and, for phrases seen a few
+  times (box 2+), **Nghe rồi gõ lại** (hear it, type it; `typedMatch` forgives case,
+  punctuation, a missing apostrophe and one wrong letter in a word of 4–7 letters, two in a
+  longer one, and then shows the spelling).
 - **Wrong options** come from the same topic, close in length, never another way to say the same
   thing: same English, listed as similar (`sim`), or a Vietnamese meaning that matches the
   phrase's meaning or alternatives once accents, punctuation and closing particles (à, hả,
@@ -276,11 +283,25 @@ is how a phrase gets asked.
   lesson). Started units, the chosen one and the next new one show; the rest behind "Xem toàn
   bộ lộ trình". The today card: XP ring toward the daily goal, streak, last 7 days, and (folded)
   the goal and the sound switch.
-- **XP, goal, streak** (`progress.js`, `localStorage` key `hieuy:progress`, this device only):
+- **Nói thử** (`mic.js`, off by default, only where the browser has speech recognition):
+  switched on in the today card's settings, after a note that the browser sends the recording
+  to its own recogniser (Google, in Chrome) and HieuY keeps nothing. Then each lesson ends with
+  one phrase to say. It is never graded and never counts against the phrase: up to 5 guesses
+  from the recogniser are compared with `typedMatch`, and either way the sentence is shown and
+  read out. "Không nói được lúc này" skips it; a blocked microphone skips it with a note. The
+  switch is kept per device. The site's `Permissions-Policy` allows the microphone for itself.
+- **XP, goal, streak** (`progress.js`, `localStorage` key `hieuy:progress`):
   1 XP a right answer, 2 for a match round with no slip, 5 for finishing, 3 more with nothing
   missed. Goals 20 / 50 / 100 XP a day. The streak counts days in a row with any XP, ending
   today or yesterday (then the start screen and the welcome page ask to keep it). The end
   screen shows XP earned and celebrates a goal reached or a longer streak.
+- **Sync** (`progress-sync.js`): signed in, the XP by day, best streak, goal and sound switch
+  also live in the `learning_stats` table (one row per user, row-level security, removed with
+  the account). On sign-in, after each lesson and after a settings change, the device and the
+  account are merged: the bigger XP of each day, the better best streak, and the goal and sound
+  switch changed last (`setAt`). Created by `supabase/migrations/20261224_learning_stats.sql`,
+  which has to be run once in the Supabase SQL Editor. Until then the site keeps progress on the
+  device and stops asking after the first "table missing" answer.
 - **Sounds and reactions**: `sfx.js` plays short tones made with Web Audio (right, wrong, end,
   goal) and a light buzz on phones for a wrong answer; all off with the sound switch. The spoken
   answer waits for the chime. Hỏi hops on a right answer, tilts on a wrong one, waves after 3

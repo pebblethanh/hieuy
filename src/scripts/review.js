@@ -5,15 +5,17 @@
    syncs to the account. XP, the daily goal and the streak (src/lib/progress.js) stay on this
    device. Keys: 1–4 answer, Enter checks or continues, Space replays the sound,
    Backspace takes back the last tile, Esc leaves. */
-import { store, onState, loadPhrases, renderInto, speak, ask } from "./core.js";
+import { store, onState, onAuth, loadPhrases, renderInto, speak, ask, toast } from "./core.js";
 import { grade, stats, dayStr, NEW_PER_DAY } from "../lib/srs.js";
 import { empty } from "../lib/views.js";
 import { colById, COLLECTIONS } from "../lib/collections.js";
 import { PV_CAT } from "../lib/phrasal.js";
-import { nextPhrases, practicePhrases, buildLesson, lessonContext, isRight, deckIds, shuffle, rng, LESSON_SIZE } from "../lib/lesson.js";
+import { nextPhrases, practicePhrases, buildLesson, lessonContext, isRight, typedMatch, deckIds, shuffle, rng, LESSON_SIZE } from "../lib/lesson.js";
 import { deckHtml, hubHtml, todayHtml, pathHtml, lessonFrame, exerciseHtml, footHtml, endHtml } from "../lib/lesson-views.js";
-import { load as loadProgress, save as saveProgress, addXp, lessonXp, streak, atRisk, week, GOALS } from "../lib/progress.js";
+import { load as loadProgress, save as saveProgress, addXp, lessonXp, streak, atRisk, week, setting, GOALS } from "../lib/progress.js";
 import { sfx, setSound } from "./sfx.js";
+import { canSpeak, hear } from "./mic.js";
+import { syncProgress } from "./progress-sync.js";
 
 const NEW_KEY = "hieuy:new-today";
 function newToday() {
@@ -77,7 +79,7 @@ export async function init() {
     const st = stats(ids, s.review, today);
     const next = nextPhrases(ids, s.review, today, Math.max(0, NEW_PER_DAY - newToday()));
     const dueN = next.filter((id) => s.review[id]).length;
-    const t = { xp: prog.days[today] || 0, goal: prog.goal, streak: streak(prog, today), best: prog.best, risk: atRisk(prog, today), week: week(prog, today), sound: prog.sound, goals: GOALS, setOpen };
+    const t = { xp: prog.days[today] || 0, goal: prog.goal, streak: streak(prog, today), best: prog.best, risk: atRisk(prog, today), week: week(prog, today), sound: prog.sound, goals: GOALS, setOpen, canSpeak: canSpeak(), speak: prog.speak };
     const path = units.map((u) => { const x = stats(u.ids, s.review, today); return { key: u.key, name: u.name, total: x.total, seen: x.seen, learned: x.learned }; });
     renderInto(root, deckHtml(src, s.lists, units, menuOpen) +
       `<div class="rv-home"><div class="rv-main">${hubHtml({ st, next: next.length, dueN, newN: next.length - dueN, practice: st.seen > 0, deck: deckName(), due: st.due, weak: weakIds(ids, s.review).length, mood: t.xp ? "happy" : "wave" })}
@@ -97,10 +99,11 @@ export async function init() {
     if (!pick.length) pick = practicePhrases(ids, s.review);
     if (!pick.length) return hub();
     const phrases = pick.map((id) => byId.get(id)).filter(Boolean);
-    const items = buildLesson(phrases, ctx, { fresh: (id) => !s.review[id] });
+    const items = buildLesson(phrases, ctx, { fresh: (id) => !s.review[id], box: (id) => (s.review[id] ? s.review[id].b : -1), speak: prog.speak && canSpeak() });
     // how many graded exercises each phrase still has in the main run; at 0 its result is saved
     const left = new Map(phrases.map((p) => [p.id, 0]));
-    items.forEach((x) => (x.es || (x.kind === "learn" ? [] : [x.e])).forEach((id) => left.set(id, left.get(id) + 1)));
+    // the "Câu mới" card and Nói thử are not graded
+    items.forEach((x) => (x.es || (x.kind === "learn" || x.extra ? [] : [x.e])).forEach((id) => left.set(id, left.get(id) + 1)));
     L = { items, main: items.length, pos: 0, st: fresh(), right: 0, answered: 0, missed: new Set(), left, phrases, started: Date.now(), praise: Math.floor(Math.random() * 5), combo: 0, cleanMatch: 0 };
     view = "lesson";
     document.body.classList.add("in-lesson");
@@ -114,11 +117,11 @@ export async function init() {
     const ex = cur();
     renderInto(root, lessonFrame(Math.min(L.pos, L.items.length), L.items.length, exerciseHtml(ex, L.st), footHtml(ex, L.st, L.praise, L.combo)));
     if (entering && !calm()) root.querySelector(".ls-body")?.classList.add("in");
-    if (entering && ex.kind === "listen") {
+    if (entering && (ex.kind === "listen" || ex.kind === "dictate")) {
       const big = root.querySelector(".ls-big");
       setTimeout(() => speak(ex.say, big), 250);
     }
-    if (entering) (root.querySelector(".ls-opt, .tile, .mt, [data-next]") || root.querySelector(".ls-x"))?.focus({ preventScroll: true });
+    if (entering) (root.querySelector("#ls-type, .ls-opt, .tile, .mt, [data-mic], [data-next]") || root.querySelector(".ls-x"))?.focus({ preventScroll: true });
   }
   /** Repaint only the exercise and its bar (keeps the progress bar's animation). */
   function repaint(focusSel) {
@@ -136,7 +139,7 @@ export async function init() {
     if (ex.kind !== "learn") {
       L.answered++;
       if (ok) L.right++;
-      if (inMain) {
+      if (inMain && !ex.extra) {
         missIds.forEach((id) => L.missed.add(id));
         (ex.es || [ex.e]).forEach((id) => {
           L.left.set(id, L.left.get(id) - 1);
@@ -144,7 +147,7 @@ export async function init() {
         });
       }
       // missed: ask it again at the end (a match round is not repeated; its phrases come back in the recall round)
-      if (!ok && ex.kind !== "match" && !ex.again) L.items.push({ ...ex, again: true, options: ex.options && shuffle(ex.options, rng()), tiles: ex.tiles && shuffle(ex.tiles, rng()) });
+      if (!ok && ex.kind !== "match" && !ex.extra && !ex.again) L.items.push({ ...ex, again: true, options: ex.options && shuffle(ex.options, rng()), tiles: ex.tiles && shuffle(ex.tiles, rng()) });
       if (ok) L.praise++;
       L.combo = ok ? L.combo + 1 : 0;
       if (ok && ex.kind === "match") L.cleanMatch++;
@@ -164,6 +167,7 @@ export async function init() {
   }
 
   function next() {
+    stopHear?.();
     L.pos++;
     if (L.pos >= L.items.length) return end();
     L.st = fresh();
@@ -181,12 +185,14 @@ export async function init() {
     sfx(r.goalHit ? "goal" : "done");
     const xp = { got, today: r.today, goal: prog.goal, streak: r.streak, streakUp: r.streakUp, goalHit: r.goalHit };
     renderInto(root, endHtml({ right: L.right, total: L.answered, secs, phrases: L.phrases, missed: L.missed, xp }));
+    synced();
     root.querySelector(".ls-end [data-start]")?.focus({ preventScroll: true });
     scrollTo({ top: 0 });
   }
   async function quit() {
     if (L && L.answered && L.pos < L.items.length &&
       !(await ask({ title: "Thoát bài học?", body: "Kết quả các câu đã làm xong vẫn được lưu.", ok: "Thoát", cancel: "Học tiếp" }))) return;
+    stopHear?.();
     L = null;
     hub();
   }
@@ -194,7 +200,7 @@ export async function init() {
   /* ---------- answering ---------- */
   function choose(i) {
     const ex = cur();
-    if (L.st.phase !== "ask" || !ex.options || ex.kind === "build") return;
+    if (L.st.phase !== "ask" || !ex.options) return;
     const given = ex.options[i];
     if (given == null) return;
     L.st.given = given;
@@ -202,9 +208,65 @@ export async function init() {
   }
   function check() {
     const ex = cur();
-    if (L.st.phase !== "ask" || ex.kind !== "build" || !L.st.placed.length) return;
+    if (L.st.phase !== "ask" || !L.st.placed.length) return;
+    if (ex.kind !== "build" && !(ex.kind === "order" && L.st.placed.length === ex.tiles.length)) return;
     const ok = isRight(ex, L.st.placed.map((i) => ex.tiles[i]));
     settle(ok, ok ? [] : [ex.e]);
+  }
+  function checkTyped() {
+    const ex = cur(), input = root.querySelector("#ls-type");
+    if (L.st.phase !== "ask" || ex.kind !== "dictate" || !input || !input.value.trim()) return input?.focus();
+    const m = typedMatch(input.value, ex.answer);
+    L.st.given = input.value.trim();
+    L.st.close = m.ok && !m.exact;
+    settle(m.ok, m.ok ? [] : [ex.e]);
+  }
+  /* Nói thử: listen once, then compare every guess the recogniser made with the answer. */
+  let stopHear = null;
+  function listen() {
+    const ex = cur(), st = L.st;
+    if (st.phase !== "ask" || ex.kind !== "speak") return;
+    if (st.listening) { stopHear?.(); return; }
+    st.listening = true; st.heard = "";
+    repaint("[data-mic]");
+    stopHear = hear({
+      onResult: (guesses) => {
+        if (!L || L.st !== st) return;
+        st.listening = false;
+        const hit = guesses.find((g) => typedMatch(g, ex.answer).ok);
+        st.heard = hit || guesses[0] || "";
+        settle(!!hit, []);
+      },
+      onError: (err) => {
+        if (!L || L.st !== st) return;
+        st.listening = false;
+        if (err === "not-allowed" || err === "service-not-allowed") {
+          toast("Trình duyệt chưa cho dùng micro. Bài nói được bỏ qua.");
+          return noSpeak();
+        }
+        st.heard = "";
+        repaint("[data-mic]");
+        if (err === "no-speech") toast("Chưa nghe thấy gì. Bấm micro rồi nói lại nhé.");
+        else if (err !== "aborted") toast("Không nhận dạng được giọng nói lúc này.");
+      },
+    });
+  }
+  /** Nói thử on or off. Turning it on says first where the voice goes. */
+  async function toggleSpeak() {
+    if (!prog.speak && !(await ask({
+      title: "Bật luyện nói?",
+      body: "Cuối mỗi bài sẽ có một câu để bạn nói thử. Để chuyển giọng nói thành chữ, trình duyệt gửi đoạn ghi âm tới dịch vụ nhận dạng của nó (với Chrome là Google). HieuY không ghi lại hay lưu giọng nói của bạn. Bạn tắt lúc nào cũng được.",
+      ok: "Bật luyện nói", cancel: "Để sau", mood: "happy",
+    }))) return;
+    prog = { ...loadProgress(), speak: !prog.speak };
+    saveProgress(prog);
+    hub();
+    root.querySelector("[data-speak-set]")?.focus();
+  }
+  /** Skip Nói thử without it counting. */
+  function noSpeak() {
+    stopHear?.();
+    if (cur().kind === "speak") next();
   }
   function skip() {
     const ex = cur();
@@ -240,15 +302,18 @@ export async function init() {
     if (d.menu != null) { menuOpen = !menuOpen; hub(); return root.querySelector(menuOpen ? '#rv-menu [aria-pressed="true"], #rv-menu .bk-chip' : "[data-menu]")?.focus(); }
     if (d.unit) { setDeck(d.unit); return start("lesson"); }
     if (d.pathAll != null) { const n = root.querySelectorAll(".units .unit").length; pathAll = true; hub(); return root.querySelectorAll(".units .unit")[n]?.querySelector("button")?.focus(); }
-    if (d.goal) { prog = { ...loadProgress(), goal: Number(d.goal) }; saveProgress(prog); return hub(); }
-    if (d.sound != null) { prog = { ...loadProgress(), sound: !prog.sound }; saveProgress(prog); setSound(prog.sound); hub(); if (prog.sound) sfx("right"); return root.querySelector("[data-sound]")?.focus(); }
+    if (d.goal) { prog = setting(loadProgress(), { goal: Number(d.goal) }); saveProgress(prog); synced(); return hub(); }
+    if (d.sound != null) { prog = setting(loadProgress(), { sound: !prog.sound }); saveProgress(prog); setSound(prog.sound); synced(); hub(); if (prog.sound) sfx("right"); return root.querySelector("[data-sound]")?.focus(); }
+    if (d.speakSet != null) return toggleSpeak();
     if (d.start) return start(d.start);
     if (d.home != null) { L = null; hub(); return scrollTo({ top: 0 }); }
     if (!L || view !== "lesson") return;
     if (d.quit != null) return quit();
     if (d.next != null) return next();
     if (d.opt != null) return choose(Number(d.opt));
-    if (d.check != null) return check();
+    if (d.check != null) return cur().kind === "dictate" ? checkTyped() : check();
+    if (d.mic != null) return listen();
+    if (d.nospeak != null) return noSpeak();
     if (d.skip != null) return skip();
     if (d.place != null) { if (L.st.phase === "ask" && !L.st.placed.includes(+d.place)) { L.st.placed.push(+d.place); repaint(".ls-bank .tile:not(.used)"); } return; }
     if (d.unplace != null) { if (L.st.phase === "ask") { L.st.placed = L.st.placed.filter((i) => i !== +d.unplace); repaint(`[data-place="${d.unplace}"]`); } return; }
@@ -271,7 +336,12 @@ export async function init() {
       return;
     }
     if (/^[1-9]$/.test(e.key) && ex.options && ex.kind !== "build") { e.preventDefault(); return choose(Number(e.key) - 1); }
-    if (ex.kind === "build") {
+    if (ex.kind === "dictate") {
+      if (e.key === "Enter") { e.preventDefault(); return checkTyped(); }
+      if (e.key === " " && !e.target.closest("input, button")) { e.preventDefault(); speak(ex.say, root.querySelector(".ls-big")); }
+      return;
+    }
+    if (ex.kind === "build" || ex.kind === "order") {
       if (e.key === "Enter" && !e.target.closest(".tile")) { e.preventDefault(); return check(); }
       if (e.key === "Backspace" && st.placed.length) { e.preventDefault(); st.placed.pop(); return repaint(".ls-bank .tile:not(.used)"); }
     }
@@ -280,5 +350,10 @@ export async function init() {
 
   // Lists can change in another tab or after sync: keep the start screen current, never a lesson.
   onState(() => { if (view === "hub") hub(); });
+  // signed in: XP and streak follow the account (once the learning_stats table exists)
+  function synced() {
+    syncProgress().then((p) => { if (p) { prog = p; setSound(prog.sound); if (view === "hub") hub(); } });
+  }
+  onAuth((u) => { if (u) synced(); });
   hub();
 }

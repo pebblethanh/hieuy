@@ -242,6 +242,134 @@ await page.keyboard.press("Escape");
 await page.waitForSelector(".rv-hub");
 ok("review: Esc leaves a lesson not yet started", !(await page.$(".ls")));
 
+// --- review phase 3: order a ladder, type what you hear, Nói thử (with a stand-in recogniser)
+await page.addInitScript(() => {
+  window.SpeechRecognition = window.webkitSpeechRecognition = class {
+    start() { setTimeout(() => this.onresult?.({ results: [[{ transcript: window.__heard || "hello there" }]] }), 200); }
+    abort() { this.onerror?.({ error: "aborted" }); }
+  };
+});
+/** Mark every phrase of a deck as seen a few times, so a lesson uses the harder recall kinds. */
+async function seenDeck(bo) {
+  await page.goto(BASE + "/on-tap?bo=" + bo);
+  await page.waitForSelector("[data-start]");
+  const ids = await page.evaluate(async (bo) => {
+    const d = await (await fetch("/phrases.json")).json();
+    return bo === "c:dongnghia" ? d.entries.filter((p) => p.items && p.items.some((x) => x.lvl)).map((p) => p.id) : d.entries.filter((p) => p.c === bo.slice(2)).map((p) => p.id);
+  }, bo);
+  await page.evaluate((ids) => {
+    const g = JSON.parse(localStorage.getItem("hieuy:guest"));
+    for (const id of ids) g.review[id] = { b: 3, d: "2099-01-01" };
+    localStorage.setItem("hieuy:guest", JSON.stringify(g));
+  }, ids);
+  await page.reload();
+  await page.waitForSelector("[data-start='practice']");
+}
+/** Play a practice lesson: `answer(kind, retry)` handles the new kinds, everything else is skipped. */
+async function play(answer, mode = "practice") {
+  await page.click(`[data-start='${mode}']`);
+  await page.waitForSelector(".ls-body");
+  const seen = new Set();
+  for (let n = 0; n < 80 && !(await page.$(".ls-end")); n++) {
+    const k = (await page.textContent(".ls-k")).trim();
+    seen.add(k);
+    if (await page.$(".mt")) {
+      for (const e of await page.$$eval(".mt[data-mt=l]", (xs) => xs.map((x) => x.dataset.e))) {
+        await page.click(`.mt[data-mt=l][data-e="${e}"]`); await page.click(`.mt[data-mt=r][data-e="${e}"]`);
+      }
+    } else if (!(await answer(k))) {
+      if (await page.$(".ls-foot [data-skip]")) await page.click(".ls-foot [data-skip]");
+      else if (await page.$(".ls-foot [data-nospeak]")) { await page.click(".ls-foot [data-nospeak]"); continue; }
+      else { await page.click("[data-next]"); continue; }
+    }
+    await page.waitForSelector(".ls-fb.ok, .ls-fb.no");
+    await page.click("[data-next]");
+  }
+  await page.waitForSelector(".ls-end");
+  return seen;
+}
+const fbText = async () => (await page.textContent(".ls-foot")).replace(/\s+/g, " ");
+// order: wrong on the first go, then right on the retry using the order the feedback showed
+await seenDeck("c:dongnghia");
+const orders = {}; let orderWrong = false, orderRight = false, orderGate = false;
+await play(async (k) => {
+  if (k !== "Xếp từ nhẹ tới mạnh") return false;
+  const prompt = (await page.textContent(".ls-q")).trim();
+  const tiles = await page.$$eval(".ls-bank .tile", (xs) => xs.map((x) => x.textContent));
+  const want = orders[prompt];
+  // the tiles as dealt are never in order; on the retry, place them as the feedback showed
+  const seq = want && want.every((w) => tiles.includes(w)) ? want.map((w) => tiles.indexOf(w)) : tiles.map((_, i) => i);
+  for (const [j, i] of seq.entries()) {
+    await page.click(`.ls-bank [data-place="${i}"]`);
+    if (j === 0) orderGate = orderGate || (await page.isDisabled(".ls-foot [data-check]"));
+  }
+  await page.click(".ls-foot [data-check]");
+  await page.waitForSelector(".ls-fb.ok, .ls-fb.no");
+  if (await page.$(".ls-fb.no")) { orderWrong = true; orders[prompt] = (await page.textContent(".ls-right")).split(" → "); }
+  else orderRight = orderRight || !!want;
+  return true;
+});
+ok("review: a ladder lesson asks to order words, mild to strong", orderWrong, JSON.stringify(orders).slice(0, 200));
+ok("review: ordering needs every word placed before checking", orderGate);
+ok("review: the right order is accepted", orderRight);
+// dictation: a typo in a long word is forgiven, a wrong sentence is not
+let dict = 0, dictClose = false, dictWrong = false;
+for (let tries = 0; tries < 6 && !dictClose; tries++) {
+  await seenDeck("t:camxuc");
+  const said = {};
+  await play(async (k) => {
+    if (k !== "Nghe rồi gõ lại") return false;
+    dict++;
+    const say = await page.getAttribute(".ls-big", "data-say");
+    if (!said[say]) { await page.fill("#ls-type", "banana banana"); said[say] = 1; }
+    else {
+      // retry: type the answer with one letter dropped from its longest word
+      const long = say.split(" ").reduce((a, b) => (b.replace(/\W/g, "").length > a.replace(/\W/g, "").length ? b : a));
+      await page.fill("#ls-type", long.replace(/\W/g, "").length >= 4 ? say.replace(long, long.slice(0, 1) + long.slice(2)) : say);
+    }
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(".ls-fb.ok, .ls-fb.no");
+    if (await page.$(".ls-fb.no")) dictWrong = true;
+    else if ((await fbText()).includes("Gần đúng")) dictClose = true;
+    return true;
+  });
+}
+ok("review: dictation shows up for phrases seen before", dict > 0, `${dict} seen`);
+ok("review: a wrong dictation is marked wrong", dictWrong);
+ok("review: a small typo in dictation still counts, with the spelling shown", dictClose);
+// Nói thử: off by default, asks first, never counts against you
+await page.goto(BASE + "/on-tap");
+await page.waitForSelector("[data-start]");
+await page.click(".rv-set summary");
+ok("review: speaking practice is off by default", (await page.getAttribute("[data-speak-set]", "aria-pressed")) === "false");
+await page.click("[data-speak-set]");
+await page.waitForSelector("dialog.ask");
+ok("review: turning on speaking says where the voice goes", (await page.textContent("dialog.ask")).includes("Google"));
+await page.click("dialog.ask [value='yes']");
+await page.waitForSelector("[data-speak-set][aria-pressed='true']");
+ok("review: speaking practice kept on this device", (await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:progress")).speak)) === true);
+const before = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("hieuy:guest")).review));
+let spoke = 0, speakNoPenalty = false;
+await page.evaluate(() => { window.__heard = "something else entirely"; });
+await play(async (k) => {
+  if (k !== "Nói thử") return false;
+  spoke++;
+  await page.click("[data-mic]");
+  await page.waitForSelector(".ls-fb.ok, .ls-fb.no");
+  speakNoPenalty = (await fbText()).includes("Chưa nghe ra");
+  return true;
+}, "lesson");
+ok("review: Nói thử comes once at the end of a lesson", spoke === 1, `${spoke}`);
+ok("review: a missed Nói thử shows the sentence without a penalty", speakNoPenalty);
+const after = await page.evaluate(() => JSON.parse(localStorage.getItem("hieuy:guest")).review);
+ok("review: Nói thử does not change what is due", Object.values(after).every((r) => r.b >= 0) && Object.keys(after).length >= Object.keys(JSON.parse(before)).length);
+await page.click(".ls-end [data-home]");
+await page.waitForSelector("[data-start]");
+if (!(await page.isVisible("[data-speak-set]"))) await page.click(".rv-set summary"); // the settings stay open
+await page.click("[data-speak-set]");
+await page.waitForSelector("[data-speak-set][aria-pressed='false']");
+ok("review: speaking practice turns off without asking", !(await page.$("dialog.ask")));
+
 // --- upgrade from the old storage format
 await page.evaluate(() => {
   localStorage.clear();

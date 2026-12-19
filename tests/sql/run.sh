@@ -67,10 +67,21 @@ out=$(as $A "insert into review_progress(user_id,entry_id,box,due) values ('$B',
 check "RLS: cannot write someone else's review" "$(grep -c 'row-level security' <<<"$out")" "1"
 out=$(as $A "insert into list_items values ('11111111-0000-4000-8000-000000000003','chao-02')" 2>&1 || true)
 check "RLS: cannot add to someone else's list" "$(grep -c 'row-level security' <<<"$out")" "1"
+check "stats: can write own row" "$(as $A "insert into learning_stats(user_id,days,goal,best,set_at) values ('$A','{\"2026-12-19\":12}',50,3,1) on conflict (user_id) do update set goal=excluded.goal returning goal")" "50"
+check "stats: upsert again updates it" "$(as $A "insert into learning_stats(user_id,days,goal) values ('$A','{}',100) on conflict (user_id) do update set goal=excluded.goal returning goal")" "100"
+out=$(as $A "insert into learning_stats(user_id) values ('$B')" 2>&1 || true)
+check "stats: cannot write someone else's row" "$(grep -c 'row-level security' <<<"$out")" "1"
+q -c "insert into learning_stats(user_id,best) values ('$B',7)"
+check "stats: cannot read someone else's row" "$(as $A "select count(*) from learning_stats")" "1"
+check "stats: anon reads nothing" "$(q -c "set role anon; select count(*) from learning_stats" | tail -1)" "0"
+out=$(as $A "update learning_stats set goal=30" 2>&1 || true)
+check "stats: odd goal refused" "$(grep -c 'learning_stats_goal' <<<"$out")" "1"
+out=$(as $A "update learning_stats set days='[]'" 2>&1 || true)
+check "stats: days must be an object" "$(grep -c 'learning_stats_days_shape' <<<"$out")" "1"
 out=$(q -c "set role anon; select public.delete_my_account()" 2>&1 || true)
 check "anon cannot call delete_my_account" "$(grep -c 'permission denied' <<<"$out")" "1"
 as $A "select public.delete_my_account()" >/dev/null
 check "delete_my_account removes the user" "$(q -c "select count(*) from auth.users where id='$A'")" "0"
-check "...and all their rows" "$(q -c "select (select count(*) from lists where user_id='$A')+(select count(*) from my_phrases where user_id='$A')+(select count(*) from review_progress where user_id='$A')")" "0"
-check "...and nobody else's" "$(q -c "select count(*) from lists where user_id='$B'")" "1"
+check "...and all their rows" "$(q -c "select (select count(*) from lists where user_id='$A')+(select count(*) from my_phrases where user_id='$A')+(select count(*) from review_progress where user_id='$A')+(select count(*) from learning_stats where user_id='$A')")" "0"
+check "...and nobody else's" "$(q -c "select (select count(*) from lists where user_id='$B')+(select count(*) from learning_stats where user_id='$B')")" "2"
 exit $fail

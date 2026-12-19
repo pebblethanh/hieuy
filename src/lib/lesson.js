@@ -189,6 +189,78 @@ function setCloze(p, r) {
   }
   return null;
 }
+/* ---------- exercises that need more than recognising ---------- */
+const REG = ["", "thân mật", "trung tính", "trang trọng"];
+/** Two ways to say the same thing in different registers: which is more casual / more formal?
+    The other one comes from the phrase's "similar" list, and must be an entry with a register. */
+function registerEx(p, ctx, r) {
+  if (!p.r || hasSlots(p.en)) return null;
+  const partners = (p.sim || []).map((x) => ctx.byEn.get(normWords(x).join(" ")))
+    .filter((q) => q && q.id !== p.id && q.r && q.r !== p.r && !q.items && !hasSlots(q.en));
+  if (!partners.length) return null;
+  const q = pickOne(partners, r);
+  const casual = p.r < q.r;
+  return {
+    kind: "register", e: p.id, prompt: p.vi, casual,
+    options: shuffle([plain(p.en), plain(q.en)], r), answer: plain(p.en), say: sayText(p),
+    note: `${plain(p.en)} (${REG[p.r]}) · ${plain(q.en)} (${REG[q.r]})`,
+  };
+}
+/** A scale (Cách nói thay thế): put its words in order, mildest first. Words of equal strength
+    are left out so there is one right order. */
+function orderEx(p, r) {
+  const lv = new Set();
+  const items = p.items.filter((x) => x.lvl && !lv.has(x.lvl) && lv.add(x.lvl));
+  if (items.length < 3) return null;
+  const pick = items.length > 4 ? shuffle(items, r).slice(0, 4) : items;
+  const answer = pick.slice().sort((a, b) => a.lvl - b.lvl).map((x) => x.w);
+  let tiles = shuffle(answer, r);
+  if (tiles.join("|") === answer.join("|")) tiles = answer.slice().reverse();
+  return { kind: "order", e: p.id, prompt: p.vi, answer, tiles, say: answer.join(", "), full: answer.join(" → "), note: p.vi };
+}
+/** Hear it, type it. For phrases already seen a few times: 2–8 words, with a recording. */
+function dictateEx(p) {
+  const say = sayText(p), en = plain(p.en);
+  const n = words(en).length;
+  if (!say || p.items || hasSlots(p.en) || n < 2 || n > 8 || !sameWords(say, en)) return null;
+  return { kind: "dictate", e: p.id, say, answer: en, full: en, note: p.vi };
+}
+/** Say it (Nói thử): the meaning is shown, the learner says the English. Not graded. */
+export function speakEx(p) {
+  const say = sayText(p), en = plain(p.en);
+  const n = words(en).length;
+  if (!say || p.items || hasSlots(p.en) || n < 2 || n > 9) return null;
+  return { kind: "speak", e: p.id, prompt: p.vi, answer: en, say, full: en, extra: true, note: p.vi };
+}
+
+/** Edit distance, for forgiving typos. */
+function dist(a, b) {
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+/** Typed (or heard) words against the answer: case, punctuation and small typos do not count
+    (one letter in a word of 4–7, two in a longer one, a missing apostrophe anywhere).
+    `exact`: no typo at all. */
+export function typedMatch(given, answer) {
+  const g = normWords(given), a = normWords(answer);
+  if (!g.length || g.length !== a.length) return { ok: false, exact: false };
+  let exact = true;
+  for (let i = 0; i < a.length; i++) {
+    if (g[i] === a[i]) continue;
+    exact = false;
+    if (g[i].replace(/'/g, "") === a[i].replace(/'/g, "")) continue; // "im" for "I'm"
+    const allow = a[i].length >= 8 ? 2 : a[i].length >= 4 ? 1 : 0;
+    if (dist(g[i], a[i]) > allow) return { ok: false, exact: false };
+  }
+  return { ok: true, exact };
+}
+
 /** A set: which of its words means this? For a scale (Cách nói thay thế): which is strongest? */
 function setChoose(p, r) {
   const ladder = p.items.some((x) => x.lvl);
@@ -216,21 +288,25 @@ function tidy(ex) {
 }
 
 /** The two graded exercises for one phrase: [recognise, recall]. */
-export function exercisesFor(p, ctx, r) {
-  return rawExercises(p, ctx, r).map(tidy);
+/** `box`: the phrase's spaced-repetition box (-1: new). From box 2 on it may be typed from sound. */
+export function exercisesFor(p, ctx, r, box = -1) {
+  return rawExercises(p, ctx, r, box).map(tidy);
 }
-function rawExercises(p, ctx, r) {
+function rawExercises(p, ctx, r, box) {
   if (p.items && p.items.length) {
     const rec = setChoose(p, r);
-    const rcl = (!p.items.some((x) => x.lvl) && setCloze(p, r)) || setChoose(p, r);
+    const ladder = p.items.some((x) => x.lvl);
+    const rcl = (ladder ? orderEx(p, r) : setCloze(p, r)) || setChoose(p, r);
     return [rec, rcl];
   }
   const canSay = !!sayText(p);
   const rec = canSay && r() < 0.5 ? listenEx(p, ctx, r) : chooseEx(p, ctx, r);
   let rcl = null;
   if (p.mistakes && p.mistakes.length) rcl = naturalEx(p, r);
+  if (!rcl && box >= 2 && r() < 0.5) rcl = dictateEx(p);
   if (!rcl && p.c === PV_CAT) rcl = pvCloze(p, ctx, r);
   if (!rcl && colsOf(p).some((x) => x.col.id === "kethop")) rcl = colloCloze(p, r);
+  if (!rcl && r() < 0.5) rcl = registerEx(p, ctx, r);
   if (!rcl) rcl = buildEx(p, ctx, r);
   if (!rcl) rcl = rec.kind === "listen" ? chooseEx(p, ctx, r) : canSay ? listenEx(p, ctx, r) : chooseEx(p, ctx, r);
   return [rec, rcl];
@@ -239,24 +315,33 @@ function rawExercises(p, ctx, r) {
 /** What the generators need from the dictionary, built once. */
 export function lessonContext(entries) {
   const byCat = new Map();
-  for (const p of entries) { if (!byCat.has(p.c)) byCat.set(p.c, []); byCat.get(p.c).push(p); }
-  return { entries, byCat, pv: byCat.get(PV_CAT) || [] };
+  const byEn = new Map();
+  for (const p of entries) {
+    if (!byCat.has(p.c)) byCat.set(p.c, []);
+    byCat.get(p.c).push(p);
+    byEn.set(normWords(p.en).join(" "), p);
+  }
+  return { entries, byCat, byEn, pv: byCat.get(PV_CAT) || [] };
 }
 
-/** A lesson for these phrases. `fresh(id)`: never studied, so it is shown before it is asked. */
-export function buildLesson(phrases, ctx, { seed = Date.now(), fresh = () => false } = {}) {
+/** A lesson for these phrases. `fresh(id)`: never studied, so it is shown before it is asked;
+    `box(id)`: its spaced-repetition box; `speak`: end with one phrase to say out loud. */
+export function buildLesson(phrases, ctx, { seed = Date.now(), fresh = () => false, box = () => -1, speak = false } = {}) {
   const r = rng(seed);
-  const per = phrases.map((p) => ({ p, ex: exercisesFor(p, ctx, r) }));
+  const per = phrases.map((p) => ({ p, ex: exercisesFor(p, ctx, r, fresh(p.id) ? -1 : box(p.id)) }));
   const out = [];
   per.forEach(({ p, ex }) => { if (fresh(p.id)) out.push(learnEx(p)); out.push(ex[0]); });
   if (phrases.length >= 3) out.push(matchEx(phrases, r));
   shuffle(per, r).forEach(({ ex }) => out.push(ex[1]));
+  if (speak) { const s = shuffle(phrases, r).map(speakEx).find(Boolean); if (s) out.push(s); }
   return out;
 }
 
 /** Is this answer right? Tiles compare word by word, loosely. */
 export function isRight(ex, given) {
   if (ex.kind === "build") return sameWords(given.join(" "), ex.answer.join(" "));
+  if (ex.kind === "order") return given.length === ex.answer.length && given.every((w, i) => w === ex.answer[i]);
+  if (ex.kind === "dictate" || ex.kind === "speak") return typedMatch(given, ex.answer).ok;
   return given === ex.answer;
 }
 

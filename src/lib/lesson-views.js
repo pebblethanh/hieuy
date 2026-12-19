@@ -15,8 +15,13 @@ const LABEL = {
   cloze: "Điền vào chỗ trống",
   build: "Xếp thành câu tiếng Anh",
   match: "Ghép cặp",
+  register: "Chọn sắc thái",
+  order: "Xếp từ nhẹ tới mạnh",
+  dictate: "Nghe rồi gõ lại",
+  speak: "Nói thử",
 };
-export const KIND_NAME = { choose: "Chọn câu", listen: "Nghe", natural: "Câu tự nhiên", cloze: "Điền chỗ trống", build: "Xếp câu", match: "Ghép cặp" };
+export const KIND_NAME = { choose: "Chọn câu", listen: "Nghe", natural: "Câu tự nhiên", cloze: "Điền chỗ trống", build: "Xếp câu", match: "Ghép cặp", register: "Sắc thái", order: "Nhẹ → mạnh", dictate: "Nghe gõ lại", speak: "Nói thử" };
+const MIC = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
 /* ---------- start screen ---------- */
 
@@ -57,7 +62,8 @@ export function todayHtml(t) {
     <ol class="rv-week" aria-label="7 ngày qua">${t.week.map((d) => `<li class="${d.hit ? "hit" : d.xp ? "some" : ""}${d.today ? " now" : ""}" title="${d.xp} XP"><span>${d.label}</span><i></i><span class="sr-only">${d.xp ? `${d.xp} XP${d.hit ? ", đạt mục tiêu" : ""}` : "chưa học"}</span></li>`).join("")}</ol>
     <details class="rv-set"${t.setOpen ? " open" : ""}><summary>Mục tiêu <b>${t.goal} XP</b>/ngày · Âm thanh ${t.sound ? "bật" : "tắt"}</summary><div class="rv-goals" role="group" aria-label="Mục tiêu mỗi ngày">${t.goals.map((g) =>
       `<button type="button" class="rv-g" data-goal="${g.xp}" aria-pressed="${g.xp === t.goal}" title="${esc(g.note)}"><b>${g.xp} XP</b><span>${esc(g.name)}</span></button>`).join("")}</div>
-      <button type="button" class="rv-snd" data-sound aria-pressed="${t.sound}">${t.sound ? SPK : MUTE}<span>Âm thanh: ${t.sound ? "bật" : "tắt"}</span></button></details>
+      <button type="button" class="rv-snd" data-sound aria-pressed="${t.sound}">${t.sound ? SPK : MUTE}<span>Âm thanh: ${t.sound ? "bật" : "tắt"}</span></button>${t.canSpeak ? `
+      <button type="button" class="rv-snd" data-speak-set aria-pressed="${!!t.speak}">${MIC}<span>Luyện nói: ${t.speak ? "bật" : "tắt"}</span></button>` : ""}</details>
   </section>`;
 }
 const MUTE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
@@ -79,7 +85,7 @@ export function hubHtml({ st, next, dueN, newN, practice, deck = "", due = 0, we
   return stats + `<div class="rv-hub">${hoi(mood)}<div class="rv-hub-t"><p class="eyebrow">Bài học tiếp theo · ${esc(deck)}</p>
     <h2>${next} câu · khoảng ${Math.max(2, Math.round(next * 0.7))} phút</h2>
     <p>${parts}. Mỗi câu được hỏi theo hai cách: nhận ra, rồi tự nhớ lại.</p>
-    <ul class="rv-kinds" aria-label="Các dạng bài">${["choose", "listen", "cloze", "build", "match", "natural"].map((k) => `<li>${KIND_NAME[k]}</li>`).join("")}</ul>
+    <ul class="rv-kinds" aria-label="Các dạng bài">${["choose", "listen", "cloze", "build", "match", "natural", "register", "order", "dictate"].map((k) => `<li>${KIND_NAME[k]}</li>`).join("")}</ul>
     <div class="rv-acts"><button type="button" class="btn pri rv-go" data-start="lesson">Học tiếp</button>${dueBtn}${weakBtn}</div></div></div>`;
 }
 
@@ -148,12 +154,27 @@ export function exerciseHtml(ex, st) {
       return head("cloze") + `<p class="ls-cl" lang="en">${esc(ex.before)}${gap}${esc(ex.after)}</p><p class="ls-tr">${esc(ex.vi)}</p>` +
         optBtns(ex.options, "en");
     }
+    case "register":
+      return head("register") + `<p class="ls-q sm">Hai câu cùng ý “<b>${esc(ex.prompt.replace(/[.!?…]+$/, ""))}</b>”. Câu nào <b>${ex.casual ? "thân mật hơn" : "lịch sự, trang trọng hơn"}</b>?</p>
+        <p class="ls-tr">${ex.casual ? "Như khi nhắn cho bạn thân." : "Như khi nói với sếp hay khách hàng."}</p>` + optBtns(ex.options, "en");
+    case "dictate":
+      return head("dictate") + `<div class="ls-hear"><button type="button" class="ls-big" data-say="${esc(ex.say)}" aria-label="Nghe lại">${SPK}</button>
+        <button type="button" class="ls-slow" data-say="${esc(ex.say)}" data-slow aria-label="Nghe chậm">${TURTLE}</button>
+        <p class="ls-hint">Nghe, rồi gõ đúng câu tiếng Anh. Sai một chữ cái vẫn được tính.</p></div>
+        <label class="sr-only" for="ls-type">Câu bạn nghe được</label>
+        <input id="ls-type" class="ls-type${fb ? (st.ok ? " ok" : " no") : ""}" type="text" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ câu bạn nghe được" value="${esc(st.given || "")}"${fb ? " disabled" : ""}>`;
+    case "speak":
+      return head("speak") + `<p class="ls-q">${esc(ex.prompt)}</p><div class="ls-hear">
+        <button type="button" class="ls-big ls-mic${st.listening ? " ing" : ""}" data-mic aria-label="${st.listening ? "Đang nghe, bấm để dừng" : "Bấm rồi nói câu tiếng Anh"}"${fb ? " disabled" : ""}>${MIC}</button>
+        <p class="ls-hint">${st.listening ? "Đang nghe… nói câu tiếng Anh đi" : st.heard ? `Máy nghe được: “<span lang="en">${esc(st.heard)}</span>”` : "Bấm micro rồi nói câu tiếng Anh. Bài này không tính điểm."}</p></div>`;
+    case "order":
     case "build": {
       const placed = st.placed || [];
       const line = placed.map((i) => `<button type="button" class="tile" data-unplace="${i}"${fb ? " disabled" : ""} lang="en">${esc(ex.tiles[i])}</button>`).join("");
       const bank = ex.tiles.map((t, i) => `<button type="button" class="tile${placed.includes(i) ? " used" : ""}" data-place="${i}"${placed.includes(i) || fb ? " disabled" : ""} lang="en"${placed.includes(i) ? ' aria-hidden="true" tabindex="-1"' : ""}>${esc(t)}</button>`).join("");
-      return head("build") + `<p class="ls-q">${esc(ex.prompt)}</p>
-        <div class="ls-line${fb ? (st.ok ? " ok" : " no") : ""}" aria-label="Câu bạn xếp" aria-live="polite">${line || '<span class="ls-ph">Chạm vào các từ bên dưới</span>'}</div>
+      const ord = ex.kind === "order";
+      return head(ex.kind) + (ord ? `<p class="ls-q sm">${esc(ex.prompt)}</p><p class="ls-tr">Chạm từ nhẹ nhất trước, mạnh nhất sau cùng.</p>` : `<p class="ls-q">${esc(ex.prompt)}</p>`) + `
+        <div class="ls-line${ord ? " ord" : ""}${fb ? (st.ok ? " ok" : " no") : ""}" aria-label="${ord ? "Thứ tự bạn xếp" : "Câu bạn xếp"}" aria-live="polite">${line || `<span class="ls-ph">${ord ? "Nhẹ nhất → mạnh nhất" : "Chạm vào các từ bên dưới"}</span>`}</div>
         <div class="ls-bank" aria-label="Các từ">${bank}</div>`;
     }
     case "match": {
@@ -173,14 +194,21 @@ const PRAISE = ["Chính xác!", "Hay lắm!", "Chuẩn rồi!", "Tuyệt!", "Đ�
 export function footHtml(ex, st, praiseIndex = 0, combo = 0) {
   if (ex.kind === "learn") return `<div class="ls-fb"><span></span><button type="button" class="btn pri ls-next" data-next>Tiếp tục</button></div>`;
   if (st.phase !== "fb") {
-    if (ex.kind === "build") return `<div class="ls-fb"><button type="button" class="btn ghost ls-skip" data-skip>Bỏ qua</button><button type="button" class="btn pri ls-next" data-check${(st.placed || []).length ? "" : " disabled"}>Kiểm tra</button></div>`;
+    if (ex.kind === "build" || ex.kind === "order") {
+      const ready = ex.kind === "order" ? (st.placed || []).length === ex.tiles.length : (st.placed || []).length;
+      return `<div class="ls-fb"><button type="button" class="btn ghost ls-skip" data-skip>Bỏ qua</button><button type="button" class="btn pri ls-next" data-check${ready ? "" : " disabled"}>Kiểm tra</button></div>`;
+    }
+    if (ex.kind === "dictate") return `<div class="ls-fb"><button type="button" class="btn ghost ls-skip" data-skip>Không nghe rõ</button><button type="button" class="btn pri ls-next" data-check>Kiểm tra</button></div>`;
+    if (ex.kind === "speak") return `<div class="ls-fb"><button type="button" class="btn ghost ls-skip" data-nospeak>Không nói được lúc này</button><span></span></div>`;
     if (ex.kind === "match") return `<div class="ls-fb"><span class="ls-tr">${(st.matched || new Set()).size}/${ex.left.length} cặp</span><span></span></div>`;
     return `<div class="ls-fb"><button type="button" class="btn ghost ls-skip" data-skip>Không biết</button><span></span></div>`;
   }
-  const right = ex.kind === "build" ? ex.full : ex.kind === "match" ? "" : ex.kind === "cloze" ? ex.before + ex.answer + ex.after : ex.answer;
+  const right = ex.kind === "build" || ex.kind === "order" ? ex.full : ex.kind === "match" ? "" : ex.kind === "cloze" ? ex.before + ex.answer + ex.after : ex.answer;
+  // typed or said with a small slip: right, but show how it is spelled
+  const close = st.ok && st.close ? `<span>Gần đúng! Viết đúng là <b lang="en">${esc(ex.answer)}</b></span>` : "";
   const msg = st.ok
-    ? `<b class="ls-say">${PRAISE[praiseIndex % PRAISE.length]}${combo >= 3 ? ` <span class="ls-combo">${combo} câu đúng liền</span>` : ""}</b>${ex.kind === "listen" ? `<span lang="en">${esc(ex.en)}</span>` : ex.kind === "match" ? "" : ex.note && ex.kind !== "choose" ? `<span>${esc(ex.note)}</span>` : ""}`
-    : `<b class="ls-say">${ex.kind === "match" ? "Có cặp ghép nhầm" : "Chưa đúng. Đáp án:"}</b>${right ? `<span lang="en" class="ls-right">${esc(right)}</span>` : ""}${ex.note && ex.kind !== "listen" ? `<span>${esc(ex.note)}</span>` : ""}`;
+    ? `<b class="ls-say">${PRAISE[praiseIndex % PRAISE.length]}${combo >= 3 ? ` <span class="ls-combo">${combo} câu đúng liền</span>` : ""}</b>${close}${ex.kind === "listen" ? `<span lang="en">${esc(ex.en)}</span>` : ex.kind === "match" ? "" : ex.kind === "speak" || ex.kind === "dictate" ? (close ? "" : `<span lang="en">${esc(ex.answer)}</span>`) : ex.note && ex.kind !== "choose" ? `<span>${esc(ex.note)}</span>` : ""}`
+    : `<b class="ls-say">${ex.kind === "match" ? "Có cặp ghép nhầm" : ex.kind === "speak" ? "Chưa nghe ra câu đó. Câu đúng:" : "Chưa đúng. Đáp án:"}</b>${right ? `<span lang="en" class="ls-right">${esc(right)}</span>` : ""}${ex.note && ex.kind !== "listen" ? `<span>${esc(ex.note)}</span>` : ""}`;
   return `<div class="ls-fb ${st.ok ? "ok" : "no"}" role="status"><div class="ls-msg">${hoi(st.ok ? (combo >= 3 ? "wave" : "happy") : "think")}<div>${msg}</div></div>
     <button type="button" class="btn pri ls-next" data-next>${st.ok ? "Tiếp tục" : "Đã hiểu"}</button></div>`;
 }

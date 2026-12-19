@@ -1,6 +1,6 @@
 /* Ôn tập progress on the device: XP, daily goal, streak (src/lib/progress.js). */
 import { describe, it, expect } from "vitest";
-import { blank, clean, streak, atRisk, addXp, week, lessonXp, load, save, KEY, XP } from "../src/lib/progress.js";
+import { blank, clean, streak, atRisk, addXp, week, lessonXp, load, save, merge, setting, sameStats, KEY, XP } from "../src/lib/progress.js";
 import { todayHtml, pathHtml, deckHtml, endHtml } from "../src/lib/lesson-views.js";
 import data from "./fixtures/phrases.json";
 
@@ -64,7 +64,8 @@ describe("the week strip", () => {
 
 describe("stored value", () => {
   it("drops bad fields", () => {
-    expect(clean({ days: { [T]: 5, bad: 3, "2026-12-18": -1 }, goal: 33, best: "x", sound: false })).toEqual({ days: { [T]: 5 }, goal: 20, best: 0, sound: false });
+    expect(clean({ days: { [T]: 5, bad: 3, "2026-12-18": -1 }, goal: 33, best: "x", sound: false, speak: "yes", setAt: -4 })).toEqual({ days: { [T]: 5 }, goal: 20, best: 0, sound: false, speak: false, setAt: 0 });
+    expect(clean({ speak: true, setAt: 99 })).toMatchObject({ speak: true, setAt: 99 });
     expect(clean(null)).toEqual(blank());
   });
   it("loads and saves through the given storage", () => {
@@ -74,6 +75,32 @@ describe("stored value", () => {
     expect(JSON.parse(m.get(KEY)).goal).toBe(50);
     expect(load(st).days[T]).toBe(7);
     expect(load({ getItem: () => "{oops" })).toEqual(blank());
+  });
+});
+
+describe("syncing with the account", () => {
+  const local = { ...blank(), days: { [T]: 10, "2026-12-17": 4 }, best: 3, goal: 50, setAt: 200, speak: true };
+  it("keeps the bigger XP of each day and the best streak of either", () => {
+    const m = merge(local, { days: { [T]: 6, "2026-12-16": 8 }, best: 5, goal: 20, setAt: 100 });
+    expect(m.days).toEqual({ [T]: 10, "2026-12-17": 4, "2026-12-16": 8 });
+    expect(m.best).toBe(5);
+  });
+  it("takes the settings changed last", () => {
+    expect(merge(local, { goal: 100, sound: false, setAt: 100 })).toMatchObject({ goal: 50, sound: true, setAt: 200 });
+    expect(merge(local, { goal: 100, sound: false, setAt: 300 })).toMatchObject({ goal: 100, sound: false, setAt: 300 });
+  });
+  it("keeps this device's speaking switch and needs no account row", () => {
+    expect(merge(local, { setAt: 900 }).speak).toBe(true);
+    expect(merge(local, null)).toBe(local);
+  });
+  it("notes when a setting changed", () => {
+    expect(setting(local, { goal: 20 }, 555)).toMatchObject({ goal: 20, setAt: 555, best: 3 });
+  });
+  it("sees the same stats whatever order the days come in", () => {
+    const flipped = { ...local, days: { "2026-12-17": 4, [T]: 10 } };
+    expect(sameStats(local, flipped)).toBe(true);
+    expect(sameStats(local, { ...flipped, best: 4 })).toBe(false);
+    expect(sameStats(local, null)).toBe(false);
   });
 });
 

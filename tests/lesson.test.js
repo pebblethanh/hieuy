@@ -1,7 +1,7 @@
 /* Ôn tập lessons (src/lib/lesson.js, src/lib/lesson-views.js). */
 import { describe, it, expect } from "vitest";
 import data from "./fixtures/phrases.json";
-import { rng, shuffle, nextPhrases, practicePhrases, sameWords, exercisesFor, lessonContext, buildLesson, isRight, deckIds, LESSON_SIZE } from "../src/lib/lesson.js";
+import { rng, shuffle, nextPhrases, practicePhrases, sameWords, exercisesFor, lessonContext, buildLesson, isRight, typedMatch, speakEx, deckIds, LESSON_SIZE } from "../src/lib/lesson.js";
 import { exerciseHtml, footHtml, endHtml, hubHtml } from "../src/lib/lesson-views.js";
 import { PV_CAT } from "../src/lib/phrasal.js";
 
@@ -81,6 +81,65 @@ describe("exercises for every phrase", () => {
   });
 });
 
+describe("phase 3 exercises", () => {
+  // phrases the learner already knows a little (box 3) get the harder recall kinds
+  const seen = PH.flatMap((p) => [1, 2, 3, 4, 5, 6].map((seed) => ({ p, ex: exercisesFor(p, ctx, rng(seed * 31 + p.id.length), 3) })));
+  const kinds = (k) => seen.flatMap(({ p, ex }) => ex.filter((e) => e.kind === k).map((e) => ({ p, e })));
+
+  it("asks which of two phrases is more casual or more formal", () => {
+    const list = kinds("register");
+    expect(list.length).toBeGreaterThan(0);
+    for (const { p, e } of list) {
+      expect(e.options).toHaveLength(2);
+      expect(e.options).toContain(p.en);
+      expect(e.answer).toBe(p.en);
+      const other = ctx.byEn.get(e.options.find((o) => o !== p.en).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim()) || PH.find((x) => x.en === e.options.find((o) => o !== p.en));
+      expect(other.r).not.toBe(p.r);
+      expect(e.casual).toBe(p.r < other.r);
+    }
+  });
+  it("orders a ladder's words from mild to strong", () => {
+    const list = kinds("order");
+    expect(list.length).toBeGreaterThan(0);
+    for (const { p, e } of list) {
+      const lvl = new Map(p.items.map((x) => [x.w, x.lvl]));
+      const levels = e.answer.map((w) => lvl.get(w));
+      expect(levels).toEqual([...levels].sort((a, b) => a - b));
+      expect(new Set(levels).size).toBe(levels.length);
+      expect([...e.tiles].sort()).toEqual([...e.answer].sort());
+      expect(e.tiles).not.toEqual(e.answer);
+    }
+  });
+  it("dictates only phrases seen before, short and spoken as written", () => {
+    const list = kinds("dictate");
+    expect(list.length).toBeGreaterThan(0);
+    for (const { e } of list) {
+      expect(e.answer.split(/\s+/).length).toBeLessThanOrEqual(8);
+      expect(sameWords(e.say, e.answer)).toBe(true);
+    }
+    const fresh = PH.flatMap((p) => exercisesFor(p, ctx, rng(3), -1));
+    expect(fresh.some((e) => e.kind === "dictate")).toBe(false);
+  });
+  it("renders every new kind", () => {
+    for (const k of ["register", "order", "dictate"]) {
+      const { e } = kinds(k)[0];
+      const html = exerciseHtml(e, { placed: [] });
+      expect(html).not.toMatch(/undefined|\[object/);
+    }
+    const sp = speakEx(PH.find((p) => !p.items && speakEx(p)));
+    expect(exerciseHtml(sp, {})).toContain("data-mic");
+    expect(footHtml(sp, { phase: "ask" })).toContain("data-nospeak");
+  });
+  it("adds one ungraded speaking exercise when Nói thử is on", () => {
+    const ps = PH.filter((p) => !p.items).slice(40, 45);
+    const off = buildLesson(ps, ctx, { seed: 4 });
+    const on = buildLesson(ps, ctx, { seed: 4, speak: true });
+    expect(off.some((e) => e.kind === "speak")).toBe(false);
+    expect(on.filter((e) => e.kind === "speak")).toHaveLength(1);
+    expect(on.at(-1)).toMatchObject({ kind: "speak", extra: true });
+  });
+});
+
 describe("a lesson", () => {
   const ps = PH.filter((p) => !p.items).slice(40, 45);
   it("shows new phrases first, asks each, matches pairs, then recalls", () => {
@@ -107,6 +166,20 @@ describe("checking answers", () => {
     expect(isRight({ kind: "choose", answer: "No way!" }, "No way!")).toBe(true);
     expect(isRight({ kind: "choose", answer: "No way!" }, "Yikes.")).toBe(false);
     expect(sameWords("Get over it!", "get over it")).toBe(true);
+  });
+  it("forgives small typos in typed and spoken answers, not missing words", () => {
+    expect(typedMatch("I'm in!", "I'm in!")).toEqual({ ok: true, exact: true });
+    expect(typedMatch("im in", "I'm in!")).toMatchObject({ ok: true });
+    expect(typedMatch("That's hilarius", "That's hilarious.")).toEqual({ ok: true, exact: false });
+    expect(typedMatch("That's", "That's hilarious.").ok).toBe(false);
+    expect(typedMatch("Thats ridiculus", "That's hilarious.").ok).toBe(false);
+    expect(typedMatch("I'm on", "I'm in!").ok).toBe(false); // short words must be exact
+    expect(isRight({ kind: "dictate", answer: "No worries." }, "no wories")).toBe(true);
+  });
+  it("needs a ladder in exactly the right order", () => {
+    const ex = { kind: "order", answer: ["annoyed", "angry", "furious"] };
+    expect(isRight(ex, ["annoyed", "angry", "furious"])).toBe(true);
+    expect(isRight(ex, ["angry", "annoyed", "furious"])).toBe(false);
   });
 });
 

@@ -1,6 +1,8 @@
 /* Ôn tập progress kept on this device: XP per day, the daily goal, the streak, the sound switch.
-   Stored as one JSON value (`hieuy:progress`): { days: { "YYYY-MM-DD": xp }, goal, best, sound }.
-   Pure functions; the page reads and writes it with load()/save(). Not synced to the account. */
+   Stored as one JSON value (`hieuy:progress`): { days: { "YYYY-MM-DD": xp }, goal, best, sound,
+   speak, setAt }. Pure functions; the page reads and writes it with load()/save(). Signed in, it
+   is also kept in the account (src/scripts/progress-sync.js, table learning_stats), merged with
+   merge(). `speak` (Nói thử, which sends the voice to the browser's recogniser) stays on the device. */
 import { dayStr, addDays } from "./srs.js";
 
 export const KEY = "hieuy:progress";
@@ -19,7 +21,7 @@ export function lessonXp({ right = 0, cleanMatch = 0, perfect = false }) {
 }
 
 export function blank() {
-  return { days: {}, goal: 20, best: 0, sound: true };
+  return { days: {}, goal: 20, best: 0, sound: true, speak: false, setAt: 0 };
 }
 /** A stored value made safe: unknown fields dropped, bad ones reset. */
 export function clean(v) {
@@ -30,6 +32,8 @@ export function clean(v) {
   if (GOALS.some((g) => g.xp === v.goal)) out.goal = v.goal;
   if (Number.isFinite(v.best) && v.best > 0) out.best = Math.round(v.best);
   if (v.sound === false) out.sound = false;
+  if (v.speak === true) out.speak = true;
+  if (Number.isFinite(v.setAt) && v.setAt > 0) out.setAt = v.setAt;
   return out;
 }
 
@@ -78,3 +82,30 @@ export function load(storage = globalThis.localStorage) {
 export function save(p, storage = globalThis.localStorage) {
   try { storage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode: progress lives for this page only */ }
 }
+
+/** Change a setting (goal, sound), noting when, so the newest choice wins across devices. */
+export const setting = (p, change, now = Date.now()) => ({ ...p, ...change, setAt: now });
+
+/** The account's copy and this device's, together: the larger XP of each day (on a day spent on
+    two devices, the busier one counts), the best streak of either, and the settings changed
+    last. `remote`:
+    { days, goal, best, sound, setAt } or null. */
+export function merge(local, remote) {
+  if (!remote) return local;
+  const r = clean(remote);
+  const days = { ...local.days };
+  for (const [d, n] of Object.entries(r.days)) days[d] = Math.max(days[d] || 0, n);
+  const newer = r.setAt > local.setAt;
+  return {
+    ...local,
+    days,
+    best: Math.max(local.best, r.best),
+    goal: newer ? r.goal : local.goal,
+    sound: newer ? r.sound : local.sound,
+    setAt: Math.max(local.setAt, r.setAt),
+  };
+}
+/** Same content? (to skip a write that changes nothing) */
+export const sameStats = (a, b) => !!a && !!b && sig(a) === sig(b);
+// the database hands days back with its keys in its own order
+const sig = (p) => JSON.stringify([Object.entries(p.days).sort(), p.goal, p.best, p.sound, p.setAt]);
