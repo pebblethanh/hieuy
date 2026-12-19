@@ -13,8 +13,12 @@ still plays, with the device's own voice, so nothing breaks while clips are miss
 
 1. GitHub → **Actions** → **Record audio** → **Run workflow**. Choose a voice or keep `af_heart`.
 2. It reads the live dictionary (`/phrases.json`), records only sentences without a clip, and pushes
-   them to a new branch `audio/<number>`. The first run takes 20–40 minutes, later runs a few.
-3. Open the link in the run's summary and merge the pull request. Vercel redeploys with the clips.
+   them to a new branch `audio/<number>`. About 50 clips a minute; a run records for at most
+   100 minutes, then pushes what it has.
+3. If the run's summary says sentences are still left, run it again. Each run reuses the clips on
+   `audio/*` branches that aren't merged yet, so nothing is recorded twice, and the newest branch
+   holds them all: merge only the last one.
+4. Open the link in the run's summary and merge the pull request. Vercel redeploys with the clips.
 
 Run it again after adding or editing phrases in Supabase.
 
@@ -34,5 +38,6 @@ Then commit `public/audio` and push.
 American: `af_heart` (default), `af_bella`, `am_michael`, `am_fenrir`. British: `bf_emma`,
 `bm_george`. Changing the voice records everything again, and `--prune` removes the old clips.
 
-Other options: `--speed 0.95` (default), `--limit 20` (try a few first), `--engine test` (beeps,
+Other options: `--speed 0.95` (default), `--limit 20` (try a few first), `--max-minutes 100` (stop
+recording after that long and save what is done), `--engine test` (beeps,
 for testing without the voice model), `--keys` (print each sentence's clip name).

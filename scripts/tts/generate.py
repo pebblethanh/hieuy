@@ -11,7 +11,7 @@ The site plays a clip when the manifest lists it and falls back to the device's 
 File names must match src/lib/audio.js (clipKey). tests/audio.test.js checks that they do.
 Needs: Python 3.10-3.12, ffmpeg, espeak-ng, and `pip install kokoro` (see scripts/tts/README.md).
 """
-import argparse, json, os, re, subprocess, sys, tempfile, unicodedata, urllib.request
+import argparse, json, os, re, subprocess, sys, tempfile, time, unicodedata, urllib.request
 
 DEFAULT_SOURCE = "https://hieuroi.vercel.app/phrases.json"
 SAMPLE_RATE = 24000
@@ -124,6 +124,8 @@ def main():
     ap.add_argument("--speed", type=float, default=0.95)
     ap.add_argument("--engine", choices=["kokoro", "test"], default="kokoro")
     ap.add_argument("--limit", type=int, default=0, help="record at most this many new clips (0 = all)")
+    ap.add_argument("--max-minutes", type=float, default=0,
+                    help="stop recording after this many minutes and save what is done (0 = no limit)")
     ap.add_argument("--prune", action="store_true", help="delete clips no sentence uses any more")
     ap.add_argument("--keys", action="store_true", help="print key<TAB>sentence for each sentence and stop")
     a = ap.parse_args()
@@ -145,7 +147,12 @@ def main():
     if todo:
         engine = (Kokoro if a.engine == "kokoro" else Tone)(a.voice, a.speed)
         failed = 0
+        stop_at = time.monotonic() + a.max_minutes * 60 if a.max_minutes else None
         for i, (k, t) in enumerate(todo, 1):
+            if stop_at and time.monotonic() > stop_at:
+                left = len(todo) - i + 1
+                print(f"time limit reached: {left} sentences left for the next run")
+                break
             try:
                 encode_mp3(engine(t), os.path.join(clips, k + ".mp3"))
             except Exception as err:  # one bad sentence must not stop the rest
@@ -179,6 +186,9 @@ def main():
             f.write(new)
         os.replace(tmp, path)
     print(f"manifest: {len(have)} of {len(want)} sentences have a clip")
+    if os.environ.get("GITHUB_OUTPUT"):  # lets the workflow say whether another run is needed
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"left={len(want) - len(have)}\n")
 
 
 if __name__ == "__main__":

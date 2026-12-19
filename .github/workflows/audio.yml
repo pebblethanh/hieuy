@@ -1,7 +1,9 @@
 # Records natural-sounding audio for every phrase with Kokoro (free, open source).
 # Run it by hand: GitHub → Actions → "Record audio" → Run workflow. It records only new or changed
 # sentences and pushes them to a new branch, audio/<run number>; merge that branch into main to
-# publish the clips. See scripts/tts/README.md.
+# publish the clips. A run records for at most 100 minutes and pushes what it has; if sentences are
+# left, its summary says so: run it again. Clips on audio/* branches not merged yet are reused, so
+# a second run never records them twice. See scripts/tts/README.md.
 name: Record audio
 
 on:
@@ -22,13 +24,14 @@ concurrency:
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Recording stops by itself after 100 minutes (--max-minutes below), leaving time to push.
+    timeout-minutes: 130
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -45,17 +48,28 @@ jobs:
           pip install -q -r scripts/tts/requirements.txt
 
       - name: Cache the voice model
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/huggingface
           key: kokoro-82m-v1
 
+      # A clip's name depends only on the voice and the sentence, so a clip from an earlier run
+      # whose branch hasn't been merged yet is exactly the clip this run would make.
+      - name: Reuse clips from audio branches not merged yet
+        run: |
+          git fetch -q --depth=1 origin '+refs/heads/audio/*:refs/remotes/origin/audio/*' || true
+          for b in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/audio/); do
+            git checkout "$b" -- public/audio/c 2>/dev/null || true
+          done
+          git reset -q
+
       - name: Record new sentences
+        id: rec
         env:
           # The live site's dictionary. Set a repository variable SITE_URL if the address changes.
           PHRASES_URL: ${{ vars.SITE_URL || 'https://hieuroi.vercel.app' }}/phrases.json
           TTS_VOICE: ${{ inputs.voice || 'af_heart' }}
-        run: python scripts/tts/generate.py --prune
+        run: python scripts/tts/generate.py --prune --max-minutes 100
 
       - name: Push the clips to a branch
         run: |
@@ -72,3 +86,8 @@ jobs:
           git push -q origin "$branch"
           url="${{ github.server_url }}/${{ github.repository }}/compare/main...${branch}?expand=1"
           echo "Recorded ${n} new clips on **${branch}**. [Open a pull request to merge them](${url})." >> "$GITHUB_STEP_SUMMARY"
+          left="${{ steps.rec.outputs.left }}"
+          if [ -n "$left" ] && [ "$left" != "0" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "**${left} sentences still need audio.** Run the workflow again; it reuses these clips, so merging can wait until the last run." >> "$GITHUB_STEP_SUMMARY"
+          fi
