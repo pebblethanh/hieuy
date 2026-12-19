@@ -3,6 +3,9 @@
 **Status: built (December 2026), all four phases at once, in batch 7.** See "What was built"
 at the end for where it differs from the plan below: there is no `collections` table, and the
 sizes are smaller. To add more, see "Adding to a collection" in `DEVELOPING.md`.
+Batch 9 added 417 entries and tagged 37 more topic phrases. The collections now hold: Thành ngữ
+123, Từ đi cùng nhau 116, Cụm diễn đạt 105, Tiếng lóng 98, Từ tượng thanh 86, Từ nối hội thoại
+84, Cấu trúc diễn đạt 75, Từ dễ nhầm 46, Họ từ 45, Cách nói thay thế 38 (the last three are sets).
 
 ## Goal
 

@@ -147,8 +147,18 @@ each of their words has its own example, which is plenty. Batch 8 added the miss
 
 That batch is too large for the Supabase SQL Editor in one file (it refuses a query of about
 1 MB), so the generator wrote it as `20261222_more_examples-1.sql` … `-4.sql`. Any batch whose
-SQL comes out over 400 KB is split like that: run the parts in order, each once. Each part is a
-transaction with its own check row, and only the last fires the site rebuild.
+SQL comes out over 400 KB is split like that: run the parts in order, each once. Part 1 holds
+the topics; the new entries, then the corrections, are shared out over the parts in order. Each
+part is a transaction with its own check row, and only the last fires the site rebuild.
+
+**More collection content** (batch 9): 417 new entries over the ten collections and 37 more topic
+phrases tagged in. `batch-9.mjs` gathers `supabase/content/col9/<collection>.mjs` and
+`col9/tags.mjs`, the same shape as batch 7 except each item names its group as `g` (and any
+other collection/group in `also`):
+
+    node scripts/content-add.mjs supabase/content/batch-9.mjs supabase/migrations/20261223_more_collections.sql
+
+It comes out as `20261223_more_collections-1.sql` and `-2.sql`.
 
 **Audio** for new or edited sentences: run **Actions → Record audio** on GitHub, then merge the
 branch it makes. Until then those sentences use the device's voice.
