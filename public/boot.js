@@ -8,6 +8,10 @@
     // Welcome-page scene (see src/lib/scenes): known names only.
     var s = localStorage.getItem("hieuy-scene");
     if (/^(hanoi|hoian|paris|newyork|london|none)$/.test(s || "")) d.dataset.scene = s;
+    // Câu hôm nay asks you to guess first, unless that's turned off or you already looked
+    // today (src/scripts/home.js keeps these two keys).
+    var n = new Date(), day = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
+    if (localStorage.getItem("hieuy-td-mode") !== "show" && localStorage.getItem("hieuy-td-open") !== day) d.classList.add("td-quiz");
   } catch (e) {}
   // browser toolbar colour matches the page (updated again on every switch, in core.js)
   if (d.dataset.theme === "dark") {

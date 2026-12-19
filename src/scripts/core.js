@@ -300,29 +300,31 @@ function stopAll() {
   if (audio) { audio.onended = audio.onerror = audio.onpause = null; audio.pause(); }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
 }
-export function speak(text, btn) {
+export function speak(text, btn, slow = false) {
   const words = spoken(text);
   stopAll();
   const key = clips && clipKey(clipVoice, words);
   if (key && clips.has(key)) {
     audio = audio || new Audio();
     audio.src = clipUrl(key);
+    // "Nghe chậm": the same clip at 70%, pitch kept (browsers keep it by default).
+    audio.defaultPlaybackRate = audio.playbackRate = slow ? 0.7 : 1;
     setPlaying(btn);
-    const fallback = () => { audio.onerror = null; speakDevice(words, btn); };
+    const fallback = () => { audio.onerror = null; speakDevice(words, btn, slow); };
     audio.onended = audio.onpause = () => donePlaying(btn);
     audio.onerror = fallback;
     audio.play().catch((e) => { if (e && e.name !== "AbortError") fallback(); });
     return;
   }
-  speakDevice(words, btn);
+  speakDevice(words, btn, slow);
 }
-function speakDevice(words, btn) {
+function speakDevice(words, btn, slow = false) {
   if (!("speechSynthesis" in window)) { donePlaying(btn); return toast("Trình duyệt này chưa hỗ trợ đọc to"); }
   if (voicesLoaded && !voice && !warned) { warned = true; toast("Máy chưa có giọng đọc tiếng Anh. Hãy thêm trong Cài đặt › Ngôn ngữ"); }
   const u = new SpeechSynthesisUtterance(words);
   u.lang = voice ? voice.lang : "en-US";
   if (voice) u.voice = voice;
-  u.rate = 0.92;
+  u.rate = slow ? 0.62 : 0.92;
   setPlaying(btn);
   if (btn) u.onend = u.onerror = () => donePlaying(btn);
   speechSynthesis.cancel();
@@ -448,7 +450,7 @@ export function initCore() {
     if (d.accttoggle != null) return setAcctOpen(!acctOpen);
     if (d.signin != null) return signIn();
     if (d.signout != null) { setAcctOpen(false); return signOut(); }
-    if (d.say) return speak(d.say, b);
+    if (d.say) return speak(d.say, b, d.slow != null);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && acctOpen) setAcctOpen(false, true);

@@ -121,15 +121,6 @@ export function empty(msgHtml, mood = "think") {
 }
 
 /** Index of today's phrase: changes at local midnight, same for everyone on a given day. */
-export function todayIdx(n, d = new Date()) {
-  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % n;
-}
-export function suggestions(list, d = new Date()) {
-  const t = todayIdx(list.length, d), out = [];
-  for (let k = 1; out.length < Math.min(5, list.length); k++) out.push(list[(t + k * 7) % list.length]);
-  return out;
-}
-
 /** schema.org BreadcrumbList for search results: items are [name, path] from the home page down. */
 export function breadcrumbLd(site, items) {
   return {

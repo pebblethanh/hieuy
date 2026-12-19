@@ -1,6 +1,6 @@
 /* Welcome page and Từ điển page.
    - Từ điển: live search; the query is kept in the address bar as ?q=.
-   - Both: today's phrase and suggestions follow the visitor's date, not the build date. */
+   - Both: today's phrase and suggestions (daily.js) follow the visitor's date, not the build date. */
 import { loadPhrases, renderInto, markSaved, toast, store, onState, onAuth, currentUser } from "./core.js";
 import { isEmpty } from "../lib/store.js";
 import { stats } from "../lib/srs.js";
@@ -8,7 +8,8 @@ import { SCENES, DEFAULT_SCENE, SCENE_KEY, sceneById } from "../lib/scenes/meta.
 import { searchPlus } from "../lib/search.js";
 import { esc } from "../lib/text.js";
 import { topicIcon } from "../lib/icons.js";
-import { row, empty, entryUrl, todayIdx, suggestions, paginate, pager, hwHtml, hitRow, bestCard, kindOf, KINDS } from "../lib/views.js";
+import { empty, entryUrl, paginate, pager, hwHtml, hitRow, bestCard, kindOf, KINDS } from "../lib/views.js";
+import { initDaily } from "./daily.js";
 import { addRecent } from "../lib/recent.js";
 import { attachSuggest, colMatches } from "./suggest.js";
 
@@ -20,9 +21,7 @@ function colShortcuts(query) {
 }
 
 export function init() {
-  const d = new Date();
-  document.querySelectorAll("[data-today-date]").forEach((el) => (el.textContent = ` · ${d.getDate()}/${d.getMonth() + 1}`));
-
+  const daily = initDaily();
   const results = document.getElementById("results");
   let browseHtml = results ? results.innerHTML : "";
   let q = "", page = 1;
@@ -36,7 +35,7 @@ export function init() {
        card, then the rest; with nothing found, near misses and a way to note the phrase down. */
     function paint() {
       const query = q.trim();
-      if (!query) { renderInto(results, browseHtml); markSaved(results); return; }
+      if (!query) { renderInto(results, browseHtml); markSaved(results); daily.repaint(); return; }
       loadPhrases().then(({ entries }) => {
         if (q.trim() !== query) return;
         const r = searchPlus(entries, query);
@@ -132,63 +131,10 @@ export function init() {
     if (initial) setQuery(...fromUrl());
     else if (new URL(location.href).searchParams.has("focus")) input.focus();
   }
-
-  // The page was built on some earlier day; show today's phrase and suggestions for today.
-  loadPhrases().then(({ entries, categories }) => {
-    // Today's phrase is a topic sentence, never a bare phrasal verb or a collection item (the
-    // build picks the same way). phrases.json lists only the topics as categories.
-    const topics = new Set(categories.map((c) => c.id));
-    const phrases = entries.filter((x) => topics.has(x.c));
-    const p = phrases[todayIdx(phrases.length)];
-    const card = document.getElementById("today");
-    const link = card && card.querySelector("a.hw");
-    if (link && link.dataset.hw !== p.id) {
-      link.href = entryUrl(p); link.dataset.hw = p.id; link.dataset.hwid = p.id; link.textContent = p.en;
-      paintTodayFav();
-      card.querySelector(".mean").textContent = p.vi;
-      card.querySelector("blockquote").innerHTML = `${esc(p.ex[0][0])}<span>${esc(p.ex[0][1])}</span>`;
-      card.querySelector("[data-say]").dataset.say = p.en;
-    }
-    const html = suggestions(entries).map((x) => row(x)).join("");
-    const same = (el) => { const t = document.createElement("div"); t.innerHTML = html; return el.textContent === t.textContent; };
-    if (results) {
-      // Từ điển: the suggestions live in the browse view, which may be hidden behind a search.
-      const tpl = document.createElement("div");
-      tpl.innerHTML = browseHtml;
-      const pk = tpl.querySelector("#picks");
-      if (pk && !same(pk)) {
-        pk.innerHTML = html;
-        browseHtml = tpl.innerHTML;
-        if (!q.trim()) { renderInto(results, browseHtml); markSaved(results); }
-      }
-    } else {
-      const picks = document.getElementById("picks");
-      if (picks && !same(picks)) { renderInto(picks, html); markSaved(picks); }
-    }
-  }).catch(() => {});
 }
 
 /* ---------- welcome page ---------- */
-function paintTodayFav() {
-  const btn = document.querySelector("[data-today-fav]");
-  const link = document.querySelector("#today a.hw");
-  if (!btn || !link) return;
-  const on = store.state.fav.includes(link.dataset.hw);
-  btn.setAttribute("aria-pressed", String(on));
-  btn.querySelector("span").textContent = on ? "Đã lưu" : "Lưu";
-}
-
 function initWelcome() {
-  // Save today's phrase straight from the card.
-  document.querySelector("[data-today-fav]")?.addEventListener("click", () => {
-    const id = document.querySelector("#today a.hw").dataset.hw;
-    const on = store.state.fav.includes(id);
-    store.apply({ t: on ? "fav-" : "fav+", e: id });
-    toast(on ? "Đã bỏ khỏi yêu thích" : "Đã lưu vào yêu thích");
-  });
-  paintTodayFav();
-  onState(paintTodayFav);
-
   initSuggest();
   initScene();
   initToon();
